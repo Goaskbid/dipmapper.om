@@ -1,14 +1,14 @@
 DipMapper repo clean-up check
 
-Website files: 2282, 75.2 MB (GitHub Pages limit 1 GB)
-Git history: count: 0, in-pack: 30134, size-pack: 700.28 MiB
+Website files: 2547, 81.6 MB (GitHub Pages limit 1 GB)
+Git history: count: 0, in-pack: 32184, size-pack: 743.97 MiB
 
 Junk in the repository root (removed by the next deploy): 0
 
 Possibly unused (report only – needs the owner's yes before removal): 3
-  sx/66a31013b3fa.js
-  sx/8b91f7dcab73.js
-  sx/b007cd49d311.js
+  VERSION.json
+  dipmapper-logo.png
+  sx/4e0712a1516e.js
 
 Largest files:
   5.9 MB  explore-classic-data.json
