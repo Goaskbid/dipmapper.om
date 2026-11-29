@@ -484,7 +484,7 @@ html body main button,html body .hm button,html body .agP,html body .btB,html bo
 
 /* 23.77 conditions pack */
 .btl .btG2{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important}
-.btl .btL.btGood{list-style:none!important;padding-left:0!important}.btGood{list-style:none!important;padding-left:0!important}.btGood li{padding-left:0!important}.btGood .btV{margin:0 4px 0 0;min-width:44px;text-align:center}
+.btl .btL.btSports{list-style:none!important;padding-left:0!important}.btSports{list-style:none!important;padding-left:0!important}.btSports li{padding-left:0!important}.btSports .btV{margin:0 4px 0 0;min-width:44px;text-align:center}
 .btSea .btW b,.btGd .btW b{font-size:1.1em}.btSol small{color:#5d6c70}
 .fgSolS{margin:18px 0}.fgSolW{max-width:720px}
 .lgB{display:inline-flex!important;gap:6px;align-items:center;vertical-align:middle;margin:10px 8px 4px 0!important;font:800 15px var(--t-sans,Manrope,system-ui,sans-serif);padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:inherit;cursor:pointer;width:auto!important}.lgB .ic{width:16px;height:16px}.lgB:hover{background:rgba(255,255,255,.26)}

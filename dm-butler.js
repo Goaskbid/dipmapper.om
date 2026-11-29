@@ -9,13 +9,22 @@
   function day(t, tz) { try { return new Date(t).toLocaleDateString('en-GB', { weekday: 'long', timeZone: tz || undefined }); } catch (e) { return ''; } }
   function ymd(t, tz) { try { return new Date(t).toLocaleDateString('en-CA', { timeZone: tz || undefined }); } catch (e) { return new Date(t).toISOString().slice(0, 10); } }
   function getLoc() { try { var c = JSON.parse(localStorage.getItem('dm_loc') || 'null'); if (c && typeof c.la === 'number' && typeof c.lo === 'number' && isFinite(c.la) && isFinite(c.lo) && Math.abs(c.la) <= 90 && Math.abs(c.lo) <= 180 && typeof c.t === 'number' && c.t <= Date.now() + 6e4 && Date.now() - c.t < 432e5) return c; } catch (e) {} return null; }
+  function fcOk(j) {
+    var pr = j && j.properties, m = pr && pr.meta, u = m && m.units, up = m && Date.parse(m.updated_at), ts = pr && pr.timeseries;
+    if (!Array.isArray(ts) || !ts.length) return false;
+    if (u && ((u.air_temperature && u.air_temperature !== 'celsius') || (u.wind_speed && u.wind_speed !== 'm/s') || (u.precipitation_amount && u.precipitation_amount !== 'mm'))) return false;
+    if (isFinite(up) && (up > Date.now() + 10 * 6e4 || Date.now() - up > 24 * H)) return false;
+    for (var i = 1; i < ts.length; i++) if (!(Date.parse(ts[i].time) > Date.parse(ts[i - 1].time))) return false;
+    return true;
+  }
   function fc(la, lo) {
+    if (!(isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180)) return Promise.reject(new Error('point'));
     var k = 'dm_btl2_' + la.toFixed(2) + '_' + lo.toFixed(2), c = null;
     try { c = JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) {}
-    if (c && Date.now() - c.t < H) return Promise.resolve(c.j);
+    if (c && typeof c.t === 'number' && c.t <= Date.now() && Date.now() - c.t < H && fcOk(c.j)) return Promise.resolve(c.j);
     var ep = W.DM_FORECAST_ENDPOINT === '/api/forecast' ? '/api/forecast' : MET;
     return fetch(ep + '?lat=' + la.toFixed(3) + '&lon=' + lo.toFixed(3)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { if (!j || !j.properties || !Array.isArray(j.properties.timeseries)) throw new Error('schema'); try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), j: j })); } catch (e) {} return j; });
+      .then(function (j) { if (!fcOk(j)) throw new Error('schema'); try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), j: j })); } catch (e) {} return j; });
   }
   /* ---------- scoring: one hour of the forecast ---------- */
   var MODE = {
@@ -36,19 +45,21 @@
     return { t: Date.parse(p.time), s: s, T: T, ws: ws, rain: rain, cl: cl, sym: n1 && n1.summary ? n1.summary.symbol_code : '' };
   }
   function plan(j, la, lo, mode, tz) {
+    if (!fcOk(j)) return { best: null, mx: null, mn: null, rain: null, hasRain: null, invalid: true, dayLbl: 'Today', wsMax: null };
     var m = MODE[mode] || MODE.swim, now = Date.now(), S = W.DMToday && DMToday.sun;
     var hs = j.properties.timeseries.map(function (p) { return hour(p, m); }).filter(function (h) { return h && h.t >= now - H / 2 && h.t <= now + 48 * H; });
     function light(t) { if (!S) return false; var d = new Date(t), up = S(d, la, lo, -0.833, true), dn = S(d, la, lo, -0.833, false); if (typeof up !== 'number' || typeof dn !== 'number' || !isFinite(up) || !isFinite(dn)) return false; return t >= up && t + H <= dn + 0.5 * H; }
     var best = null, today = ymd(now, tz);
     for (var i = 0; i + 1 < hs.length; i++) {
-      var a = hs[i], b = hs[i + 1]; if (b.t - a.t !== H || !light(a.t) || !light(b.t)) continue;
+      var a = hs[i], b = hs[i + 1]; if (b.t - a.t !== H || !light(a.t) || !light(b.t) || a.rain === null || b.rain === null) continue;
       var sc = (a.s + b.s) / 2, w = { t: a.t, e: b.t + H, s: sc, a: a, b: b, today: ymd(a.t, tz) === today };
       if (!best || (w.today && !best.today && sc >= best.s - 8) || (w.today === best.today && sc > best.s) || (!best.today && !w.today && sc > best.s)) best = w;
     }
     var bd = best ? ymd(best.t, tz) : today, dayHs = hs.filter(function (h) { return ymd(h.t, tz) === bd; }), litHs = dayHs.filter(function (h) { return light(h.t); }), mx = -99, mn = 99, rain = 0;
     (litHs.length ? litHs : dayHs.length ? dayHs : hs.slice(0, 12)).forEach(function (h) { mx = Math.max(mx, h.T); mn = Math.min(mn, h.T); });
     var rk = 0; dayHs.forEach(function (h) { if (h.rain !== null) { rain += h.rain; rk++; } }); if (!rk) rain = null;
-    return { best: best, mx: mx, mn: mn, rain: rain, dayLbl: bd === today ? 'Today' : bd === ymd(now + 24 * H, tz) ? 'Tomorrow' : day(best.t, tz), wsMax: Math.max.apply(null, hs.slice(0, 14).map(function (h) { return h.ws; })), m: m };
+    var hasRain = hs.some(function (h) { return h.rain !== null && light(h.t); });
+    return { hasRain: hasRain, best: best, mx: mx, mn: mn, rain: rain, dayLbl: bd === today ? 'Today' : bd === ymd(now + 24 * H, tz) ? 'Tomorrow' : day(best.t, tz), wsMax: Math.max.apply(null, hs.slice(0, 14).map(function (h) { return h.ws; })), m: m };
   }
   function verdict(s) { return s >= 70 ? ['Good weather', 'btG'] : s >= 45 ? ['Mixed weather', 'btF'] : ['Poor weather', 'btP']; }
   function bring(p, mode, sunHigh) {
@@ -80,9 +91,10 @@
   }
   /* ---------- the card ---------- */
   function render(el, pt) {
+    if (!pt || pt.la === null || pt.lo === null || !isFinite(pt.la) || !isFinite(pt.lo) || Math.abs(pt.la) > 90 || Math.abs(pt.lo) > 180) return;
     var la = pt.la, lo = pt.lo, tz = el.dataset.tz || '', mode = el.dataset.mode || 'swim', nm = el.dataset.n || pt.n || '';
     var here = nm ? E(nm) : 'near you';
-    el.innerHTML = '<div class="btH"><h2>' + ic('sparkle') + ' Your water butler</h2><p class="btSub">' + (el.classList.contains('btPick') ? 'Planning ' + here + ': the best hours, the evening and what to bring.' : 'Your day ' + (nm ? 'in ' + here : here) + ', planned in one place.') + '</p></div><div class="btG2"><div class="btC btBest"><p class="tdS">Reading the forecast…</p></div><div class="btC btEve"><p class="tdS">Finding tonight\'s sunset…</p></div><div class="btC btBring"></div></div><div class="btAct"></div><p class="btSrc">Forecast: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) for air, wind, rain and cloud – check the water, flags and lifeguards on the spot. Places: OpenStreetMap (ODbL).</p>';
+    el.innerHTML = '<div class="btH"><h2>' + ic('sparkle') + ' Your water butler</h2><p class="btSub">' + (el.classList.contains('btPick') ? 'Planning ' + here + ': the best hours, the evening and what to bring.' : 'Your day ' + (nm ? 'in ' + here : here) + ', planned in one place.') + '</p></div><div class="btG2"><div class="btC btBest"><p class="tdS">Reading the forecast…</p></div><div class="btC btEve"><p class="tdS">Finding tonight\'s sunset…</p></div><div class="btC btBring"></div></div><div class="btAct"></div><p class="btSrc">Forecast: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) for air, wind, rain and cloud<span class="btUpd"></span>. Weather only, not a safety assessment – check the water, flags and lifeguards on the spot. Places: OpenStreetMap (ODbL).</p>';
     el.hidden = false;
     var bx = el.querySelector('.btBest'), ev = el.querySelector('.btEve'), br = el.querySelector('.btBring'), act = el.querySelector('.btAct'), events = [], lines = [];
     var S = W.DMToday && DMToday.sun, now = Date.now(), ss = S ? S(new Date(), la, lo, -0.833, false) : null;
@@ -94,10 +106,11 @@
     fc(la, lo).then(function (j) {
       if (el._tok !== tok) return;
       var p = plan(j, la, lo, mode, tz);
+      try { var up = Date.parse(j.properties.meta.updated_at), uq = el.querySelector('.btUpd'); if (uq && isFinite(up)) uq.textContent = ', updated ' + tm(up, tz); } catch (e) {}
       if (W.DMCond) try { DMCond.wx(el, p, j, tz); } catch (e) {}
-      if (!p.best) { bx.innerHTML = '<h3>' + ic('sunrise') + ' Best hours</h3><p>No daylight hours are left in the forecast window.</p>'; return; }
+      if (!p.best) { bx.innerHTML = '<h3>' + ic('sunrise') + ' Best hours</h3><p>' + (p.invalid ? 'The forecast arrived incomplete or out of date, so no hours are picked. Try again later.' : p.hasRain === false ? 'The forecast has no hour-by-hour rain detail for the next daylight hours, so no hours are picked.' : 'No daylight hours are left in the forecast window.') + '</p>'; return; }
       var b = p.best, v = verdict(b.s), when = p.dayLbl + ' ' + tm(b.t, tz) + '–' + tm(b.e, tz);
-      bx.innerHTML = '<h3>' + ic('sunrise') + ' Best weather hours for ' + p.m.name + '</h3><p class="btW"><b>' + when + '</b> <span class="btV ' + v[1] + '">' + v[0] + '</span></p><p class="btDet">' + Math.round(b.a.T) + '°C · wind ' + b.a.ws.toFixed(0) + ' m/s · ' + (b.a.rain === null ? 'rain not forecast in hourly detail' : b.a.rain ? b.a.rain.toFixed(1) + ' mm rain' : 'dry') + (b.a.cl !== null ? ' · ' + Math.round(b.a.cl) + '% cloud' : '') + '</p>'
+      bx.innerHTML = '<h3>' + ic('sunrise') + ' Best weather hours for ' + p.m.name + '</h3><p class="btW"><b>' + when + '</b> <span class="btV ' + v[1] + '">' + v[0] + '</span></p><p class="btDet">' + Math.round(b.a.T) + '°C · wind ' + b.a.ws.toFixed(0) + ' m/s · ' + (b.a.rain === null ? 'rain not forecast in hourly detail' : b.a.rain ? b.a.rain.toFixed(1) + ' mm rain' : 'dry') + (b.a.cl !== null ? ' · ' + Math.round(b.a.cl) + '% cloud' : ' · cloud cover unavailable') + '</p>'
         + (b.s < 45 ? '<p class="tdS">' + (mode === 'boat' ? 'Rough for an open deck – take a seat inside, or make it <a href="/boat-trips-with-food">a boat trip with lunch</a>.' : 'Not a great ' + p.m.short + ' day – <a href="/boat-trips-with-food">a boat trip with lunch</a> or <a href="/wildlife-calendar">sea life in season</a> work in most weather.') + '</p>' : '') + '<p class="tdS">' + p.dayLbl + ' in daylight ' + Math.round(p.mn) + ' to ' + Math.round(p.mx) + '°C' + (p.rain === null ? '' : p.rain >= .1 ? ', ' + p.rain.toFixed(1) + ' mm rain over the day' : ', dry') + '.</p>';
       events.push({ s: b.t, e: b.e, n: (b.s >= 45 ? 'Water time' : 'Possible water time') + (nm ? ' – ' + nm : ''), d: Math.round(b.a.T) + '°C wind ' + b.a.ws.toFixed(0) + ' m/s (MET Norway forecast)' });
       lines.push('Best hours: ' + when + ' (' + Math.round(b.a.T) + '°C, wind ' + b.a.ws.toFixed(0) + ' m/s)');
@@ -119,7 +132,7 @@
         if (bar) lines.push('Sundowner: ' + bar.n); if (fish) lines.push('Dinner: ' + fish.n);
         pl.innerHTML = o || (r[0] === null && r[1] === null ? '<p class="tdS">OpenStreetMap did not answer right now – the sunset time above still stands.</p>' : '<p class="tdS">No beach bars or fish restaurants are mapped close by.</p>');
       }); else pl.innerHTML = '';
-    } else ev.innerHTML = '<h3>' + ic('sunrise') + ' This evening</h3><p class="tdS">No sunset today at this latitude.</p>';
+    } else ev.innerHTML = '<h3>' + ic('sunrise') + ' This evening</h3><p class="tdS">' + (S && Math.abs(la) >= 66 ? 'No sunset today at this latitude.' : 'The sunset time is not available for this spot right now.') + '</p>';
     function buttons() {
       act.innerHTML = '<button type="button" class="btB btCal">' + ic('calendar') + '<span>Add to my calendar</span></button><button type="button" class="btB btShr">' + ic('arrow') + '<span>Share the plan</span></button>' + (el.dataset.mode && el.dataset.n ? '' : '<a class="btB" href="/#hLive">' + ic('map') + '<span>Open the map</span></a>');
       act.querySelector('.btCal').onclick = function () { ics(events, 'dipmapper-' + ymd(Date.now(), tz)); };
@@ -147,7 +160,7 @@
       sync(); W.addEventListener('storage', function (e) { if (e.key === 'dm_saved') sync(); });
       b.onclick = function () {
         var a = list(), i = -1; a.forEach(function (x, k) { if (x && x.id === id) i = k; });
-        if (i >= 0) a.splice(i, 1); else { var x = { id: id, t: b.dataset.n, u: b.dataset.u, k: id.charAt(0) === 't' ? 'town' : 'pick' }; if (!okRec(x)) return; if (a.length >= 200) { b.lastChild.textContent = 'Your list is full (200)'; return; } a.unshift(x); }
+        if (i >= 0) a.splice(i, 1); else { var x = { id: id, t: b.dataset.n, u: b.dataset.u, k: id.charAt(0) === 't' ? 'town' : 'pick' }; if (!okRec(x)) return; if (a.length >= 300) { b.lastChild.textContent = 'Your list holds 300 places – remove one first'; return; } a.unshift(x); }
         if (!put(a)) { b.lastChild.textContent = 'Saving is not possible in this browser'; return; }
         sync();
       };
@@ -168,6 +181,8 @@
     });
   }
   function go(el, pt) {
+    if (!pt || !isFinite(pt.la) || !isFinite(pt.lo) || pt.la === null || pt.lo === null || Math.abs(pt.la) > 90 || Math.abs(pt.lo) > 180) return;
+    if (!el.dataset.la && !el._lw2) { el._lw2 = 1; D.addEventListener('dm:location', function (e) { var d = e && e.detail; if (d && isFinite(d.la) && isFinite(d.lo) && Math.abs(d.la) <= 90 && Math.abs(d.lo) <= 180 && el._pt && (Math.abs(d.la - el._pt.la) > 1e-3 || Math.abs(d.lo - el._pt.lo) > 1e-3)) { el._pt = d; render(el, d); } }); }
     if (!el.dataset.la && !el._lw) { el._lw = 1; W.addEventListener('dm:location', function () { var d = getLoc(); if (d && el._pt && (Math.abs(d.la - el._pt.la) > 1e-3 || Math.abs(d.lo - el._pt.lo) > 1e-3)) { el._pt = d; render(el, d); } }); }
     el._pt = pt;
     if (el._io) return;

@@ -47,24 +47,24 @@
   }
   function budget(){try{var k='dm_osm_budget',n=Date.now(),b=JSON.parse(localStorage.getItem(k)||'[]').filter(function(t){return typeof t==='number'&&n-t<36e5&&t<=n});if(b.length>=40)return false;b.push(n);localStorage.setItem(k,JSON.stringify(b));return true}catch(e){return true}}
   /* shared edge cache when the site runs on Cloudflare (/api/osm); on GitHub Pages the ping is a 404 and nothing changes */
-  var PX=null;function proxy(){if(PX)return PX;var s=null;try{s=sessionStorage.getItem('dm_osm_px')}catch(e){}
-    if(s==='1'||s==='0')return PX=Promise.resolve(s==='1');
-    return PX=fetch('/api/osm/ping',{credentials:'omit',cache:'no-store'}).then(function(r){return r.status===204},function(){return false}).then(function(v){try{sessionStorage.setItem('dm_osm_px',v?'1':'0')}catch(e){}return v})}
+  var PX=null;
+  function timed(u,o,ms){var c=W.AbortController?new AbortController():null,t;return Promise.race([fetch(u,Object.assign({},o||{},{signal:c?c.signal:undefined})),new Promise(function(_,reject){t=setTimeout(function(){if(c)c.abort();reject(Error('Provider timeout'))},ms)})]).finally(function(){clearTimeout(t)})}
+  function proxy(){
+    if(PX&&PX.at<=Date.now()&&Date.now()-PX.at<300000)return PX.p;
+    var p=timed('/api/osm/ping',{credentials:'omit',cache:'no-store'},3000).then(function(r){if(r.status===204)return true;if(r.status===404||r.status===405)return false;throw Error('Discovery service unavailable')}).catch(function(e){PX=null;throw e});PX={at:Date.now(),p:p};return p;
+  }
   async function request(q,i){
     i=i||0;if(!i&&!budget())throw Error('Hourly lookup limit reached');
-    if(!i&&await proxy()){try{var pr=await fetch('/api/osm',{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'omit'});
-      if(pr.status===429){throw Object.assign(Error('OSM service busy (429)'),{busy:1})}
-      if(pr.ok){var pj=await pr.json();if(pj&&Array.isArray(pj.elements)&&!pj.remark)return pj}}catch(e){if(e&&e.busy)throw e}}var ctl=W.AbortController?new AbortController():null;
-    var timer=setTimeout(function(){if(ctl)ctl.abort()},30000);
+    if(!i&&await proxy()){
+      var pr=await timed('/api/osm',{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'omit'},30000);
+      if(!pr.ok)throw Error('Shared discovery service unavailable ('+pr.status+')');
+      var pj=await pr.json();if(!pj||!Array.isArray(pj.elements)||pj.remark)throw Error('Incomplete shared discovery response');return pj;
+    }
     try{
-      var r=await fetch(MIR[i],{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'omit',signal:ctl?ctl.signal:undefined});
+      var r=await timed(MIR[i],{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'omit'},30000);
       if(!r.ok){var e=Error('OSM service unavailable ('+r.status+')');e.retryable=r.status>=500;throw e}
       var j=await r.json();if(!j||!Array.isArray(j.elements)||j.remark)throw Error('Incomplete OSM response');return j;
-    }catch(e){
-      // Never rotate providers to circumvent a 429 or a query/runtime rejection.
-      if(i+1<MIR.length&&(e.name==='AbortError'||e instanceof TypeError||e.retryable))return request(q,i+1);
-      throw e;
-    }finally{clearTimeout(timer)}
+    }catch(e){if(i+1<MIR.length&&(e.name==='AbortError'||e instanceof TypeError||e.retryable||e.message==='Provider timeout'))return request(q,i+1);throw e}
   }
   function get(q){
     var c=cache.get(q),now=Date.now();if(c&&c.at<=now&&now-c.at<TTL)return Promise.resolve(c.value);
@@ -110,7 +110,7 @@
   function bbox(k,s,w,n,e){
     if(!F[k]||k==='food'||![s,w,n,e].every(number)||s< -90||n>90||s>=n)return Promise.reject(Error('Invalid map bounds'));
     var span=e-w;if(span<0)span+=360;
-    if(span<=0||span>60||n-s>30)return Promise.reject(Error('Zoom in for a bounded OSM search'));
+    if(span<=0||span>3||n-s>3)return Promise.reject(Error('Zoom in for a bounded OSM search'));
     var west=((w+180)%360+360)%360-180,east=west+span;
     var bounds=east>180?[[s,west,n,180],[s,-180,n,east-360]]:[[s,west,n,east]];
     var q='[out:json][timeout:25];('+bounds.map(function(b){return F[k]('('+b.map(function(v){return v.toFixed(3)}).join(',')+')')}).join('')+');out center 150;';
