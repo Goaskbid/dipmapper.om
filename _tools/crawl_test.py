@@ -44,6 +44,10 @@ pages = {}  # url -> (file, html)
 for f in sorted(os.listdir(ROOT)):
     if f.endswith('.html'):
         pages[BASE + '/' + (f[:-5] if f != 'index.html' else '')] = os.path.join(ROOT, f)
+for d in ('guides',):
+    if os.path.isdir(os.path.join(ROOT, d)):
+        for f in sorted(os.listdir(os.path.join(ROOT, d))):
+            if f.endswith('.html') and f != 'index.html': pages[BASE + '/' + d + '/' + f[:-5]] = os.path.join(ROOT, d, f)
 for r, ds, fs in os.walk(ROOT):
     if r == ROOT or '/.' in r or '/_tools' in r or '/vendor' in r: continue
     for f in fs:
@@ -82,7 +86,7 @@ for u, h in indexable.items():
     if ogt is not None and ogt.strip() != t.strip(): add(u, 'og-title-differs', 'P2', ogt)
     if (meta(h, 'og:locale', 'property') or 'en_US') not in ('en_US', 'en_GB'): add(u, 'og-locale', 'P2', meta(h, 'og:locale', 'property'))
     if len(re.findall(r'<h1\b', h, re.I)) != 1: add(u, 'h1-count', 'P1', len(re.findall(r'<h1\b', h, re.I)))
-    body = text_of(h); bodies[u] = body
+    body = text_of(h); bodies[u] = body; bodies[N(u)] = body
     m = JUNK.search(body)
     if m: add(u, 'junk-visible-text', 'P1', body[max(0, m.start() - 60):m.end() + 60])
     for href in re.findall(r'<a\b[^>]*href=["\']([^"\']+)', h, re.I):

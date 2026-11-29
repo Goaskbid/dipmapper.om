@@ -82,36 +82,48 @@
   function tableRows(r,name,unit,la,lo,maxKm,past,future){
     var t=r&&r.table;if(!t||!Array.isArray(t.columnNames)||!Array.isArray(t.columnUnits)||!Array.isArray(t.rows))return [];
     var names=t.columnNames,iv=names.indexOf(name),it=names.indexOf('time'),iy=names.indexOf('latitude'),ix=names.indexOf('longitude');
-    if([iv,it,iy,ix].some(function(x){return x<0})||!unit.test(String(t.columnUnits[iv])))return [];
-    return t.rows.map(function(a){var lat=num(a[iy]),lon=num(a[ix]),v=num(a[iv]),time=validTime(a[it],past,future);if(lon!==null)lon=((lon+180)%360+360)%360-180;if(!validPoint(lat,lon)||v===null||time===null)return null;var d=distance(la,lo,lat,lon);return d<=maxKm?{value:v,time:time,distance_km:d,row:a,names:names,units:t.columnUnits,lat:lat,lon:lon}:null}).filter(Boolean).sort(function(a,b){return Math.abs(a.time-Date.now())-Math.abs(b.time-Date.now())||a.distance_km-b.distance_km});
+    if([iv,it,iy,ix].some(function(x){return x<0})||!unit.test(String(t.columnUnits[iv]))||t.columnUnits[it]!=='UTC'||t.columnUnits[iy]!=='degrees_north'||t.columnUnits[ix]!=='degrees_east')return [];
+    return t.rows.map(function(a){if(!Array.isArray(a))return null;var lat=num(a[iy]),lon=num(a[ix]),v=num(a[iv]),time=validTime(a[it],past,future);if(lon!==null)lon=((lon+180)%360+360)%360-180;if(!validPoint(lat,lon)||v===null||time===null)return null;var d=distance(la,lo,lat,lon);return d<=maxKm?{value:v,time:time,distance_km:d,row:a,names:names,units:t.columnUnits,lat:lat,lon:lon}:null}).filter(Boolean).sort(function(a,b){return Math.abs(a.time-Date.now())-Math.abs(b.time-Date.now())||a.distance_km-b.distance_km});
   }
   function noaaSst(la,lo){
     var q='[(last)][('+Math.max(-90,la-0.06).toFixed(2)+'):('+Math.min(90,la+0.06).toFixed(2)+')][('+Math.max(-180,lo-0.06).toFixed(2)+'):('+Math.min(180,lo+0.06).toFixed(2)+')]';
     return jp(ERD+'jplMURSST41.json?analysed_sst'+encodeURIComponent(q)).then(function(r){var b=tableRows(r,'analysed_sst',/^(degree_C|degrees_C|degree_Celsius|degrees_Celsius|celsius)$/i,la,lo,15,7*DAY,0)[0];return b&&b.value>=-3&&b.value<=40?{T:b.value,time:b.time,day:new Date(b.time).toISOString().slice(0,10),distance_km:b.distance_km}:null},function(){return null});
   }
   function noaaWave(la,lo){
-    if(Math.abs(la)>77.5)return Promise.resolve(null);var x=(lo+360)%360,a=Math.max(-77.5,la-0.5),z=Math.min(77.5,la+0.5),x0=Math.max(0,x-0.5),x1=Math.min(359.5,x+0.5),hr=new Date();hr.setUTCMinutes(0,0,0);
-    var c='[('+hr.toISOString().replace('.000','')+')][(0.0)][('+a.toFixed(2)+'):('+z.toFixed(2)+')][('+x0.toFixed(2)+'):('+x1.toFixed(2)+')]';
-    return jp(WW3+'ww3_global.json?'+encodeURIComponent('Thgt'+c+',Tper'+c+',Tdir'+c)).then(function(r){var b=tableRows(r,'Thgt',/^(m|meters|metres)$/i,la,lo,100,3*H,3*H)[0];if(!b||b.value<0||b.value>25)return null;var ip=b.names.indexOf('Tper'),id=b.names.indexOf('Tdir');return {wh:b.value,wp:ip>=0&&/^(s|seconds)$/.test(b.units[ip])?num(b.row[ip]):null,wd:id>=0&&/degree/.test(b.units[id])?num(b.row[id]):null,time:b.time,distance_km:b.distance_km}},function(){return null});
-  }
+ if(!validPoint(la,lo)||Math.abs(la)>77.5)return Promise.resolve(null);
+ var x=(lo+360)%360,a=Math.max(-77.5,la-0.5),z=Math.min(77.5,la+0.5),hr=new Date();hr.setUTCMinutes(0,0,0);
+ var ranges=x<0.5?[[0,x+0.5],[359.5,359.5]]:x>359?[[Math.max(0,x-0.5),359.5],[0,Math.max(0,x+0.5-360)]]:[[x-0.5,Math.min(359.5,x+0.5)]];
+ return Promise.all(ranges.map(function(b){
+  var c='[('+hr.toISOString().replace('.000','')+')][(0.0)][('+a.toFixed(2)+'):('+z.toFixed(2)+')][('+b[0].toFixed(2)+'):('+b[1].toFixed(2)+')]';
+  return jp(WW3+'ww3_global.json?'+encodeURIComponent('Thgt'+c+',Tper'+c+',Tdir'+c)).then(function(r){return tableRows(r,'Thgt',/^(m|meters|metres)$/i,la,lo,100,3*H,3*H)},function(){return []});
+ })).then(function(rows){
+  var all=[].concat.apply([],rows).sort(function(a,b){return Math.abs(a.time-Date.now())-Math.abs(b.time-Date.now())||a.distance_km-b.distance_km}),b=all[0];
+  if(!b||b.value<0||b.value>25)return null;
+  var ip=b.names.indexOf('Tper'),id=b.names.indexOf('Tdir'),period=ip>=0&&/^(s|second|seconds)$/.test(b.units[ip])?num(b.row[ip]):null,dir=id>=0&&/^degrees?$/.test(b.units[id])?num(b.row[id]):null;
+  return {wh:b.value,wp:period!==null&&period>0&&period<=60?period:null,wd:dir!==null&&dir>=0&&dir<=360?dir:null,time:b.time,distance_km:b.distance_km};
+ });
+}
+
 
   function sea(la,lo){
     if(!validPoint(la,lo))return Promise.reject(Error('Invalid coordinates'));
-    var k='dm_sea_2377a_'+la.toFixed(2)+'_'+lo.toFixed(2),c=ss(k);if(c)return Promise.resolve(c.v);
+    var k='dm_sea_2379audit_'+la.toFixed(2)+'_'+lo.toFixed(2),c=ss(k);if(c&&c.v&&((c.v.T===null)||(num(c.v.Ttime)!==null&&c.v.Ttime<=Date.now()+(c.v.Tsrc==='met'?3*H:0)&&Date.now()-c.v.Ttime<=(c.v.Tsrc==='mur'?7*DAY:H)))&&((c.v.wh===null)||(num(c.v.Wtime)!==null&&c.v.Wtime<=Date.now()+3*H&&Date.now()-c.v.Wtime<=3*H)))return Promise.resolve(c.v);
     return metSea(la,lo).then(function(m){return Promise.all([m&&m.T!==null?null:noaaSst(la,lo),m&&m.wh!==null?null:noaaWave(la,lo)]).then(function(r){
       var v={T:m&&m.T!==null?m.T:r[0]?r[0].T:null,wh:m&&m.wh!==null?m.wh:r[1]?r[1].wh:null,wd:m&&m.wh!==null?m.wd:r[1]?r[1].wd:null,wp:r[1]&&!(m&&m.wh!==null)?r[1].wp:null,cs:m?m.cs:null,Tsrc:m&&m.T!==null?'met':r[0]?'mur':'',Wsrc:m&&m.wh!==null?'met':r[1]?'ww3':'',Ttime:m&&m.T!==null?m.time:r[0]?r[0].time:null,Wtime:m&&m.wh!==null?m.time:r[1]?r[1].time:null,Tdistance_km:m&&m.T!==null?m.distance_km:r[0]?r[0].distance_km:null,Wdistance_km:m&&m.wh!==null?m.distance_km:r[1]?r[1].distance_km:null,issued:m?m.issued:null};
       if(v.T!==null||v.wh!==null)ss(k,v);return v;
     })});
   }
   function seaHtml(v){
-    var L=[],names={met:'MET Norway ocean model',mur:'NASA JPL MUR satellite analysis via NOAA CoastWatch',ww3:'NOAA WaveWatch III via PacIOOS'},T=num(v.T),wh=num(v.wh);
+    if(!v)return '';
+    var T=num(v.T),wh=num(v.wh),L=[],names={met:'MET Norway ocean model',mur:'NASA JPL MUR daily satellite analysis via NOAA CoastWatch',ww3:'PacIOOS WaveWatch III model'};
+    if(T===null&&wh===null)return '<h3>'+ic('wave')+' The sea nearby</h3><p>Sea temperature and wave data are not available right now.</p>';
     var head=T!==null?'Sea about <b>'+Math.round(T)+'°C</b>':'Waves about <b>'+wh.toFixed(1)+' m</b>';
-    if(T!==null)L.push(T<12?'Cold water – most people want a full wetsuit; cold shock is real below 15°C.':T<16?'Fresh – a full wetsuit for anything longer than a dip.':T<20?'Cool – a shorty or wetsuit helps on long swims.':T<24?'Comfortable for most swimmers without a wetsuit.':'Warm water.');
+    if(T!==null)L.push(T<12?'Cold water – most people want a full wetsuit; cold shock is real below 15°C.':T<16?'Fresh – a full wetsuit for anything longer than a dip.':T<20?'Cool – a shorty or wetsuit helps on long swims.':T<24?'Mild – many swimmers go without a wetsuit.':'Warm water.');
     if(wh!==null)L.push((T!==null?'Waves about '+wh.toFixed(1)+' m':'Offshore')+(num(v.wd)!==null?' from the '+compass(v.wd):'')+(num(v.wp)!==null?', '+Math.round(v.wp)+' s apart':'')+' – '+(wh<0.5?'a calm sea offshore.':wh<1?'small waves offshore.':wh<2?'surf-sized waves – rip currents are more likely.':'a rough sea.'));
     if(num(v.cs)!==null&&v.cs>=0.5)L.push('Current about '+v.cs.toFixed(1)+' m/s offshore – noticeable for swimmers and paddlers.');
-    function src(s,tm,d){return E(names[s]||'')+(num(tm)!==null?', '+E(when(tm,'UTC')):'')+(num(d)!==null&&d>=0.5?', '+d.toFixed(1)+' km offshore':'')}
-    var sr=[];if(T!==null)sr.push('Temperature: '+src(v.Tsrc,v.Ttime,v.Tdistance_km));if(wh!==null&&(v.Wsrc!==v.Tsrc||T===null))sr.push('Waves: '+src(v.Wsrc,v.Wtime,v.Wdistance_km));
-    return '<h3>'+ic('wave')+' The water today</h3><p class="btW">'+head+'</p><ul class="btL">'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="btSrc">'+sr.join(' · ')+'. Model and satellite values for the open water nearby, not a measurement at the beach – always check flags, lifeguards and local signs before you swim.</p>';
+    function src(k,t,d){return E(names[k]||'Source unavailable')+(num(t)!==null?', valid '+E(when(t,'UTC')):'; sample time unavailable')+(num(d)!==null?', '+d.toFixed(1)+' km from the selected reference point':'');}
+    var refs=[];if(T!==null)refs.push('Temperature: '+src(v.Tsrc,v.Ttime,v.Tdistance_km));if(wh!==null)refs.push('Waves: '+src(v.Wsrc,v.Wtime,v.Wdistance_km));
+    return '<h3>'+ic('wave')+' The sea nearby</h3><p class="btW">'+head+'</p><ul class="btL">'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="btSrc">'+refs.join(' · ')+'. Model and satellite values for the open water nearby, not a measurement at the beach – always check flags, lifeguards and local signs before you swim.</p>';
   }
 
   /* ---------- UV and "good for" ---------- */

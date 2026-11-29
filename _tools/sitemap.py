@@ -28,7 +28,8 @@ def meta(h, name):
     m = re.search(r'<meta[^>]+name=["\']%s["\'][^>]*content=["\']([^"\']*)' % name, h, re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*name=["\']%s["\']' % name, h, re.I)
     return (m.group(1) if m else '').lower()
 pages, skipped = {}, []
-for f in sorted(os.listdir(ROOT)):
+_sub = [d + '/' + x for d in ('guides',) if os.path.isdir(os.path.join(ROOT, d)) for x in sorted(os.listdir(os.path.join(ROOT, d)))]
+for f in sorted(os.listdir(ROOT)) + _sub:
     if not f.endswith('.html'): continue
     p = os.path.join(ROOT, f); h = open(p, encoding='utf8', errors='ignore').read()
     why = None
@@ -41,6 +42,7 @@ for f in sorted(os.listdir(ROOT)):
         else:
             c = m.group(1).strip(); stem = f[:-5]
             own = {BASE + '/' + f, BASE + '/' + stem} | ({BASE + '/', BASE} if f == 'index.html' else set())
+            if f.endswith('/index.html'): own |= {BASE + '/' + f[:-10]}
             if c not in own: why = 'canonical points elsewhere: ' + c
             elif c in pages: why = 'duplicate of ' + c
             else: pages[c if c != BASE else BASE + '/'] = (f, sig(h))

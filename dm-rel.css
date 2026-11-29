@@ -532,3 +532,55 @@ html body main table:is(.p,.dmTbl,.fTbl,.fndT,.cmTb) tbody th{font-size:14px!imp
 html body main table:is(.p,.dmTbl,.fTbl,.fndT,.cmTb) tbody tr:last-child>*{border-bottom:0!important}
 html body main table:is(.p,.dmTbl,.fTbl,.fndT,.cmTb) td:last-child:not(:first-child){text-align:right}
 html body main .tdTable,html body main .tblWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e3ebec;border-radius:14px;background:#fff}
+
+/* 23.80 tide relevance */
+.dmTideFeel{display:none!important}
+.dmTideRel{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px!important;padding:10px 12px;border-radius:12px;font-size:14px!important;line-height:1.4}
+.dmTideRel b{font-weight:800}.dmTideRel span{color:#33474b}
+.dmTideRel.r0{background:#e8f6ee}.dmTideRel.r0 b{color:#1d6b38}.dmTideRel.r1{background:#eef6f8}.dmTideRel.r1 b{color:#0a6f69}
+.dmTideRel.r2{background:#fff4e0}.dmTideRel.r2 b{color:#8a5a0f}.dmTideRel.r3{background:#fdecea}.dmTideRel.r3 b{color:#8a2a20}
+
+/* 23.81 rules by water, worldwide */
+.fwChips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}.fwChips button{font:700 14px Manrope,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1.5px solid #cfe0dc;background:#fff;color:#0b2a33;cursor:pointer}
+.fwChips button small{font-weight:800;color:#5d6c70}.fwChips button[aria-pressed=true]{background:#0a5a57;border-color:#0a5a57;color:#fff}.fwChips button[aria-pressed=true] small{color:#d8f1ee}.fwChips .fl,.fwH .fl,.fWater h3 .fl{width:20px;height:15px;border-radius:2px;vertical-align:-2px}
+.fwH{display:flex;align-items:center;gap:8px;margin:4px 0 8px}.fwMore a{font-weight:700}
+.fWaterG2 .fChart{overflow-x:auto!important;-webkit-overflow-scrolling:touch;contain:inline-size;max-width:100%}.fWaterG2 .fChart svg{min-width:640px!important}
+@media (max-width:640px){.fWaterG2 .fTblW{overflow:visible;border:0}.fWaterG2 .fTbl{display:block;width:100%;min-width:0}.fWaterG2 .fTbl thead{display:none}.fWaterG2 .fTbl tbody{display:block}
+.fWaterG2 .fTbl tr{display:block;padding:10px 12px;border-top:1px solid #e3eeec}.fWaterG2 .fTbl td{display:block;padding:1px 0;border:0;width:auto;text-align:left!important;word-break:normal;overflow-wrap:anywhere}
+.fWaterG2 .fTbl td:first-child{font-weight:800;font-size:1rem;margin-bottom:2px}.fWaterG2 .fTbl td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:#5d6c70}}
+.fRules{margin:22px 0;min-width:0;max-width:100%}.fRules>*{min-width:0}.fRNow .fTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fRNow select,#fWater{width:100%;max-width:100%!important;min-width:0!important;flex:1 1 220px;text-overflow:ellipsis}.fRNow .fTools label{flex:0 0 auto}.fRNow .fTools{min-width:0;max-width:100%}.fRL{color:#3d5257}.fRNow{margin:12px 0 18px}.fRNowG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.fRcl li b{color:#8a1f12}
+.fRb{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.8rem;font-weight:800;vertical-align:1px;white-space:nowrap}.fRbC{background:#fde8e4;color:#8a1f12}.fRbO{background:#e6f6ec;color:#1d6b38}
+tr.fRc td:first-child{font-weight:800}.fNear{display:block;font-weight:700;margin-bottom:4px}.fhR{font-weight:700}.fhR .ic{width:16px;height:16px;vertical-align:-3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fwChips button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#e6f4f1}:root:not([data-theme="light"]) .fwChips button[aria-pressed=true]{background:#0a8f88;border-color:#0a8f88}}
+:root[data-theme="dark"] .fwChips button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#e6f4f1}:root[data-theme="dark"] .fwChips button[aria-pressed=true]{background:#0a8f88;border-color:#0a8f88}
+
+/* 23.81 start screen at reading pace */
+.dmSpBar i{animation-duration:5.4s}.dmSpRot span{animation-name:dmRot2;animation-duration:4.8s}
+.dmSpRot span:nth-child(1){animation-delay:0s}.dmSpRot span:nth-child(2){animation-delay:.8s}.dmSpRot span:nth-child(3){animation-delay:1.6s}.dmSpRot span:nth-child(4){animation-delay:2.4s}.dmSpRot span:nth-child(5){animation-delay:3.2s}.dmSpRot span:nth-child(6){animation-name:dmRotLast2;animation-delay:4s;animation-duration:1.6s}
+@keyframes dmRot2{0%{opacity:0;transform:translateY(60%)}2%{opacity:1;transform:none}15%{opacity:1;transform:none}17%{opacity:0;transform:translateY(-60%)}100%{opacity:0}}
+@keyframes dmRotLast2{0%{opacity:0;transform:translateY(60%)}8%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dmSpRot span{animation:none}.dmSpRot span:nth-child(6){opacity:1}}
+
+/* 23.82 map filters follow the chosen activity */
+html.dmActOn body #mapPanel>#filters,html.dmActOn body #mapPanel #filters,html.dmActOn body #dmBelow #filters,html.dmActOn body #resultsPanel #filters,html.dmActOn body #mapPanel #dmFiltersBtn,html.dmActOn body #dmFiltersBtn,html.dmActOn body #listNote{display:none!important}
+/* 23.82 no sideways-scrolling rows on the home page */
+.hFacts .h2wrap,.hJump .h2wrap{flex-wrap:wrap;overflow:visible}.hTabs{flex-wrap:wrap}
+@media (max-width:760px){.hJump{position:static}.hLoc #hLocB{display:none}}
+/* 23.82 section menus fold away on phones */
+details.dmTocD{margin:6px 0 14px}details.dmTocD>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1.5px solid #cfe0dc;background:#fff;font:800 14px Manrope,system-ui,sans-serif;color:#0b3b43}
+details.dmTocD>summary::-webkit-details-marker{display:none}details.dmTocD>summary::after{content:"▾";font-size:12px}details.dmTocD[open]>summary::after{content:"▴"}details.dmTocD .dmIdToc{margin-top:10px}
+.dmRelated{margin:28px 0 8px}.dmRelated h2{margin-bottom:10px}.dmRelG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.dmRelG a{display:block;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #dce8e6;text-decoration:none;color:#0b2a33}.dmRelG a b{display:flex;gap:8px;align-items:center;font-size:1.02rem}.dmRelG a span{display:block;margin-top:4px;color:#4b5d61;font-size:.92rem;line-height:1.45}.dmRelG .ic{width:18px;height:18px;color:#0a8f88}
+/* 23.82 editorial guides */
+.gdArt{max-width:760px;margin:0 auto}.gdBy{color:#5d6c70;font-size:.92rem;margin:0 0 14px}.gdArt p{line-height:1.65;font-size:1.04rem}.gdArt h2{margin-top:30px}
+.gdMonths{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:10px 0 4px}.gdMonths i{display:block;border-radius:6px;background:#0a8f88;min-height:6px}.gdMonths span{font-size:.72rem;text-align:center;color:#5d6c70;font-style:normal;font-weight:700}
+.gdMC{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:70px}.gdMC i{display:block;background:linear-gradient(180deg,#14b0a6,#0a8f88);border-radius:6px 6px 2px 2px;min-height:4px}.gdMN{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:6px}.gdMN span{font-size:.75rem;text-align:center;color:#5d6c70;font-weight:700}
+.gdItem{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #dce8e6;margin:10px 0}.gdItem h3{margin:0 0 4px;font-size:1.08rem}.gdItem h3 a{color:#06343c}.gdItem .gdMeta{margin:0 0 6px;color:#4b5d61;font-size:.9rem}.gdItem p{margin:0;font-size:.98rem}
+.gdTips li{margin:6px 0;line-height:1.55}.gdFaq details{border-top:1px solid #e3eeec;padding:10px 0}.gdFaq summary{font-weight:800;cursor:pointer}.gdFaq p{margin:8px 0 0}
+.gdHub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.gdHub a{display:block;padding:18px;border-radius:18px;background:#fff;border:1px solid #dce8e6;text-decoration:none;color:#0b2a33}.gdHub a b{display:block;font-size:1.12rem;margin-bottom:4px}.gdHub a span{color:#4b5d61;line-height:1.5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gdItem,:root:not([data-theme="light"]) .gdHub a,:root:not([data-theme="light"]) .dmRelG a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#e6f4f1}:root:not([data-theme="light"]) .gdItem h3 a{color:#e6f4f1}}
+:root[data-theme="dark"] .gdItem,:root[data-theme="dark"] .gdHub a,:root[data-theme="dark"] .dmRelG a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#e6f4f1}:root[data-theme="dark"] .gdItem h3 a{color:#e6f4f1}
+
+/* 23.80 own icons in text */
+.icW{display:inline-flex;align-items:center;vertical-align:-.16em;line-height:1}.icW .icE{width:1.12em;height:1.12em;color:inherit}
+.pi .icW .icE,.pi>.icE{width:1.25em;height:1.25em}

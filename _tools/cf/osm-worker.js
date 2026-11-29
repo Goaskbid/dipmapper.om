@@ -10,8 +10,21 @@ const fields={
  water:A=>'(way'+A+'[natural=coastline];way'+A+'[natural=beach];way'+A+'[natural=water];rel'+A+'[natural=water];)->.w;(way.w;way(r.w)'+A+';)->.w;nwr(around.w:60)'+A+'[amenity~"^(restaurant|bar|cafe)$"][name];'
 };
 function point(a,b){return Number.isFinite(+a)&&Number.isFinite(+b)&&Math.abs(+a)<=90&&Math.abs(+b)<=180}
+function mainQuery(e,t,a,n){const r=Math.max(800,Math.round(e)),i="[out:json][timeout:"+Math.max(12,Math.min(28,Math.round(r/1400)))+"];(";return"all"===n?`${i}nwr["natural"~"beach|hot_spring"](around:${r},${t},${a});nwr["leisure"~"swimming_area|swimming_pool|beach_resort|water_park|bathing_place"](around:${r},${t},${a});nwr["amenity"="public_bath"](around:${r},${t},${a});nwr["sport"="swimming"](around:${r},${t},${a});nwr["swimming"~"yes|designated"](around:${r},${t},${a});nwr["bathing"~"yes|designated"](around:${r},${t},${a}););out center 300;`:"core"===n?`${i}nwr["leisure"~"bathing_place|swimming_area|swimming_pool|beach_resort|water_park"](around:${r},${t},${a});nwr["amenity"="public_bath"](around:${r},${t},${a});nwr["sport"="swimming"](around:${r},${t},${a});nwr["tourism"~"spa_resort|theme_park"](around:${r},${t},${a}););out body center qt 140;`:"nature"===n?`${i}nwr["natural"="beach"](around:${r},${t},${a});nwr["natural"="hot_spring"](around:${r},${t},${a});nwr["waterway"="waterfall"](around:${r},${t},${a});nwr["beach"~"yes|sand|gravel"](around:${r},${t},${a}););out body center qt 140;`:"names"===n?`${i}nwr["name"~"(Badi|Badestelle|Badestrand|Bad|Seebad|Strandbad|Freibad|Hallenbad|Flussbad|Schwimmhalle|Schwimmbad|Lido|Piscina|Piscine|Plage|Playa|Praia|Spiaggia|Cala|Beach|Bay|Paralia|Platja|Therme|Terme|Spa|Springs|Aquapark|Aqualand|Naturbad|Badeplatz|Baggersee|Weiher|Bagno|Stausee|Tobel|Gumpe|Ostseebad|Nordseebad|Meerbad|Seebrücke|Badebucht)",i](around:${r},${t},${a});nwr["name:en"~"(beach|swimming|pool|bath|lido|spa|thermal|water park)",i](around:${r},${t},${a}););out body center qt 180;`:`${i}nwr["swimming"~"yes|designated|official"](around:${r},${t},${a});nwr["bathing"~"yes|designated|official"](around:${r},${t},${a}););out body center qt 120;`}
+function mainAccepted(q){
+ const m=q.match(/\(around:(\d+),(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)/);
+ if(!m||!point(m[2],m[3])||+m[1]<800||+m[1]>55000)return false;
+ return ['all','core','nature','names','swim'].some(k=>q===mainQuery(+m[1],+m[2],+m[3],k));
+}
+function parkingAccepted(q){
+ const m=q.match(/^\[out:json\]\[timeout:(5|6)\];\((.*)\);out body center qt (60|120);$/);
+ if(!m||!((m[1]==='5'&&m[3]==='60')||(m[1]==='6'&&m[3]==='120')))return false;
+ const rows=[...m[2].matchAll(/nwr\["amenity"="parking"\]\(around:950,(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\);nwr\["parking"~"surface\|multi-storey\|underground"\]\(around:950,(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\);/g)];
+ return rows.length>0&&rows.length<=(m[1]==='5'?1:10)&&rows.map(x=>x[0]).join('')===m[2]&&rows.every(x=>point(x[1],x[2])&&x[1]===x[3]&&x[2]===x[4]);
+}
+
 export function accepted(q){
- if(typeof q!=='string'||q.length>4000)return false;
+ if(typeof q!=='string'||q.length>4000)return false;if(mainAccepted(q)||parkingAccepted(q))return true;
  const m=q.match(/\(around:\d+,(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)/);
  if(m&&point(m[1],m[2])){
   const A=r=>'(around:'+r+','+m[1]+','+m[2]+')';
