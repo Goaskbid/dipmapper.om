@@ -2,7 +2,7 @@
  "https://dipmapper.com/": {
   "file": "index.html",
   "lastmod": "2026-11-29",
-  "sig": "e4b3597401b26fab059f"
+  "sig": "e58e488a405ef306427a"
  },
  "https://dipmapper.com/about": {
   "file": "about.html",
@@ -152,657 +152,662 @@
  "https://dipmapper.com/fish/": {
   "file": "fish/index.html",
   "lastmod": "2026-11-29",
-  "sig": "7da8aac917450a83f285"
+  "sig": "85e3cfd1a72044066a9b"
  },
  "https://dipmapper.com/fish/amberjack": {
   "file": "fish/amberjack.html",
   "lastmod": "2026-11-29",
-  "sig": "f79e1ffcd3515b7a042e"
+  "sig": "402738edcede7de78895"
  },
  "https://dipmapper.com/fish/arctic-char-na": {
   "file": "fish/arctic-char-na.html",
   "lastmod": "2026-11-29",
-  "sig": "2ca582b828849aa75028"
+  "sig": "5c0537633a0faa0e5e1e"
  },
  "https://dipmapper.com/fish/asp": {
   "file": "fish/asp.html",
   "lastmod": "2026-11-29",
-  "sig": "20cc30cdac4ad0ca0d22"
+  "sig": "3f2e4a435a3eb57cfe7a"
  },
  "https://dipmapper.com/fish/atlantic-cod-arctic": {
   "file": "fish/atlantic-cod-arctic.html",
   "lastmod": "2026-11-29",
-  "sig": "d1abd36605083a2f85c4"
+  "sig": "37462e430d5150845740"
+ },
+ "https://dipmapper.com/fish/atlantic-halibut": {
+  "file": "fish/atlantic-halibut.html",
+  "lastmod": "2026-11-29",
+  "sig": "d2019c39abe5f342e865"
  },
  "https://dipmapper.com/fish/atlantic-salmon": {
   "file": "fish/atlantic-salmon.html",
   "lastmod": "2026-11-29",
-  "sig": "514901bbadca28392eee"
+  "sig": "fa94246e5413557679b6"
  },
  "https://dipmapper.com/fish/ayu": {
   "file": "fish/ayu.html",
   "lastmod": "2026-11-29",
-  "sig": "34be3e8bc59d9b516be0"
+  "sig": "42dfc4c7f28cc1070320"
  },
  "https://dipmapper.com/fish/barbel": {
   "file": "fish/barbel.html",
   "lastmod": "2026-11-29",
-  "sig": "5400daefbc7704e26af3"
+  "sig": "88d54565c1585e184f6e"
  },
  "https://dipmapper.com/fish/barracuda": {
   "file": "fish/barracuda.html",
   "lastmod": "2026-11-29",
-  "sig": "f2a74d893b2e3cd3cd85"
+  "sig": "f30c966c8d610296dca7"
  },
  "https://dipmapper.com/fish/barramundi": {
   "file": "fish/barramundi.html",
   "lastmod": "2026-11-29",
-  "sig": "0c682c385a151f660055"
+  "sig": "797d099e8fc46f7b726c"
  },
  "https://dipmapper.com/fish/blue-marlin": {
   "file": "fish/blue-marlin.html",
   "lastmod": "2026-11-29",
-  "sig": "c49cd5d0929da38c06c9"
+  "sig": "4c9ecf632a91cbe7b9af"
  },
  "https://dipmapper.com/fish/bluefin": {
   "file": "fish/bluefin.html",
   "lastmod": "2026-11-29",
-  "sig": "3042cb05e87e1833d886"
+  "sig": "bcad2ffc6afcb8d947d6"
  },
  "https://dipmapper.com/fish/bluefish": {
   "file": "fish/bluefish.html",
   "lastmod": "2026-11-29",
-  "sig": "57f644830a8dd8148905"
+  "sig": "a9b1e443a9ee0c91ca4f"
  },
  "https://dipmapper.com/fish/bonefish": {
   "file": "fish/bonefish.html",
   "lastmod": "2026-11-29",
-  "sig": "5b4309f0ffe26ae9a5c8"
+  "sig": "f86cabb3e552cd293451"
  },
  "https://dipmapper.com/fish/bream": {
   "file": "fish/bream.html",
   "lastmod": "2026-11-29",
-  "sig": "98a05cc6816c2aeb32ce"
+  "sig": "b196137d3304213ced83"
  },
  "https://dipmapper.com/fish/brown-trout": {
   "file": "fish/brown-trout.html",
   "lastmod": "2026-11-29",
-  "sig": "f81d96dffb57a316b87b"
+  "sig": "fa2554234c2a33029823"
  },
  "https://dipmapper.com/fish/brown-trout-south": {
   "file": "fish/brown-trout-south.html",
   "lastmod": "2026-11-29",
-  "sig": "723a31fdaec6b010e62c"
+  "sig": "7ad776b1a4d5c4f474ff"
  },
  "https://dipmapper.com/fish/burbot": {
   "file": "fish/burbot.html",
   "lastmod": "2026-11-29",
-  "sig": "0b7dea524420a1809570"
+  "sig": "f65078bca094a20ae6e2"
  },
  "https://dipmapper.com/fish/carp": {
   "file": "fish/carp.html",
   "lastmod": "2026-11-29",
-  "sig": "14981e2ee47bb62bc168"
+  "sig": "2f8bdcacb48f09977cf6"
  },
  "https://dipmapper.com/fish/catfish": {
   "file": "fish/catfish.html",
   "lastmod": "2026-11-29",
-  "sig": "7c8cdd1189c13171d259"
+  "sig": "00c65b14ec2f5090d326"
  },
  "https://dipmapper.com/fish/char": {
   "file": "fish/char.html",
   "lastmod": "2026-11-29",
-  "sig": "4ef31e240028c1eb1755"
+  "sig": "0f628cbb0f56457e5e5a"
  },
  "https://dipmapper.com/fish/chinook": {
   "file": "fish/chinook.html",
   "lastmod": "2026-11-29",
-  "sig": "e21647e0f2442bec0bfc"
+  "sig": "498e231e68b60be78c73"
  },
  "https://dipmapper.com/fish/chub": {
   "file": "fish/chub.html",
   "lastmod": "2026-11-29",
-  "sig": "75eb2c0615bf1b3d670e"
+  "sig": "414ba2112d3430dd1093"
  },
  "https://dipmapper.com/fish/cobia": {
   "file": "fish/cobia.html",
   "lastmod": "2026-11-29",
-  "sig": "7c24f6a72be18d5e47a7"
+  "sig": "5272d0c4ab4b3ae9b230"
  },
  "https://dipmapper.com/fish/cod": {
   "file": "fish/cod.html",
   "lastmod": "2026-11-29",
-  "sig": "17899d4b5b392cb3aca9"
+  "sig": "f8669047cd4e42706ded"
  },
  "https://dipmapper.com/fish/coho": {
   "file": "fish/coho.html",
   "lastmod": "2026-11-29",
-  "sig": "9212d7f55c8cac86d411"
+  "sig": "cca2917c4fe3dfd66b60"
  },
  "https://dipmapper.com/fish/dentex": {
   "file": "fish/dentex.html",
   "lastmod": "2026-11-29",
-  "sig": "f3278d41554b7249eb93"
+  "sig": "c64ae05a936742e25331"
  },
  "https://dipmapper.com/fish/dorado-river": {
   "file": "fish/dorado-river.html",
   "lastmod": "2026-11-29",
-  "sig": "f4abd67bf67a38c298b9"
+  "sig": "6c34c8e744c7f29a1df9"
  },
  "https://dipmapper.com/fish/eel": {
   "file": "fish/eel.html",
   "lastmod": "2026-11-29",
-  "sig": "507350402a25431fbcdc"
+  "sig": "d7f6bf7bbde635be5199"
  },
  "https://dipmapper.com/fish/flathead": {
   "file": "fish/flathead.html",
   "lastmod": "2026-11-29",
-  "sig": "ab1ede9f2fc5f84925f7"
+  "sig": "ba8fde8f92aea0d0acbc"
  },
  "https://dipmapper.com/fish/garfish": {
   "file": "fish/garfish.html",
   "lastmod": "2026-11-29",
-  "sig": "eee1c5c3cd31113106f1"
+  "sig": "cd49cd4f79489d78d80c"
  },
  "https://dipmapper.com/fish/giant-snakehead": {
   "file": "fish/giant-snakehead.html",
   "lastmod": "2026-11-29",
-  "sig": "7409b29af7774f2aebf6"
+  "sig": "35b5ab2e9f80a3ec98bd"
  },
  "https://dipmapper.com/fish/giant-trevally": {
   "file": "fish/giant-trevally.html",
   "lastmod": "2026-11-29",
-  "sig": "d2345f2cd40e25e2a779"
+  "sig": "611910c621d01e8f2004"
  },
  "https://dipmapper.com/fish/gilthead": {
   "file": "fish/gilthead.html",
   "lastmod": "2026-11-29",
-  "sig": "12dbd5ef083aac8176aa"
+  "sig": "627f38503b3e692f1067"
  },
  "https://dipmapper.com/fish/grayling": {
   "file": "fish/grayling.html",
   "lastmod": "2026-11-29",
-  "sig": "71e97b1b2829686b0298"
+  "sig": "9a41e529973933899b5b"
  },
  "https://dipmapper.com/fish/grouper": {
   "file": "fish/grouper.html",
   "lastmod": "2026-11-29",
-  "sig": "a972fe95d7969f7ced76"
+  "sig": "4c2943b8e97a184abca9"
  },
  "https://dipmapper.com/fish/halibut": {
   "file": "fish/halibut.html",
   "lastmod": "2026-11-29",
-  "sig": "3637174aadeecc88edaa"
+  "sig": "0dfd2857c6e7dd66ae83"
  },
  "https://dipmapper.com/fish/hamour": {
   "file": "fish/hamour.html",
   "lastmod": "2026-11-29",
-  "sig": "e6a1084cb47c2ee70daf"
+  "sig": "9e8dec0c3525761b4700"
  },
  "https://dipmapper.com/fish/horse-mackerel": {
   "file": "fish/horse-mackerel.html",
   "lastmod": "2026-11-29",
-  "sig": "e76955e768ed94ef7d43"
+  "sig": "89fe849be2bed7642d96"
  },
  "https://dipmapper.com/fish/huchen": {
   "file": "fish/huchen.html",
   "lastmod": "2026-11-29",
-  "sig": "2a7510c4a24e13f4cec0"
+  "sig": "d485c0f4b1e6bd85dc0c"
  },
  "https://dipmapper.com/fish/japanese-seabass": {
   "file": "fish/japanese-seabass.html",
   "lastmod": "2026-11-29",
-  "sig": "1f24a5b6c07cf0f8976e"
+  "sig": "e3029728060491488053"
  },
  "https://dipmapper.com/fish/kahawai": {
   "file": "fish/kahawai.html",
   "lastmod": "2026-11-29",
-  "sig": "7d1879c9421b213a2279"
+  "sig": "4d1f402d37e6930b01a4"
  },
  "https://dipmapper.com/fish/kingfish": {
   "file": "fish/kingfish.html",
   "lastmod": "2026-11-29",
-  "sig": "7b5fdd132eedc4e8133c"
+  "sig": "e73a4bbd87baeb3da388"
  },
  "https://dipmapper.com/fish/kob": {
   "file": "fish/kob.html",
   "lastmod": "2026-11-29",
-  "sig": "35ca5c84d4548985942d"
+  "sig": "90c0831dd6bbb895bcc5"
  },
  "https://dipmapper.com/fish/lake-trout": {
   "file": "fish/lake-trout.html",
   "lastmod": "2026-11-29",
-  "sig": "055e569d8d79cb02205d"
+  "sig": "6513535ab61d2b5f70bf"
  },
  "https://dipmapper.com/fish/lake-trout-na": {
   "file": "fish/lake-trout-na.html",
   "lastmod": "2026-11-29",
-  "sig": "597becbfa5ab005d6c7c"
+  "sig": "07cb0c2283c35e47d8b6"
  },
  "https://dipmapper.com/fish/largemouth-bass": {
   "file": "fish/largemouth-bass.html",
   "lastmod": "2026-11-29",
-  "sig": "fd88b2bf42ba8e0a391e"
+  "sig": "89afa3935f18d2038eb9"
  },
  "https://dipmapper.com/fish/leerfish": {
   "file": "fish/leerfish.html",
   "lastmod": "2026-11-29",
-  "sig": "f6768d6cc09618a80bc1"
+  "sig": "5e86da62beeb9ad3aba2"
  },
  "https://dipmapper.com/fish/ling": {
   "file": "fish/ling.html",
   "lastmod": "2026-11-29",
-  "sig": "630f82dddac2b5f0b578"
+  "sig": "52d4542c8a62e6480d3d"
  },
  "https://dipmapper.com/fish/mackerel": {
   "file": "fish/mackerel.html",
   "lastmod": "2026-11-29",
-  "sig": "5d8186a5b6b41ac4aa2e"
+  "sig": "c66afba530430aed7d90"
  },
  "https://dipmapper.com/fish/mackerel-sa": {
   "file": "fish/mackerel-sa.html",
   "lastmod": "2026-11-29",
-  "sig": "02b9efce6517e5d9c108"
+  "sig": "9a5020fa3ce806957017"
  },
  "https://dipmapper.com/fish/mahi-mahi": {
   "file": "fish/mahi-mahi.html",
   "lastmod": "2026-11-29",
-  "sig": "17cdda9351c851170941"
+  "sig": "d46d0d9fb1152494eea4"
  },
  "https://dipmapper.com/fish/mekong-catfish": {
   "file": "fish/mekong-catfish.html",
   "lastmod": "2026-11-29",
-  "sig": "a1a8bf8b147063bcb27a"
+  "sig": "25376f0bceceafb392b3"
  },
  "https://dipmapper.com/fish/mulloway": {
   "file": "fish/mulloway.html",
   "lastmod": "2026-11-29",
-  "sig": "1e1167555dfe041f9788"
+  "sig": "6b56487b35030d1ea7e6"
  },
  "https://dipmapper.com/fish/murray-cod": {
   "file": "fish/murray-cod.html",
   "lastmod": "2026-11-29",
-  "sig": "08d2551934303ec8c125"
+  "sig": "593ec55e4a640fbeaac6"
  },
  "https://dipmapper.com/fish/muskellunge": {
   "file": "fish/muskellunge.html",
   "lastmod": "2026-11-29",
-  "sig": "8e59e0472508f9fcb055"
+  "sig": "46e2f75eb5cfd3710e68"
  },
  "https://dipmapper.com/fish/nz-snapper": {
   "file": "fish/nz-snapper.html",
   "lastmod": "2026-11-29",
-  "sig": "c2796a58ea0dc932cfeb"
+  "sig": "3fa2932bb4707eae1d24"
  },
  "https://dipmapper.com/fish/peacock-bass": {
   "file": "fish/peacock-bass.html",
   "lastmod": "2026-11-29",
-  "sig": "73c7d14bff6e231e34d2"
+  "sig": "0e88b31ba69fda1d2709"
  },
  "https://dipmapper.com/fish/perch": {
   "file": "fish/perch.html",
   "lastmod": "2026-11-29",
-  "sig": "def85ee1e842ba7b6e52"
+  "sig": "afd96755a0b380a48b7a"
  },
  "https://dipmapper.com/fish/permit": {
   "file": "fish/permit.html",
   "lastmod": "2026-11-29",
-  "sig": "c3e5a1a53fef8055cad7"
+  "sig": "ed5ad3368697acfdaa9e"
  },
  "https://dipmapper.com/fish/pike": {
   "file": "fish/pike.html",
   "lastmod": "2026-11-29",
-  "sig": "0728f7673bf17b13e4c6"
+  "sig": "a0b33d5e500fb48edfb1"
  },
  "https://dipmapper.com/fish/plaice": {
   "file": "fish/plaice.html",
   "lastmod": "2026-11-29",
-  "sig": "a4e40f6d0e01945e9706"
+  "sig": "cf5d0d6f301f2782d156"
  },
  "https://dipmapper.com/fish/pollack": {
   "file": "fish/pollack.html",
   "lastmod": "2026-11-29",
-  "sig": "e63a47710fbe47ebe17b"
+  "sig": "a86f3417fab15c8d867c"
  },
  "https://dipmapper.com/fish/queenfish": {
   "file": "fish/queenfish.html",
   "lastmod": "2026-11-29",
-  "sig": "9cd77a6aaa73682b776b"
+  "sig": "143a3fc83effaee9e242"
  },
  "https://dipmapper.com/fish/rainbow-trout": {
   "file": "fish/rainbow-trout.html",
   "lastmod": "2026-11-29",
-  "sig": "646d6320d2cb3fb54b3e"
+  "sig": "56bb4b2b896cd7991e59"
  },
  "https://dipmapper.com/fish/rainbow-trout-south": {
   "file": "fish/rainbow-trout-south.html",
   "lastmod": "2026-11-29",
-  "sig": "efa0d237c4c9ff60380f"
+  "sig": "2b2719fe8da3e022000e"
  },
  "https://dipmapper.com/fish/red-drum": {
   "file": "fish/red-drum.html",
   "lastmod": "2026-11-29",
-  "sig": "37949c92d00ad29a1fb0"
+  "sig": "aea1ff46fa9982914c49"
  },
  "https://dipmapper.com/fish/red-mullet": {
   "file": "fish/red-mullet.html",
   "lastmod": "2026-11-29",
-  "sig": "1278a64b7e218fc29326"
+  "sig": "00aa178e683a425f6708"
  },
  "https://dipmapper.com/fish/red-seabream": {
   "file": "fish/red-seabream.html",
   "lastmod": "2026-11-29",
-  "sig": "9dd75e4538ce7d5a81c7"
+  "sig": "2b4efdff5d76689eed6d"
  },
  "https://dipmapper.com/fish/roach": {
   "file": "fish/roach.html",
   "lastmod": "2026-11-29",
-  "sig": "ebfd969d6f1dfb143e6f"
+  "sig": "b9df62125023173cfca4"
  },
  "https://dipmapper.com/fish/roosterfish": {
   "file": "fish/roosterfish.html",
   "lastmod": "2026-11-29",
-  "sig": "5ca7ccae6e57b3b1a318"
+  "sig": "2d2e385e4515b88e8c73"
  },
  "https://dipmapper.com/fish/sailfish": {
   "file": "fish/sailfish.html",
   "lastmod": "2026-11-29",
-  "sig": "bfa741f302a626dad201"
+  "sig": "6b796b64a0bbe85bea83"
  },
  "https://dipmapper.com/fish/saithe": {
   "file": "fish/saithe.html",
   "lastmod": "2026-11-29",
-  "sig": "c7022fbb7f95cb505ee4"
+  "sig": "531a47b963be4a00ad39"
  },
  "https://dipmapper.com/fish/sea-bass": {
   "file": "fish/sea-bass.html",
   "lastmod": "2026-11-29",
-  "sig": "4efa6250616a44ede764"
+  "sig": "e5c3c1797d1ba334d87e"
  },
  "https://dipmapper.com/fish/sea-trout": {
   "file": "fish/sea-trout.html",
   "lastmod": "2026-11-29",
-  "sig": "fa1e6b9c3a679dd8799a"
+  "sig": "ea4719fda2b6344ff8b8"
  },
  "https://dipmapper.com/fish/shad-elf": {
   "file": "fish/shad-elf.html",
   "lastmod": "2026-11-29",
-  "sig": "495789b24a7036205ccb"
+  "sig": "aa7dfd90090f93fc4525"
  },
  "https://dipmapper.com/fish/smallmouth-bass": {
   "file": "fish/smallmouth-bass.html",
   "lastmod": "2026-11-29",
-  "sig": "4fc71a812268eed3ca3b"
+  "sig": "ae0494d6ae4eef80b96d"
  },
  "https://dipmapper.com/fish/snapper-red": {
   "file": "fish/snapper-red.html",
   "lastmod": "2026-11-29",
-  "sig": "c1fb5b08819e8f3ecefc"
+  "sig": "b36f0901ab44b1eb5449"
  },
  "https://dipmapper.com/fish/snook": {
   "file": "fish/snook.html",
   "lastmod": "2026-11-29",
-  "sig": "ef70221fdc6941cf9396"
+  "sig": "74ad33859d7b9818923a"
  },
  "https://dipmapper.com/fish/sockeye": {
   "file": "fish/sockeye.html",
   "lastmod": "2026-11-29",
-  "sig": "90ffeab506daaadfb0b4"
+  "sig": "55051b7354d309d590ec"
  },
  "https://dipmapper.com/fish/steelhead": {
   "file": "fish/steelhead.html",
   "lastmod": "2026-11-29",
-  "sig": "e5bc4ea918c431788333"
+  "sig": "d78a2332bcd5b8ea7eed"
  },
  "https://dipmapper.com/fish/striped-bass": {
   "file": "fish/striped-bass.html",
   "lastmod": "2026-11-29",
-  "sig": "97100bb9a11daf09bc91"
+  "sig": "83be63cb6fbc75bddb34"
  },
  "https://dipmapper.com/fish/tarpon": {
   "file": "fish/tarpon.html",
   "lastmod": "2026-11-29",
-  "sig": "40a019f62fa73d0f8b6d"
+  "sig": "5b6509469242f9e6d56f"
  },
  "https://dipmapper.com/fish/tench": {
   "file": "fish/tench.html",
   "lastmod": "2026-11-29",
-  "sig": "224f55716a793df6ac4b"
+  "sig": "c4d95b23ce8290053661"
  },
  "https://dipmapper.com/fish/wahoo": {
   "file": "fish/wahoo.html",
   "lastmod": "2026-11-29",
-  "sig": "8b29e895243f0f001c51"
+  "sig": "3a19613f52801194bbf4"
  },
  "https://dipmapper.com/fish/walleye": {
   "file": "fish/walleye.html",
   "lastmod": "2026-11-29",
-  "sig": "3307913ef85cbd406e43"
+  "sig": "e577a0ec668bdb15bbf5"
  },
  "https://dipmapper.com/fish/white-bream": {
   "file": "fish/white-bream.html",
   "lastmod": "2026-11-29",
-  "sig": "e881fb22f2121b39206c"
+  "sig": "f3ef970e325566aa8298"
  },
  "https://dipmapper.com/fish/whitefish": {
   "file": "fish/whitefish.html",
   "lastmod": "2026-11-29",
-  "sig": "3b313520dce4e6e508e8"
+  "sig": "9415f36f77c7a0214f2f"
  },
  "https://dipmapper.com/fish/whiting": {
   "file": "fish/whiting.html",
   "lastmod": "2026-11-29",
-  "sig": "739318e6a10931e13b42"
+  "sig": "c3636d7b726146932fc6"
  },
  "https://dipmapper.com/fish/wrasse": {
   "file": "fish/wrasse.html",
   "lastmod": "2026-11-29",
-  "sig": "531436c538ce9f4b67c6"
+  "sig": "0cd287feac21e76f0e48"
  },
  "https://dipmapper.com/fish/yamame": {
   "file": "fish/yamame.html",
   "lastmod": "2026-11-29",
-  "sig": "02a11165e28e7c100b5f"
+  "sig": "58b3313d19dcce1c8fe1"
  },
  "https://dipmapper.com/fish/yellowfin": {
   "file": "fish/yellowfin.html",
   "lastmod": "2026-11-29",
-  "sig": "f0193ebf22ce30023bd8"
+  "sig": "c0070d66f34ce566824a"
  },
  "https://dipmapper.com/fish/yellowtail-sa": {
   "file": "fish/yellowtail-sa.html",
   "lastmod": "2026-11-29",
-  "sig": "a9941e1c9cda40708177"
+  "sig": "2245101dfd78b200c86a"
  },
  "https://dipmapper.com/fish/zander": {
   "file": "fish/zander.html",
   "lastmod": "2026-11-29",
-  "sig": "c4bdd76c1f393f5fe5c8"
+  "sig": "0735a0489e58c89b6796"
  },
  "https://dipmapper.com/fishing": {
   "file": "fishing.html",
   "lastmod": "2026-11-29",
-  "sig": "3a176a3834de76c90463"
+  "sig": "252f12feb22b10dc4d55"
  },
  "https://dipmapper.com/fishing-argentina": {
   "file": "fishing-argentina.html",
   "lastmod": "2026-11-29",
-  "sig": "a0289713e56bafa950a8"
+  "sig": "d94896001ad31877a1e6"
  },
  "https://dipmapper.com/fishing-australia": {
   "file": "fishing-australia.html",
   "lastmod": "2026-11-29",
-  "sig": "bf885a6b674f68e48a2b"
+  "sig": "d6858f7f5a7d6bb9e1c8"
  },
  "https://dipmapper.com/fishing-austria": {
   "file": "fishing-austria.html",
   "lastmod": "2026-11-29",
-  "sig": "1ef3f12e0d07f87432bc"
+  "sig": "62b0a1d92c22e7f3ece3"
  },
  "https://dipmapper.com/fishing-bahamas": {
   "file": "fishing-bahamas.html",
   "lastmod": "2026-11-29",
-  "sig": "8dd4aaa96f424f105074"
+  "sig": "0ea8e6e1cf1d98310aaf"
  },
  "https://dipmapper.com/fishing-canada": {
   "file": "fishing-canada.html",
   "lastmod": "2026-11-29",
-  "sig": "29ac5ac7e7ed9a9d7fd8"
+  "sig": "e8479d7e7c43ebde94cc"
  },
  "https://dipmapper.com/fishing-chile": {
   "file": "fishing-chile.html",
   "lastmod": "2026-11-29",
-  "sig": "de6522ff4f659f94041a"
+  "sig": "9bc25929ba4b9ca9ed22"
  },
  "https://dipmapper.com/fishing-costa-rica": {
   "file": "fishing-costa-rica.html",
   "lastmod": "2026-11-29",
-  "sig": "b12468e1790011b56b31"
+  "sig": "8e09ee9261f18d4c1b5c"
  },
  "https://dipmapper.com/fishing-croatia": {
   "file": "fishing-croatia.html",
   "lastmod": "2026-11-29",
-  "sig": "c45a3cb3da30d901c635"
+  "sig": "246df2adbb5ce7548680"
  },
  "https://dipmapper.com/fishing-czechia": {
   "file": "fishing-czechia.html",
   "lastmod": "2026-11-29",
-  "sig": "b71daba9cf031ad853ba"
+  "sig": "2aa8da7e86ad49ad6c64"
  },
  "https://dipmapper.com/fishing-denmark": {
   "file": "fishing-denmark.html",
   "lastmod": "2026-11-29",
-  "sig": "f2a95a3a421c369c02e1"
+  "sig": "73a10b4720e57486da42"
  },
  "https://dipmapper.com/fishing-finland": {
   "file": "fishing-finland.html",
   "lastmod": "2026-11-29",
-  "sig": "eb7c6472a66c97351e4e"
+  "sig": "2c8b7438ddf71a041f50"
  },
  "https://dipmapper.com/fishing-france": {
   "file": "fishing-france.html",
   "lastmod": "2026-11-29",
-  "sig": "f970bd024a425542a1a7"
+  "sig": "4046b94bb7b4f753173d"
  },
  "https://dipmapper.com/fishing-germany": {
   "file": "fishing-germany.html",
   "lastmod": "2026-11-29",
-  "sig": "6cca43f315f37a5d14a8"
+  "sig": "da425a05fa3f1653016e"
  },
  "https://dipmapper.com/fishing-greece": {
   "file": "fishing-greece.html",
   "lastmod": "2026-11-29",
-  "sig": "c9240b2019b703296a16"
+  "sig": "490c7584e4c5c44571c0"
  },
  "https://dipmapper.com/fishing-iceland": {
   "file": "fishing-iceland.html",
   "lastmod": "2026-11-29",
-  "sig": "bcafbfebee6efc10d9ac"
+  "sig": "23813fc7f03d7bdaac8d"
  },
  "https://dipmapper.com/fishing-ireland": {
   "file": "fishing-ireland.html",
   "lastmod": "2026-11-29",
-  "sig": "0b595ba5aa3ff37b87aa"
+  "sig": "13d8fcda75c4d1d4e05d"
  },
  "https://dipmapper.com/fishing-italy": {
   "file": "fishing-italy.html",
   "lastmod": "2026-11-29",
-  "sig": "ae1ce4cb8e80e30a3d54"
+  "sig": "e2e91b7570f2806cc1f5"
  },
  "https://dipmapper.com/fishing-japan": {
   "file": "fishing-japan.html",
   "lastmod": "2026-11-29",
-  "sig": "0b1477e1ba888c568702"
+  "sig": "2466c82951943bc81504"
  },
  "https://dipmapper.com/fishing-maldives": {
   "file": "fishing-maldives.html",
   "lastmod": "2026-11-29",
-  "sig": "3c2e1dad9b008181d742"
+  "sig": "8a52654578ee1045c0e5"
  },
  "https://dipmapper.com/fishing-mexico": {
   "file": "fishing-mexico.html",
   "lastmod": "2026-11-29",
-  "sig": "62ec7379e0b9cc60873f"
+  "sig": "25bdd3bc5d12f0d5e66d"
  },
  "https://dipmapper.com/fishing-netherlands": {
   "file": "fishing-netherlands.html",
   "lastmod": "2026-11-29",
-  "sig": "8cdd097324da1fbc0303"
+  "sig": "28204963d42a1d977209"
  },
  "https://dipmapper.com/fishing-new-zealand": {
   "file": "fishing-new-zealand.html",
   "lastmod": "2026-11-29",
-  "sig": "4907567735d1a1a66548"
+  "sig": "7845cc8c28847c5b098e"
  },
  "https://dipmapper.com/fishing-norway": {
   "file": "fishing-norway.html",
   "lastmod": "2026-11-29",
-  "sig": "06db8187a1c817262bd8"
+  "sig": "bfddeb478ecd5c115804"
  },
  "https://dipmapper.com/fishing-poland": {
   "file": "fishing-poland.html",
   "lastmod": "2026-11-29",
-  "sig": "b0a19e2e810cc23c6800"
+  "sig": "0ddbe3caba35c4e862fa"
  },
  "https://dipmapper.com/fishing-portugal": {
   "file": "fishing-portugal.html",
   "lastmod": "2026-11-29",
-  "sig": "529b1ae377a38424e3d2"
+  "sig": "575002af60a0ff49f3ae"
  },
  "https://dipmapper.com/fishing-seychelles": {
   "file": "fishing-seychelles.html",
   "lastmod": "2026-11-29",
-  "sig": "63f6c7110881f127fcce"
+  "sig": "b658c3c2da35b902e5c7"
  },
  "https://dipmapper.com/fishing-slovenia": {
   "file": "fishing-slovenia.html",
   "lastmod": "2026-11-29",
-  "sig": "cf0ef80de748d1c04d63"
+  "sig": "9dbe92c27d774b725205"
  },
  "https://dipmapper.com/fishing-south-africa": {
   "file": "fishing-south-africa.html",
   "lastmod": "2026-11-29",
-  "sig": "72a6ba792bfbb8a9d6e0"
+  "sig": "b455cb764e4c8e52b2a0"
  },
  "https://dipmapper.com/fishing-spain": {
   "file": "fishing-spain.html",
   "lastmod": "2026-11-29",
-  "sig": "0d21a21c8aab760a7e3e"
+  "sig": "84369d7ab15f5d55f434"
  },
  "https://dipmapper.com/fishing-sweden": {
   "file": "fishing-sweden.html",
   "lastmod": "2026-11-29",
-  "sig": "d7cf0954cde250d89584"
+  "sig": "c70e6bfc3d3bbdfb2aa9"
  },
  "https://dipmapper.com/fishing-thailand": {
   "file": "fishing-thailand.html",
   "lastmod": "2026-11-29",
-  "sig": "8bb0f7f986da1f37050a"
+  "sig": "516a6dc9511c56e83f42"
  },
  "https://dipmapper.com/fishing-turkey": {
   "file": "fishing-turkey.html",
   "lastmod": "2026-11-29",
-  "sig": "c4d4cf8182aeb133f816"
+  "sig": "f182b7372be07ad099c1"
  },
  "https://dipmapper.com/fishing-uae": {
   "file": "fishing-uae.html",
   "lastmod": "2026-11-29",
-  "sig": "7d9437ae5e15302d7bd8"
+  "sig": "9db9f372c134764bf0b2"
  },
  "https://dipmapper.com/fishing-united-kingdom": {
   "file": "fishing-united-kingdom.html",
   "lastmod": "2026-11-29",
-  "sig": "79309af793ef6fe0721e"
+  "sig": "5bf9628e0c56c0bf900d"
  },
  "https://dipmapper.com/fishing-usa": {
   "file": "fishing-usa.html",
   "lastmod": "2026-11-29",
-  "sig": "5f480c75c72942b9764c"
+  "sig": "c91075d38e1545e08493"
  },
  "https://dipmapper.com/guides/": {
   "file": "guides/index.html",
   "lastmod": "2026-11-29",
-  "sig": "605cbc103353fa49ed67"
+  "sig": "34dae4539ba274e0c69b"
  },
  "https://dipmapper.com/guides/fishing-licences-abroad": {
   "file": "guides/fishing-licences-abroad.html",
@@ -1262,7 +1267,7 @@
  "https://dipmapper.com/pick-beach-cenang": {
   "file": "pick-beach-cenang.html",
   "lastmod": "2026-11-29",
-  "sig": "a49fff153c9f48844ec5"
+  "sig": "d63bde79a56a4ef043b2"
  },
  "https://dipmapper.com/pick-beach-clearwater": {
   "file": "pick-beach-clearwater.html",
@@ -1292,7 +1297,7 @@
  "https://dipmapper.com/pick-beach-dahab": {
   "file": "pick-beach-dahab.html",
   "lastmod": "2026-11-29",
-  "sig": "690a03fbe164d01a4936"
+  "sig": "7a6ccbdb497333eab471"
  },
  "https://dipmapper.com/pick-beach-diani": {
   "file": "pick-beach-diani.html",
@@ -1317,7 +1322,7 @@
  "https://dipmapper.com/pick-beach-el-nido": {
   "file": "pick-beach-el-nido.html",
   "lastmod": "2026-11-29",
-  "sig": "3a7760d2149c03b7ce3f"
+  "sig": "13812209dbad520d7fb9"
  },
  "https://dipmapper.com/pick-beach-elafonisi": {
   "file": "pick-beach-elafonisi.html",
@@ -1362,7 +1367,7 @@
  "https://dipmapper.com/pick-beach-golden-bay-malta": {
   "file": "pick-beach-golden-bay-malta.html",
   "lastmod": "2026-11-29",
-  "sig": "034a0e236bf8e094561f"
+  "sig": "def0f295921252bd646b"
  },
  "https://dipmapper.com/pick-beach-goloritze": {
   "file": "pick-beach-goloritze.html",
@@ -1387,7 +1392,7 @@
  "https://dipmapper.com/pick-beach-hel": {
   "file": "pick-beach-hel.html",
   "lastmod": "2026-11-29",
-  "sig": "e80e9b358abe25e2566a"
+  "sig": "d0a3747c21e3970555ef"
  },
  "https://dipmapper.com/pick-beach-horseshoe-bay": {
   "file": "pick-beach-horseshoe-bay.html",
@@ -1417,7 +1422,7 @@
  "https://dipmapper.com/pick-beach-jericoacoara": {
   "file": "pick-beach-jericoacoara.html",
   "lastmod": "2026-11-29",
-  "sig": "2e03df09eeda61b26edc"
+  "sig": "2314ad2074a8d65dbc11"
  },
  "https://dipmapper.com/pick-beach-kaanapali": {
   "file": "pick-beach-kaanapali.html",
@@ -1432,12 +1437,12 @@
  "https://dipmapper.com/pick-beach-ksamil": {
   "file": "pick-beach-ksamil.html",
   "lastmod": "2026-11-29",
-  "sig": "69dd848f5c1d72e372e4"
+  "sig": "6a7568050ed57ba107db"
  },
  "https://dipmapper.com/pick-beach-kuta": {
   "file": "pick-beach-kuta.html",
   "lastmod": "2026-11-29",
-  "sig": "e6b7641abf5674243bf5"
+  "sig": "68bab4d2f84f90f5b821"
  },
  "https://dipmapper.com/pick-beach-kynance": {
   "file": "pick-beach-kynance.html",
@@ -1502,12 +1507,12 @@
  "https://dipmapper.com/pick-beach-mamaia": {
   "file": "pick-beach-mamaia.html",
   "lastmod": "2026-11-29",
-  "sig": "f0165f5699410e43e7d9"
+  "sig": "63948cb724a98ea66751"
  },
  "https://dipmapper.com/pick-beach-mancora": {
   "file": "pick-beach-mancora.html",
   "lastmod": "2026-11-29",
-  "sig": "636ea5ba69765351de36"
+  "sig": "783ae3e21893faad93e6"
  },
  "https://dipmapper.com/pick-beach-manuel-antonio": {
   "file": "pick-beach-manuel-antonio.html",
@@ -1602,7 +1607,7 @@
  "https://dipmapper.com/pick-beach-phu-quoc": {
   "file": "pick-beach-phu-quoc.html",
   "lastmod": "2026-11-29",
-  "sig": "ebbb390a313d435d9167"
+  "sig": "279efe07d8739b191036"
  },
  "https://dipmapper.com/pick-beach-piha": {
   "file": "pick-beach-piha.html",
@@ -1642,7 +1647,7 @@
  "https://dipmapper.com/pick-beach-punta-del-este": {
   "file": "pick-beach-punta-del-este.html",
   "lastmod": "2026-11-29",
-  "sig": "da8f038acafb29908eb7"
+  "sig": "aae53149c2c67438902c"
  },
  "https://dipmapper.com/pick-beach-radhanagar": {
   "file": "pick-beach-radhanagar.html",
@@ -1742,7 +1747,7 @@
  "https://dipmapper.com/pick-beach-taghazout": {
   "file": "pick-beach-taghazout.html",
   "lastmod": "2026-11-29",
-  "sig": "72a49c219ccbe27bcc65"
+  "sig": "d60831d77311e8f77dce"
  },
  "https://dipmapper.com/pick-beach-tayrona": {
   "file": "pick-beach-tayrona.html",
@@ -1762,7 +1767,7 @@
  "https://dipmapper.com/pick-beach-tropea": {
   "file": "pick-beach-tropea.html",
   "lastmod": "2026-11-29",
-  "sig": "7fe653c2128f3a467f3d"
+  "sig": "1d6ced1cc1599f9788b3"
  },
  "https://dipmapper.com/pick-beach-trou-aux-biches": {
   "file": "pick-beach-trou-aux-biches.html",
@@ -1777,7 +1782,7 @@
  "https://dipmapper.com/pick-beach-tulum": {
   "file": "pick-beach-tulum.html",
   "lastmod": "2026-11-29",
-  "sig": "3e5b4ebab5d20707d63d"
+  "sig": "2773b105762456f100da"
  },
  "https://dipmapper.com/pick-beach-tunnels-kauai": {
   "file": "pick-beach-tunnels-kauai.html",
@@ -1792,7 +1797,7 @@
  "https://dipmapper.com/pick-beach-unawatuna": {
   "file": "pick-beach-unawatuna.html",
   "lastmod": "2026-11-29",
-  "sig": "c8b2d672ff017f3a3eca"
+  "sig": "54fbf1cc4b8bcb815dea"
  },
  "https://dipmapper.com/pick-beach-varkala": {
   "file": "pick-beach-varkala.html",
@@ -1802,7 +1807,7 @@
  "https://dipmapper.com/pick-beach-warnemuende": {
   "file": "pick-beach-warnemuende.html",
   "lastmod": "2026-11-29",
-  "sig": "5848829a0d22ea99f435"
+  "sig": "158c68677dc9d0f58a9f"
  },
  "https://dipmapper.com/pick-beach-westerland": {
   "file": "pick-beach-westerland.html",
@@ -2377,7 +2382,7 @@
  "https://dipmapper.com/sources": {
   "file": "sources.html",
   "lastmod": "2026-11-29",
-  "sig": "b0aad8420d1393cd7f9b"
+  "sig": "15eafd37811f7a8e7251"
  },
  "https://dipmapper.com/spots": {
   "file": "spots.html",
@@ -3637,837 +3642,837 @@
  "https://dipmapper.com/waters/": {
   "file": "waters/index.html",
   "lastmod": "2026-11-29",
-  "sig": "e75516ab1c5deb70c98d"
+  "sig": "140f7a35e9547d1834dc"
  },
  "https://dipmapper.com/waters/abu-dhabi-islands": {
   "file": "waters/abu-dhabi-islands.html",
   "lastmod": "2026-11-29",
-  "sig": "e506711e12831e86a67e"
+  "sig": "86c6dacb49f8816591af"
  },
  "https://dipmapper.com/waters/alqueva-reservoir": {
   "file": "waters/alqueva-reservoir.html",
   "lastmod": "2026-11-29",
-  "sig": "4e8ad7972ed8934e5fe5"
+  "sig": "62c25112f714bdd8f62a"
  },
  "https://dipmapper.com/waters/alta-river": {
   "file": "waters/alta-river.html",
   "lastmod": "2026-11-29",
-  "sig": "afbd2b113c714b3eb4dd"
+  "sig": "7a52217e9847ca973097"
  },
  "https://dipmapper.com/waters/amsterdam-canals": {
   "file": "waters/amsterdam-canals.html",
   "lastmod": "2026-11-29",
-  "sig": "3eee914087107960c867"
+  "sig": "cb6c0151c52740e0662d"
  },
  "https://dipmapper.com/waters/andros": {
   "file": "waters/andros.html",
   "lastmod": "2026-11-29",
-  "sig": "ac0341f1183719e5f53b"
+  "sig": "948ebc4c98d642020545"
  },
  "https://dipmapper.com/waters/aragon-ebro-mequinenza-and-ribarroja-reservoirs": {
   "file": "waters/aragon-ebro-mequinenza-and-ribarroja-reservoirs.html",
   "lastmod": "2026-11-29",
-  "sig": "bec716764fb94f15185d"
+  "sig": "89ba3698b00c59b6f255"
  },
  "https://dipmapper.com/waters/ascension-bay": {
   "file": "waters/ascension-bay.html",
   "lastmod": "2026-11-29",
-  "sig": "92178455ce22569b7937"
+  "sig": "27649ea1f87a496a7e5c"
  },
  "https://dipmapper.com/waters/attersee": {
   "file": "waters/attersee.html",
   "lastmod": "2026-11-29",
-  "sig": "35874224142d395f3d4b"
+  "sig": "09f7848f22972d94df77"
  },
  "https://dipmapper.com/waters/baa-atoll-outside-the-biosphere-core": {
   "file": "waters/baa-atoll-outside-the-biosphere-core.html",
   "lastmod": "2026-11-29",
-  "sig": "f66d0f5d3c3eefc7001b"
+  "sig": "711ab724c86b112cc5fd"
  },
  "https://dipmapper.com/waters/baltic-coast-and-bodden-mecklenburg-vorpommern": {
   "file": "waters/baltic-coast-and-bodden-mecklenburg-vorpommern.html",
   "lastmod": "2026-11-29",
-  "sig": "d5cdf5083643de85dd53"
+  "sig": "bea285618106d910c520"
  },
  "https://dipmapper.com/waters/baltic-coast-at-eba": {
   "file": "waters/baltic-coast-at-eba.html",
   "lastmod": "2026-11-29",
-  "sig": "d261c5e89f272ec988e5"
+  "sig": "3e08fbf11eb434a46916"
  },
  "https://dipmapper.com/waters/baltic-coast-at-fehmarn": {
   "file": "waters/baltic-coast-at-fehmarn.html",
   "lastmod": "2026-11-29",
-  "sig": "015dccc0bf7519bb456b"
+  "sig": "5550c3466325b35c33d9"
  },
  "https://dipmapper.com/waters/barra-del-colorado": {
   "file": "waters/barra-del-colorado.html",
   "lastmod": "2026-11-29",
-  "sig": "d568f66b5a8d35baf269"
+  "sig": "230d0ca569b67f851547"
  },
  "https://dipmapper.com/waters/bavaria-lakes-and-rivers-state-rules": {
   "file": "waters/bavaria-lakes-and-rivers-state-rules.html",
   "lastmod": "2026-11-29",
-  "sig": "87ecf3b6656578417a5e"
+  "sig": "b19887ad06b076ef4580"
  },
  "https://dipmapper.com/waters/belle-ile-en-mer": {
   "file": "waters/belle-ile-en-mer.html",
   "lastmod": "2026-11-29",
-  "sig": "c81f2fce885d29be557a"
+  "sig": "d206c70c4f4874577fba"
  },
  "https://dipmapper.com/waters/bimini": {
   "file": "waters/bimini.html",
   "lastmod": "2026-11-29",
-  "sig": "ad31b53dcc977679f323"
+  "sig": "59149ec7c633f481c421"
  },
  "https://dipmapper.com/waters/bodrum-peninsula": {
   "file": "waters/bodrum-peninsula.html",
   "lastmod": "2026-11-29",
-  "sig": "36f3bde26b01aa2e3219"
+  "sig": "3d4c60033aeb0b9cddb8"
  },
  "https://dipmapper.com/waters/bosphorus-istanbul": {
   "file": "waters/bosphorus-istanbul.html",
   "lastmod": "2026-11-29",
-  "sig": "d1ab984ea5fc05819d28"
+  "sig": "a5805920884b1360b8f8"
  },
  "https://dipmapper.com/waters/british-columbia-vancouver-island-lakes-and-streams": {
   "file": "waters/british-columbia-vancouver-island-lakes-and-streams.html",
   "lastmod": "2026-11-29",
-  "sig": "9ebe2dcf9ca901de0556"
+  "sig": "0a262d845a724744ee1b"
  },
  "https://dipmapper.com/waters/bungsamran-lake": {
   "file": "waters/bungsamran-lake.html",
   "lastmod": "2026-11-29",
-  "sig": "8b9f52e29b189000d461"
+  "sig": "1810b4667c1d94b92f64"
  },
  "https://dipmapper.com/waters/cabo-san-lucas": {
   "file": "waters/cabo-san-lucas.html",
   "lastmod": "2026-11-29",
-  "sig": "3ef8c8829a8844824c6b"
+  "sig": "56856e9bff553471f711"
  },
  "https://dipmapper.com/waters/cairns-black-marlin-grounds": {
   "file": "waters/cairns-black-marlin-grounds.html",
   "lastmod": "2026-11-29",
-  "sig": "8a0b6b16d1d632c03036"
+  "sig": "7700f4276d6ae35e6c79"
  },
  "https://dipmapper.com/waters/cape-cod": {
   "file": "waters/cape-cod.html",
   "lastmod": "2026-11-29",
-  "sig": "57ab4a650a9cce3532b0"
+  "sig": "535217293510b919fc23"
  },
  "https://dipmapper.com/waters/carinthia-drau-moell-and-the-carinthian-lakes-closed-seasons": {
   "file": "waters/carinthia-drau-moell-and-the-carinthian-lakes-closed-seasons.html",
   "lastmod": "2026-11-29",
-  "sig": "dd4a0f4310d65614b8af"
+  "sig": "864881fab54d43970ca7"
  },
  "https://dipmapper.com/waters/chalkidiki": {
   "file": "waters/chalkidiki.html",
   "lastmod": "2026-11-29",
-  "sig": "0e4f6fe921fdcf295d3d"
+  "sig": "5b0dcbaee05981b7adf3"
  },
  "https://dipmapper.com/waters/chesil-beach": {
   "file": "waters/chesil-beach.html",
   "lastmod": "2026-11-29",
-  "sig": "2dcbfeb0eb0331a09a7e"
+  "sig": "c9594154c1ff07a5fc3f"
  },
  "https://dipmapper.com/waters/costa-brava": {
   "file": "waters/costa-brava.html",
   "lastmod": "2026-11-29",
-  "sig": "e643d4012b63d36b7d1a"
+  "sig": "2d987835c552f3eddbbd"
  },
  "https://dipmapper.com/waters/coyhaique-rivers": {
   "file": "waters/coyhaique-rivers.html",
   "lastmod": "2026-11-29",
-  "sig": "df969188decc34e44704"
+  "sig": "1b89a2e186ce59f08d57"
  },
  "https://dipmapper.com/waters/croatia-adriatic-coast-sea-angling-rules-from-1-june-2026": {
   "file": "waters/croatia-adriatic-coast-sea-angling-rules-from-1-june-2026.html",
   "lastmod": "2026-11-29",
-  "sig": "6825b601db9c45d69d02"
+  "sig": "58ce89e816c649ab2965"
  },
  "https://dipmapper.com/waters/czechia-fishing-districts-reviry-national-catch-limits": {
   "file": "waters/czechia-fishing-districts-reviry-national-catch-limits.html",
   "lastmod": "2026-11-29",
-  "sig": "02f2dd232dd494482e3e"
+  "sig": "3f0bda32c6071ecb199a"
  },
  "https://dipmapper.com/waters/denmark-coast-and-fjords-salt-water": {
   "file": "waters/denmark-coast-and-fjords-salt-water.html",
   "lastmod": "2026-11-29",
-  "sig": "d54c7bfa0ffc7a4efa5d"
+  "sig": "f249418d7e88cbf00999"
  },
  "https://dipmapper.com/waters/dingle-peninsula": {
   "file": "waters/dingle-peninsula.html",
   "lastmod": "2026-11-29",
-  "sig": "2d7bca2ade2aa5069083"
+  "sig": "a6ae0e0fc920024af149"
  },
  "https://dipmapper.com/waters/dubai-marina-breakwaters": {
   "file": "waters/dubai-marina-breakwaters.html",
   "lastmod": "2026-11-29",
-  "sig": "471ac4efdec2790149bf"
+  "sig": "285d685f756218bc0110"
  },
  "https://dipmapper.com/waters/dullstroom": {
   "file": "waters/dullstroom.html",
   "lastmod": "2026-11-29",
-  "sig": "535cf130d337e78f0c8e"
+  "sig": "fb984eea90a0faeea7dd"
  },
  "https://dipmapper.com/waters/east-cape-baja": {
   "file": "waters/east-cape-baja.html",
   "lastmod": "2026-11-29",
-  "sig": "117d51bfc034b3699818"
+  "sig": "6f41c72709d4e0868a91"
  },
  "https://dipmapper.com/waters/ebro-at-mequinenza": {
   "file": "waters/ebro-at-mequinenza.html",
   "lastmod": "2026-11-29",
-  "sig": "859d297e5143bd05c2ed"
+  "sig": "25b8f6140ef8e33832ea"
  },
  "https://dipmapper.com/waters/el-salto-lake": {
   "file": "waters/el-salto-lake.html",
   "lastmod": "2026-11-29",
-  "sig": "641d113b939bf1add265"
+  "sig": "96d0844b4c169ddee62f"
  },
  "https://dipmapper.com/waters/embalse-de-alcantara": {
   "file": "waters/embalse-de-alcantara.html",
   "lastmod": "2026-11-29",
-  "sig": "479befc0498664d00e96"
+  "sig": "b111a25c86232f1dd0a4"
  },
  "https://dipmapper.com/waters/england-rivers-national-byelaws": {
   "file": "waters/england-rivers-national-byelaws.html",
   "lastmod": "2026-11-29",
-  "sig": "e66675c80baff930cbbb"
+  "sig": "910c0b4fc247b1366bff"
  },
  "https://dipmapper.com/waters/exuma": {
   "file": "waters/exuma.html",
   "lastmod": "2026-11-29",
-  "sig": "5feea6b46797e8813cdc"
+  "sig": "c46735e9949f2ab0ed26"
  },
  "https://dipmapper.com/waters/false-bay": {
   "file": "waters/false-bay.html",
   "lastmod": "2026-11-29",
-  "sig": "92ebaa93ad1e1a50fc94"
+  "sig": "d9871be6649e7319c6b4"
  },
  "https://dipmapper.com/waters/farquhar-atoll": {
   "file": "waters/farquhar-atoll.html",
   "lastmod": "2026-11-29",
-  "sig": "6a0d2c16a394ef39cd45"
+  "sig": "cae29268f94aa82638f2"
  },
  "https://dipmapper.com/waters/finland-lakes-rivers-and-coast-national-rules": {
   "file": "waters/finland-lakes-rivers-and-coast-national-rules.html",
   "lastmod": "2026-11-29",
-  "sig": "f34b04cf98037011b2b8"
+  "sig": "c6c72da810a32c8f9484"
  },
  "https://dipmapper.com/waters/florida-keys": {
   "file": "waters/florida-keys.html",
   "lastmod": "2026-11-29",
-  "sig": "7a0803f3f52ecbdbfa7a"
+  "sig": "5e8cf415b11595cd491a"
  },
  "https://dipmapper.com/waters/florida-lakes-and-rivers": {
   "file": "waters/florida-lakes-and-rivers.html",
   "lastmod": "2026-11-29",
-  "sig": "ecda656bf50cda763bd1"
+  "sig": "8a608a63dd88cd400c0d"
  },
  "https://dipmapper.com/waters/florida-southeast-coast-palm-beach-to-miami": {
   "file": "waters/florida-southeast-coast-palm-beach-to-miami.html",
   "lastmod": "2026-11-29",
-  "sig": "2814770513d6e8d00317"
+  "sig": "f550a061954ce1cdb46a"
  },
  "https://dipmapper.com/waters/florida-southwest-coast-and-the-keys": {
   "file": "waters/florida-southwest-coast-and-the-keys.html",
   "lastmod": "2026-11-29",
-  "sig": "a732cd72a3a29d7ec0fe"
+  "sig": "7b3e4435d1a356d99d43"
  },
  "https://dipmapper.com/waters/florida-tampa-bay-and-sarasota-bay": {
   "file": "waters/florida-tampa-bay-and-sarasota-bay.html",
   "lastmod": "2026-11-29",
-  "sig": "7ee1cdbc1cf244a1dbeb"
+  "sig": "81d22ce59c53bb688ad8"
  },
  "https://dipmapper.com/waters/france-rivers-and-lakes-national-rules-2026-calendar": {
   "file": "waters/france-rivers-and-lakes-national-rules-2026-calendar.html",
   "lastmod": "2026-11-29",
-  "sig": "bfaf62e5cc9e25fe6c7d"
+  "sig": "081cc8768c3077704bac"
  },
  "https://dipmapper.com/waters/fujairah": {
   "file": "waters/fujairah.html",
   "lastmod": "2026-11-29",
-  "sig": "b7dea4db9c51727ce3d6"
+  "sig": "8a53e9279640b66c8c29"
  },
  "https://dipmapper.com/waters/funen-coast": {
   "file": "waters/funen-coast.html",
   "lastmod": "2026-11-29",
-  "sig": "6dd83c76fd64b79aab16"
+  "sig": "acd23241e39b7a3d3342"
  },
  "https://dipmapper.com/waters/futaleufu": {
   "file": "waters/futaleufu.html",
   "lastmod": "2026-11-29",
-  "sig": "2a3cf852b56ccae0f58d"
+  "sig": "7d81574029ed2194c14e"
  },
  "https://dipmapper.com/waters/gacka-river": {
   "file": "waters/gacka-river.html",
   "lastmod": "2026-11-29",
-  "sig": "3d0ad76ab792a76d1c51"
+  "sig": "b19a78035ec893e14c1a"
  },
  "https://dipmapper.com/waters/gaula-river": {
   "file": "waters/gaula-river.html",
   "lastmod": "2026-11-29",
-  "sig": "27c6c40814e50c1a9f2e"
+  "sig": "4f2852768f061efd4b27"
  },
  "https://dipmapper.com/waters/golfito-osa": {
   "file": "waters/golfito-osa.html",
   "lastmod": "2026-11-29",
-  "sig": "fa706b087c5ca25695ab"
+  "sig": "820c2663140bcc241434"
  },
  "https://dipmapper.com/waters/gorges-du-verdon": {
   "file": "waters/gorges-du-verdon.html",
   "lastmod": "2026-11-29",
-  "sig": "2b47f3d38dd8d28fa6be"
+  "sig": "b594ec940799452bd7b1"
  },
  "https://dipmapper.com/waters/gotland-and-the-baltic-coast": {
   "file": "waters/gotland-and-the-baltic-coast.html",
   "lastmod": "2026-11-29",
-  "sig": "4297b83bc17fd50b68af"
+  "sig": "3870afd343f98bf73885"
  },
  "https://dipmapper.com/waters/haida-gwaii": {
   "file": "waters/haida-gwaii.html",
   "lastmod": "2026-11-29",
-  "sig": "4c0b4d55c4c88443b4da"
+  "sig": "3b9c797187a29a98bff6"
  },
  "https://dipmapper.com/waters/hardangervidda": {
   "file": "waters/hardangervidda.html",
   "lastmod": "2026-11-29",
-  "sig": "318935d8afd6486af939"
+  "sig": "64237151817924fab13f"
  },
  "https://dipmapper.com/waters/haringvliet": {
   "file": "waters/haringvliet.html",
   "lastmod": "2026-11-29",
-  "sig": "ef12574a562e478395c8"
+  "sig": "231c45353466c4330e3b"
  },
  "https://dipmapper.com/waters/hauraki-gulf": {
   "file": "waters/hauraki-gulf.html",
   "lastmod": "2026-11-29",
-  "sig": "c3664b199f83113d03d2"
+  "sig": "b708ada2903955639ae9"
  },
  "https://dipmapper.com/waters/helsinki-coast": {
   "file": "waters/helsinki-coast.html",
   "lastmod": "2026-11-29",
-  "sig": "553d552aa4e0b92e780b"
+  "sig": "de74eb7e8040e31cbffe"
  },
  "https://dipmapper.com/waters/ibera-wetlands": {
   "file": "waters/ibera-wetlands.html",
   "lastmod": "2026-11-29",
-  "sig": "3444fd175ee3c48d7962"
+  "sig": "08e3ef74e87dcfa2886f"
  },
  "https://dipmapper.com/waters/iceland-salmon-rivers": {
   "file": "waters/iceland-salmon-rivers.html",
   "lastmod": "2026-11-29",
-  "sig": "3ec818f45cc3641985aa"
+  "sig": "8edeb54ee4c6f185137d"
  },
  "https://dipmapper.com/waters/ionian-islands": {
   "file": "waters/ionian-islands.html",
   "lastmod": "2026-11-29",
-  "sig": "f05e3007249357938eaa"
+  "sig": "3f414821d84688dc5fca"
  },
  "https://dipmapper.com/waters/ireland-lakes-rivers-and-coast-national-bye-laws": {
   "file": "waters/ireland-lakes-rivers-and-coast-national-bye-laws.html",
   "lastmod": "2026-11-29",
-  "sig": "50907046fcec57de13d8"
+  "sig": "b78699c09235e715622b"
  },
  "https://dipmapper.com/waters/istria-coast": {
   "file": "waters/istria-coast.html",
   "lastmod": "2026-11-29",
-  "sig": "d55889a5f4b631d1c65f"
+  "sig": "66e67739e2dc4484aa79"
  },
  "https://dipmapper.com/waters/kenai-river": {
   "file": "waters/kenai-river.html",
   "lastmod": "2026-11-29",
-  "sig": "fb21f596c8e5cbcee43b"
+  "sig": "b9c82310c939ed3df61b"
  },
  "https://dipmapper.com/waters/khao-laem-reservoir": {
   "file": "waters/khao-laem-reservoir.html",
   "lastmod": "2026-11-29",
-  "sig": "6f5454cfb7f3d29e75c9"
+  "sig": "82ff767c6ace32658029"
  },
  "https://dipmapper.com/waters/kona": {
   "file": "waters/kona.html",
   "lastmod": "2026-11-29",
-  "sig": "0bff6117d7c3420e9428"
+  "sig": "759ca60f901bcc4eb158"
  },
  "https://dipmapper.com/waters/kornati": {
   "file": "waters/kornati.html",
   "lastmod": "2026-11-29",
-  "sig": "ccf3ec63503819972534"
+  "sig": "0ac6b7997b96721af8c8"
  },
  "https://dipmapper.com/waters/kurobe-river-area": {
   "file": "waters/kurobe-river-area.html",
   "lastmod": "2026-11-29",
-  "sig": "a59c6bacf3f19d27b7ea"
+  "sig": "c503618aec5969b8b730"
  },
  "https://dipmapper.com/waters/kuusamo": {
   "file": "waters/kuusamo.html",
   "lastmod": "2026-11-29",
-  "sig": "a5f0435e028a12b2f0a2"
+  "sig": "df7a8e2b182a92991fcb"
  },
  "https://dipmapper.com/waters/lac-de-sainte-croix": {
   "file": "waters/lac-de-sainte-croix.html",
   "lastmod": "2026-11-29",
-  "sig": "073d3fe730b1b7de4b95"
+  "sig": "75ea2cfe9dcbb0c42eaa"
  },
  "https://dipmapper.com/waters/lac-du-der": {
   "file": "waters/lac-du-der.html",
   "lastmod": "2026-11-29",
-  "sig": "fd569ac54c9e5b9ddd59"
+  "sig": "f3e071c695bd5d661b07"
  },
  "https://dipmapper.com/waters/lake-biel": {
   "file": "waters/lake-biel.html",
   "lastmod": "2026-11-29",
-  "sig": "73f0e66a208698567a8e"
+  "sig": "f0dbe537359cb2408e96"
  },
  "https://dipmapper.com/waters/lake-biwa": {
   "file": "waters/lake-biwa.html",
   "lastmod": "2026-11-29",
-  "sig": "3e9e43c607fb4389f7ff"
+  "sig": "80a8ac81426ecd94b11e"
  },
  "https://dipmapper.com/waters/lake-bohinj": {
   "file": "waters/lake-bohinj.html",
   "lastmod": "2026-11-29",
-  "sig": "0ec1093d3560d57f6b53"
+  "sig": "2842a5ad8055feb14aef"
  },
  "https://dipmapper.com/waters/lake-brienz": {
   "file": "waters/lake-brienz.html",
   "lastmod": "2026-11-29",
-  "sig": "93758b917fe6ea6995df"
+  "sig": "6c3310be5c2800ef9b39"
  },
  "https://dipmapper.com/waters/lake-constance-obersee-german-shore-2026": {
   "file": "waters/lake-constance-obersee-german-shore-2026.html",
   "lastmod": "2026-11-29",
-  "sig": "2e71b42634c2b446cf46"
+  "sig": "afdadbaa9c1b925aee4f"
  },
  "https://dipmapper.com/waters/lake-constance-obersee-swiss-shore-permit": {
   "file": "waters/lake-constance-obersee-swiss-shore-permit.html",
   "lastmod": "2026-11-29",
-  "sig": "fa1e03966ce729e91aec"
+  "sig": "907640b271f2e25486be"
  },
  "https://dipmapper.com/waters/lake-egirdir": {
   "file": "waters/lake-egirdir.html",
   "lastmod": "2026-11-29",
-  "sig": "cfd7330cb529d5021551"
+  "sig": "8e80832c98b485e594b0"
  },
  "https://dipmapper.com/waters/lake-erie": {
   "file": "waters/lake-erie.html",
   "lastmod": "2026-11-29",
-  "sig": "ea47b6977e4c94bbe178"
+  "sig": "338dee150b407146cf93"
  },
  "https://dipmapper.com/waters/lake-garda": {
   "file": "waters/lake-garda.html",
   "lastmod": "2026-11-29",
-  "sig": "971f45d8c12b0614bffe"
+  "sig": "6f12d38a0fb7f021c51f"
  },
  "https://dipmapper.com/waters/lake-geneva-leman-swiss-and-french-shores": {
   "file": "waters/lake-geneva-leman-swiss-and-french-shores.html",
   "lastmod": "2026-11-29",
-  "sig": "15ba4973170e2215ac0a"
+  "sig": "f1fc852a204900e7c039"
  },
  "https://dipmapper.com/waters/lake-kerkini": {
   "file": "waters/lake-kerkini.html",
   "lastmod": "2026-11-29",
-  "sig": "6c1f2facaee04874b0f2"
+  "sig": "e963effd3f94e195385f"
  },
  "https://dipmapper.com/waters/lake-llanquihue": {
   "file": "waters/lake-llanquihue.html",
   "lastmod": "2026-11-29",
-  "sig": "0ca00ea72c807d85112a"
+  "sig": "627a3dc275e5846a5272"
  },
  "https://dipmapper.com/waters/lake-lucerne": {
   "file": "waters/lake-lucerne.html",
   "lastmod": "2026-11-29",
-  "sig": "1f9249675088996e5220"
+  "sig": "831eb11f9d00aab61335"
  },
  "https://dipmapper.com/waters/lake-lugano-ceresio-swiss-and-italian-shores": {
   "file": "waters/lake-lugano-ceresio-swiss-and-italian-shores.html",
   "lastmod": "2026-11-29",
-  "sig": "e651cf97198ebfdcb355"
+  "sig": "8cfb53af7299e3e5ccc6"
  },
  "https://dipmapper.com/waters/lake-maggiore-swiss-and-italian-shores": {
   "file": "waters/lake-maggiore-swiss-and-italian-shores.html",
   "lastmod": "2026-11-29",
-  "sig": "b760c54202ae9b1e0c05"
+  "sig": "96269fe4c610d69c2886"
  },
  "https://dipmapper.com/waters/lake-of-the-woods": {
   "file": "waters/lake-of-the-woods.html",
   "lastmod": "2026-11-29",
-  "sig": "96a798e502048dd69bda"
+  "sig": "e06aae71f8abae61c4fb"
  },
  "https://dipmapper.com/waters/lake-okeechobee": {
   "file": "waters/lake-okeechobee.html",
   "lastmod": "2026-11-29",
-  "sig": "cbdad9280c7c9fd09ebb"
+  "sig": "e8c8646fff0e0199b6f5"
  },
  "https://dipmapper.com/waters/lake-saimaa": {
   "file": "waters/lake-saimaa.html",
   "lastmod": "2026-11-29",
-  "sig": "dbf7135ac25ed68550b2"
+  "sig": "fa3283ab46f4ec634a96"
  },
  "https://dipmapper.com/waters/lake-taupo-and-its-rivers": {
   "file": "waters/lake-taupo-and-its-rivers.html",
   "lastmod": "2026-11-29",
-  "sig": "e3285407dd4400b1be18"
+  "sig": "14541d27c8acf8cebbc2"
  },
  "https://dipmapper.com/waters/lake-thun": {
   "file": "waters/lake-thun.html",
   "lastmod": "2026-11-29",
-  "sig": "cf36214f4eab03d62394"
+  "sig": "b439fdbce6dc0e6fd32f"
  },
  "https://dipmapper.com/waters/lake-windermere": {
   "file": "waters/lake-windermere.html",
   "lastmod": "2026-11-29",
-  "sig": "e24253e10445a905bfd6"
+  "sig": "e307dc0598ba389a8e17"
  },
  "https://dipmapper.com/waters/lake-zurich-canton-zurich-shore": {
   "file": "waters/lake-zurich-canton-zurich-shore.html",
   "lastmod": "2026-11-29",
-  "sig": "8d76e7bccbb3b01dc959"
+  "sig": "1049cba54e35f4911bb6"
  },
  "https://dipmapper.com/waters/lake-zurich-obersee-walensee-and-lake-constance-canton-st-ga": {
   "file": "waters/lake-zurich-obersee-walensee-and-lake-constance-canton-st-ga.html",
   "lastmod": "2026-11-29",
-  "sig": "ef6078114951ccdcbbfa"
+  "sig": "3637f5ac2616215d06bd"
  },
  "https://dipmapper.com/waters/lapland-rivers-kiruna": {
   "file": "waters/lapland-rivers-kiruna.html",
   "lastmod": "2026-11-29",
-  "sig": "4935357d66866f5ff2fe"
+  "sig": "7617eebb5931f65edf54"
  },
  "https://dipmapper.com/waters/laxa-in-adaldal": {
   "file": "waters/laxa-in-adaldal.html",
   "lastmod": "2026-11-29",
-  "sig": "bad1b53f0cc1ba0673d3"
+  "sig": "4d934a2b516bd6fbdb8b"
  },
  "https://dipmapper.com/waters/lipno-reservoir": {
   "file": "waters/lipno-reservoir.html",
   "lastmod": "2026-11-29",
-  "sig": "c41c72e8d16c2a61345f"
+  "sig": "8c49542aa1037d18c14e"
  },
  "https://dipmapper.com/waters/loch-lomond": {
   "file": "waters/loch-lomond.html",
   "lastmod": "2026-11-29",
-  "sig": "d46e37cc630cb66504ae"
+  "sig": "23a56f9673ce924665cd"
  },
  "https://dipmapper.com/waters/lofoten-sea-fishing": {
   "file": "waters/lofoten-sea-fishing.html",
   "lastmod": "2026-11-29",
-  "sig": "68a072e80060868de9a0"
+  "sig": "93523ebab7779b555e89"
  },
  "https://dipmapper.com/waters/los-suenos-jaco": {
   "file": "waters/los-suenos-jaco.html",
   "lastmod": "2026-11-29",
-  "sig": "b2db151d80ace511ea5c"
+  "sig": "b5ad5a8efc1737303f03"
  },
  "https://dipmapper.com/waters/lough-corrib": {
   "file": "waters/lough-corrib.html",
   "lastmod": "2026-11-29",
-  "sig": "20f4eb93cd24d4ad9ecc"
+  "sig": "d9c7f07e269864240ef3"
  },
  "https://dipmapper.com/waters/lough-derg-shannon": {
   "file": "waters/lough-derg-shannon.html",
   "lastmod": "2026-11-29",
-  "sig": "344606324d8a3bb33df3"
+  "sig": "7a4d9461b41bf3135929"
  },
  "https://dipmapper.com/waters/mahe-offshore": {
   "file": "waters/mahe-offshore.html",
   "lastmod": "2026-11-29",
-  "sig": "25fafe486ec1160814a0"
+  "sig": "2e3b5f27fe810119c618"
  },
  "https://dipmapper.com/waters/mary-river-nt": {
   "file": "waters/mary-river-nt.html",
   "lastmod": "2026-11-29",
-  "sig": "4ca6ba67a9b7deeb0125"
+  "sig": "9466d7d9a0250d6cac34"
  },
  "https://dipmapper.com/waters/masurian-lakes": {
   "file": "waters/masurian-lakes.html",
   "lastmod": "2026-11-29",
-  "sig": "ddbd18a325d48061874f"
+  "sig": "9067e2ff5c2affc973e9"
  },
  "https://dipmapper.com/waters/miramichi-river": {
   "file": "waters/miramichi-river.html",
   "lastmod": "2026-11-29",
-  "sig": "37a404ea8226514bb247"
+  "sig": "e5028c3a174887dba3ee"
  },
  "https://dipmapper.com/waters/moerrum-river": {
   "file": "waters/moerrum-river.html",
   "lastmod": "2026-11-29",
-  "sig": "55f3ee485d7d4e313bd2"
+  "sig": "01c67f113ebe364df816"
  },
  "https://dipmapper.com/waters/mueritz": {
   "file": "waters/mueritz.html",
   "lastmod": "2026-11-29",
-  "sig": "371d5125a54be14f7929"
+  "sig": "a3589b974f37b0aba7b8"
  },
  "https://dipmapper.com/waters/mur": {
   "file": "waters/mur.html",
   "lastmod": "2026-11-29",
-  "sig": "512d22ce380086db7bd2"
+  "sig": "8f529123558ef174f607"
  },
  "https://dipmapper.com/waters/murray-river": {
   "file": "waters/murray-river.html",
   "lastmod": "2026-11-29",
-  "sig": "e05b80505f28591d49ec"
+  "sig": "896c1bfcdae630757df6"
  },
  "https://dipmapper.com/waters/nahuel-huapi": {
   "file": "waters/nahuel-huapi.html",
   "lastmod": "2026-11-29",
-  "sig": "53e555334a80865e137c"
+  "sig": "498322b49c52c97cf81f"
  },
  "https://dipmapper.com/waters/netherlands-all-inland-waters-with-a-vispas": {
   "file": "waters/netherlands-all-inland-waters-with-a-vispas.html",
   "lastmod": "2026-11-29",
-  "sig": "ef240d4954a87eade43c"
+  "sig": "2246be62dc3109dcbca1"
  },
  "https://dipmapper.com/waters/new-south-wales-inland-rivers-and-dams": {
   "file": "waters/new-south-wales-inland-rivers-and-dams.html",
   "lastmod": "2026-11-29",
-  "sig": "7de2194bea25541c11a9"
+  "sig": "5a6c5db4a0648ebb08dc"
  },
  "https://dipmapper.com/waters/ningaloo-reef": {
   "file": "waters/ningaloo-reef.html",
   "lastmod": "2026-11-29",
-  "sig": "50e38998a7de85295cf7"
+  "sig": "c0fff54cc5e4840669b3"
  },
  "https://dipmapper.com/waters/north-male-atoll": {
   "file": "waters/north-male-atoll.html",
   "lastmod": "2026-11-29",
-  "sig": "380ec36e1852b66f4361"
+  "sig": "63549dd8b30b5f28e54e"
  },
  "https://dipmapper.com/waters/norway-skagerrak-coast-and-oslofjord-sea-angling": {
   "file": "waters/norway-skagerrak-coast-and-oslofjord-sea-angling.html",
   "lastmod": "2026-11-29",
-  "sig": "c435d150196770d2f541"
+  "sig": "412a2aecae2f072f0624"
  },
  "https://dipmapper.com/waters/norway-west-and-north-coast-sea-angling": {
   "file": "waters/norway-west-and-north-coast-sea-angling.html",
   "lastmod": "2026-11-29",
-  "sig": "5437464e33f51fb52bfc"
+  "sig": "03ed975363c860614357"
  },
  "https://dipmapper.com/waters/oresund": {
   "file": "waters/oresund.html",
   "lastmod": "2026-11-29",
-  "sig": "209242bd0e6b8ac481e5"
+  "sig": "14b41e6f28de6a2d84a9"
  },
  "https://dipmapper.com/waters/orlik-reservoir": {
   "file": "waters/orlik-reservoir.html",
   "lastmod": "2026-11-29",
-  "sig": "967ffd196953a5e689aa"
+  "sig": "afc8ebc5426d7fd2cfe8"
  },
  "https://dipmapper.com/waters/outer-seychelles-flats": {
   "file": "waters/outer-seychelles-flats.html",
   "lastmod": "2026-11-29",
-  "sig": "388f5cca559787d928eb"
+  "sig": "5be136bbf9a25b76cc47"
  },
  "https://dipmapper.com/waters/peniche": {
   "file": "waters/peniche.html",
   "lastmod": "2026-11-29",
-  "sig": "57ae8a4b1b4b13575c8c"
+  "sig": "d82c927a63d447fc24be"
  },
  "https://dipmapper.com/waters/phuket-offshore-outside-parks": {
   "file": "waters/phuket-offshore-outside-parks.html",
   "lastmod": "2026-11-29",
-  "sig": "4c113458d100b7037d0b"
+  "sig": "0d3d7d1fac9e0934b3ba"
  },
  "https://dipmapper.com/waters/po-delta": {
   "file": "waters/po-delta.html",
   "lastmod": "2026-11-29",
-  "sig": "6207e63fe1ba287d278f"
+  "sig": "89f813b1bdd630430fd1"
  },
  "https://dipmapper.com/waters/poland-inland-waters-national-rules": {
   "file": "waters/poland-inland-waters-national-rules.html",
   "lastmod": "2026-11-29",
-  "sig": "3f9dc1fce883c0d481af"
+  "sig": "e014c4ceff2ced517b12"
  },
  "https://dipmapper.com/waters/port-phillip-bay": {
   "file": "waters/port-phillip-bay.html",
   "lastmod": "2026-11-29",
-  "sig": "09b9b8d92807af030b72"
+  "sig": "5fa595f8258452b77c98"
  },
  "https://dipmapper.com/waters/pyrenean-rivers-aragon": {
   "file": "waters/pyrenean-rivers-aragon.html",
   "lastmod": "2026-11-29",
-  "sig": "80000070165b7aefd9af"
+  "sig": "206cd339e322da9b6dd1"
  },
  "https://dipmapper.com/waters/queensland-fresh-waters": {
   "file": "waters/queensland-fresh-waters.html",
   "lastmod": "2026-11-29",
-  "sig": "7f14afb7698477f19f2a"
+  "sig": "f2dcfc2ad77246656885"
  },
  "https://dipmapper.com/waters/rakaia-river": {
   "file": "waters/rakaia-river.html",
   "lastmod": "2026-11-29",
-  "sig": "c34de52ddd5144fdc737"
+  "sig": "f5aeb274f80ab94cbe48"
  },
  "https://dipmapper.com/waters/rhine-near-mainz": {
   "file": "waters/rhine-near-mainz.html",
   "lastmod": "2026-11-29",
-  "sig": "d1421a8f438d3e743851"
+  "sig": "00551a9c3b56471c7a0d"
  },
  "https://dipmapper.com/waters/ria-formosa": {
   "file": "waters/ria-formosa.html",
   "lastmod": "2026-11-29",
-  "sig": "964002ec937c0848045b"
+  "sig": "0e316fb57802ad935362"
  },
  "https://dipmapper.com/waters/rio-grande": {
   "file": "waters/rio-grande.html",
   "lastmod": "2026-11-29",
-  "sig": "a5c2cd45057db1a6913b"
+  "sig": "85bf7262b2991577f4a3"
  },
  "https://dipmapper.com/waters/river-moy": {
   "file": "waters/river-moy.html",
   "lastmod": "2026-11-29",
-  "sig": "966b0418f38bd333823b"
+  "sig": "e4d5b034e9cc5fa8952f"
  },
  "https://dipmapper.com/waters/river-saone": {
   "file": "waters/river-saone.html",
   "lastmod": "2026-11-29",
-  "sig": "e6b325fd9ba4c57adc34"
+  "sig": "52e024f6a953816cb789"
  },
  "https://dipmapper.com/waters/river-spey": {
   "file": "waters/river-spey.html",
   "lastmod": "2026-11-29",
-  "sig": "657a9400832de20ef20c"
+  "sig": "dfadcd571499ac2c5cb5"
  },
  "https://dipmapper.com/waters/river-tay": {
   "file": "waters/river-tay.html",
   "lastmod": "2026-11-29",
-  "sig": "14989421f0c96d2e4fa0"
+  "sig": "8b927554d4a09d58238d"
  },
  "https://dipmapper.com/waters/river-test": {
   "file": "waters/river-test.html",
   "lastmod": "2026-11-29",
-  "sig": "7559492db1c1559daad3"
+  "sig": "bd2690df3be3f4a5e396"
  },
  "https://dipmapper.com/waters/ruegen-bodden": {
   "file": "waters/ruegen-bodden.html",
   "lastmod": "2026-11-29",
-  "sig": "4650243acccda45114ab"
+  "sig": "a351f1ba346ee49a7d7c"
  },
  "https://dipmapper.com/waters/saltstraumen": {
   "file": "waters/saltstraumen.html",
   "lastmod": "2026-11-29",
-  "sig": "07798b796c95044cb6de"
+  "sig": "45df5cb54c01726e990a"
  },
  "https://dipmapper.com/waters/sardinia-west-coast": {
   "file": "waters/sardinia-west-coast.html",
   "lastmod": "2026-11-29",
-  "sig": "ae55c5fbe32789266f49"
+  "sig": "5af43449c36dcc119365"
  },
  "https://dipmapper.com/waters/sava-bohinjka": {
   "file": "waters/sava-bohinjka.html",
   "lastmod": "2026-11-29",
-  "sig": "ff76be7dceb7232c3d6f"
+  "sig": "e80250aba842ddf6203f"
  },
  "https://dipmapper.com/waters/sava-drava-krka-and-the-danube-basin": {
   "file": "waters/sava-drava-krka-and-the-danube-basin.html",
   "lastmod": "2026-11-29",
-  "sig": "eb67fd049816fd0bf0b0"
+  "sig": "bcb1dc59fa0b0cc8dde6"
  },
  "https://dipmapper.com/waters/skeena-river": {
   "file": "waters/skeena-river.html",
   "lastmod": "2026-11-29",
-  "sig": "73041d9b6972fbecf74f"
+  "sig": "26aad0a969c95ce08b00"
  },
  "https://dipmapper.com/waters/skjern-a": {
   "file": "waters/skjern-a.html",
   "lastmod": "2026-11-29",
-  "sig": "3f542f7c83fad3422174"
+  "sig": "540d076fe6cdd6644ac5"
  },
  "https://dipmapper.com/waters/soca-and-the-adriatic-basin": {
   "file": "waters/soca-and-the-adriatic-basin.html",
   "lastmod": "2026-11-29",
-  "sig": "9cff08de76e30377d260"
+  "sig": "5510f049b28c82daf0bb"
  },
  "https://dipmapper.com/waters/soca-river": {
   "file": "waters/soca-river.html",
   "lastmod": "2026-11-29",
-  "sig": "cddebde0d73e5b93596f"
+  "sig": "18804bd7db9bb03f2ae4"
  },
  "https://dipmapper.com/waters/south-africa-coast-shad-elf": {
   "file": "waters/south-africa-coast-shad-elf.html",
   "lastmod": "2026-11-29",
-  "sig": "e067d4984ab93f6a3793"
+  "sig": "2419319637f60e16b28e"
  },
  "https://dipmapper.com/waters/st-lucia-estuary": {
   "file": "waters/st-lucia-estuary.html",
   "lastmod": "2026-11-29",
-  "sig": "53ea8f2b4a2eb3141ed2"
+  "sig": "b6ade790c57601961c81"
  },
  "https://dipmapper.com/waters/stockholm-archipelago": {
   "file": "waters/stockholm-archipelago.html",
   "lastmod": "2026-11-29",
-  "sig": "d025cdb3a4edee8fc785"
+  "sig": "8928a08ac3f845c5ef6e"
  },
  "https://dipmapper.com/waters/tasmanian-central-highlands": {
   "file": "waters/tasmanian-central-highlands.html",
   "lastmod": "2026-11-29",
-  "sig": "6a0ff8e8272e66b15346"
+  "sig": "065b25c81cf59a290ded"
  },
  "https://dipmapper.com/waters/teno-river": {
   "file": "waters/teno-river.html",
   "lastmod": "2026-11-29",
-  "sig": "21b8e5e4e1de35aeca3f"
+  "sig": "b5fe68ca05ab4213ee55"
  },
  "https://dipmapper.com/waters/thingvallavatn": {
   "file": "waters/thingvallavatn.html",
   "lastmod": "2026-11-29",
-  "sig": "a584f1c03a2592e36b17"
+  "sig": "1355ba993b872fb5d66a"
  },
  "https://dipmapper.com/waters/tokyo-bay": {
   "file": "waters/tokyo-bay.html",
   "lastmod": "2026-11-29",
-  "sig": "583caa4448d006e26fb0"
+  "sig": "8aa04a733acebd757042"
  },
  "https://dipmapper.com/waters/tongariro-river": {
   "file": "waters/tongariro-river.html",
   "lastmod": "2026-11-29",
-  "sig": "683734bdcb379871d66b"
+  "sig": "a838a7f5c41e815e2311"
  },
  "https://dipmapper.com/waters/traun": {
   "file": "waters/traun.html",
   "lastmod": "2026-11-29",
-  "sig": "29868690cec4247a86f6"
+  "sig": "da56e2d921787d9bcb57"
  },
  "https://dipmapper.com/waters/uk-and-welsh-coast-sea-bass-2026": {
   "file": "waters/uk-and-welsh-coast-sea-bass-2026.html",
   "lastmod": "2026-11-29",
-  "sig": "df8a5a9e8b2afd7ac4c6"
+  "sig": "7ee1880fee2f0c8945ef"
  },
  "https://dipmapper.com/waters/upper-austria-traun-and-the-salzkammergut-lakes-state-rules": {
   "file": "waters/upper-austria-traun-and-the-salzkammergut-lakes-state-rules.html",
   "lastmod": "2026-11-29",
-  "sig": "e2d5bd52c294cca07ec7"
+  "sig": "dca0aec7742bd2000d53"
  },
  "https://dipmapper.com/waters/vaettern": {
   "file": "waters/vaettern.html",
   "lastmod": "2026-11-29",
-  "sig": "4d248f5f6889288a3d36"
+  "sig": "ba112c50300cc32eebd3"
  },
  "https://dipmapper.com/waters/vistula": {
   "file": "waters/vistula.html",
   "lastmod": "2026-11-29",
-  "sig": "3933e84e0b044cf1542d"
+  "sig": "c41f42d40819b4b17acb"
  },
  "https://dipmapper.com/waters/vltava-below-lipno": {
   "file": "waters/vltava-below-lipno.html",
   "lastmod": "2026-11-29",
-  "sig": "a287e340a8ee9ada5d0b"
+  "sig": "4f2d39f16d37cbd68653"
  },
  "https://dipmapper.com/waters/westfjords": {
   "file": "waters/westfjords.html",
   "lastmod": "2026-11-29",
-  "sig": "88e0825b4933abc9eab3"
+  "sig": "e622bbbed6daa3267328"
  },
  "https://dipmapper.com/waters/woerthersee": {
   "file": "waters/woerthersee.html",
   "lastmod": "2026-11-29",
-  "sig": "72687f2818945dacfc3e"
+  "sig": "88851c3f1da5d2992232"
  },
  "https://dipmapper.com/waters/zeeland-oosterschelde": {
   "file": "waters/zeeland-oosterschelde.html",
   "lastmod": "2026-11-29",
-  "sig": "09d2d3ca92ce9426212f"
+  "sig": "3dbbd74f3df5021f2982"
  },
  "https://dipmapper.com/whale-watch": {
   "file": "whale-watch.html",
