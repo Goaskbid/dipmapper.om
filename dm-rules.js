@@ -1,4 +1,4 @@
-/* DipMapper fishing rules (23.81): which closed seasons run today on each water, a "today at the water" panel for
+/* DipMapper fishing rules (23.83: no closure listed is never shown as permission; destination date; invalid dates are unknown) (23.81): which closed seasons run today on each water, a "today at the water" panel for
    every country page, the country switcher on the fishing page and the today line in the closed-season charts.
    Dates come from the official rules printed on the page; nothing is fetched. */
 (function (W, D) {
@@ -9,42 +9,52 @@
   function dim(y, m) { return new Date(y, m, 0).getDate(); }
   // endpoint → Date in year y: [m,d] · ['ls',m] last Saturday · ['nth',m,wd,n,offset]
   function ep(e, y) {
-    if (typeof e[0] === 'number') return new Date(y, e[0] - 1, Math.min(e[1], dim(y, e[0])));
+    if (typeof e[0] === 'number') return (e[0] >= 1 && e[0] <= 12 && e[1] >= 1 && e[1] <= dim(y, e[0])) ? new Date(y, e[0] - 1, e[1]) : null;
     if (e[0] === 'ls') { var l = new Date(y, e[1], 0); l.setDate(l.getDate() - ((l.getDay() + 1) % 7)); return l; }
     if (e[0] === 'nth') { var f = new Date(y, e[1] - 1, 1); f.setDate(1 + ((e[2] - f.getDay() + 7) % 7) + 7 * (e[3] - 1) + (e[4] || 0)); return f; }
     return null;
   }
+  // the calendar date at the water, not on the visitor's device
+  function today(tz, now) {
+    now = now || new Date();
+    try { if (tz) { var o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(now).forEach(function (x) { o[x.type] = +x.value; }); if (o.year && o.month && o.day) return new Date(o.year, o.month - 1, o.day); } } catch (e) {}
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  // true = closed or protected today · false = a listed closed season exists and does not run today · null = not known from the listed dates
   function inside(per, now) {
     if (per === 'all') return true;
-    if (!per || !per.length) return false;
-    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return per.some(function (p) {
+    if (!per || !per.length) return null;
+    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate()), bad = false;
+    var hit = per.some(function (p) {
       for (var k = -1; k <= 0; k++) {
         var y = t.getFullYear() + k, a = ep(p[0], y), b = ep(p[1], y);
-        if (!a || !b) continue;
-        if (b < a) b = ep(p[1], y + 1);
+        if (!a || !b) { bad = true; continue; }
+        if (b < a) { b = ep(p[1], y + 1); if (!b) { bad = true; continue; } }
         if (t >= a && t <= b) return true;
       }
       return false;
     });
+    return hit ? true : (bad ? null : false);
   }
+  function tzOf(el) { var c = el && el.closest && el.closest('[data-tz]'); return c ? c.getAttribute('data-tz') : ''; }
   function km(a, b, c, d) { var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y)); }
   var now = new Date();
   function sizeTxt(m) { return !m || m === '–' ? 'no minimum listed' : /^\d/.test(m) ? 'min. ' + esc(m) : esc(m.charAt(0).toUpperCase() + m.slice(1)); }
   function bagTxt(b) { if (!b || b === '–') return ''; var q = b.match(/^(\d+)( \(.*\))?$/); return ' · ' + (q ? esc(q[1]) + ' a day' + esc(q[2] || '') : esc(b)); }
-  W.DMRules = { closed: inside, endpoint: ep, size: sizeTxt, bag: bagTxt };
+  W.DMRules = { closed: inside, endpoint: ep, size: sizeTxt, bag: bagTxt, today: today };
 
   // 1. tables: mark the rows whose closed season runs today
   [].forEach.call(D.querySelectorAll('tr[data-p]'), function (tr) {
     var p; try { p = JSON.parse(tr.getAttribute('data-p')); } catch (e) { return; }
-    var c = inside(p, now); tr.classList.toggle('fRc', c);
+    var c = inside(p, today(tzOf(tr))); tr.classList.toggle('fRc', c === true);
     var td = tr.children[1]; if (!td || td.querySelector('.fRb')) return;
-    var b = D.createElement('span'); b.className = 'fRb ' + (c ? 'fRbC' : 'fRbO'); b.textContent = c ? (p === 'all' ? 'protected' : 'closed today') : 'open today';
-    if (p && (p === 'all' || p.length || c)) td.appendChild(b); else if (!p) { b.textContent = 'no closed season'; td.appendChild(b); }
+    var listed = /^\s*[–-]?\s*$/.test(td.textContent), b = D.createElement('span');
+    b.className = 'fRb ' + (c === true ? 'fRbC' : c === false ? 'fRbO' : 'fRbU');
+    b.textContent = c === true ? (p === 'all' ? 'protected' : 'closed today') : c === false ? 'not in closed season today' : listed ? 'no closed season listed' : 'check the source';
+    td.appendChild(b);
   });
   // 2. today line in the charts (same rule as the Swiss charts)
-  var doy = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(now.getFullYear(), 0, 1)) / 864e5);
-  [].forEach.call(D.querySelectorAll('line.fTodayR'), function (l) { var x = +l.getAttribute('data-l') + Math.min(364, doy) * +l.getAttribute('data-w'); l.setAttribute('x1', x); l.setAttribute('x2', x); });
+  [].forEach.call(D.querySelectorAll('line.fTodayR'), function (l) { var td0 = today(tzOf(l)), doy = Math.floor((td0 - new Date(td0.getFullYear(), 0, 1)) / 864e5), x = +l.getAttribute('data-l') + Math.min(364, doy) * +l.getAttribute('data-w'); l.setAttribute('x1', x); l.setAttribute('x2', x); });
 
   // 3. "today at the water" panel on country pages
   var J = D.getElementById('dmRulesJ'), AR = [];
@@ -55,17 +65,20 @@
     if (!sel || !out || !list.length) return;
     sel.innerHTML = list.map(function (a, i) { return '<option value="' + i + '">' + esc(a.name) + '</option>'; }).join('');
     function draw() {
-      var a = list[+sel.value] || list[0], cl = [], op = [];
+      var a = list[+sel.value] || list[0], cl = [], op = [], un = [], td0 = today(a.tz);
       a.rows.forEach(function (r) {
-        var c = inside(r.p, now), line = '<li><b>' + esc(r.f) + '</b><small>' + (c ? esc(r.c) : sizeTxt(r.m) + bagTxt(r.b)) + '</small></li>';
-        (c ? cl : op).push(line);
+        var c = inside(r.p, td0), none = /^\s*[–-]?\s*$/.test(r.c || '');
+        if (c === true) cl.push('<li><b>' + esc(r.f) + '</b><small>' + esc(r.c) + '</small></li>');
+        else if (c === false || none) op.push('<li><b>' + esc(r.f) + '</b><small>' + (none ? 'no closed season listed · ' : '') + sizeTxt(r.m) + bagTxt(r.b) + '</small></li>');
+        else un.push('<li><b>' + esc(r.f) + '</b><small>' + esc(r.c) + '</small></li>');
       });
-      out.innerHTML = '<div class="fRNowG"><div class="fBox"><h3>' + ic('check') + ' Open today</h3><ul class="fGood">' + (op.join('') || '<li>Nothing in the list is open today.</li>') + '</ul></div>'
-        + '<div class="fBox"><h3>' + ic('alert') + ' Closed or protected today</h3><ul class="fGood fRcl">' + (cl.join('') || '<li>No closed season runs today for the listed fish.</li>') + '</ul></div></div>'
-        + '<p class="note">' + now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · <a href="#water-' + esc(a.id) + '">full rules and the official source for ' + esc(a.name) + '</a>. Local rules and the permit for your water can be stricter.</p>';
+      out.innerHTML = '<div class="fRNowG"><div class="fBox"><h3>' + ic('check') + ' No closed season today</h3><ul class="fGood">' + (op.join('') || '<li>None of the listed fish.</li>') + '</ul></div>'
+        + '<div class="fBox"><h3>' + ic('alert') + ' Closed or protected today</h3><ul class="fGood fRcl">' + (cl.join('') || '<li>No listed closed season runs today.</li>') + '</ul></div></div>'
+        + (un.length ? '<div class="fBox fRun"><h3>' + ic('search') + ' Not known from the listed dates – check the source</h3><ul class="fGood">' + un.join('') + '</ul></div>' : '')
+        + '<p class="note"><b>This is not a permission to fish.</b> You still need the licence and the permit of whoever owns the fishing rights, and local rules can be stricter. Date at the water: ' + td0.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · <a href="#water-' + esc(a.id) + '">full rules and the official source for ' + esc(a.name) + '</a>.</p>';
     }
     sel.addEventListener('change', draw);
-    function nearest(c) { var b = 0, bd = 1e9; list.forEach(function (a, i) { var d = km(c.la, c.lo, a.la, a.lo); if (d < bd) { bd = d; b = i; } }); if (bd < 1500) sel.value = b; draw(); }
+    function nearest(c) { var b = 0, bd = 1e9; list.forEach(function (a, i) { var d = km(c.la, c.lo, a.la, a.lo); if (d < bd) { bd = d; b = i; } }); if (bd < 50) sel.value = b; draw(); }
     var c = null; try { c = JSON.parse(localStorage.getItem('dm_loc') || 'null'); } catch (e) {}
     if (c && isFinite(c.la) && isFinite(c.lo)) nearest(c); else draw();
     if (btn) btn.addEventListener('click', function () {

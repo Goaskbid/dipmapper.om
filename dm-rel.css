@@ -581,6 +581,27 @@ details.dmTocD>summary::-webkit-details-marker{display:none}details.dmTocD>summa
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gdItem,:root:not([data-theme="light"]) .gdHub a,:root:not([data-theme="light"]) .dmRelG a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#e6f4f1}:root:not([data-theme="light"]) .gdItem h3 a{color:#e6f4f1}}
 :root[data-theme="dark"] .gdItem,:root[data-theme="dark"] .gdHub a,:root[data-theme="dark"] .dmRelG a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#e6f4f1}:root[data-theme="dark"] .gdItem h3 a{color:#e6f4f1}
 
+/* 23.83 water and fish pages */
+.wFacts{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:6px 14px;margin:0 0 14px}.wFacts dt{font-weight:800;color:#4b5d61}.wFacts dd{margin:0}
+.wMap{height:300px;border-radius:18px;border:1px solid #dce8e6;overflow:hidden;background:#dfeeee;margin:8px 0 4px}.wMapL{font-size:.92rem}
+.wSpG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}.wSp{display:block;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #dce8e6;text-decoration:none;color:#0b2a33}.wSp b{display:block}.wSp small{color:#5d6c70;font-style:italic}
+.fRMeta{display:grid;grid-template-columns:minmax(100px,28%) 1fr;gap:4px 12px;font-size:.88rem;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#f4f8f7}.fRMeta dt{font-weight:800;color:#4b5d61}.fRMeta dd{margin:0}
+.fishPage .fFig svg{max-width:100%;height:auto}.fishPage .fFig figcaption{font-size:.85rem;color:#5d6c70}
+@media (max-width:520px){.wFacts,.fRMeta{grid-template-columns:1fr}.wFacts dt,.fRMeta dt{margin-top:6px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wSp,:root:not([data-theme="light"]) .fRMeta{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#e6f4f1}}
+:root[data-theme="dark"] .wSp,:root[data-theme="dark"] .fRMeta{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#e6f4f1}
+
+/* 23.83 editorial blocks on water and fish pages */
+.wIntro{font-size:1.08rem;line-height:1.6;margin:0 0 4px}.wBy{font-size:.85rem;color:#5d6c70;margin:0 0 14px}
+.dmFaq details{border:1px solid #dce8e6;border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}.dmFaq summary{font-weight:800;cursor:pointer}.dmFaq details p{margin:8px 0 0}
+.dmTrust{margin:18px 0;padding:12px 16px;border-radius:14px;background:#f4f8f7;font-size:.92rem}.dmTrust ul{margin:6px 0 8px;padding-left:18px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dmFaq details,:root:not([data-theme="light"]) .dmTrust{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}:root:not([data-theme="light"]) .wBy{color:#a9b8bc}}
+:root[data-theme="dark"] .dmFaq details,:root[data-theme="dark"] .dmTrust{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}:root[data-theme="dark"] .wBy{color:#a9b8bc}
+/* 23.83 rules: unknown state, pilot rules */
+.fRbU{background:#eef1f4;color:#3e4c5a}.fRun{margin-top:10px}.fCal{display:block;margin-top:6px;color:#5d6c70}.fPilot,.fBio{margin:14px 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fRbU{background:rgba(255,255,255,.1);color:#d8e2ea}}
+:root[data-theme="dark"] .fRbU{background:rgba(255,255,255,.1);color:#d8e2ea}
+
 /* 23.80 own icons in text */
 .icW{display:inline-flex;align-items:center;vertical-align:-.16em;line-height:1}.icW .icE{width:1.12em;height:1.12em;color:inherit}
 .pi .icW .icE,.pi>.icE{width:1.25em;height:1.25em}

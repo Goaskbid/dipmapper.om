@@ -28,7 +28,7 @@ def meta(h, name):
     m = re.search(r'<meta[^>]+name=["\']%s["\'][^>]*content=["\']([^"\']*)' % name, h, re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*name=["\']%s["\']' % name, h, re.I)
     return (m.group(1) if m else '').lower()
 pages, skipped = {}, []
-_sub = [d + '/' + x for d in ('guides',) if os.path.isdir(os.path.join(ROOT, d)) for x in sorted(os.listdir(os.path.join(ROOT, d)))]
+_sub = [d + '/' + x for d in ('guides', 'waters', 'fish') if os.path.isdir(os.path.join(ROOT, d)) for x in sorted(os.listdir(os.path.join(ROOT, d)))]
 for f in sorted(os.listdir(ROOT)) + _sub:
     if not f.endswith('.html'): continue
     p = os.path.join(ROOT, f); h = open(p, encoding='utf8', errors='ignore').read()
