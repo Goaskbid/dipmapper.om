@@ -671,6 +671,23 @@ details.fSwissD{margin:14px 0}details.fSwissD>summary{cursor:pointer;display:fle
 /* 23.85 map entry: the activity chips wrap instead of scrolling sideways */
 html body #gate .dmGateRow{flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center!important;scroll-snap-type:none}html body #gate{overflow-x:hidden!important}
 
+/* 23.86 flags, icons, restaurant and bar cards */
+img.fl{display:inline-block;width:22px;height:15px;object-fit:cover;border-radius:3px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.wSp b .ic{width:18px;height:18px;color:#0a8f88;vertical-align:-3px}
+.eatT a b{display:flex;align-items:center;gap:6px}
+.osmCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0}
+.osmCard{display:flex;flex-direction:column;background:#fff;border:1px solid #dce8e6;border-radius:16px;overflow:hidden;min-width:0}
+.osmPh{aspect-ratio:16/10;background:linear-gradient(135deg,#dff0ee,#cfe6f3);display:flex;align-items:center;justify-content:center}.osmPh img{width:100%;height:100%;object-fit:cover;display:block}.osmPh.none .ic{width:44px;height:44px;color:#0a8f88;opacity:.7}
+.osmBd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}.osmBd h4{margin:0;font-size:1.02rem}.osmBd p{margin:0;font-size:.88rem;color:#4b5d61}.osmBd .ic{width:15px;height:15px;vertical-align:-2px}
+.osmM b.on{color:#0a7a3a}.osmM b.off{color:#a3412b}.osmX{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px!important}.osmX a{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 12px;border-radius:999px;border:1.5px solid #cfe0dc;text-decoration:none;font-weight:800;color:#063b43}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osmCard{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}:root:not([data-theme="light"]) .osmBd p{color:#b9c9cc}:root:not([data-theme="light"]) .osmX a{color:#e6f4f1;border-color:rgba(255,255,255,.2)}}
+
+.dmSectionControls{display:flex;justify-content:flex-end;margin:-8px 0 12px}.dmShowAll{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid #cfe0dc;background:#fff;font:800 14px Manrope,system-ui,sans-serif;color:#063b43;cursor:pointer}
+.dmTabP:focus-visible{outline:3px solid #0a8f88;outline-offset:4px}
+@media print{.dmTabs,.dmSectionControls,.dmRotN,.dmRotP{display:none!important}.dmTabP,.dmTabP[hidden]{display:block!important}}
+.dmRotP{position:absolute;z-index:2;top:8px;left:8px;min-height:32px;padding:4px 12px;border-radius:999px;border:0;background:rgba(0,0,0,.45);color:#fff;font:700 12px Manrope,system-ui,sans-serif;cursor:pointer}
+.dmRot[hidden]{display:none!important}
+
 /* 23.80 own icons in text */
 .icW{display:inline-flex;align-items:center;vertical-align:-.16em;line-height:1}.icW .icE{width:1.12em;height:1.12em;color:inherit}
 .pi .icW .icE,.pi>.icE{width:1.25em;height:1.25em}
