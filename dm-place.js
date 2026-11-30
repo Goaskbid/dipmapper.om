@@ -42,7 +42,7 @@
   }
   function mini(box) {
     var la = +box.dataset.la, lo = +box.dataset.lo, el = box.querySelector('.dmMiniMap');
-    if (!el || !isFinite(la) || !isFinite(lo)) return;
+    if (!el || box.dataset.la === '' || box.dataset.lo === '' || !isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180 || (la === 0 && lo === 0)) { box.hidden = true; return; }
     loadML(function (err) {
       if (err || !W.maplibregl) { box.classList.add('nomap'); return; }
       try {
@@ -156,7 +156,9 @@
           var nf = 0;
           lis.forEach(function (li, i) {
             var k = fold(keys[i]); if (!k) return;
-            var cand = els.filter(function (e) { return fold(e.n).indexOf(k) >= 0 && isFinite(e.la) && isFinite(e.lo); });
+            var full = fold(names[i]).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(), nn = function (x) { return fold(x).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+            /* exact property only: the OSM name must equal the listed name or one must start with the other – no partial-word guesses */
+            var cand = els.filter(function (e) { var n = nn(e.n); return n && (n === full || (n.indexOf(full) === 0 && full.length > 8) || (full.indexOf(n) === 0 && n.length > 10)) && /hotel|resort|guest_house|apartment/.test(e.t) && isFinite(e.la) && isFinite(e.lo); });
             cand.sort(function (a, b) { var sa = (/hotel|resort/.test(a.t) ? 2 : 0) + (a.s ? 2 : 0) + (a.i ? 1 : 0), sb = (/hotel|resort/.test(b.t) ? 2 : 0) + (b.s ? 2 : 0) + (b.i ? 1 : 0); return sb - sa; });
             var e = cand[0], x = li.querySelector('.hrX'), p = li.querySelector('.hrPic'); if (!e || !x) return; nf++;
             x.innerHTML = (e.s ? stars(e.s) : '') + '<a class="hrMap" href="/spots?lat=' + (+e.la).toFixed(5) + '&lon=' + (+e.lo).toFixed(5) + '&name=' + encodeURIComponent(names[i]) + '">Map</a>' + '<a class="hrMap" href="https://www.openstreetmap.org/' + e.id + '" target="_blank" rel="noopener" title="Position and details from OpenStreetMap">OSM</a>';
@@ -172,7 +174,115 @@
     });
   }
 
-  function run() { months(); minis(); selRow(); hotels(); }
+
+  /* 5 – map list: Directions and Share do their own job (they used to open the place card like "Open") */
+  function spotOf(card) {
+    var id = card && card.getAttribute('data-card-id'), r = null;
+    try { var st = typeof state !== 'undefined' ? state : W.state; (st && st.results || []).some(function (x) { if (x && x.id === id) { r = x; return true; } }); } catch (e) {}
+    var nm = card ? ((card.querySelector('.resultName') || {}).textContent || '').replace(/\s*·.*$/, '').trim() : '';
+    return { name: (r && r.name) || nm, la: r ? +r.lat : NaN, lo: r ? +r.lon : NaN };
+  }
+  function act(btn) {
+    var card = btn.closest('.result'), s = spotOf(card), ok = isFinite(s.la) && isFinite(s.lo) && Math.abs(s.la) <= 90 && Math.abs(s.lo) <= 180 && !(s.la === 0 && s.lo === 0);
+    if (btn.classList.contains('dm-dir-btn')) {
+      W.open('https://www.google.com/maps/dir/?api=1&destination=' + (ok ? s.la.toFixed(5) + ',' + s.lo.toFixed(5) : encodeURIComponent(s.name)), '_blank', 'noopener');
+    } else {
+      var url = location.origin + '/spots' + (ok ? '?lat=' + s.la.toFixed(5) + '&lon=' + s.lo.toFixed(5) + '&name=' + encodeURIComponent(s.name) : '');
+      var text = s.name + ' – found on DipMapper';
+      if (navigator.share) navigator.share({ title: s.name, text: text, url: url }).catch(function () {});
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + ' ' + url).then(function () { btn.querySelector('.lab') && (btn.querySelector('.lab').textContent = 'Link copied'); setTimeout(function () { var l = btn.querySelector('.lab'); if (l) l.textContent = 'Share'; }, 1800); }).catch(function () {});
+    }
+  }
+  ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click'].forEach(function (ev) {
+    W.addEventListener(ev, function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.result .dm-dir-btn, .result .dm-share-btn'); if (!b) return;
+      e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      if (ev === 'click') { e.preventDefault(); act(b); }
+    }, { capture: true, passive: ev.indexOf('touch') === 0 });
+  });
+
+
+  /* 6 – fishing weather: three days of forecast and what it means for the fish on this water (rules of thumb) */
+  var GN = { trout: 'Trout, char, grayling', salmon: 'Salmon and sea trout', pred: 'Pike, perch, zander, bass', carp: 'Carp and other cyprinids', night: 'Catfish, eel, burbot', pelagic: 'Offshore predators', coastal: 'Bass and inshore fish', bottom: 'Cod, snapper, flatfish', flats: 'Bonefish, permit, tarpon' };
+  function dir(d) { return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((d % 360) + 360) % 360 / 45) % 8]; }
+  function advise(g, c) {
+    var t = c.t, w = c.w, cl = c.cl, dp = c.dp, rn = c.rn, out = [], sc = 0;
+    if (w > 45) { out.push('Strong wind – unsafe on open water; fish sheltered banks or wait.'); sc -= 2; }
+    if (g === 'trout') {
+      if (cl > 60 && w < 30) { out.push('Grey sky with a ripple – fish rise more freely; try dry flies or a small spinner higher in the water.'); sc++; }
+      if (cl < 25 && w < 10) { out.push('Bright and calm – fish shade and depth with fine leaders and small natural patterns.'); sc--; }
+      if (rn > 4) { out.push('Rain on the way – a small rise colours the water; bigger, darker nymphs or a worm where allowed.'); }
+      if (t > 24) { out.push('Warm – fish early and late, and release fish quickly.'); sc--; }
+      if (t < 4) { out.push('Cold – slow nymphs near the bottom in the warmest hours.'); }
+    } else if (g === 'salmon') {
+      if (rn > 6) { out.push('Rain could lift the river – fish run on the rise; fish the falling, clearing water after it.'); sc++; }
+      if (rn < 1 && cl < 30) { out.push('Dry and bright – low water makes fish lie still; dawn and dusk with small flies.'); sc--; }
+      if (cl > 60) { out.push('Dull light helps – fish more boldly through the day.'); sc++; }
+    } else if (g === 'pred') {
+      if (dp < -3) { out.push('Pressure falling – predators often feed hard before the front; cover water fast.'); sc += 2; }
+      if (dp > 4 && cl < 30) { out.push('Rising pressure and a clear sky after a front – slow down, fish cover and bottom with finesse baits.'); sc -= 2; }
+      if (w >= 10 && w <= 35) { out.push('Wind blowing onto a shore pushes baitfish there – fish the windward bank and points.'); sc++; }
+      if (cl > 70) { out.push('Overcast – good for zander and walleye in daylight too.'); sc++; }
+      if (t < 5) { out.push('Cold – slow jigging, long pauses, deep water.'); }
+    } else if (g === 'carp') {
+      if (t >= 15 && t <= 28 && Math.abs(dp) < 4) { out.push('Warm and stable – carp and tench feed well; bait a spot little and often.'); sc += 2; }
+      if (dp > 4) { out.push('After a front – less bait and small bright hook baits.'); sc--; }
+      if (t < 8) { out.push('Cold – they feed little; short sessions on the mildest afternoon.'); sc -= 2; }
+      if (w > 12) { out.push('Follow the wind – fish the bank it blows onto.'); sc++; }
+    } else if (g === 'night') {
+      if (t > 18 && cl > 50) { out.push('Warm, cloudy nights are prime time for catfish and eel.'); sc += 2; }
+      if (t < 6) { out.push('Cold dark nights suit burbot where the season allows; catfish and eel are slow.'); }
+      if (rn > 5) { out.push('A rising, coloured river after rain often brings a feeding spree – stay safe on the bank.'); sc++; }
+    } else if (g === 'coastal') {
+      if (w >= 15 && w <= 35) { out.push('A moderate onshore wind stirs the surf – fish close in with heavier lures or bait.'); sc++; }
+      if (w < 8 && cl < 30) { out.push('Calm and clear – dawn, dusk and night with slim lures.'); }
+      if (rn > 10) { out.push('Heavy rain colours river mouths – fish the edge of the plume.'); }
+    } else if (g === 'bottom') {
+      if (w > 30) { out.push('Rough sea – boats may stay in; from the shore a stirred-up sea brings fish close.'); }
+      else { out.push('Workable sea – match your weight to the tide so you stay on the bottom.'); sc++; }
+    } else if (g === 'pelagic') {
+      if (w > 30) { out.push('Too much wind for most offshore trips – the skipper decides.'); sc -= 2; }
+      else if (w > 8) { out.push('A light chop – good trolling and popping conditions.'); sc++; }
+      else { out.push('Glassy sea – lighter leaders and smaller lures for wary fish.'); }
+    } else if (g === 'flats') {
+      if (cl > 60) { out.push('Clouds make sight fishing hard – fish edges and channels.'); sc--; }
+      if (cl < 40 && w < 20) { out.push('Sun and a light breeze – good spotting conditions.'); sc++; }
+    }
+    if (!out.length) out.push('Nothing unusual in the forecast – fish the usual times and places for this species.');
+    return { sc: sc, out: out };
+  }
+  function fishWx(box) {
+    var la = +box.dataset.la, lo = +box.dataset.lo, gs = (box.dataset.g || '').split(',').filter(function (x) { return GN[x]; }), body = box.querySelector('.fwxB');
+    if (!body || !isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180 || (la === 0 && lo === 0)) { box.hidden = true; return; }
+    var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + la.toFixed(3) + '&longitude=' + lo.toFixed(3) + '&hourly=temperature_2m,pressure_msl,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,precipitation&timezone=auto&forecast_days=3';
+    fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var h = j.hourly; if (!h || !h.time || !h.time.length) throw 0;
+      var now = Date.now(), i0 = 0, off = (j.utc_offset_seconds || 0) * 1000; for (var i = 0; i < h.time.length; i++) { if (Date.parse(h.time[i] + 'Z') - off <= now) i0 = i; }
+      var c = { t: h.temperature_2m[i0], w: h.wind_speed_10m[i0], gu: h.wind_gusts_10m[i0], wd: h.wind_direction_10m[i0], cl: h.cloud_cover[i0], p: h.pressure_msl[i0], dp: h.pressure_msl[Math.min(i0 + 24, h.time.length - 1)] - h.pressure_msl[i0], rn: 0 };
+      for (var k = i0; k < Math.min(i0 + 24, h.time.length); k++) c.rn += h.precipitation[k] || 0;
+      var days = []; for (var d = 0; d < 3; d++) { var a = d * 24, b = a + 24; if (b > h.time.length) break; var sl = function (arr) { return arr.slice(a, b).filter(function (x) { return x != null; }); };
+        var tt = sl(h.temperature_2m), ww = sl(h.wind_speed_10m), pp = sl(h.precipitation), cc = sl(h.cloud_cover), pr = sl(h.pressure_msl);
+        days.push({ d: new Date(Date.parse(h.time[a] + 'Z')).toLocaleDateString([], { weekday: 'short', day: 'numeric', timeZone: 'UTC' }), lo: Math.min.apply(0, tt), hi: Math.max.apply(0, tt), w: Math.max.apply(0, ww), r: pp.reduce(function (x, y) { return x + y; }, 0), c: cc.reduce(function (x, y) { return x + y; }, 0) / cc.length, pt: pr[pr.length - 1] - pr[0] }); }
+      var trend = c.dp < -3 ? 'falling' : c.dp > 3 ? 'rising' : 'steady';
+      var html = '<div class="fwxNow"><div><b>' + Math.round(c.t) + ' °C</b><small>air now</small></div><div><b>' + Math.round(c.w) + ' km/h ' + dir(c.wd) + '</b><small>wind, gusts ' + Math.round(c.gu) + '</small></div><div><b>' + Math.round(c.p) + ' hPa</b><small>pressure, ' + trend + ' (' + (c.dp > 0 ? '+' : '') + c.dp.toFixed(1) + ' in 24 h)</small></div><div><b>' + Math.round(c.cl) + ' %</b><small>cloud</small></div><div><b>' + c.rn.toFixed(1) + ' mm</b><small>rain next 24 h</small></div></div>';
+      html += '<div class="fwxDays">' + days.map(function (x) { return '<div><b>' + esc(x.d) + '</b><span>' + Math.round(x.lo) + '–' + Math.round(x.hi) + ' °C</span><span>wind to ' + Math.round(x.w) + ' km/h</span><span>' + x.r.toFixed(1) + ' mm rain</span><span>' + Math.round(x.c) + ' % cloud</span><span>pressure ' + (x.pt < -2 ? 'falling' : x.pt > 2 ? 'rising' : 'steady') + '</span></div>'; }).join('') + '</div>';
+      if (gs.length) html += '<div class="fwxAdv">' + gs.map(function (g) { var a = advise(g, c), lv = a.sc >= 2 ? ['good', 'Good chances'] : a.sc <= -2 ? ['hard', 'Hard going'] : ['fair', 'Fair chances']; return '<div class="fwxA ' + lv[0] + '"><h3>' + esc(GN[g]) + ' <span>' + lv[1] + '</span></h3><ul>' + a.out.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
+      html += '<p class="fwxNote">Forecast: Open-Meteo, for the map point of this water. The chances are rules of thumb from angling practice, not a catch forecast – rules, permits and your own safety come first.</p>';
+      body.innerHTML = html;
+    }).catch(function () { body.innerHTML = '<p class="fwxNote">The weather service did not answer right now – try again later. No values are guessed.</p>'; });
+  }
+  function fishWxAll() { each('.dmFishWx', function (b) { if (seen(b, 'fw')) return; lazy(b, function () { fishWx(b); }, '300px'); }); }
+  D.addEventListener('dm:water', function () {
+    var b = D.getElementById('fWxSel'), sel = D.getElementById('fWater'), w = sel && W.DM_FISH && DM_FISH.waters[+sel.value];
+    if (!b || !w || sel.value === '') return;
+    var txt = ((w.rows || []).map(function (r) { return r[0]; }).join(' ') + ' ' + w.name).toLowerCase(), gs = [];
+    [['trout', /trout|char|grayling|whitefish|äsche|forelle|felchen/], ['salmon', /salmon|sea trout|steelhead/], ['pred', /pike|perch|zander|walleye|bass|hecht|barsch/], ['carp', /carp|tench|bream|roach|chub|barbel/], ['night', /catfish|eel|burbot|wels|aal|quappe/], ['coastal', /sea bass|bass|mullet|garfish|mackerel/], ['bottom', /cod|pollack|saithe|plaice|flounder|ling|halibut|snapper|bream/]].forEach(function (x) { if (x[1].test(txt)) gs.push(x[0]); });
+    if (!gs.length) gs = ['trout', 'pred'];
+    b.dataset.la = w.la; b.dataset.lo = w.lo; b.dataset.g = gs.join(','); b.hidden = false; var h = b.querySelector('h2 span'); if (h) h.textContent = ' – ' + w.name;
+    b.querySelector('.fwxB').innerHTML = '<p class="fwxNote">Loading the forecast…</p>'; fishWx(b);
+  });
+
+  function run() { months(); minis(); selRow(); hotels(); fishWxAll(); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
   W.addEventListener('load', run);
   if (D.getElementById('dmActBar') || D.getElementById('resultsPanel')) { setInterval(selRow, 700); W.addEventListener('resize', function () { setTimeout(selRow, 50); }); }

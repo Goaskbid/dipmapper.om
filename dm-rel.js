@@ -100,21 +100,7 @@
   if (path === '/shipwrecks') withLoc(function () { whenReady(function () { var l = D.getElementById('wList'); return l && l.children.length; }, function () { var b = D.getElementById('wNear'); if (b) b.click(); }); });
 })();
 
-/* Reviewed image gate. Metadata alone cannot confirm that a photo depicts this place.
-   Editors may set data-subject-reviewed="true" only after inspecting the exact file. */
-(function(){var D=document,seen=new WeakMap();
-function text(s){return String(s||'').replace(/<[^>]*>/g,'').replace(/&[^;]+;/g,' ').trim()}
-function hide(img,reason){img.hidden=true;img.dataset.imageReview=reason;var c=img.parentElement&&img.parentElement.querySelector('.hCr,.dmCr,figcaption');if(c)c.textContent='Image awaiting subject and rights review.'}
-function scan(){D.querySelectorAll('img[src*="upload.wikimedia.org"]').forEach(function(img){var src=img.getAttribute('src');if(seen.get(img)===src)return;seen.set(img,src);hide(img,'pending');if(img.dataset.subjectReviewed!=='true')return;
-var match=/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/.exec(src);if(!match)return;var file;try{file=decodeURIComponent(match[1]).replace(/_/g,' ')}catch(e){return}
-fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl|AttributionRequired|Attribution&titles='+encodeURIComponent('File:'+file)).then(function(r){if(!r.ok)throw Error('Metadata unavailable');return r.json()}).then(function(j){
-if(seen.get(img)!==src)return;var p=Object.values(j.query&&j.query.pages||{})[0],m=p&&p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].extmetadata||{},lic=text(m.LicenseShortName&&m.LicenseShortName.value),artist=text(m.Attribution&&m.Attribution.value)||text(m.Artist&&m.Artist.value);
-var url=String(m.LicenseUrl&&m.LicenseUrl.value||'');if(!/^(CC BY(?:-SA)? [1-4]\.0|CC0 1\.0|Public domain)$/i.test(lic)||!artist||!/^https:\/\/(creativecommons\.org)\//i.test(url)){hide(img,'rights-not-established');return}
-var box=img.parentElement,credit=box.querySelector('.dmReviewedCredit');if(!credit){credit=D.createElement('p');credit.className='dmReviewedCredit';box.appendChild(credit)}credit.replaceChildren();credit.appendChild(D.createTextNode('Photo: '+artist+'. '));
-var a=D.createElement('a');a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_'));a.textContent='Source file';a.target='_blank';a.rel='noopener';credit.appendChild(a);credit.appendChild(D.createTextNode(' | '));var l=D.createElement('a');l.href=url;l.textContent=lic;l.target='_blank';l.rel='noopener';credit.appendChild(l);credit.appendChild(D.createTextNode('. Display resized; check original file for additional restrictions.'));img.hidden=false;img.dataset.imageReview='metadata-and-subject-reviewed';
-}).catch(function(){hide(img,'metadata-unavailable')})})}
-var queued=false;new MutationObserver(function(){if(queued)return;queued=true;Promise.resolve().then(function(){queued=false;scan()})}).observe(D.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});scan();
-})();
+
 
 /* 23.66 focus trap for open modals */
 document.addEventListener('keydown', function (e) {
