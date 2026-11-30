@@ -1,5 +1,5 @@
 {
- "ok": false,
- "when": "2026-11-23T15:39:40.661428Z",
- "log_tail": "folder unavailable on https://marine.discomap.eea.europa.eu/arcgis/rest/services failed https://marine.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json: <urlopen error timed out>\nfolder unavailable on https://water.discomap.eea.europa.eu/arcgis/rest/services failed https://water.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json: <urlopen error timed out>\nTraceback (most recent call last):\n  File \"/home/runner/work/dipmapper.om/dipmapper.om/_tools/water_eea.py\", line 135, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/dipmapper.om/dipmapper.om/_tools/water_eea.py\", line 76, in main\n    yr, url, lid = find_service()\n                   ~~~~~~~~~~~~^^\n  File \"/home/runner/work/dipmapper.om/dipmapper.om/_tools/water_eea.py\", line 63, in find_service\n    raise RuntimeError('no BathingWater_Dyna_WM_YYYY service found')\nRuntimeError: no BathingWater_Dyna_WM_YYYY service found\n"
+ "ok": true,
+ "when": "2026-11-30T16:29:08.046342Z",
+ "log_tail": "folder unavailable on https://marine.discomap.eea.europa.eu/arcgis/rest/services failed https://marine.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json: <urlopen error timed out>\nfolder unavailable on https://water.discomap.eea.europa.eu/arcgis/rest/services failed https://water.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json: <urlopen error timed out>\nEEA bathing-water service unreachable (no BathingWater_Dyna_WM_YYYY service found) - the published data stays online unchanged; the next scheduled run tries again.\n"
 }
