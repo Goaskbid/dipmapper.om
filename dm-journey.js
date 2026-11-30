@@ -66,8 +66,8 @@ if (/^\/fish-restaurants(?:\.html)?$/.test(location.pathname)) {
   let names=null;try{names=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){}
   groups.forEach(g=>{const code=g.h.textContent.trim();if(names&&/^[A-Z]{2}$/.test(code)){const label=names.of(code);if(label){g.h.textContent=label;article.querySelectorAll('a[href="#'+g.h.id+'"]').forEach(a=>a.textContent=label);}}});
   const wrap=node('div',undefined,{class:'dmj-search-tools'}),label=node('label','Find a town or country',{for:'dmj-eat-find'}),find=node('input',undefined,{id:'dmj-eat-find',type:'search',placeholder:'Try Koh Tao or Thailand'}),count=node('p','',{id:'dmj-eat-count',role:'status'});
-  wrap.append(label,find,count);const first=article.querySelector('details.dmTocD')||headings[0];first.before(wrap);
-  function filter(){const q=normal(find.value);let n=0;groups.forEach(g=>{let hits=0;g.links.forEach(a=>{const ok=!q||normal(g.h.textContent+' '+a.textContent).includes(q);a.hidden=!ok;if(ok){hits++;n++;}});g.h.hidden=!hits;if(g.grid)g.grid.hidden=!hits;});count.textContent=n?n+' town links. Choose a town to see its food and drink information.':'No matching towns. Clear the search or try a country name.';}
+  const clear=node('button','Clear',{type:'button'});clear.addEventListener('click',()=>{find.value='';filter();find.focus();});wrap.append(label,find,clear,count);const first=article.querySelector('details.dmTocD')||headings[0];first.before(wrap);
+  function filter(){const q=normal(find.value);let n=0;groups.forEach(g=>{let hits=0;g.links.forEach(a=>{const ok=!q||normal(g.h.textContent+' '+a.textContent).includes(q);a.hidden=!ok;a.setAttribute('data-dmj-filtered','');if(ok){hits++;n++;}});g.h.hidden=!hits;g.h.setAttribute('data-dmj-filtered','');if(g.grid){g.grid.hidden=!hits;g.grid.setAttribute('data-dmj-filtered','');}});count.textContent=n?n+' town '+(n===1?'link':'links')+'. Choose a town to see its food and drink information.':'No matching towns. Clear the search or try a country name.';}
   find.addEventListener('input',filter);filter();
  }
 }

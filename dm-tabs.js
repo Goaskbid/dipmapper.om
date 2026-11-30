@@ -1,7 +1,7 @@
 /*! DipMapper 23.85 audit candidate: template-aware sections; original nodes and URLs retained. */
 (function (W, D) {
   'use strict';
-  var path = location.pathname.replace(/\.html$/, ''), kind = /^\/waters\/.+/.test(path) ? 'water' : /^\/fish\/.+/.test(path) ? 'fish' : /^\/(p\/)?pick-/.test(path) ? 'pick' : /^\/town-/.test(path) ? 'town' : path === '/fishing' ? 'fishing' : /^\/fishing-/.test(path) ? 'fcountry' : '';
+  var path = location.pathname.replace(/\.html$/, ''), kind = /^\/waters\/.+/.test(path) ? 'water' : /^\/fish\/.+/.test(path) ? 'fish' : /^\/(p\/)?pick-/.test(path) ? 'pick' : /^\/town-/.test(path) ? 'town' : path === '/fishing' ? 'fishing' : /^\/fishing-/.test(path) ? 'fcountry' : /^\/wildlife-species-/.test(path) ? 'species' : path === '/wildlife-calendar' ? 'wildcal' : path === '/diving' ? 'diving' : '';
   var main = D.getElementById('main');
   if (!kind || !main || main.dataset.dmTabsReady) return;
   var box = main.children.length === 1 && main.firstElementChild.tagName === 'ARTICLE' ? main.firstElementChild : main;
@@ -12,7 +12,10 @@
     fish: ['Overview', 'Fishing', 'Rules', 'Where', 'Sources'],
     water: ['Overview', 'Rules', 'Fish & methods', 'Conditions', 'Nearby & sources'],
     fishing: ['Overview', 'Waters & rules', 'Map & conditions', 'Fish guides', 'Sources'],
-    fcountry: ['Overview', 'Rules', 'Waters', 'Fish', 'Sources']
+    fcountry: ['Overview', 'Rules', 'Waters', 'Fish', 'Sources'],
+    species: ['Overview', 'Where & when', 'Watching well', 'More'],
+    wildcal: ['Calendar', 'Species guides', 'More'],
+    diving: ['When & what', 'Spots & hotels', 'Safety', 'Sources']
   };
   function title(el) { var h = el.tagName === 'H2' ? el : el.querySelector('h2'); return h ? h.textContent.trim().toLowerCase() : ''; }
   function classify(el) {
@@ -50,6 +53,20 @@
       if (/waters and|rules by|^waters|minimum sizes|famous|spots|world|countr|destination/.test(h)) return 'Waters & rules';
       if (/fish guide|fish:|method|float|bait|fly/.test(h)) return 'Fish guides';
       if (/switzerland|source|more/.test(h)) return 'Sources';
+    } else if (kind === 'species') {
+      if (/what it.s like|fact file|ecology|what to look/.test(h)) return 'Overview';
+      if (/where|planning records|:/.test(h)) return 'Where & when';
+      if (/watch without|disturb|responsib/.test(h)) return 'Watching well';
+      if (/related|source|evidence|more/.test(h)) return 'More';
+    } else if (kind === 'wildcal') {
+      if (/choose a month|what you can see/.test(h)) return 'Calendar';
+      if (/species guide|wildlife details/.test(h)) return 'Species guides';
+      if (/more seasons|wildlife watching|more for|seals, puffins/.test(h)) return 'More';
+    } else if (kind === 'diving') {
+      if (/when to go|what you will see|conditions/.test(h)) return 'When & what';
+      if (/spots|hotels|house reef|lakes/.test(h)) return 'Spots & hotels';
+      if (/dos and|venomous|safety|first aid/.test(h)) return 'Safety';
+      if (/source/.test(h)) return 'Sources';
     } else {
       if (/licen|rules|permit|registration|closed|size/.test(h)) return 'Rules';
       if (/where to fish|water|spot|where/.test(h)) return 'Waters';
@@ -58,12 +75,13 @@
     }
     return null;
   }
-  var blocks = [], current = 'Overview', pinned = [];
+  var blocks = [], current = orderByKind[kind][0], pinned = [], lead = [];
   function add(el, grid) {
-    if (/^(SCRIPT|STYLE|TEMPLATE|FOOTER)$/.test(el.tagName) || el.matches('.dmTocD,nav.fgToc,nav.t63Toc')) { pinned.push(el); return; }
+    if (/^(SCRIPT|STYLE|TEMPLATE|FOOTER)$/.test(el.tagName) || el.matches('.dmTocD,nav.fgToc,nav.t63Toc,nav.dmIdToc')) { pinned.push(el); return; }
+    if (!blocks.length && el.matches('.hero,.dmTripBar,.dmSpHero,.dmSpGal,.dmRot,.dmPHw')) { lead.push(el); return; }
     var heads = el.querySelectorAll('h2');
     // Unknown mixed containers are never hidden under the label of their first heading.
-    var label = heads.length > 1 && !el.matches('.fGuide,.fWaterG2') ? 'Overview' : classify(el);
+    var label = heads.length > 1 && !el.matches('.fGuide,.fWaterG2') ? orderByKind[kind][0] : classify(el);
     if (label) current = label;
     blocks.push({node: el, group: current, grid: grid || null});
   }
@@ -98,10 +116,10 @@
     });
   });
   grids.forEach(function (g) { if (!g.children.length) g.remove(); });
-  var anchor = box.firstChild; box.insertBefore(controls, anchor); box.insertBefore(bar, controls);
+  var anchor = lead.length ? lead[lead.length - 1].nextSibling : box.firstChild; box.insertBefore(controls, anchor); box.insertBefore(bar, controls);
   var footer = pinned.find(function (p) { return p.tagName === 'FOOTER'; });
   order.forEach(function (g) { box.insertBefore(panels[g], footer || null); });
-  pinned.filter(function (p) { return p.matches('.dmTocD,nav.fgToc,nav.t63Toc'); }).forEach(function (p) { p.hidden = true; });
+  pinned.filter(function (p) { return p.matches('.dmTocD,nav.fgToc,nav.t63Toc,nav.dmIdToc'); }).forEach(function (p) { p.hidden = true; });
   function show(g, move) {
     if (!panels[g]) return;
     selected = g;
@@ -114,7 +132,7 @@
     buttons[g].addEventListener('click', function () { expanded = false; show(g, true); try { history.replaceState(null, '', '#' + panels[g].id); } catch (e) {} });
     buttons[g].addEventListener('keydown', function (e) {
       var j = e.key === 'ArrowRight' ? (i + 1) % order.length : e.key === 'ArrowLeft' ? (i - 1 + order.length) % order.length : e.key === 'Home' ? 0 : e.key === 'End' ? order.length - 1 : null;
-      if (j === null) return; e.preventDefault(); expanded = false; show(order[j], false); buttons[order[j]].focus();
+      if (j === null) return; e.preventDefault(); expanded = false; show(order[j], false); buttons[order[j]].focus(); try { history.replaceState(null, '', '#' + panels[order[j]].id); } catch (er) {}
     });
   });
   all.addEventListener('click', function () { expanded = !expanded; show(selected, false); });
