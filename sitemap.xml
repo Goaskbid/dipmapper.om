@@ -6,6 +6,7 @@
   <url><loc>https://dipmapper.com/andaman-sea</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/animal-game</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/aquariums-in-shopping-malls</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dipmapper.com/bathing-water-quality</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/beach</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/beach-activities</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/beach-life</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -23,10 +24,14 @@
   <url><loc>https://dipmapper.com/best-beach-towns-in-september</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/best-public-aquariums</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/best-water-experiences-by-month</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dipmapper.com/blue-green-algae</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/boat-rental-lake-zurich</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/boat-trips-with-food</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/browse</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/capabilities</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/cite</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/clean-drain-dry</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/cold-water-swimming</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/compare</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/diving</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/diving-lake-zurich</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -171,8 +176,10 @@
   <url><loc>https://dipmapper.com/guides/warm-beaches-december-to-february</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/guides/whale-and-dolphin-watching</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/house-reef-hotels</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/jellyfish-and-stings</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/kayak</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/kitesurfing-switzerland</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/lake-swimming-safety</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/lake-water-experiences</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/marine-rescue-centres</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/mediterranean</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -180,6 +187,7 @@
   <url><loc>https://dipmapper.com/miami</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/nature-explorer</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/new-curated-discoveries</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dipmapper.com/open-water-swimming</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/palma</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/phuket</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/pick-aquarium-antalya</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -469,7 +477,9 @@
   <url><loc>https://dipmapper.com/rafting</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/rainy-day-water-experiences</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/rankings</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://dipmapper.com/reading-the-forecast</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/rhodes</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/rip-currents</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/rostock</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/sailing-lake-zurich</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/sauna-swim</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -479,14 +489,20 @@
   <url><loc>https://dipmapper.com/shipwrecks</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/snorkel</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/snorkel-excursion</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://dipmapper.com/sources</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/snorkelling-for-beginners</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/sources</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/spots</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/sup-lake-zurich</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/sup-safety</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/surfing-switzerland</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/swim</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/swimmers-itch</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/swimming-discoveries</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dipmapper.com/swimming-with-kids</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/thermal-bath</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dipmapper.com/thunderstorms-on-the-water</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/top-water-experiences</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dipmapper.com/tour</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/town-albufeira</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/town-alghero</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/town-amsterdam</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -728,6 +744,7 @@
   <url><loc>https://dipmapper.com/water-experiences-united-kingdom</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/water-experiences-united-states</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/water-experiences-viet-nam</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/water-know-how</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/water-park</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/water-sports-lake-zurich</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/waterfront-towns</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -898,6 +915,7 @@
   <url><loc>https://dipmapper.com/waters/westfjords</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/waters/woerthersee</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/waters/zeeland-oosterschelde</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dipmapper.com/wetsuit-guide</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dipmapper.com/whale-watch</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/wildlife-calendar</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dipmapper.com/wildlife-id-guide</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
