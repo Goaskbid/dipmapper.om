@@ -25,7 +25,7 @@ Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 20
 - **Nature nearby** (available, Worldwide, within 15 km of each place): Lakes, rivers, waterfalls, islands, wetlands, hot springs, reserves, lighthouses and ports around each place, with photos. https://dipmapper.com/nature-explorer
 - **Wildlife seen nearby** (available, Openly licensed GBIF records within about 5 km): The species recorded most often around a place: birds, fish, mammals, plants and more. https://dipmapper.com/wildlife-calendar
 - **Nature explorer** (available, 8 kinds of places, 25–100 km): Islands, waterfalls, lakes, wetlands, hot springs, reserves, beaches and lighthouses around any place, on a map. https://dipmapper.com/nature-explorer
-- **Island and ferry explorer** (planned): Island profiles with ferry ports and connections. https://dipmapper.com/nature-explorer
+- **Island and ferry explorer** (available, Worldwide, from OpenStreetMap and Wikidata): Islands around any place, and with one tap their ferry ports and the ferry lines that serve the area – on a map with directions. https://dipmapper.com/nature-explorer?cat=ferries
 
 ## Sea life and diving
 - **Wildlife calendar** (available, 65 species guides): Where and when to see whales, dolphins, seals, turtles, sharks and seabirds, with sources and how to watch well. https://dipmapper.com/wildlife-calendar
@@ -37,6 +37,7 @@ Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 20
 - **Fish profiles** (available, 98 fish profiles): How to recognise it, when and how to fish it, how weather changes the odds, handling and release. https://dipmapper.com/fish/
 
 ## Works everywhere
+- **Water know-how** (available, 15 guides: cold water, rip currents, storms, stings, algae, water quality, wetsuits, forecasts, SUP, snorkelling, kids, invasive species): Practical, plain-language guides that the dip score and the spot pages link to – what lifeguards, divers and paddlers wish every visitor knew. https://dipmapper.com/water-know-how
 - **No account, works offline** (available, All pages): Install it as an app, save places, and open saved pages without signal. https://dipmapper.com/saved.html
 - **Open data for reuse** (available, Feeds and machine-readable files): RSS feed, a JSON feed, this catalogue as JSON, llms.txt and OpenSearch. https://dipmapper.com/cite
 
@@ -50,6 +51,7 @@ Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 20
 - Texts, selection and rankings: DipMapper (quote with a link; see https://dipmapper.com/cite).
 
 ## Version history
+- 2026-12-05 (23.90): Water know-how: 15 practical guides; ferry ports and lines in the Nature explorer; forecasts from MET Norway and NOAA on every page; page-specific sources on all fish and water pages; a calmer home page, a tidy spots page and compact swim guides.
 - 2026-12-05 (23.89): Should I dip? score for every place and town; water body profiles, nature and wildlife nearby from Wikidata and GBIF; Nature explorer; quick search; posters, offline copies and embeds; Zurich as the start example and your last place remembered; all filters back under the map.
 - 2026-11-30 (23.88): Fishing weather on every water page; about three times the guidance on fish, places, towns and sea life; Places section; picture cards instead of link lists.
 - 2026-11-30 (23.87): Minimaps on all place pages; month letters and this month marked on season bars; world fishing map; fish drawings and hotel photos in lists.

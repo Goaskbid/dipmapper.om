@@ -24,7 +24,8 @@
     return Math.asin(Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(ha)) / rad;
   }
   function wetsuit(t) {
-    if (t == null) return 'The water temperature is not modelled here (lakes and rivers often are not) – check the board or the lifeguard before you go in.';
+    if (t == null) return 'The water temperature is not measured here (lakes and rivers often are not) – check the board or the lifeguard before you go in.';
+    t = Math.round(t);
     if (t >= 24) return 'About ' + Math.round(t) + ' °C: no wetsuit needed.';
     if (t >= 21) return 'About ' + Math.round(t) + ' °C: comfortable; a thin shorty or rash vest for long swims.';
     if (t >= 18) return 'About ' + Math.round(t) + ' °C: fresh – a shorty or 2 mm suit for anything longer than a dip.';
@@ -53,19 +54,25 @@
     fun: ['Board, kite or rental booking', 'Wetsuit or rash vest', 'Water and sun protection'],
     fishing: ['Permit and the local rules', 'Landing net and pliers', 'Layers and rain gear']
   };
+  function pT(t, off) { t = String(t || ''); return /Z$|[+-]\d\d:\d\d$/.test(t) ? Date.parse(t) : Date.parse(t + 'Z') - off; }
+  function hm(t, off) { if (!t) return '–'; var x = pT(t, off); return isFinite(x) ? new Date(x + off).toISOString().slice(11, 16) : String(t).slice(11, 16); }
   function dip(box) {
     var la = +box.dataset.la, lo = +box.dataset.lo, body = box.querySelector('.dipB'), kind = box.dataset.kind || 'beach';
     if (!body || !okLL(la, lo)) { box.hidden = true; return; }
     var key = 'dm_dip_' + la.toFixed(2) + ',' + lo.toFixed(2), cached = lsGet(key, 3 * 36e5);
     var fu = 'https://api.open-meteo.com/v1/forecast?latitude=' + la.toFixed(3) + '&longitude=' + lo.toFixed(3) + '&daily=temperature_2m_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset&hourly=precipitation&past_days=3&forecast_days=7&timezone=auto';
     var mu = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + la.toFixed(3) + '&longitude=' + lo.toFixed(3) + '&daily=wave_height_max&hourly=sea_surface_temperature&forecast_days=7&timezone=auto';
-    var go = cached ? Promise.resolve(cached) : Promise.all([getJSON(fu), getJSON(mu).catch(function () { return null; })]).then(function (r) { lsSet(key, r); return r; });
+    var pu = 'https://api.open-meteo.com/v1/forecast?latitude=' + la.toFixed(3) + '&longitude=' + lo.toFixed(3) + '&daily=precipitation_sum&past_days=14&forecast_days=1&timezone=auto';
+    var go = cached ? Promise.resolve(cached) : Promise.all([getJSON(fu), getJSON(mu).catch(function () { return null; }), getJSON(pu).catch(function () { return null; })]).then(function (r) { lsSet(key, r); return r; });
     go.then(function (r) {
-      var f = r[0], m = r[1], dd = f.daily, n = dd.time.length, days = [], off = (f.utc_offset_seconds || 0) * 1000;
-      var hp = (f.hourly && f.hourly.precipitation) || [], ht = (f.hourly && f.hourly.time) || [], now = Date.now(), rain72 = 0;
-      for (var i = 0; i < ht.length; i++) { var tt = Date.parse(ht[i] + 'Z') - off; if (tt <= now && tt > now - 72 * 36e5) rain72 += hp[i] || 0; }
+      var f = r[0], m = r[1], pr = r[2], dd = f.daily, n = dd.time.length, days = [], off = (f.utc_offset_seconds || 0) * 1000;
+      var hp = (f.hourly && f.hourly.precipitation) || [], ht = (f.hourly && f.hourly.time) || [], now = Date.now(), rain72 = 0, pastH = 0;
+      for (var i = 0; i < ht.length; i++) { var tt = pT(ht[i], off); if (tt <= now && tt > now - 72 * 36e5) { rain72 += hp[i] || 0; pastH++; } }
+      var today0 = new Date(now + off).toISOString().slice(0, 10), rainKnown = pastH >= 48;
+      if (!rainKnown && pr && pr.daily && pr.daily.time) { var rs = 0, rn = 0; pr.daily.time.forEach(function (t, i) { var age = (Date.parse(today0) - Date.parse(t)) / 864e5; if (age >= 1 && age <= 3 && pr.daily.precipitation_sum[i] != null) { rs += pr.daily.precipitation_sum[i]; rn++; } }); if (rn >= 2) { rain72 = rs; rainKnown = true; } }
       var sstDay = {};
-      if (m && m.hourly && m.hourly.time) m.hourly.time.forEach(function (t, i) { var v = m.hourly.sea_surface_temperature[i]; if (v == null) return; var k = t.slice(0, 10); (sstDay[k] = sstDay[k] || []).push(v); });
+      if (m && m.hourly && m.hourly.time && m.hourly.sea_surface_temperature) m.hourly.time.forEach(function (t, i) { var v = m.hourly.sea_surface_temperature[i]; if (v == null) return; var k = /Z$/.test(t) ? new Date(Date.parse(t) + off).toISOString().slice(0, 10) : t.slice(0, 10); (sstDay[k] = sstDay[k] || []).push(v); });
+      if (m && m.current && m.current.sea_surface_temperature != null && !sstDay[today0]) sstDay[today0] = [m.current.sea_surface_temperature];
       var waveDay = {}; if (m && m.daily && m.daily.time) m.daily.time.forEach(function (t, i) { waveDay[t] = m.daily.wave_height_max[i]; });
       var today = new Date(now + off).toISOString().slice(0, 10);
       for (var j = 0; j < n; j++) {
@@ -75,7 +82,7 @@
       }
       if (!days.length) throw new Error('no days');
       var t0 = days[0], v = verdict(t0.sc.s), best = days.slice().sort(function (a, b) { return b.sc.s - a.sc.s; })[0];
-      var clar = rain72 > 20 || (t0.wave != null && t0.wave > 1.5) || t0.w > 35 ? ['runoff', 'Murky water likely', 'heavy rain in the last 3 days (' + rain72.toFixed(0) + ' mm) or rough water stirs up sediment and runoff'] : rain72 < 5 && t0.w < 20 && (t0.wave == null || t0.wave < 0.6) ? ['clear', 'Clear water likely', 'little rain in 3 days (' + rain72.toFixed(1) + ' mm) and calm conditions'] : ['moderate', 'Moderate visibility', 'some rain (' + rain72.toFixed(1) + ' mm in 3 days) or a breeze'];
+      var clar = !rainKnown ? (t0.w > 35 || (t0.wave != null && t0.wave > 1.5) ? ['runoff', 'Murky water likely', 'strong wind or waves stir up sediment (rain of the last days is not known right now)'] : t0.w < 20 && (t0.wave == null || t0.wave < 0.6) && t0.r < 3 ? ['moderate', 'Calm water today', 'calm wind and water; rain of the last days is not known right now, so clarity after rain could not be checked'] : ['moderate', 'Moderate visibility', 'a breeze or some rain (rain of the last days is not known right now)']) : rain72 > 20 || (t0.wave != null && t0.wave > 1.5) || t0.w > 35 ? ['runoff', 'Murky water likely', 'heavy rain in the last 3 days (' + rain72.toFixed(0) + ' mm) or rough water stirs up sediment and runoff'] : rain72 < 5 && t0.w < 20 && (t0.wave == null || t0.wave < 0.6) ? ['clear', 'Clear water likely', 'little rain in 3 days (' + rain72.toFixed(1) + ' mm) and calm conditions'] : ['moderate', 'Moderate visibility', 'some rain (' + rain72.toFixed(1) + ' mm in 3 days) or a breeze'];
       // sun window today: hours with the sun higher than 20° (strongest warmth and light on open water; hills and buildings are not counted)
       var dayStart = Date.parse(t0.k + 'T00:00Z') - off, hi = [];
       for (var h = 0; h < 24; h++) { var tm = dayStart + h * 36e5 + 18e5; if (sunElev(la, lo, tm) > 20) hi.push(h); }
@@ -90,11 +97,11 @@
       if (t0.tx != null && t0.tx > 30) gear.push('Extra water – at least 2 litres per person');
       var html = '<div class="dipTop ' + v[0] + '"><div class="dipS"><b>' + t0.sc.s + '</b><small>/100</small></div><div><h3>' + esc(v[1]) + '</h3><p>' + (t0.sc.why.length ? 'Held back by: ' + esc(t0.sc.why.join(', ')) + '.' : 'Nothing in the forecast holds you back.') + (best.k !== t0.k ? ' Best day this week: <b>' + new Date(best.k + 'T12:00Z').toLocaleDateString([], { weekday: 'long', timeZone: 'UTC' }) + '</b> (' + best.sc.s + ').' : '') + '</p></div></div>';
       html += '<div class="dipWeek" role="list">' + days.map(function (d) { var vv = verdict(d.sc.s); return '<div role="listitem" class="' + vv[0] + '"><b>' + new Date(d.k + 'T12:00Z').toLocaleDateString([], { weekday: 'short', timeZone: 'UTC' }) + '</b><span class="n">' + d.sc.s + '</span><small>' + Math.round(d.tx) + ' °C' + (d.sst != null ? ' · water ' + Math.round(d.sst) + '°' : '') + '</small><small>wind ' + Math.round(d.w) + (d.wave != null ? ' · ' + d.wave.toFixed(1) + ' m' : '') + '</small></div>'; }).join('') + '</div>';
-      html += '<div class="dipGrid"><div class="dipC"><h4>' + ic('eye') + ' Water clarity</h4><p class="cl ' + clar[0] + '">' + clar[1] + '</p><p>' + esc(clar[2]) + '. An estimate for snorkelling and diving, not a measurement.</p></div>';
-      html += '<div class="dipC"><h4>' + ic('sunrise') + ' Sun on the water</h4><p>' + esc(sunTxt) + '. Sunrise ' + esc((t0.sr || '').slice(11)) + ', sunset ' + esc((t0.ss || '').slice(11)) + (t0.uv != null ? ', UV up to ' + Math.round(t0.uv) : '') + '.</p></div>';
-      html += '<div class="dipC"><h4>' + ic('drop') + ' Wetsuit</h4><p>' + esc(wetsuit(t0.sst)) + '</p></div>';
+      html += '<div class="dipGrid"><div class="dipC"><h4>' + ic('eye') + ' Water clarity</h4><p class="cl ' + clar[0] + '">' + clar[1] + '</p><p>' + esc(clar[2]) + '. An estimate for snorkelling and diving, not a measurement. <a href="/reading-the-forecast">Reading the forecast</a></p></div>';
+      html += '<div class="dipC"><h4>' + ic('sunrise') + ' Sun on the water</h4><p>' + esc(sunTxt) + '. Sunrise about ' + esc(hm(t0.sr, off)) + ', sunset about ' + esc(hm(t0.ss, off)) + (t0.uv != null ? ', UV up to ' + Math.round(t0.uv) : '') + '.</p></div>';
+      html += '<div class="dipC"><h4>' + ic('drop') + ' Wetsuit</h4><p>' + esc(wetsuit(t0.sst)) + ' <a href="/wetsuit-guide">Wetsuit guide</a></p></div>';
       html += '<div class="dipC"><h4>' + ic('bag') + ' Pack for today</h4><ul>' + gear.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
-      html += '<p class="dipNote">How the score works: it starts at 100 and loses points for cool air or water, wind, gusts, waves and rain (every factor is listed above). Forecast and water temperature: Open-Meteo. It is a planning aid, not a safety assessment – flags, lifeguards and local rules always come first.</p>';
+      html += '<p class="dipNote">How the score works: it starts at 100 and loses points for cool air or water, wind, gusts, waves and rain (every factor is listed above). Forecast: MET Norway (CC BY 4.0). Waves: NOAA WAVEWATCH III; sea temperature: NOAA Coral Reef Watch satellite analysis (both public domain). It is a planning aid, not a safety assessment – flags, lifeguards and local rules always come first.</p>';
       body.innerHTML = html;
     }).catch(function () { body.innerHTML = '<p class="dipNote">The weather service did not answer right now, so no score is shown – nothing is guessed. Try again later.</p>'; });
   }
@@ -176,6 +183,7 @@
   }
 
   /* ---------- 3. Welcome intro at the start of the site – all things water ---------- */
+  var BRT = { todo: ['Things to do', 'star'], places: ['Places', 'city'], waters: ['Fishing waters', 'river'], fish: ['Fish', 'fish'], sealife: ['Sea life', 'whale'], fishrules: ['Fishing by country', 'scale'], countries: ['Countries', 'globe'], guides: ['Guides', 'book'], knowhow: ['Water know-how', 'lifebuoy'], tools: ['Tools', 'compass'] };
   var TILES = [['/spots', 'swim', 'Swim spots', 'Beaches, lakes, pools and baths near you'], ['/explore', 'star', 'Things to do', '775 water experiences worldwide'], ['/waterfront-towns', 'city', 'Places', 'Beach towns, fish restaurants, reef hotels'], ['/wildlife-calendar', 'whale', 'Sea life', 'Whales, turtles, seals – where and when'], ['/diving', 'mask', 'Diving', 'Dive and snorkel spots, seasons, safety'], ['/fishing', 'fish', 'Fishing', '166 waters, rules and fishing weather'], ['/nature-explorer', 'leaf', 'Nature explorer', 'Islands, waterfalls, wetlands near you'], ['/plan', 'calendar', 'Plan a trip', 'The best month for every town']];
   function intro(force) {
     if (D.getElementById('dmIntro')) return;
@@ -209,7 +217,7 @@
       else {
         var terms = q.split(/\s+/);
         r = ACTS.filter(function (a) { return a.title.toLowerCase().indexOf(q) >= 0; });
-        (IDX || []).forEach(function (x) { var s = (x.title + ' ' + (x.country || '') + ' ' + (x.type || '')).toLowerCase(); if (terms.every(function (t) { return s.indexOf(t) >= 0; })) r.push({ title: x.title, url: x.url, type: (x.type || '') + (x.country ? ' · ' + x.country : ''), ic: x.type === 'experience' ? 'star' : x.type === 'town' ? 'city' : /fish/.test(x.type) ? 'fish' : /water/.test(x.type) ? 'river' : /sea|wild|species/.test(x.type) ? 'whale' : 'pin' }); });
+        (IDX || []).forEach(function (x) { var s = (x.title + ' ' + (x.country || '') + ' ' + (x.type || '')).toLowerCase(); if (terms.every(function (t) { return s.indexOf(t) >= 0; })) r.push({ title: x.title, url: x.url, type: (x.type || '') + (x.country ? ' · ' + x.country : ''), ic: x.type === 'Things to do' ? 'star' : x.type === 'Places' ? 'city' : x.type === 'Water know-how' ? 'lifebuoy' : x.type === 'Sea life' ? 'whale' : /fish/.test(x.type) ? 'fish' : /water/.test(x.type) ? 'river' : /sea|wild|species/.test(x.type) ? 'whale' : 'pin' }); });
         r = r.slice(0, 30);
       }
       cur = r; sel = 0;
@@ -224,7 +232,7 @@
     });
     el.addEventListener('click', function (e) { if (e.target === el) close(); });
     draw(); inp.focus();
-    if (!IDX) getJSON('/journey-index.json').then(function (j) { IDX = (j.records || []).filter(function (x) { return x.url && !x.noindex; }); if (inp.value) draw(); }).catch(function () { IDX = []; });
+    if (!IDX) getJSON('/browse-index.json').then(function (j) { IDX = (j.r || []).map(function (x) { return { title: x.t, url: x.u, country: x.c, type: (BRT[x.y] || [x.y])[0] }; }); if (inp.value) draw(); }).catch(function () { IDX = []; });
   }
   D.addEventListener('keydown', function (e) {
     var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
@@ -281,11 +289,170 @@
     miniTools(); cmdButton();
     var p = location.pathname.replace(/\.html$/, '');
     var force = /[?&]intro=1/.test(location.search);
-    if ((p === '/' || p === '/index') && (force || !(LS && LS.getItem('dm_intro_89')))) intro(force);
+    if ((p === '/' || p === '/index') && (force || !(LS && LS.getItem('dm_intro_89')))) { if (!force && W.matchMedia && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) playTour(); else intro(force); }
     if (/[?&]print=poster/.test(location.search)) setTimeout(poster, 900);
     if (p === '/spots') { try { if (sessionStorage.getItem('dm_want_loc')) { sessionStorage.removeItem('dm_want_loc'); var t = 0, iv = setInterval(function () { var b = D.getElementById('useLoc'); if (b && !b.disabled) { clearInterval(iv); b.click(); } if (++t > 40) clearInterval(iv); }, 250); } } catch (e) {} }
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
   W.dmIntro = function () { intro(true); }; W.dmPalette = palette;
+  // 23.90 – one hero picture on place pages: if the photo rotator found a real photo, the second placeholder goes;
+  // if only the single hero found one, the rotator placeholder goes; two placeholders never show together.
+  (function heroOnce() {
+    var rot = D.querySelector('.dmRot'), hero = D.querySelector('.dmSpHero'); if (!rot || !hero) return; var n = 0;
+    var t = setInterval(function () {
+      n++; var rv = !rot.hidden && rot.offsetHeight > 0, rph = rv && /No free photo/.test(rot.textContent || ''), hp = hero.classList.contains('hasPh');
+      if (rv && !rph) { hero.style.display = 'none'; clearInterval(t); }
+      else if (rv && rph && hp) { rot.style.display = 'none'; clearInterval(t); }
+      else if (rv && rph && n > 16) { hero.style.display = 'none'; clearInterval(t); }
+      if (n > 40) clearInterval(t);
+    }, 500);
+  })();
+
+
+  // 23.90 – town finder: type a town or country, tap a suggestion (or press Enter) and the planner / comparison updates at once.
+  // Works on top of the existing town lists (#plT on /plan, .cmT on /compare); the list itself stays as a fallback.
+  function tNorm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
+  function townPick(sel, after) {
+    if (!sel || sel.__tp) return; sel.__tp = 1;
+    var opts = [].slice.call(sel.options).filter(function (o) { return o.value && o.value !== 'near'; }).map(function (o) { return { v: o.value, t: o.textContent, n: tNorm(o.textContent) }; });
+    if (!opts.length) return;
+    var w = D.createElement('div'); w.className = 'tpW';
+    w.innerHTML = '<input type="search" class="tpI" placeholder="Type a town or country, e.g. Nice or Spain" autocomplete="off" aria-label="Find a town" aria-autocomplete="list"><ul class="tpL" role="listbox" hidden></ul>';
+    sel.parentNode.insertBefore(w, sel);
+    var inp = w.querySelector('input'), ul = w.querySelector('ul'), cur = [];
+    function show() {
+      var q = tNorm(inp.value); if (!q) { ul.hidden = true; cur = []; return; }
+      cur = opts.filter(function (o) { return o.n.indexOf(q) >= 0; }).sort(function (a, b) { return (b.n.indexOf(q) === 0) - (a.n.indexOf(q) === 0) || a.n.localeCompare(b.n); }).slice(0, 8);
+      ul.innerHTML = cur.length ? cur.map(function (o, i) { return '<li><button type="button" role="option" data-i="' + i + '">' + esc(o.t) + '</button></li>'; }).join('') : '<li class="tp0">No town by that name here yet – try the country, or pick from the list below.</li>';
+      ul.hidden = false;
+    }
+    function pick(o) { sel.value = o.v; inp.value = o.t; ul.hidden = true; sel.dispatchEvent(new Event('change', { bubbles: true })); if (after) after(o); }
+    inp.addEventListener('input', show); inp.addEventListener('focus', function () { if (inp.value && !sel.value) show(); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); show(); if (cur[0]) pick(cur[0]); } else if (e.key === 'Escape') ul.hidden = true; else if (e.key === 'ArrowDown' && !ul.hidden) { e.preventDefault(); var b = ul.querySelector('button'); if (b) b.focus(); } });
+    ul.addEventListener('keydown', function (e) { var b = e.target.closest('li'); if (!b) return; if (e.key === 'ArrowDown' && b.nextElementSibling) { e.preventDefault(); b.nextElementSibling.querySelector('button').focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (b.previousElementSibling ? b.previousElementSibling.querySelector('button') : inp).focus(); } });
+    ul.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) pick(cur[+b.dataset.i]); });
+    D.addEventListener('click', function (e) { if (!w.contains(e.target)) ul.hidden = true; });
+    sel.addEventListener('change', function () { var o = opts.filter(function (x) { return x.v === sel.value; })[0]; if (o && D.activeElement !== inp) inp.value = o.t; if (!sel.value) inp.value = ''; });
+    var o0 = opts.filter(function (x) { return x.v === sel.value; })[0]; if (o0) inp.value = o0.t;
+  }
+  function townPickers() {
+    townPick(D.getElementById('plT'), function () { var r = D.getElementById('plOut'); if (r) setTimeout(function () { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150); });
+    [].forEach.call(D.querySelectorAll('select.cmT'), function (s) { townPick(s); });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', townPickers); else townPickers();
+
+  /* ---------- 23.90 Everything A–Z: one sorted, searchable list of every page, with compare ---------- */
+  function browse() {
+    var root = D.getElementById('brApp'); if (!root) return;
+    var q0 = new URLSearchParams(location.search), st = { q: q0.get('q') || '', y: q0.get('type') || '', c: q0.get('c') || '', s: q0.get('sort') || 'az', n: 60 }, R = [], cmp = [];
+    try { cmp = JSON.parse(sessionStorage.getItem('dm_cmp') || '[]'); } catch (e) {}
+    root.innerHTML = '<div class="brBar"><span class="dmClrW"><input id="brQ" type="search" placeholder="Filter: a town, a fish, a country, an activity …" aria-label="Filter the list" autocomplete="off"></span>' +
+      '<select id="brC" aria-label="Country"><option value="">All countries</option></select><select id="brS" aria-label="Sort"><option value="az">A–Z</option><option value="za">Z–A</option><option value="c">By country</option><option value="y">By type</option></select></div>' +
+      '<div class="brTypes" role="group" aria-label="What to show"></div><div class="brCmp" hidden></div><p class="brN" aria-live="polite">Loading the list …</p><ul class="brL"></ul><p class="brMoreW"><button type="button" class="brMore" hidden>Show more</button></p>';
+    var qI = root.querySelector('#brQ'), cS = root.querySelector('#brC'), sS = root.querySelector('#brS'), tW = root.querySelector('.brTypes'), ul = root.querySelector('.brL'), nP = root.querySelector('.brN'), mB = root.querySelector('.brMore'), cB = root.querySelector('.brCmp');
+    qI.value = st.q; sS.value = st.s;
+    function url() { var u = new URLSearchParams(); if (st.q) u.set('q', st.q); if (st.y) u.set('type', st.y); if (st.c) u.set('c', st.c); if (st.s !== 'az') u.set('sort', st.s); history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); }
+    function cmpBar() {
+      try { sessionStorage.setItem('dm_cmp', JSON.stringify(cmp)); } catch (e) {}
+      cB.hidden = !cmp.length;
+      cB.innerHTML = '<b>' + ic('columns') + ' Compare (' + cmp.length + ' of 3):</b> ' + cmp.map(function (c) { return '<span>' + esc(c.t) + ' <button type="button" data-x="' + esc(c.id) + '" aria-label="Remove ' + esc(c.t) + '">×</button></span>'; }).join('') + (cmp.length > 1 ? '<a class="brGo" href="/compare?t=' + cmp.map(function (c) { return c.id; }).join(',') + '">Compare now</a>' : '<small>Add one more place to compare</small>');
+      [].forEach.call(ul.querySelectorAll('.brAdd'), function (b) { var on = cmp.some(function (c) { return c.id === b.dataset.id; }); b.classList.toggle('on', on); b.textContent = on ? '✓ Comparing' : '+ Compare'; });
+    }
+    cB.addEventListener('click', function (e) { var b = e.target.closest('button[data-x]'); if (!b) return; cmp = cmp.filter(function (c) { return c.id !== b.dataset.x; }); cmpBar(); });
+    function draw() {
+      var q = tNorm(st.q), terms = q ? q.split(' ') : [];
+      var hit = R.filter(function (x) { return (!st.y || x.y === st.y) && (!st.c || x.c === st.c) && (!terms.length || terms.every(function (t) { return x.k.indexOf(t) >= 0; })); });
+      var cnt = {}; R.forEach(function (x) { if ((!st.c || x.c === st.c) && (!terms.length || terms.every(function (t) { return x.k.indexOf(t) >= 0; }))) cnt[x.y] = (cnt[x.y] || 0) + 1; });
+      var tot = Object.keys(cnt).reduce(function (a, k) { return a + cnt[k]; }, 0);
+      tW.innerHTML = '<button type="button" data-y=""' + (st.y ? '' : ' class="on"') + '>All <small>' + tot + '</small></button>' + Object.keys(BRT).filter(function (k) { return cnt[k]; }).map(function (k) { return '<button type="button" data-y="' + k + '"' + (st.y === k ? ' class="on"' : '') + '>' + ic(BRT[k][1]) + BRT[k][0] + ' <small>' + cnt[k] + '</small></button>'; }).join('');
+      var cmpf = st.s === 'za' ? function (a, b) { return b.t.localeCompare(a.t); } : st.s === 'c' ? function (a, b) { return (a.c || '~').localeCompare(b.c || '~') || a.t.localeCompare(b.t); } : st.s === 'y' ? function (a, b) { return a.y.localeCompare(b.y) || a.t.localeCompare(b.t); } : function (a, b) { return a.t.localeCompare(b.t); };
+      hit.sort(cmpf);
+      nP.textContent = hit.length ? hit.length + (hit.length === 1 ? ' page' : ' pages') + (st.y ? ' · ' + BRT[st.y][0] : '') + (st.c ? ' · ' + st.c : '') + (st.q ? ' · “' + st.q + '”' : '') : 'Nothing matches – clear a filter or try another word.';
+      var head = '', out = [];
+      hit.slice(0, st.n).forEach(function (x) {
+        var g = st.s === 'c' ? (x.c || 'Worldwide') : st.s === 'y' ? BRT[x.y][0] : x.t.charAt(0).toUpperCase();
+        if (g !== head) { head = g; out.push('<li class="brH">' + esc(g) + '</li>'); }
+        out.push('<li class="brI"><a href="' + esc(x.u) + '"><span class="brIc">' + ic(BRT[x.y][1]) + '</span><span><b>' + esc(x.t) + '</b><small>' + esc(BRT[x.y][0]) + (x.c ? ' · ' + esc(x.c) : '') + (x.a ? ' · ' + esc(x.a) : '') + '</small>' + (x.s ? '<em>' + esc(x.s) + '</em>' : '') + '</span></a>' + (x.y === 'places' ? '<button type="button" class="brAdd" data-id="' + esc(x.u.replace(/^\//, '')) + '" data-t="' + esc(x.t) + '">+ Compare</button>' : '') + '</li>');
+      });
+      ul.innerHTML = out.join(''); mB.hidden = hit.length <= st.n; mB.textContent = 'Show more (' + (hit.length - st.n) + ' left)';
+      cmpBar(); url();
+    }
+    tW.addEventListener('click', function (e) { var b = e.target.closest('button[data-y]'); if (!b) return; st.y = b.dataset.y; st.n = 60; draw(); });
+    var tq; qI.addEventListener('input', function () { clearTimeout(tq); tq = setTimeout(function () { st.q = qI.value.trim(); st.n = 60; draw(); }, 120); });
+    cS.addEventListener('change', function () { st.c = cS.value; st.n = 60; draw(); });
+    sS.addEventListener('change', function () { st.s = sS.value; draw(); });
+    mB.addEventListener('click', function () { st.n += 120; draw(); });
+    ul.addEventListener('click', function (e) {
+      var b = e.target.closest('.brAdd'); if (!b) return; e.preventDefault();
+      var i = cmp.map(function (c) { return c.id; }).indexOf(b.dataset.id);
+      if (i >= 0) cmp.splice(i, 1); else { if (cmp.length >= 3) cmp.shift(); cmp.push({ id: b.dataset.id, t: b.dataset.t }); }
+      cmpBar();
+    });
+    getJSON('/browse-index.json').then(function (j) {
+      R = (j.r || []).filter(function (x) { return BRT[x.y]; }).map(function (x) { x.k = tNorm(x.t + ' ' + (x.c || '') + ' ' + (x.a || '') + ' ' + BRT[x.y][0] + ' ' + (x.s || '')); return x; });
+      var cs = {}; R.forEach(function (x) { if (x.c) cs[x.c] = (cs[x.c] || 0) + 1; });
+      cS.innerHTML = '<option value="">All countries</option>' + Object.keys(cs).sort().map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + ' (' + cs[c] + ')</option>'; }).join('');
+      cS.value = st.c; if (st.y && !BRT[st.y]) st.y = '';
+      draw();
+    }).catch(function () { nP.innerHTML = 'The list could not be loaded. <a href="/browse">Try again</a>'; });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', browse); else browse();
+
+  /* ---------- 23.90 your place is remembered the moment you choose it (not only when the map has finished searching) ---------- */
+  function lastPlace() { try { var o = JSON.parse(LS.getItem('dm_last_origin') || 'null'); return o && isFinite(o.lat) && isFinite(o.lon) && Date.now() - o.t < 31536e6 ? o : null; } catch (e) { return null; } }
+  function rememberPlace() {
+    if (!/^\/spots/.test(location.pathname)) return;
+    setInterval(function () {
+      try {
+        var s = typeof state !== 'undefined' ? state : null; if (!s || !s.center || W.__dmExample) return;
+        var lab = String(s.label || ''); if (!lab || /example location/i.test(lab)) return;
+        var v = { lat: +s.center[0], lon: +s.center[1], label: lab, radius: (D.getElementById('radius') || {}).value || '5', t: Date.now() }, o = lastPlace();
+        if (!okLL(v.lat, v.lon)) return;
+        if (!o || Math.abs(o.lat - v.lat) > 1e-4 || Math.abs(o.lon - v.lon) > 1e-4 || o.label !== v.label) { LS.setItem('dm_last_origin', JSON.stringify(v)); LS.setItem('dm_seen', '1'); }
+      } catch (e) {}
+    }, 1500);
+  }
+  // GPS first: if this browser already allowed DipMapper to use the location, the map opens where you are; otherwise on the town you searched last
+  function gpsFirst() {
+    if (!/^\/spots/.test(location.pathname) || /[?&](lat|q|find|name)=/.test(location.search)) return;
+    try { if (sessionStorage.getItem('dm_want_loc')) return; } catch (e) {}
+    if (!navigator.permissions || !navigator.geolocation) return;
+    navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+      if (p.state !== 'granted') return;
+      var n = 0, iv = setInterval(function () { var b = D.getElementById('useLoc'); n++; if (b && b.offsetParent !== null) { clearInterval(iv); b.click(); } else if (b && n > 6) { clearInterval(iv); b.click(); } if (n > 40) clearInterval(iv); }, 250);
+    }).catch(function () {});
+  }
+  function homePlace() {
+    var hero = D.querySelector('.hHero'), o = lastPlace(); if (!hero || !o || D.getElementById('hLast')) return;
+    var n = String(o.label || 'your last place').split(',')[0].slice(0, 40), ll = 'lat=' + o.lat.toFixed(5) + '&lon=' + o.lon.toFixed(5) + '&name=' + encodeURIComponent(n);
+    var d = D.createElement('div'); d.id = 'hLast'; d.className = 'hLast';
+    d.innerHTML = '<span>' + ic('pin') + ' Welcome back – <b>' + esc(n) + '</b></span><a href="/spots?' + ll + '">' + ic('swim') + ' Swim spots</a><a href="/nature-explorer">' + ic('leaf') + ' Nature nearby</a><a href="/plan">' + ic('calendar') + ' Plan</a>';
+    var f = hero.querySelector('form'); if (f && f.parentNode) f.parentNode.insertBefore(d, f.nextSibling); else hero.appendChild(d);
+  }
+  /* ---------- 23.90 the tour: a 10-second film of everything DipMapper does ---------- */
+  function playTour(o) { if (W.dmTour) return W.dmTour(o); W.__dmTourQ = o || {}; if (D.getElementById('dmTourJs')) return; var s = D.createElement('script'); s.id = 'dmTourJs'; s.src = '/dm-tour.js?v=' + (W.DM_TOUR_V || '0'); D.head.appendChild(s); }
+  W.dmPlayTour = playTour;
+  function tourLinks() { [].forEach.call(D.querySelectorAll('[data-tour]'), function (a) { if (a.__t) return; a.__t = 1; a.addEventListener('click', function (e) { e.preventDefault(); playTour(); }); }); }
+  function run90() { rememberPlace(); gpsFirst(); homePlace(); tourLinks(); if (/^\/tour\/?$/.test(location.pathname.replace(/\.html$/, ''))) playTour(); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run90); else run90();
+
+  /* ---------- 23.90 every tap answers at once: the tapped item lights up and a bar runs along the top while the next page loads ---------- */
+  function tapFeedback() {
+    var bar = D.createElement('div'); bar.id = 'dmNavBar'; bar.setAttribute('aria-hidden', 'true'); D.body.appendChild(bar);
+    function go() { bar.className = ''; void bar.offsetWidth; bar.className = 'run'; }
+    function flash(el) { el.classList.add('dmTap'); setTimeout(function () { el.classList.remove('dmTap'); }, 650); }
+    D.addEventListener('pointerdown', function (e) { var el = e.target.closest && e.target.closest('a,button,[role=button],label,summary,.marker,.maplibregl-marker'); if (el) flash(el); }, { passive: true, capture: true });
+    D.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search && u.hash)) return;
+      go(); var tab = a.closest('.dmTab,nav'); if (tab) { [].forEach.call(tab.querySelectorAll('a[aria-current]'), function (x) { x.removeAttribute('aria-current'); }); a.setAttribute('aria-current', 'page'); }
+    });
+    D.addEventListener('submit', function (e) { if (!e.defaultPrevented) setTimeout(function () { if (!e.defaultPrevented) go(); }, 0); });
+    W.addEventListener('pageshow', function () { bar.className = ''; });
+    W.dmBusy = go;
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', tapFeedback); else tapFeedback();
   W.DMKG = { nearbyQuery: nearbyQuery, rows: rows, sparql: sparql, thumb: commonsThumb, page: commonsPage, CLS: CLS, esc: esc, ic: ic, getJSON: getJSON, lsGet: lsGet, lsSet: lsSet, fmtN: fmtN };
 })(window, document);

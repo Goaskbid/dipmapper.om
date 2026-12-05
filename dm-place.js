@@ -35,10 +35,11 @@
     if (W.maplibregl) return cb();
     if (mlq) { mlq.push(cb); return; } mlq = [cb];
     if (!D.querySelector('link[href^="' + ML + '.css"]')) { var l = D.createElement('link'); l.rel = 'stylesheet'; l.href = ML + '.css'; D.head.appendChild(l); }
-    var s = D.createElement('script'); s.src = ML + '.js'; s.async = true;
-    s.onload = function () { var q = mlq; mlq = null; q.forEach(function (f) { f(); }); };
-    s.onerror = function () { var q = mlq; mlq = null; q.forEach(function (f) { f(1); }); };
-    D.head.appendChild(s);
+    var s = D.querySelector('script[src^="' + ML + '.js"]'), fresh = !s;
+    if (fresh) { s = D.createElement('script'); s.src = ML + '.js'; s.async = true; }
+    s.addEventListener('load', function () { var q = mlq; mlq = null; if (q) q.forEach(function (f) { f(); }); });
+    s.addEventListener('error', function () { var q = mlq; mlq = null; if (q) q.forEach(function (f) { f(1); }); });
+    if (fresh) D.head.appendChild(s);
   }
   function mini(box) {
     var la = +box.dataset.la, lo = +box.dataset.lo, el = box.querySelector('.dmMiniMap');
@@ -251,23 +252,26 @@
     if (!out.length) out.push('Nothing unusual in the forecast – fish the usual times and places for this species.');
     return { sc: sc, out: out };
   }
+  function pT(t, off) { t = String(t || ''); return /Z$|[+-]\d\d:\d\d$/.test(t) ? Date.parse(t) : Date.parse(t + 'Z') - off; }
   function fishWx(box) {
     var la = +box.dataset.la, lo = +box.dataset.lo, gs = (box.dataset.g || '').split(',').filter(function (x) { return GN[x]; }), body = box.querySelector('.fwxB');
     if (!body || !isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180 || (la === 0 && lo === 0)) { box.hidden = true; return; }
     var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + la.toFixed(3) + '&longitude=' + lo.toFixed(3) + '&hourly=temperature_2m,pressure_msl,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,precipitation&timezone=auto&forecast_days=3';
     fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       var h = j.hourly; if (!h || !h.time || !h.time.length) throw 0;
-      var now = Date.now(), i0 = 0, off = (j.utc_offset_seconds || 0) * 1000; for (var i = 0; i < h.time.length; i++) { if (Date.parse(h.time[i] + 'Z') - off <= now) i0 = i; }
+      var now = Date.now(), i0 = 0, off = (j.utc_offset_seconds || 0) * 1000; for (var i = 0; i < h.time.length; i++) { if (pT(h.time[i], off) <= now) i0 = i; }
       var c = { t: h.temperature_2m[i0], w: h.wind_speed_10m[i0], gu: h.wind_gusts_10m[i0], wd: h.wind_direction_10m[i0], cl: h.cloud_cover[i0], p: h.pressure_msl[i0], dp: h.pressure_msl[Math.min(i0 + 24, h.time.length - 1)] - h.pressure_msl[i0], rn: 0 };
       for (var k = i0; k < Math.min(i0 + 24, h.time.length); k++) c.rn += h.precipitation[k] || 0;
-      var days = []; for (var d = 0; d < 3; d++) { var a = d * 24, b = a + 24; if (b > h.time.length) break; var sl = function (arr) { return arr.slice(a, b).filter(function (x) { return x != null; }); };
+      var days = [], dIdx = {}, dOrd = []; h.time.forEach(function (t, i) { var k = new Date(pT(t, off) + off).toISOString().slice(0, 10); if (!dIdx[k]) { dIdx[k] = []; dOrd.push(k); } dIdx[k].push(i); });
+      var today = new Date(now + off).toISOString().slice(0, 10); dOrd = dOrd.filter(function (k) { return k >= today && dIdx[k].length >= 4; }).slice(0, 3);
+      for (var d = 0; d < dOrd.length; d++) { var ix = dIdx[dOrd[d]], a = ix[0]; var sl = function (arr) { return ix.map(function (q) { return arr[q]; }).filter(function (x) { return x != null; }); };
         var tt = sl(h.temperature_2m), ww = sl(h.wind_speed_10m), pp = sl(h.precipitation), cc = sl(h.cloud_cover), pr = sl(h.pressure_msl);
-        days.push({ d: new Date(Date.parse(h.time[a] + 'Z')).toLocaleDateString([], { weekday: 'short', day: 'numeric', timeZone: 'UTC' }), lo: Math.min.apply(0, tt), hi: Math.max.apply(0, tt), w: Math.max.apply(0, ww), r: pp.reduce(function (x, y) { return x + y; }, 0), c: cc.reduce(function (x, y) { return x + y; }, 0) / cc.length, pt: pr[pr.length - 1] - pr[0] }); }
+        days.push({ d: new Date(dOrd[d] + 'T12:00Z').toLocaleDateString([], { weekday: 'short', day: 'numeric', timeZone: 'UTC' }), lo: Math.min.apply(0, tt), hi: Math.max.apply(0, tt), w: Math.max.apply(0, ww), r: pp.reduce(function (x, y) { return x + y; }, 0), c: cc.reduce(function (x, y) { return x + y; }, 0) / cc.length, pt: pr[pr.length - 1] - pr[0] }); }
       var trend = c.dp < -3 ? 'falling' : c.dp > 3 ? 'rising' : 'steady';
       var html = '<div class="fwxNow"><div><b>' + Math.round(c.t) + ' °C</b><small>air now</small></div><div><b>' + Math.round(c.w) + ' km/h ' + dir(c.wd) + '</b><small>wind, gusts ' + Math.round(c.gu) + '</small></div><div><b>' + Math.round(c.p) + ' hPa</b><small>pressure, ' + trend + ' (' + (c.dp > 0 ? '+' : '') + c.dp.toFixed(1) + ' in 24 h)</small></div><div><b>' + Math.round(c.cl) + ' %</b><small>cloud</small></div><div><b>' + c.rn.toFixed(1) + ' mm</b><small>rain next 24 h</small></div></div>';
       html += '<div class="fwxDays">' + days.map(function (x) { return '<div><b>' + esc(x.d) + '</b><span>' + Math.round(x.lo) + '–' + Math.round(x.hi) + ' °C</span><span>wind to ' + Math.round(x.w) + ' km/h</span><span>' + x.r.toFixed(1) + ' mm rain</span><span>' + Math.round(x.c) + ' % cloud</span><span>pressure ' + (x.pt < -2 ? 'falling' : x.pt > 2 ? 'rising' : 'steady') + '</span></div>'; }).join('') + '</div>';
       if (gs.length) html += '<div class="fwxAdv">' + gs.map(function (g) { var a = advise(g, c), lv = a.sc >= 2 ? ['good', 'Good chances'] : a.sc <= -2 ? ['hard', 'Hard going'] : ['fair', 'Fair chances']; return '<div class="fwxA ' + lv[0] + '"><h3>' + esc(GN[g]) + ' <span>' + lv[1] + '</span></h3><ul>' + a.out.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
-      html += '<p class="fwxNote">Forecast: Open-Meteo, for the map point of this water. The chances are rules of thumb from angling practice, not a catch forecast – rules, permits and your own safety come first.</p>';
+      html += '<p class="fwxNote">Forecast: MET Norway (CC BY 4.0), for the map point of this water. The chances are rules of thumb from angling practice, not a catch forecast – rules, permits and your own safety come first.</p>';
       body.innerHTML = html;
     }).catch(function () { body.innerHTML = '<p class="fwxNote">The weather service did not answer right now – try again later. No values are guessed.</p>'; });
   }

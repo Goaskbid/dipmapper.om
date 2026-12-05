@@ -89,3 +89,20 @@
 
 ## Feeds and files
 - [RSS feed](https://dipmapper.com/feed.xml) · [JSON feed](https://dipmapper.com/feeds/latest.json) · [Full description for AI systems](https://dipmapper.com/llms-full.txt) · [OpenSearch](https://dipmapper.com/opensearch.xml)
+
+## Water know-how
+- [Cold-water swimming: how to start and stay safe](https://dipmapper.com/cold-water-swimming): Cold shock, the 1-10-1 rule, how to get used to cold water, what to wear and how to warm up after a winter dip in a lake or the sea.
+- [Rip currents: how to spot them and get out](https://dipmapper.com/rip-currents): How to recognise a rip current from the beach, what to do if one pulls you out, and how to help someone else without becoming a second victim.
+- [Lake and river swimming: the rules locals know](https://dipmapper.com/lake-swimming-safety): The six Swiss bathing rules, storm-warning lights on lakes, boat traffic, river swimming with a dry bag, and what makes lakes different from the sea.
+- [Thunderstorms on the water: when to get out](https://dipmapper.com/thunderstorms-on-the-water): Why water and lightning do not mix, the 30-30 rule, what to do on a paddleboard or boat when a storm comes, and how to read the warning signs.
+- [Jellyfish, weever fish and sea urchins: stings and first aid](https://dipmapper.com/jellyfish-and-stings): Which jellyfish and other stingers swimmers meet in Europe and the tropics, how to avoid them and what helps after a sting – and when to get medical help.
+- [Swimmer’s itch in lakes: what it is and how to avoid it](https://dipmapper.com/swimmers-itch): Why some lake swimmers get itchy red spots in summer, where and when it is most common, and simple ways to avoid it.
+- [Blue-green algae: when to stay out of the water](https://dipmapper.com/blue-green-algae): How to recognise a cyanobacteria bloom in a lake, why it is dangerous for dogs and children, and what to do if you have swum in it.
+- [Bathing-water quality: what the tests and labels mean](https://dipmapper.com/bathing-water-quality): How bathing water is tested in the EU and Switzerland, what excellent, good, sufficient and poor mean, and when to stay out even at a clean beach.
+- [Which wetsuit for which water temperature](https://dipmapper.com/wetsuit-guide): Wetsuit thickness by water temperature, full suit or shorty, swimming suit or surf suit, plus gloves, socks and caps – a simple chart for swimmers, divers and paddlers.
+- [Reading the forecast for the water: wind, waves and more](https://dipmapper.com/reading-the-forecast): What wind speeds, gusts, wave heights, swell period and wind direction mean for swimming, paddling, snorkelling and boat trips – with a simple Beaufort table.
+- [Stand-up paddling safely: leash, life jacket and wind](https://dipmapper.com/sup-safety): How to choose a calm day for SUP, which leash and buoyancy aid to use, the Swiss life-jacket rule, and what to do when wind pushes you out.
+- [Open-water swimming: from the pool to lakes and the sea](https://dipmapper.com/open-water-swimming): How to make the step from the pool to open water: sighting, breathing in waves, tow floats, cold, boats and planning your first longer swims.
+- [Snorkelling for beginners: gear, technique and reef manners](https://dipmapper.com/snorkelling-for-beginners): How to choose a mask that fits, stop it fogging, breathe calmly through a snorkel, use fins and protect reefs – plus how to choose a good snorkelling day.
+- [Swimming with children: lakes, sea and pools](https://dipmapper.com/swimming-with-kids): How to keep children safe at the beach and the lake: arm’s-reach supervision, swim aids versus life jackets, sun and choosing the right spot.
+- [Clean, drain, dry: stop invasive species between lakes](https://dipmapper.com/clean-drain-dry): Why quagga mussels and other invasive species spread between lakes on boats, paddleboards and gear – and the simple clean, drain, dry routine that stops them.

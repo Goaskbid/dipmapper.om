@@ -53,7 +53,7 @@
      "name": "Beach towns",
      "status": "available",
      "link": "/waterfront-towns",
-     "coverage": "185 towns in 50 countries",
+     "coverage": "{towns} towns in {town_countries} countries",
      "since": "2026",
      "description": "Best months with this month marked, beaches, sights, local specialities, nightlife, festivals, seasonal risks, emergency numbers, a climate chart and a suggested day."
     },
@@ -69,7 +69,7 @@
      "name": "Hotels with a house reef",
      "status": "available",
      "link": "/house-reef-hotels",
-     "coverage": "112 hotels in 7 regions",
+     "coverage": "{hotels} hotels in 7 regions",
      "since": "2026-11",
      "description": "Photo, map position, the official star category and an estimated price level where OpenStreetMap lists the category."
     },
@@ -77,7 +77,7 @@
      "name": "Trip planner and month guides",
      "status": "available",
      "link": "/plan",
-     "coverage": "12 months × 185 towns",
+     "coverage": "12 months × {towns} towns",
      "since": "2026",
      "description": "Is this a good month? Climate, festivals, water experiences in season within 150 km, sunsets and risks."
     }
@@ -92,7 +92,7 @@
      "name": "Water experiences",
      "status": "available",
      "link": "/explore",
-     "coverage": "486 detail pages, 775 experiences",
+     "coverage": "{picks} detail pages, 775 experiences",
      "since": "2026",
      "description": "Boat trips, diving, rafting, thermal baths, wildlife and more, each with a minimap, best months, a planning block and official links. Near me shows only what exists within 250 km."
     },
@@ -145,11 +145,11 @@
     },
     {
      "name": "Island and ferry explorer",
-     "status": "planned",
-     "link": "/nature-explorer",
-     "coverage": "",
-     "since": "",
-     "description": "Island profiles with ferry ports and connections."
+     "status": "available",
+     "link": "/nature-explorer?cat=ferries",
+     "coverage": "Worldwide, from OpenStreetMap and Wikidata",
+     "since": "2026",
+     "description": "Islands around any place, and with one tap their ferry ports and the ferry lines that serve the area – on a map with directions."
     }
    ]
   },
@@ -162,7 +162,7 @@
      "name": "Wildlife calendar",
      "status": "available",
      "link": "/wildlife-calendar",
-     "coverage": "65 species guides",
+     "coverage": "{species} species guides",
      "since": "2026",
      "description": "Where and when to see whales, dolphins, seals, turtles, sharks and seabirds, with sources and how to watch well."
     },
@@ -185,7 +185,7 @@
      "name": "Fishing waters with rules",
      "status": "available",
      "link": "/fishing",
-     "coverage": "166 waters in 41 countries",
+     "coverage": "{waters} waters in {water_countries} countries",
      "since": "2026",
      "description": "Fish, seasons, licences and where the official rules are; you choose the exact water and shore yourself."
     },
@@ -201,7 +201,7 @@
      "name": "Fish profiles",
      "status": "available",
      "link": "/fish/",
-     "coverage": "98 fish profiles",
+     "coverage": "{fish} fish profiles",
      "since": "2026",
      "description": "How to recognise it, when and how to fish it, how weather changes the odds, handling and release."
     }
@@ -212,6 +212,14 @@
    "name": "Works everywhere",
    "icon": "globe",
    "items": [
+    {
+     "name": "Water know-how",
+     "status": "available",
+     "link": "/water-know-how",
+     "coverage": "15 guides: cold water, rip currents, storms, stings, algae, water quality, wetsuits, forecasts, SUP, snorkelling, kids, invasive species",
+     "since": "2026",
+     "description": "Practical, plain-language guides that the dip score and the spot pages link to – what lifeguards, divers and paddlers wish every visitor knew."
+    },
     {
      "name": "No account, works offline",
      "status": "available",
@@ -232,6 +240,11 @@
   }
  ],
  "history": [
+  {
+   "date": "2026-12-05",
+   "version": "23.90",
+   "text": "Water know-how: 15 practical guides; ferry ports and lines in the Nature explorer; forecasts from MET Norway and NOAA on every page; page-specific sources on all fish and water pages; a calmer home page, a tidy spots page and compact swim guides."
+  },
   {
    "date": "2026-12-05",
    "version": "23.89",
