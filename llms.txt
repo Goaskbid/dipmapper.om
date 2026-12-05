@@ -3,9 +3,11 @@
 > DipMapper (dipmapper.com) finds swim spots and water trips: beaches, lake baths, pools, thermal baths and wild swims near you. Where sources cover a place it shows weather forecasts (MET Norway), modelled tides, official EU bathing-water classifications, webcams and published wildlife seasons. Free, no account.
 
 ## Key pages
+- [What DipMapper can do](https://dipmapper.com/capabilities): every capability with coverage and history (also as [JSON](https://dipmapper.com/capabilities.json)).
+- [Nature explorer](https://dipmapper.com/nature-explorer): islands, waterfalls, lakes, wetlands, hot springs, reserves, beaches and lighthouses around any place (Wikidata).
 - [Live map](https://dipmapper.com/spots): swim spots, beaches, lakes, pools and water activities around any location, with weather, tides, official EU bathing-water quality and routes.
 - [Things to do](https://dipmapper.com/explore): 775 hand-picked water experiences worldwide (boat trips, diving, rafting, spas, wildlife) with best months and official links.
-- [Beach towns](https://dipmapper.com/waterfront-towns): 185 beach towns and cruise ports, each with best months, beaches, sights, food, nightlife, festivals, seasonal risks, emergency numbers and a climate chart.
+- [Places](https://dipmapper.com/waterfront-towns): 185 beach towns and cruise ports, each with best months, beaches, sights, food, nightlife, festivals, seasonal risks, emergency numbers and a climate chart.
 - [Trip planner](https://dipmapper.com/plan): pick a beach town and a month – good month or not, climate, festivals, water experiences in season within 150 km, fishing, sunsets and risks.
 - [Compare towns](https://dipmapper.com/compare): two or three beach towns side by side.
 - Where to go by month: [January](https://dipmapper.com/best-beach-towns-in-january), [February](https://dipmapper.com/best-beach-towns-in-february), [March](https://dipmapper.com/best-beach-towns-in-march), [April](https://dipmapper.com/best-beach-towns-in-april), [May](https://dipmapper.com/best-beach-towns-in-may), [June](https://dipmapper.com/best-beach-towns-in-june), [July](https://dipmapper.com/best-beach-towns-in-july), [August](https://dipmapper.com/best-beach-towns-in-august), [September](https://dipmapper.com/best-beach-towns-in-september), [October](https://dipmapper.com/best-beach-towns-in-october), [November](https://dipmapper.com/best-beach-towns-in-november), [December](https://dipmapper.com/best-beach-towns-in-december) – the beach towns at their best that month.
@@ -84,3 +86,6 @@
 - Every beach-town guide, beach, dive, snorkel and boat-trip page adds the water today (sea temperature and waves from MET Norway in north-west Europe, NASA JPL MUR satellite temperature and NOAA WaveWatch III waves elsewhere), the UV peak and what the day is good for (paddling, snorkelling, kitesurfing, sailing, surfing).
 - Beach towns and the 35 country fishing guides show solunar fishing times for the next 24 hours and the moon phase, calculated on the device. Fishing waters link to a nautical chart (OpenSeaMap).
 - A personal water log: log a visit from any place or town page; the Saved page lists the log and downloads it as a CSV file. Stored only on the device.
+
+## Feeds and files
+- [RSS feed](https://dipmapper.com/feed.xml) · [JSON feed](https://dipmapper.com/feeds/latest.json) · [Full description for AI systems](https://dipmapper.com/llms-full.txt) · [OpenSearch](https://dipmapper.com/opensearch.xml)

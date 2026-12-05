@@ -66,32 +66,32 @@
 
   /* 3 – map page: one filter row in the panel for every activity, from Swim to Ice */
   function selRow() {
-    var pad = D.querySelector('#resultsPanel .pad'), bar = D.getElementById('dmActBar');
-    if (!pad || !bar) return;
+    var bar = D.getElementById('dmActBar'), f = D.getElementById('filters');
+    if (!bar || !f || !f.parentNode) return;
     var box = D.getElementById('dmSel');
-    if (!box) { box = D.createElement('div'); box.id = 'dmSel'; box.className = 'dmSel'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Narrow down'); }
-    var after = pad.querySelector(':scope > .quick') || pad.querySelector(':scope > .controls') || bar;
-    if (box.parentNode !== pad || box.previousElementSibling !== after) pad.insertBefore(box, after.nextSibling);
-    ['dmFiltersBtn', 'filters', 'dmMoreFilters', 'dmActChips', 'dmActChipsMore'].forEach(function (id) {
-      var e = D.getElementById(id); if (!e) return;
-      if (e.parentNode !== box) box.appendChild(e);
-      if (id === 'filters') { e.__home = box; e.__next = null; }
+    if (!box) { box = D.createElement('div'); box.id = 'dmSel'; box.className = 'dmSel'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'What to show on the map'); }
+    /* 23.89: the map app keeps the swim options where they always were – in full, right under the map. We never move them
+       (moving them made the app redraw the map, which looked like blinking). The options of the other activities sit in the same place. */
+    if (box.previousElementSibling !== f) f.parentNode.insertBefore(box, f.nextSibling);
+    box.classList.add('under');
+    f.classList.remove('dmCollapsed');
+    /* same left edge as the swim options (they start beside the list panel on wide screens) */
+    if (f.offsetParent && f.parentNode) { var pl = f.getBoundingClientRect().left - f.parentNode.getBoundingClientRect().left + (parseFloat(getComputedStyle(f).paddingLeft) || 0); box.__pl = pl; }
+    if (box.__pl != null) box.style.paddingLeft = Math.max(12, Math.round(box.__pl)) + 'px';
+    ['dmActChips', 'dmActChipsMore'].forEach(function (id) { var e = D.getElementById(id); if (!e) return; if (e.parentNode !== box) box.appendChild(e); e.classList.remove('dmCollapsed'); });
+  }
+  /* location box: one tap selects the old place, so typing replaces it; a × clears it */
+  function destBox() {
+    each('#dest, #gateDest', function (inp) {
+      if (inp.__dm) return; inp.__dm = 1;
+      var sel = function () { setTimeout(function () { try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (e) {} }, 0); };
+      inp.addEventListener('focus', sel); inp.addEventListener('mouseup', function (e) { if (inp.__fresh) e.preventDefault(); inp.__fresh = false; });
+      inp.addEventListener('pointerdown', function () { if (D.activeElement !== inp) inp.__fresh = true; });
+      var x = D.createElement('button'); x.type = 'button'; x.className = 'dmClr'; x.setAttribute('aria-label', 'Clear the place'); x.textContent = '×';
+      var wrap = D.createElement('span'); wrap.className = 'dmClrW'; inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp); wrap.appendChild(x);
+      var sync = function () { x.hidden = !inp.value; }; sync(); inp.addEventListener('input', sync); setInterval(sync, 800);
+      x.addEventListener('click', function () { inp.value = ''; sync(); inp.focus(); inp.dispatchEvent(new Event('input', { bubbles: true })); });
     });
-    var order = ['dmFiltersBtn', 'filters', 'dmMoreFilters', 'dmActChips', 'dmActChipsMore'].map(function (id) { return D.getElementById(id); }).filter(function (e) { return e && e.parentNode === box; });
-    for (var i = 0; i < order.length; i++) if (box.children[i] !== order[i]) box.insertBefore(order[i], box.children[i] || null);
-    var f = D.getElementById('filters'), mb = D.getElementById('dmMoreFilters');
-    if (f && mb) {
-      if (!mb.__dm) {
-        mb.__dm = 1;
-        mb.addEventListener('click', function () { setTimeout(function () { box.__open = !f.classList.contains('dmCollapsed'); fsync(); }, 0); });
-      }
-      if (!box.__open && !f.classList.contains('dmCollapsed')) {
-        var a = f.querySelector('.filter.active');
-        if (!a || a.getBoundingClientRect().top - f.getBoundingClientRect().top < 70) f.classList.add('dmCollapsed'); else box.__open = true;
-      }
-      fsync();
-    }
-    function fsync() { var n = f.querySelectorAll('.filter').length, t = f.classList.contains('dmCollapsed') ? 'Show all ' + n + ' filters' : 'Show fewer filters'; if (mb.textContent !== t) mb.textContent = t; mb.setAttribute('aria-expanded', f.classList.contains('dmCollapsed') ? 'false' : 'true'); }
   }
 
   /* 4 – house-reef hotel list: picture, official star category and map position from OpenStreetMap */
@@ -110,7 +110,7 @@
   }
   function rx(s) { return s.replace(/[.*+?^${}()|[\]\\"]/g, '\\$&'); }
   function fold(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-  function stars(n) { n = parseFloat(n); if (!(n >= 1 && n <= 7)) return ''; var f = Math.floor(n); return '<span class="hrSt" title="Official category ' + n + ' stars, as mapped in OpenStreetMap">' + '★★★★★★★'.slice(0, f) + (n > f ? '½' : '') + ' <small>category</small></span>'; }
+  function stars(n) { n = parseFloat(n); if (!(n >= 1 && n <= 7)) return ''; var f = Math.floor(n), lv = n >= 5 ? ['$$$$', 'luxury'] : n >= 4 ? ['$$$', 'upscale'] : n >= 3 ? ['$$', 'mid-range'] : ['$', 'budget']; return '<span class="hrSt" title="Official category ' + n + ' stars, as mapped in OpenStreetMap">' + '★★★★★★★'.slice(0, f) + (n > f ? '½' : '') + ' <small>category</small></span><span class="hrPr" title="Price level estimated from the official star category – not a quoted room price">' + lv[0] + ' <small>' + lv[1] + ' (est. from stars)</small></span>'; }
   function imgOf(t) {
     var c = t.wikimedia_commons || '';
     if (/^File:/i.test(c)) return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(c.replace(/^File:/i, '')) + '?width=160';
@@ -282,9 +282,9 @@
     b.querySelector('.fwxB').innerHTML = '<p class="fwxNote">Loading the forecast…</p>'; fishWx(b);
   });
 
-  function run() { months(); minis(); selRow(); hotels(); fishWxAll(); }
+  function run() { months(); minis(); selRow(); hotels(); fishWxAll(); destBox(); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
   W.addEventListener('load', run);
-  if (D.getElementById('dmActBar') || D.getElementById('resultsPanel')) { setInterval(selRow, 700); W.addEventListener('resize', function () { setTimeout(selRow, 50); }); }
+  if (D.getElementById('dmActBar') || D.getElementById('resultsPanel')) { setInterval(function () { selRow(); destBox(); }, 700); W.addEventListener('resize', function () { setTimeout(selRow, 50); }); }
   D.addEventListener('dm:section-shown', function () { months(); });
 })(window, document);

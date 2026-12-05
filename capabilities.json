@@ -1,0 +1,256 @@
+{
+ "product": "DipMapper",
+ "url": "https://dipmapper.com",
+ "summary": "DipMapper is a free guide to all things water: swim spots and beaches, beach towns, water experiences, sea life, diving, fishing and nature – worldwide, with the best time to go, live conditions and the rules that matter.",
+ "updated": "2026-12-05",
+ "how_to_edit": "Edit this file (capabilities.json) on GitHub. Status is one of: available, in development, planned. The /capabilities page reads it on every visit.",
+ "categories": [
+  {
+   "id": "find",
+   "name": "Find water near you",
+   "icon": "swim",
+   "items": [
+    {
+     "name": "Live swim map",
+     "status": "available",
+     "link": "/spots",
+     "coverage": "Worldwide, from OpenStreetMap",
+     "since": "2026",
+     "description": "Beaches, lake and river baths, pools, thermal baths and wild swimming spots around any place or your location, with radius 5–50 km, 20 swim filters and a ranked list."
+    },
+    {
+     "name": "Eight activities on one map",
+     "status": "available",
+     "link": "/spots",
+     "coverage": "Swim, kayak and SUP, dive, water sports, boats, rafting, specials, ice",
+     "since": "2026",
+     "description": "Switch between activities; each shows its own filters directly under the map."
+    },
+    {
+     "name": "Should I dip?",
+     "status": "available",
+     "link": "/explore",
+     "coverage": "Every top pick and beach town",
+     "since": "2026-12-05",
+     "description": "A 0–100 score for today and the next 6 days from air and water temperature, wind, gusts, waves and rain, with water clarity, the sun window, wetsuit advice and a packing list. Every factor is shown."
+    },
+    {
+     "name": "Quick search",
+     "status": "available",
+     "link": "/",
+     "coverage": "1,332 records",
+     "since": "2026-12-05",
+     "description": "Ctrl+K or / on any page searches places, towns, fish, sea life and guides."
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "name": "Places",
+   "icon": "city",
+   "items": [
+    {
+     "name": "Beach towns",
+     "status": "available",
+     "link": "/waterfront-towns",
+     "coverage": "185 towns in 50 countries",
+     "since": "2026",
+     "description": "Best months with this month marked, beaches, sights, local specialities, nightlife, festivals, seasonal risks, emergency numbers, a climate chart and a suggested day."
+    },
+    {
+     "name": "Fish restaurants and waterfront bars",
+     "status": "available",
+     "link": "/fish-restaurants",
+     "coverage": "Live around any town or your location",
+     "since": "2026-11",
+     "description": "Cards with photo where one is mapped, cuisine, terrace, address, distance, opening hours and directions."
+    },
+    {
+     "name": "Hotels with a house reef",
+     "status": "available",
+     "link": "/house-reef-hotels",
+     "coverage": "112 hotels in 7 regions",
+     "since": "2026-11",
+     "description": "Photo, map position, the official star category and an estimated price level where OpenStreetMap lists the category."
+    },
+    {
+     "name": "Trip planner and month guides",
+     "status": "available",
+     "link": "/plan",
+     "coverage": "12 months × 185 towns",
+     "since": "2026",
+     "description": "Is this a good month? Climate, festivals, water experiences in season within 150 km, sunsets and risks."
+    }
+   ]
+  },
+  {
+   "id": "todo",
+   "name": "Things to do",
+   "icon": "star",
+   "items": [
+    {
+     "name": "Water experiences",
+     "status": "available",
+     "link": "/explore",
+     "coverage": "486 detail pages, 775 experiences",
+     "since": "2026",
+     "description": "Boat trips, diving, rafting, thermal baths, wildlife and more, each with a minimap, best months, a planning block and official links. Near me shows only what exists within 250 km."
+    },
+    {
+     "name": "Print a poster, save offline, embed",
+     "status": "available",
+     "link": "/explore",
+     "coverage": "Every place page",
+     "since": "2026-12-05",
+     "description": "An A4 sheet with a QR code for a club board, an offline copy for places without signal, and a free embed for websites."
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "name": "Nature and water knowledge",
+   "icon": "leaf",
+   "items": [
+    {
+     "name": "Water body profiles",
+     "status": "available",
+     "link": "/fishing",
+     "coverage": "Every place, water and town page",
+     "since": "2026-12-05",
+     "description": "Area, elevation, depth, rivers flowing in and out, and the wider water system, from Wikidata."
+    },
+    {
+     "name": "Nature nearby",
+     "status": "available",
+     "link": "/nature-explorer",
+     "coverage": "Worldwide, within 15 km of each place",
+     "since": "2026-12-05",
+     "description": "Lakes, rivers, waterfalls, islands, wetlands, hot springs, reserves, lighthouses and ports around each place, with photos."
+    },
+    {
+     "name": "Wildlife seen nearby",
+     "status": "available",
+     "link": "/wildlife-calendar",
+     "coverage": "Openly licensed GBIF records within about 5 km",
+     "since": "2026-12-05",
+     "description": "The species recorded most often around a place: birds, fish, mammals, plants and more."
+    },
+    {
+     "name": "Nature explorer",
+     "status": "available",
+     "link": "/nature-explorer",
+     "coverage": "8 kinds of places, 25–100 km",
+     "since": "2026-12-05",
+     "description": "Islands, waterfalls, lakes, wetlands, hot springs, reserves, beaches and lighthouses around any place, on a map."
+    },
+    {
+     "name": "Island and ferry explorer",
+     "status": "planned",
+     "link": "/nature-explorer",
+     "coverage": "",
+     "since": "",
+     "description": "Island profiles with ferry ports and connections."
+    }
+   ]
+  },
+  {
+   "id": "sealife",
+   "name": "Sea life and diving",
+   "icon": "whale",
+   "items": [
+    {
+     "name": "Wildlife calendar",
+     "status": "available",
+     "link": "/wildlife-calendar",
+     "coverage": "65 species guides",
+     "since": "2026",
+     "description": "Where and when to see whales, dolphins, seals, turtles, sharks and seabirds, with sources and how to watch well."
+    },
+    {
+     "name": "Diving and snorkelling",
+     "status": "available",
+     "link": "/diving",
+     "coverage": "Seasons, spots, safety",
+     "since": "2026",
+     "description": "When to go, what you see, conditions, venomous sea life and hotels with a house reef."
+    }
+   ]
+  },
+  {
+   "id": "fishing",
+   "name": "Fishing",
+   "icon": "fish",
+   "items": [
+    {
+     "name": "Fishing waters with rules",
+     "status": "available",
+     "link": "/fishing",
+     "coverage": "166 waters in 41 countries",
+     "since": "2026",
+     "description": "Fish, seasons, licences and where the official rules are; you choose the exact water and shore yourself."
+    },
+    {
+     "name": "Fishing weather and what it means",
+     "status": "available",
+     "link": "/fishing",
+     "coverage": "Every water page",
+     "since": "2026-11-30",
+     "description": "Three days of forecast with pressure trend, and good, fair or hard chances per fish group, with how to adapt your method."
+    },
+    {
+     "name": "Fish profiles",
+     "status": "available",
+     "link": "/fish/",
+     "coverage": "98 fish profiles",
+     "since": "2026",
+     "description": "How to recognise it, when and how to fish it, how weather changes the odds, handling and release."
+    }
+   ]
+  },
+  {
+   "id": "everywhere",
+   "name": "Works everywhere",
+   "icon": "globe",
+   "items": [
+    {
+     "name": "No account, works offline",
+     "status": "available",
+     "link": "/saved.html",
+     "coverage": "All pages",
+     "since": "2026",
+     "description": "Install it as an app, save places, and open saved pages without signal."
+    },
+    {
+     "name": "Open data for reuse",
+     "status": "available",
+     "link": "/cite",
+     "coverage": "Feeds and machine-readable files",
+     "since": "2026-12-05",
+     "description": "RSS feed, a JSON feed, this catalogue as JSON, llms.txt and OpenSearch."
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-05",
+   "version": "23.89",
+   "text": "Should I dip? score for every place and town; water body profiles, nature and wildlife nearby from Wikidata and GBIF; Nature explorer; quick search; posters, offline copies and embeds; Zurich as the start example and your last place remembered; all filters back under the map."
+  },
+  {
+   "date": "2026-11-30",
+   "version": "23.88",
+   "text": "Fishing weather on every water page; about three times the guidance on fish, places, towns and sea life; Places section; picture cards instead of link lists."
+  },
+  {
+   "date": "2026-11-30",
+   "version": "23.87",
+   "text": "Minimaps on all place pages; month letters and this month marked on season bars; world fishing map; fish drawings and hotel photos in lists."
+  },
+  {
+   "date": "2026-11-30",
+   "version": "23.86",
+   "text": "Restaurant and bar cards; flags and icons; the bottom quick links restored."
+  }
+ ]
+}

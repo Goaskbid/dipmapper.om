@@ -89,3 +89,17 @@ print('sitemap ok: %d URLs, %d added, %d removed, %d lastmod updated today%s' % 
 for a in added: print('  + ' + a)
 for a in removed: print('  - ' + a)
 for f, w in skipped: print('  skipped %s: %s' % (f, w))
+
+# ---- IndexNow (23.89): tell participating search engines which pages are new or changed ----
+# Runs only inside the GitHub workflow, only when the sitemap changed, never fails the job.
+INDEXNOW_KEY = '6f2908c3556afe2b88ebb53b1f267e00'
+if os.environ.get('GITHUB_ACTIONS') == 'true' and changed:
+    fresh = sorted(set(added) | {u[0] for u in urls if u[1] == TODAY})
+    if os.path.exists(os.path.join(ROOT if 'ROOT' in globals() else '.', INDEXNOW_KEY + '.txt')) and fresh:
+        import urllib.request
+        for i in range(0, len(fresh), 10000):
+            body_ix = json.dumps({'host': BASE.split('//')[1], 'key': INDEXNOW_KEY, 'keyLocation': BASE + '/' + INDEXNOW_KEY + '.txt', 'urlList': fresh[i:i + 10000]}).encode()
+            try:
+                rq = urllib.request.Request('https://api.indexnow.org/indexnow', data=body_ix, headers={'Content-Type': 'application/json; charset=utf-8'})
+                with urllib.request.urlopen(rq, timeout=30) as rs: print('IndexNow: %d URLs sent, HTTP %d' % (len(fresh[i:i + 10000]), rs.status))
+            except Exception as ex: print('IndexNow not reached (no harm): %s' % ex)

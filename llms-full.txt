@@ -1,0 +1,66 @@
+# DipMapper – full description
+
+> DipMapper is a free guide to all things water: swim spots and beaches, beach towns, water experiences, sea life, diving, fishing and nature – worldwide, with the best time to go, live conditions and the rules that matter.
+
+Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 2026-12-05.
+
+## Find water near you
+- **Live swim map** (available, Worldwide, from OpenStreetMap): Beaches, lake and river baths, pools, thermal baths and wild swimming spots around any place or your location, with radius 5–50 km, 20 swim filters and a ranked list. https://dipmapper.com/spots
+- **Eight activities on one map** (available, Swim, kayak and SUP, dive, water sports, boats, rafting, specials, ice): Switch between activities; each shows its own filters directly under the map. https://dipmapper.com/spots
+- **Should I dip?** (available, Every top pick and beach town): A 0–100 score for today and the next 6 days from air and water temperature, wind, gusts, waves and rain, with water clarity, the sun window, wetsuit advice and a packing list. Every factor is shown. https://dipmapper.com/explore
+- **Quick search** (available, 1,332 records): Ctrl+K or / on any page searches places, towns, fish, sea life and guides. https://dipmapper.com/
+
+## Places
+- **Beach towns** (available, 185 towns in 50 countries): Best months with this month marked, beaches, sights, local specialities, nightlife, festivals, seasonal risks, emergency numbers, a climate chart and a suggested day. https://dipmapper.com/waterfront-towns
+- **Fish restaurants and waterfront bars** (available, Live around any town or your location): Cards with photo where one is mapped, cuisine, terrace, address, distance, opening hours and directions. https://dipmapper.com/fish-restaurants
+- **Hotels with a house reef** (available, 112 hotels in 7 regions): Photo, map position, the official star category and an estimated price level where OpenStreetMap lists the category. https://dipmapper.com/house-reef-hotels
+- **Trip planner and month guides** (available, 12 months × 185 towns): Is this a good month? Climate, festivals, water experiences in season within 150 km, sunsets and risks. https://dipmapper.com/plan
+
+## Things to do
+- **Water experiences** (available, 486 detail pages, 775 experiences): Boat trips, diving, rafting, thermal baths, wildlife and more, each with a minimap, best months, a planning block and official links. Near me shows only what exists within 250 km. https://dipmapper.com/explore
+- **Print a poster, save offline, embed** (available, Every place page): An A4 sheet with a QR code for a club board, an offline copy for places without signal, and a free embed for websites. https://dipmapper.com/explore
+
+## Nature and water knowledge
+- **Water body profiles** (available, Every place, water and town page): Area, elevation, depth, rivers flowing in and out, and the wider water system, from Wikidata. https://dipmapper.com/fishing
+- **Nature nearby** (available, Worldwide, within 15 km of each place): Lakes, rivers, waterfalls, islands, wetlands, hot springs, reserves, lighthouses and ports around each place, with photos. https://dipmapper.com/nature-explorer
+- **Wildlife seen nearby** (available, Openly licensed GBIF records within about 5 km): The species recorded most often around a place: birds, fish, mammals, plants and more. https://dipmapper.com/wildlife-calendar
+- **Nature explorer** (available, 8 kinds of places, 25–100 km): Islands, waterfalls, lakes, wetlands, hot springs, reserves, beaches and lighthouses around any place, on a map. https://dipmapper.com/nature-explorer
+- **Island and ferry explorer** (planned): Island profiles with ferry ports and connections. https://dipmapper.com/nature-explorer
+
+## Sea life and diving
+- **Wildlife calendar** (available, 65 species guides): Where and when to see whales, dolphins, seals, turtles, sharks and seabirds, with sources and how to watch well. https://dipmapper.com/wildlife-calendar
+- **Diving and snorkelling** (available, Seasons, spots, safety): When to go, what you see, conditions, venomous sea life and hotels with a house reef. https://dipmapper.com/diving
+
+## Fishing
+- **Fishing waters with rules** (available, 166 waters in 41 countries): Fish, seasons, licences and where the official rules are; you choose the exact water and shore yourself. https://dipmapper.com/fishing
+- **Fishing weather and what it means** (available, Every water page): Three days of forecast with pressure trend, and good, fair or hard chances per fish group, with how to adapt your method. https://dipmapper.com/fishing
+- **Fish profiles** (available, 98 fish profiles): How to recognise it, when and how to fish it, how weather changes the odds, handling and release. https://dipmapper.com/fish/
+
+## Works everywhere
+- **No account, works offline** (available, All pages): Install it as an app, save places, and open saved pages without signal. https://dipmapper.com/saved.html
+- **Open data for reuse** (available, Feeds and machine-readable files): RSS feed, a JSON feed, this catalogue as JSON, llms.txt and OpenSearch. https://dipmapper.com/cite
+
+## Data sources and licences
+- Map data: OpenStreetMap contributors (ODbL).
+- Facts, relations and nearby places: Wikidata (CC0).
+- Photos: Wikimedia Commons, each under its own free licence with author shown.
+- Species records: GBIF.org, only CC0 and CC BY 4.0 records.
+- Weather, marine forecasts and water temperature: Open-Meteo.
+- Bathing water quality: European Environment Agency.
+- Texts, selection and rankings: DipMapper (quote with a link; see https://dipmapper.com/cite).
+
+## Version history
+- 2026-12-05 (23.89): Should I dip? score for every place and town; water body profiles, nature and wildlife nearby from Wikidata and GBIF; Nature explorer; quick search; posters, offline copies and embeds; Zurich as the start example and your last place remembered; all filters back under the map.
+- 2026-11-30 (23.88): Fishing weather on every water page; about three times the guidance on fish, places, towns and sea life; Places section; picture cards instead of link lists.
+- 2026-11-30 (23.87): Minimaps on all place pages; month letters and this month marked on season bars; world fishing map; fish drawings and hotel photos in lists.
+- 2026-11-30 (23.86): Restaurant and bar cards; flags and icons; the bottom quick links restored.
+
+## Main sections
+- https://dipmapper.com/spots
+- https://dipmapper.com/explore
+- https://dipmapper.com/waterfront-towns
+- https://dipmapper.com/wildlife-calendar
+- https://dipmapper.com/diving
+- https://dipmapper.com/fishing
+- https://dipmapper.com/nature-explorer
+- https://dipmapper.com/plan

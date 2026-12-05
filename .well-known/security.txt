@@ -1,0 +1,5 @@
+Contact: mailto:torsten.sauter@icloud.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en, de
+Canonical: https://dipmapper.com/.well-known/security.txt
+Policy: https://dipmapper.com/imprint

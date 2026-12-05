@@ -1,0 +1,51 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "DipMapper – what is new",
+ "home_page_url": "https://dipmapper.com/",
+ "feed_url": "https://dipmapper.com/feeds/latest.json",
+ "license": "CC BY 4.0 – credit DipMapper with a link",
+ "items": [
+  {
+   "id": "DipMapper 23.892026-12-05",
+   "url": "https://dipmapper.com/capabilities#cap-history",
+   "title": "DipMapper 23.89",
+   "content_text": "Should I dip? score for every place and town; water body profiles, nature and wildlife nearby from Wikidata and GBIF; Nature explorer; quick search; posters, offline copies and embeds; Zurich as the start example and your last place remembered; all filters back under the map.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "DipMapper 23.882026-11-30",
+   "url": "https://dipmapper.com/capabilities#cap-history",
+   "title": "DipMapper 23.88",
+   "content_text": "Fishing weather on every water page; about three times the guidance on fish, places, towns and sea life; Places section; picture cards instead of link lists.",
+   "date_published": "2026-11-30T06:00:00Z"
+  },
+  {
+   "id": "DipMapper 23.872026-11-30",
+   "url": "https://dipmapper.com/capabilities#cap-history",
+   "title": "DipMapper 23.87",
+   "content_text": "Minimaps on all place pages; month letters and this month marked on season bars; world fishing map; fish drawings and hotel photos in lists.",
+   "date_published": "2026-11-30T06:00:00Z"
+  },
+  {
+   "id": "DipMapper 23.862026-11-30",
+   "url": "https://dipmapper.com/capabilities#cap-history",
+   "title": "DipMapper 23.86",
+   "content_text": "Restaurant and bar cards; flags and icons; the bottom quick links restored.",
+   "date_published": "2026-11-30T06:00:00Z"
+  },
+  {
+   "id": "Nature explorer2026-12-05",
+   "url": "https://dipmapper.com/nature-explorer",
+   "title": "Nature explorer",
+   "content_text": "Islands, waterfalls, lakes, wetlands, hot springs and reserves around any place.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "What DipMapper can do2026-12-05",
+   "url": "https://dipmapper.com/capabilities",
+   "title": "What DipMapper can do",
+   "content_text": "DipMapper is a free guide to all things water: swim spots and beaches, beach towns, water experiences, sea life, diving, fishing and nature – worldwide, with the best time to go, live conditions and the rules that matter.",
+   "date_published": "2026-12-05T06:00:00Z"
+  }
+ ]
+}

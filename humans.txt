@@ -1,0 +1,9 @@
+/* TEAM */
+Founder, editor and developer: Torsten Sauter
+Location: Meilen, Switzerland
+
+/* SITE */
+All things water: swim spots, beach towns, sea life, diving, fishing and nature.
+Standards: HTML, CSS, JavaScript – static pages, no account, works offline.
+Data: OpenStreetMap, Wikidata, Wikimedia Commons, GBIF, Open-Meteo, EEA.
+Last update: 2026-12-05
