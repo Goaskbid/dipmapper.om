@@ -65,11 +65,26 @@
   }
 
   /* 23.95 – every main tab opens with a map of what it covers (one MapLibre map, points from a small JSON file) */
+
+  /* 23.95 – map icons: a white symbol from our icon set in a coloured disc, drawn once per map */
+  var ICT = null;
+  function mapIcons(map, want) {
+    ICT = ICT || fetch('/icons.svg').then(function (r) { return r.text(); });
+    return ICT.then(function (t) {
+      return Promise.all(want.map(function (w) {
+        if (map.hasImage(w[0])) return;
+        var m = new RegExp('<symbol id="i-' + w[2] + '"([^>]*)>([\\s\\S]*?)</symbol>').exec(t); if (!m) throw 0;
+        var vb = (/viewBox="([^"]+)"/.exec(m[1]) || [0, '0 0 24 24'])[1], at = m[1].replace(/id="[^"]*"|viewBox="[^"]*"/g, '').replace(/currentColor/g, '#fff');
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="' + w[1] + '" stroke="#fff" stroke-width="4"/><svg x="14" y="14" width="28" height="28" viewBox="' + vb + '" ' + at + '>' + m[2].replace(/currentColor/g, '#fff') + '</svg></svg>';
+        return new Promise(function (ok, no) { var im = new Image(56, 56); im.onload = function () { try { if (!map.hasImage(w[0])) map.addImage(w[0], im, { pixelRatio: 2 }); ok(); } catch (e) { no(e); } }; im.onerror = no; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+      }));
+    }).then(function () { return true; }, function () { return false; });
+  }
   function tmSvg(box, j) {
     // drawn at once and kept if the map tiles cannot load: every point on a simple world grid
     var W0 = 1000, H0 = 500, pts = j.pts, mm = [180, -180, 90, -90];
     pts.forEach(function (p) { mm[0] = Math.min(mm[0], p[2]); mm[1] = Math.max(mm[1], p[2]); mm[2] = Math.min(mm[2], p[1]); mm[3] = Math.max(mm[3], p[1]); });
-    var col = {}; (j.cats || []).forEach(function (c) { col[c[0]] = c[2]; });
+    var col = {}; (j.cats || []).forEach(function (c) { col[c[0]] = c[2]; }); col[''] = j.col || '#0a8f88';
     var dots = pts.map(function (p) { var x = (p[2] + 180) / 360 * W0, y = (90 - p[1]) / 180 * H0; return '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + (col[p[4]] || '#0a8f88') + '" stroke="#fff" stroke-width="1" style="cursor:pointer"><title>' + String(p[0]).replace(/</g, '&lt;') + '</title></circle>'; }).join('');
     var grid = ''; for (var g = -150; g <= 150; g += 30) grid += '<line x1="' + ((g + 180) / 360 * W0) + '" y1="0" x2="' + ((g + 180) / 360 * W0) + '" y2="' + H0 + '"/>'; for (var h = -60; h <= 60; h += 30) grid += '<line x1="0" y1="' + ((90 - h) / 180 * H0) + '" x2="' + W0 + '" y2="' + ((90 - h) / 180 * H0) + '"/>';
     return '<svg class="tmSvg" viewBox="0 0 ' + W0 + ' ' + H0 + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + pts.length + ' places on a world grid"><rect width="' + W0 + '" height="' + H0 + '" fill="#dceeed"/><g stroke="#c4dedc" stroke-width="1">' + grid + '</g>' + dots + '</svg>';
@@ -82,7 +97,7 @@
       el.innerHTML = tmSvg(box, j);
       el.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.tmSvg circle'); if (c) location.href = c.getAttribute('data-u'); });
       if (bar) {
-        bar.innerHTML = (cats.length > 1 ? cats.map(function (c) { var n = pts.filter(function (p) { return p[4] === c[0]; }).length; return '<button type="button" class="on" aria-pressed="true" data-c="' + c[0] + '"><i style="background:' + c[2] + '"></i>' + c[1] + ' <small>' + n + '</small></button>'; }).join('') : '') +
+        bar.innerHTML = (cats.length > 1 ? cats.map(function (c) { var n = pts.filter(function (p) { return p[4] === c[0]; }).length; return '<button type="button" class="on" aria-pressed="true" data-c="' + c[0] + '"><i style="background:' + c[2] + '"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + (c[3] || j.ic || 'pin') + '"/></svg></i>' + c[1] + ' <small>' + n + '</small></button>'; }).join('') : '') +
           '<button type="button" class="tmNear"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-locate"/></svg> Near me</button>';
       }
       var map = null, src = null;
@@ -102,13 +117,21 @@
         if (err || !W.maplibregl) return;
         try {
           var host = D.createElement('div'); host.className = 'tmGl'; el.appendChild(host);
-          map = new maplibregl.Map({ container: host, style: 'https://tiles.openfreemap.org/styles/liberty', center: [10, 25], zoom: 1, attributionControl: { compact: true }, cooperativeGestures: true });
+          map = new maplibregl.Map({ container: host, style: 'https://tiles.openfreemap.org/styles/liberty', center: [10, 25], zoom: 1, attributionControl: { compact: true }, cooperativeGestures: true, renderWorldCopies: false });
           map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
           map.on('error', function () {});
           map.on('load', function () {
             var expr = ['match', ['get', 'c']]; cats.forEach(function (c) { expr.push(c[0], c[2]); }); expr.push('#0a8f88');
             map.addSource('tm', { type: 'geojson', data: gj() }); src = map.getSource('tm');
-            map.addLayer({ id: 'tm', type: 'circle', source: 'tm', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 4.5, 6, 8], 'circle-color': cats.length ? expr : '#0a8f88', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
+            var defc = j.col || '#0a8f88', want = cats.length ? cats.map(function (c) { return ['tm-' + c[0], c[2], c[3] || j.ic || 'pin']; }) : [['tm-', defc, j.ic || 'pin']];
+            mapIcons(map, want).then(function (ok) {
+              if (ok) {
+                var img = cats.length ? ['concat', 'tm-', ['get', 'c']] : 'tm-';
+                map.addLayer({ id: 'tm', type: 'symbol', source: 'tm', layout: { 'icon-image': img, 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .42, 6, .62, 10, .8], 'icon-allow-overlap': true,
+                  'text-field': ['step', ['zoom'], '', 4.5, ['get', 'n']], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1.25], 'text-anchor': 'top', 'text-max-width': 9, 'text-optional': true },
+                  paint: { 'text-color': '#06343c', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.5 } });
+              } else map.addLayer({ id: 'tm', type: 'circle', source: 'tm', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 4.5, 6, 8], 'circle-color': cats.length ? expr : defc, 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
+            });
             var b = new maplibregl.LngLatBounds(); pts.forEach(function (p) { b.extend([p[2], p[1]]); });
             if (pts.length) map.fitBounds(b, { padding: 36, maxZoom: 6, duration: 0 });
             map.on('mouseenter', 'tm', function () { map.getCanvas().style.cursor = 'pointer'; });
