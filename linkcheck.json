@@ -1,12 +1,23 @@
 {
- "checked_at": "2026-11-30T14:00:00Z",
- "total": 3001,
- "ok": 2570,
+ "checked_at": "2026-12-07T13:50:09Z",
+ "total": 3028,
+ "ok": 2574,
  "problems": [
+  {
+   "url": "https://aquarium.ucsd.edu/",
+   "status": 0,
+   "error": "URLError: <urlopen error timed out>",
+   "pages": [
+    "best-public-aquariums.html",
+    "pick-aquarium-birch-scripps.html",
+    "picks.json#aquarium-birch-scripps",
+    "water-experiences-united-states.html"
+   ]
+  },
   {
    "url": "https://bahrainaquarium.com/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "aquariums-in-shopping-malls.html"
    ]
@@ -14,19 +25,10 @@
   {
    "url": "https://bahrainaquarium.com/contact-us/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "aquariums-in-shopping-malls.html",
     "picks.json#aquarium-bahrain"
-   ]
-  },
-  {
-   "url": "https://elezioni2020.regione.veneto.it/documents/10701/10721074/Norme+Lago+di+Garda+2024+corrette/44f94120-785f-4051-9e78-a1eb1bd8c348",
-   "status": 0,
-   "error": "URLError: <urlopen error timed out>",
-   "pages": [
-    "fishing-italy.html",
-    "fishing.html"
    ]
   },
   {
@@ -173,17 +175,6 @@
    ]
   },
   {
-   "url": "https://evisa.gov.vn/",
-   "status": 0,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
-   "pages": [
-    "town-da-nang.html",
-    "town-hoi-an.html",
-    "town-nha-trang.html",
-    "visa-and-entry.html"
-   ]
-  },
-  {
    "url": "https://fly.airseychelles.com/en/explore-seychelles/water-sports",
    "status": 0,
    "error": "URLError: <urlopen error timed out>",
@@ -229,9 +220,19 @@
    ]
   },
   {
+   "url": "https://lottemallwestlakehanoi.vn/en/aquarium",
+   "status": 0,
+   "error": "TimeoutError: The read operation timed out",
+   "pages": [
+    "aquariums-in-shopping-malls.html",
+    "best-public-aquariums.html",
+    "water-experiences-viet-nam.html"
+   ]
+  },
+  {
    "url": "https://mallofmuscat.com/aquarium/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "aquariums-in-shopping-malls.html",
     "picks.json#aquarium-oman"
@@ -272,7 +273,7 @@
   {
    "url": "https://oceanario.pt/en/contact-us/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "best-public-aquariums.html",
     "picks.json#aquarium-lisbon",
@@ -283,7 +284,7 @@
   {
    "url": "https://oceanario.pt/en/exhibitions/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "best-public-aquariums.html",
     "rainy-day-water-experiences.html",
@@ -291,17 +292,9 @@
    ]
   },
   {
-   "url": "https://pae-paha.pacioos.hawaii.edu",
-   "status": 0,
-   "error": "URLError: <urlopen error timed out>",
-   "pages": [
-    "spots.html"
-   ]
-  },
-  {
    "url": "https://sodulich.ninhbinh.gov.vn/en/news-events/kayaking-service-rolls-out-new-way-to-discover-trang-an-complex-352.html",
    "status": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+   "error": "URLError: <urlopen error timed out>",
    "pages": [
     "picks.json#kayak-trangan",
     "water-experiences-viet-nam.html"
@@ -318,7 +311,7 @@
   {
    "url": "https://visitlagodigarda.it/en/lake-garda-beaches/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "beach.html",
     "lake-water-experiences.html",
@@ -407,17 +400,9 @@
    ]
   },
   {
-   "url": "https://www.gov.br/turismo/pt-br/assuntos/noticias/parque-nacional-de-jericoacoara-dunas-lagoas-e-mar-em-um-dos-destinos-mais-fascinantes-do-ceara",
-   "status": 0,
-   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
-   "pages": [
-    "pick-beach-jericoacoara.html"
-   ]
-  },
-  {
    "url": "https://www.juneauwhalewatch.com/contact-us/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "picks.json#whale-juneau",
     "top-water-experiences.html",
@@ -429,7 +414,7 @@
   {
    "url": "https://www.juneauwhalewatch.com/f-a-q/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "top-water-experiences.html",
     "water-experiences-north-pacific.html",
@@ -440,7 +425,7 @@
   {
    "url": "https://www.kuyima.com/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "picks.json#whale-san-ignacio",
     "top-water-experiences.html",
@@ -452,7 +437,7 @@
   {
    "url": "https://www.malawitourism.com/experiences/lake/kayaking-sailing/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "lake-water-experiences.html",
     "picks.json#kayak-malawi"
@@ -461,7 +446,7 @@
   {
    "url": "https://www.malawitourism.com/experiences/lake/scuba-diving/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "lake-water-experiences.html",
     "picks.json#dive-domwe",
@@ -498,6 +483,14 @@
    ]
   },
   {
+   "url": "https://www.sg.ch/umwelt-natur/jagd-fischerei/fischerei/fischereipatente/freiangelrecht.html",
+   "status": 0,
+   "error": "URLError: <urlopen error timed out>",
+   "pages": [
+    "fishing.html"
+   ]
+  },
+  {
    "url": "https://www.sinac.go.cr/en-us/ac/acto/pnt/pages/default.aspx",
    "status": 0,
    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
@@ -508,9 +501,20 @@
    ]
   },
   {
-   "url": "https://www.spiritofherveybay.com/",
+   "url": "https://www.southernspirit.com.ar/en/servicio/traditional-whale-watching/",
    "status": 0,
    "error": "URLError: <urlopen error timed out>",
+   "pages": [
+    "picks.json#whale-puerto-piramides",
+    "top-water-experiences.html",
+    "water-experiences-south-atlantic.html",
+    "whale-watch.html"
+   ]
+  },
+  {
+   "url": "https://www.spiritofherveybay.com/",
+   "status": 0,
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "pick-whale-hervey-bay.html",
     "picks.json#whale-hervey-bay",
@@ -531,9 +535,17 @@
   {
    "url": "https://www.turtlebaylodge.vu/kayaks-and-stand-up-paddleboards/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "picks.json#rental-matevulu"
+   ]
+  },
+  {
+   "url": "https://www.unesco.org/en/underwater-heritage",
+   "status": 0,
+   "error": "ConnectionResetError: [Errno 104] Connection reset by peer",
+   "pages": [
+    "shipwrecks.html"
    ]
   },
   {
@@ -546,31 +558,20 @@
    ]
   },
   {
-   "url": "https://www.waikikiaquarium.org/",
+   "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_1_vancouver_island.pdf",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
-    "best-public-aquariums.html",
-    "water-experiences-united-states.html"
+    "fishing-canada.html",
+    "fishing.html"
    ]
   },
   {
-   "url": "https://www.waikikiaquarium.org/experience/exhibits/",
+   "url": "https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/fishing/recreational-freshwater-fishing-licence",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
-    "best-public-aquariums.html",
-    "picks.json#aquarium-waikiki",
-    "water-experiences-united-states.html"
-   ]
-  },
-  {
-   "url": "https://www.waikikiaquarium.org/visit/admission-information/",
-   "status": 0,
-   "error": "URLError: <urlopen error timed out>",
-   "pages": [
-    "best-public-aquariums.html",
-    "water-experiences-united-states.html"
+    "fishing-canada.html"
    ]
   },
   {
@@ -743,6 +744,43 @@
    ]
   },
   {
+   "url": "https://blog.padi.com/best-dive-resorts-in-the-philippines/",
+   "status": 403,
+   "pages": [
+    "house-reef-hotels.html"
+   ]
+  },
+  {
+   "url": "https://blog.padi.com/best-dive-sites-in-the-red-sea/",
+   "status": 403,
+   "pages": [
+    "unique-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://blog.padi.com/best-liveaboards-galapagos/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "top-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://blog.padi.com/koh-tao-marine-life/",
+   "status": 403,
+   "pages": [
+    "diving.html",
+    "pick-dive-koh-tao.html"
+   ]
+  },
+  {
+   "url": "https://blog.padi.com/resorts-with-the-best-house-reefs-for-scuba-diving/",
+   "status": 403,
+   "pages": [
+    "house-reef-hotels.html"
+   ]
+  },
+  {
    "url": "https://chileatiende.gob.cl/fichas/4636/1/pdf",
    "status": 403,
    "pages": [
@@ -780,13 +818,6 @@
    "status": 403,
    "pages": [
     "sea-risk-calendar.html"
-   ]
-  },
-  {
-   "url": "https://kiteboardingasia.com/hua-hin/",
-   "status": 403,
-   "pages": [
-    "town-hua-hin.html"
    ]
   },
   {
@@ -903,6 +934,23 @@
    "pages": [
     "best-public-aquariums.html",
     "water-experiences-united-states.html"
+   ]
+  },
+  {
+   "url": "https://travel.padi.com/de/tauchcenter/schweiz/tsk-zurich/",
+   "status": 403,
+   "pages": [
+    "diving-lake-zurich.html",
+    "water-sports-lake-zurich.html"
+   ]
+  },
+  {
+   "url": "https://travel.padi.com/s/dive-resorts/kenya/",
+   "status": 403,
+   "pages": [
+    "snorkel-excursion.html",
+    "top-water-experiences.html",
+    "water-experiences-indian-ocean.html"
    ]
   },
   {
@@ -1118,6 +1166,16 @@
    ]
   },
   {
+   "url": "https://www.bristolaquarium.co.uk/discover/exhibits/",
+   "status": 403,
+   "pages": [
+    "best-public-aquariums.html",
+    "pick-aquarium-bristol.html",
+    "picks.json#aquarium-bristol",
+    "water-experiences-united-kingdom.html"
+   ]
+  },
+  {
    "url": "https://www.cairns.qld.gov.au/experience-cairns/Cairns-Esplanade/esplanade-sport-and-fitness-facilities",
    "status": 403,
    "pages": [
@@ -1320,6 +1378,166 @@
    ]
   },
   {
+   "url": "https://www.padi.com/diving-in/addu-atoll-seenu-atoll/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "top-water-experiences.html",
+    "water-experiences-indian-ocean.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/cebu/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "snorkel.html",
+    "top-water-experiences.html",
+    "water-experiences-philippines.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/egypt/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "snorkel.html",
+    "top-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/gozo/",
+   "status": 403,
+   "pages": [
+    "mediterranean.html",
+    "pick-dive-gozo-bluehole.html",
+    "scuba.html",
+    "top-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/indonesia/nusa-penida/",
+   "status": 403,
+   "pages": [
+    "pick-dive-nusa-penida.html",
+    "scuba.html",
+    "top-water-experiences.html",
+    "water-experiences-indonesia.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/koh-tao/",
+   "status": 403,
+   "pages": [
+    "pick-dive-koh-tao.html",
+    "scuba.html",
+    "top-water-experiences.html",
+    "water-experiences-thailand.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/komodo/",
+   "status": 403,
+   "pages": [
+    "snorkel.html",
+    "top-water-experiences.html",
+    "water-experiences-indonesia.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/kwazulu-natal/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "top-water-experiences.html",
+    "water-experiences-indian-ocean.html",
+    "water-experiences-south-africa.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/malawi/",
+   "status": 403,
+   "pages": [
+    "lake-water-experiences.html",
+    "scuba.html",
+    "top-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/north-male-atoll-kaafu-atoll/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "top-water-experiences.html",
+    "water-experiences-indian-ocean.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/north-sulawesi/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "snorkel.html",
+    "top-water-experiences.html",
+    "water-experiences-indonesia.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/oman/",
+   "status": 403,
+   "pages": [
+    "snorkel-excursion.html",
+    "top-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/palau/",
+   "status": 403,
+   "pages": [
+    "snorkel-excursion.html",
+    "snorkel.html",
+    "top-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/raja-ampat/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "top-water-experiences.html",
+    "water-experiences-indonesia.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/republic-of-mauritius/trou-aux-biches-grand-baie/",
+   "status": 403,
+   "pages": [
+    "snorkel.html",
+    "top-water-experiences.html",
+    "water-experiences-indian-ocean.html",
+    "water-experiences-mauritius.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/sharm-el-sheikh/",
+   "status": 403,
+   "pages": [
+    "scuba.html",
+    "top-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://www.padi.com/diving-in/thailand/",
+   "status": 403,
+   "pages": [
+    "andaman-sea.html",
+    "phuket.html",
+    "pick-dive-phuket-racha.html",
+    "pick-dive-phuket-sharkpoint.html",
+    "pick-dive-similan.html"
+   ]
+  },
+  {
    "url": "https://www.poema-del-mar.com/en/",
    "status": 403,
    "pages": [
@@ -1375,6 +1593,24 @@
     "picks.json#aquarium-shedd",
     "rainy-day-water-experiences.html",
     "water-experiences-united-states.html"
+   ]
+  },
+  {
+   "url": "https://www.spain.info/en/nature/dunas-corralejo-natural-park/",
+   "status": 403,
+   "pages": [
+    "pick-beach-corralejo.html"
+   ]
+  },
+  {
+   "url": "https://www.spain.info/en/top/spend-a-summer-holiday-on-the-best-beaches-in-balearic-islands/",
+   "status": 403,
+   "pages": [
+    "beach.html",
+    "mediterranean.html",
+    "pick-beach-calo-moro.html",
+    "pick-beach-calo-mort.html",
+    "pick-beach-cavalleria.html"
    ]
   },
   {
@@ -1634,6 +1870,17 @@
    ]
   },
   {
+   "url": "https://www.fws.gov/refuge/crystal-river/visit-us",
+   "status": 404,
+   "pages": [
+    "pick-wildlife-crystal-river.html",
+    "picks.json#wildlife-crystal-river",
+    "top-water-experiences.html",
+    "water-experiences-united-states.html",
+    "wildlife-calendar.html"
+   ]
+  },
+  {
    "url": "https://www.hossegor.fr/en/plages-surveillees",
    "status": 404,
    "pages": [
@@ -1690,10 +1937,7 @@
    "url": "https://www.visitfinland.com/en/product/116afc2e-0031-4079-b01d-31c46936fab3/guided-paddling-tour-in-saimaa-kayak-canoe-sup/",
    "status": 404,
    "pages": [
-    "kayak.html",
-    "new-curated-discoveries.html",
-    "picks.json#v5-olo-saimaa-paddle",
-    "water-experiences-finland.html"
+    "picks.json#v5-olo-saimaa-paddle"
    ]
   },
   {
@@ -1849,6 +2093,16 @@
    ]
   },
   {
+   "url": "https://www.myswitzerland.com/en-us/experiences/mineral-baths-spa-rigikaltbad/",
+   "status": 406,
+   "pages": [
+    "new-curated-discoveries.html",
+    "picks.json#v5-rigi-kaltbad",
+    "thermal-bath.html",
+    "water-experiences-switzerland.html"
+   ]
+  },
+  {
    "url": "https://www.myswitzerland.com/en-us/experiences/saillon-thermal-baths/",
    "status": 406,
    "pages": [
@@ -1942,61 +2196,6 @@
    ]
   },
   {
-   "url": "https://en.wikipedia.org/wiki/Mu_Ko_Similan_National_Park",
-   "status": 429,
-   "pages": [
-    "wildlife-species-reef-manta-ray.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Myrtos",
-   "status": 429,
-   "pages": [
-    "pick-beach-myrtos.html",
-    "picks.json#beach-myrtos"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/National_Marine_Park_of_Zakynthos",
-   "status": 429,
-   "pages": [
-    "wildlife-species-loggerhead-turtle.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Navagio",
-   "status": 429,
-   "pages": [
-    "pick-beach-navagio.html",
-    "picks.json#beach-navagio"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Navarre,_Florida",
-   "status": 429,
-   "pages": [
-    "pick-beach-navarre.html",
-    "picks.json#beach-navarre"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Ningaloo_Coast",
-   "status": 429,
-   "pages": [
-    "pick-beach-turquoise-bay.html",
-    "picks.json#beach-turquoise-bay",
-    "wildlife-species-whale-shark.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Nungwi",
-   "status": 429,
-   "pages": [
-    "pick-beach-nungwi.html",
-    "picks.json#beach-nungwi"
-   ]
-  },
-  {
    "url": "https://en.wikipedia.org/wiki/Oeschinen_Lake",
    "status": 429,
    "pages": [
@@ -2035,6 +2234,14 @@
    ]
   },
   {
+   "url": "https://en.wikipedia.org/wiki/Patara",
+   "status": 429,
+   "pages": [
+    "pick-beach-patara.html",
+    "picks.json#beach-patara"
+   ]
+  },
+  {
    "url": "https://en.wikipedia.org/wiki/Pelagos_Sanctuary",
    "status": 429,
    "pages": [
@@ -2050,11 +2257,11 @@
    ]
   },
   {
-   "url": "https://en.wikipedia.org/wiki/Phu_Quoc",
+   "url": "https://en.wikipedia.org/wiki/Pfeiffer_Beach",
    "status": 429,
    "pages": [
-    "pick-beach-phu-quoc.html",
-    "picks.json#beach-phu-quoc"
+    "pick-beach-pfeiffer.html",
+    "picks.json#beach-pfeiffer"
    ]
   },
   {
@@ -2070,6 +2277,14 @@
    "pages": [
     "pick-beach-piha.html",
     "picks.json#beach-piha"
+   ]
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Playa_de_Las_Teresitas",
+   "status": 429,
+   "pages": [
+    "pick-beach-teresitas.html",
+    "picks.json#beach-teresitas"
    ]
   },
   {
@@ -2094,14 +2309,6 @@
    "pages": [
     "pick-beach-catedrales.html",
     "picks.json#beach-catedrales"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Providenciales",
-   "status": 429,
-   "pages": [
-    "pick-beach-grace-bay.html",
-    "picks.json#beach-grace-bay"
    ]
   },
   {
@@ -2154,14 +2361,6 @@
    "status": 429,
    "pages": [
     "wildlife-species-giant-manta-ray.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Reynisfjara",
-   "status": 429,
-   "pages": [
-    "pick-beach-reynisfjara.html",
-    "picks.json#beach-reynisfjara"
    ]
   },
   {
@@ -2227,6 +2426,14 @@
    ]
   },
   {
+   "url": "https://en.wikipedia.org/wiki/Sarakiniko_Beach",
+   "status": 429,
+   "pages": [
+    "pick-beach-sarakiniko.html",
+    "picks.json#beach-sarakiniko"
+   ]
+  },
+  {
    "url": "https://en.wikipedia.org/wiki/Scala_dei_Turchi",
    "status": 429,
    "pages": [
@@ -2262,21 +2469,6 @@
    "pages": [
     "pick-beach-shirahama.html",
     "picks.json#beach-shirahama"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Siesta_Key",
-   "status": 429,
-   "pages": [
-    "pick-beach-siesta-key.html",
-    "picks.json#beach-siesta-key"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Silfra",
-   "status": 429,
-   "pages": [
-    "unique-water-experiences.html"
    ]
   },
   {
@@ -2350,44 +2542,11 @@
    ]
   },
   {
-   "url": "https://en.wikipedia.org/wiki/The_Wave_(company)",
+   "url": "https://en.wikipedia.org/wiki/Tayrona_National_Natural_Park",
    "status": 429,
    "pages": [
-    "unique-water-experiences.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Tofino",
-   "status": 429,
-   "pages": [
-    "wildlife-species-gray-whale.html",
-    "wildlife-species-sea-otter.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Tofo",
-   "status": 429,
-   "pages": [
-    "pick-beach-tofo.html",
-    "picks.json#beach-tofo",
-    "wildlife-species-giant-manta-ray.html",
-    "wildlife-species-reef-manta-ray.html",
-    "wildlife-species-whale-shark.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Tortuguero_National_Park",
-   "status": 429,
-   "pages": [
-    "wildlife-species-green-turtle.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Troms%C3%B8",
-   "status": 429,
-   "pages": [
-    "wildlife-species-humpback-whale.html",
-    "wildlife-species-killer-whale.html"
+    "pick-beach-tayrona.html",
+    "picks.json#beach-tayrona"
    ]
   },
   {
@@ -2399,20 +2558,18 @@
    ]
   },
   {
+   "url": "https://en.wikipedia.org/wiki/Trou-aux-Biches",
+   "status": 429,
+   "pages": [
+    "pick-beach-trou-aux-biches.html",
+    "picks.json#beach-trou-aux-biches"
+   ]
+  },
+  {
    "url": "https://en.wikipedia.org/wiki/Tubbataha_Reef",
    "status": 429,
    "pages": [
     "diving.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Tulum",
-   "status": 429,
-   "pages": [
-    "pick-beach-playa-paraiso.html",
-    "pick-beach-tulum.html",
-    "picks.json#beach-playa-paraiso",
-    "picks.json#beach-tulum"
    ]
   },
   {
@@ -2421,14 +2578,6 @@
    "pages": [
     "wildlife-species-green-turtle.html",
     "wildlife-species-hawksbill-turtle.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Unawatuna",
-   "status": 429,
-   "pages": [
-    "pick-beach-unawatuna.html",
-    "picks.json#beach-unawatuna"
    ]
   },
   {
@@ -2448,25 +2597,18 @@
    ]
   },
   {
-   "url": "https://en.wikipedia.org/wiki/Vestmannaeyjar",
+   "url": "https://en.wikipedia.org/wiki/Vava%CA%BBu",
    "status": 429,
    "pages": [
-    "wildlife-species-atlantic-puffin.html"
+    "wildlife-species-humpback-whale.html"
    ]
   },
   {
-   "url": "https://en.wikipedia.org/wiki/Victor_Harbor,_South_Australia",
+   "url": "https://en.wikipedia.org/wiki/Wadden_Sea",
    "status": 429,
    "pages": [
-    "wildlife-species-southern-right-whale.html"
-   ]
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Viti_Levu",
-   "status": 429,
-   "pages": [
-    "pick-beach-natadola.html",
-    "picks.json#beach-natadola"
+    "wildlife-species-gray-seal.html",
+    "wildlife-species-harbor-seal.html"
    ]
   },
   {
@@ -2485,11 +2627,11 @@
    ]
   },
   {
-   "url": "https://en.wikipedia.org/wiki/Wharariki_Beach",
+   "url": "https://en.wikipedia.org/wiki/Wineglass_Bay",
    "status": 429,
    "pages": [
-    "pick-beach-wharariki.html",
-    "picks.json#beach-wharariki"
+    "pick-beach-wineglass.html",
+    "picks.json#beach-wineglass"
    ]
   },
   {
@@ -2524,6 +2666,13 @@
    ]
   },
   {
+   "url": "https://en.wikivoyage.org/wiki/Amsterdam",
+   "status": 429,
+   "pages": [
+    "town-amsterdam.html"
+   ]
+  },
+  {
    "url": "https://en.wikivoyage.org/wiki/Antalya",
    "status": 429,
    "pages": [
@@ -2535,6 +2684,13 @@
    "status": 429,
    "pages": [
     "town-arcachon.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Aruba",
+   "status": 429,
+   "pages": [
+    "town-oranjestad.html"
    ]
   },
   {
@@ -2643,17 +2799,17 @@
    ]
   },
   {
-   "url": "https://en.wikivoyage.org/wiki/Cape_May",
-   "status": 429,
-   "pages": [
-    "town-cape-may.html"
-   ]
-  },
-  {
    "url": "https://en.wikivoyage.org/wiki/Chania",
    "status": 429,
    "pages": [
     "town-chania.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Civitavecchia",
+   "status": 429,
+   "pages": [
+    "town-civitavecchia.html"
    ]
   },
   {
@@ -2734,6 +2890,27 @@
    ]
   },
   {
+   "url": "https://en.wikivoyage.org/wiki/Fort_Lauderdale",
+   "status": 429,
+   "pages": [
+    "town-fort-lauderdale.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Funchal",
+   "status": 429,
+   "pages": [
+    "town-funchal.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Galveston",
+   "status": 429,
+   "pages": [
+    "town-galveston.html"
+   ]
+  },
+  {
    "url": "https://en.wikivoyage.org/wiki/Geiranger",
    "status": 429,
    "pages": [
@@ -2773,13 +2950,6 @@
    "status": 429,
    "pages": [
     "town-george-town.html"
-   ]
-  },
-  {
-   "url": "https://en.wikivoyage.org/wiki/Hamburg",
-   "status": 429,
-   "pages": [
-    "town-hamburg.html"
    ]
   },
   {
@@ -2839,6 +3009,13 @@
    ]
   },
   {
+   "url": "https://en.wikivoyage.org/wiki/Juneau",
+   "status": 429,
+   "pages": [
+    "town-juneau.html"
+   ]
+  },
+  {
    "url": "https://en.wikivoyage.org/wiki/Ketchikan",
    "status": 429,
    "pages": [
@@ -2867,10 +3044,38 @@
    ]
   },
   {
+   "url": "https://en.wikivoyage.org/wiki/Ko_Lanta",
+   "status": 429,
+   "pages": [
+    "town-koh-lanta.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Ko_Pha-ngan",
+   "status": 429,
+   "pages": [
+    "town-ko-phangan.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Ko_Samui",
+   "status": 429,
+   "pages": [
+    "town-chaweng.html"
+   ]
+  },
+  {
    "url": "https://en.wikivoyage.org/wiki/Ko_Tao",
    "status": 429,
    "pages": [
     "town-ko-tao.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Kotor",
+   "status": 429,
+   "pages": [
+    "town-kotor.html"
    ]
   },
   {
@@ -2881,10 +3086,10 @@
    ]
   },
   {
-   "url": "https://en.wikivoyage.org/wiki/Lagos_(Portugal)",
+   "url": "https://en.wikivoyage.org/wiki/Laguna_Beach",
    "status": 429,
    "pages": [
-    "town-lagos.html"
+    "town-laguna-beach.html"
    ]
   },
   {
@@ -2944,10 +3149,24 @@
    ]
   },
   {
+   "url": "https://en.wikivoyage.org/wiki/Miami",
+   "status": 429,
+   "pages": [
+    "town-miami.html"
+   ]
+  },
+  {
    "url": "https://en.wikivoyage.org/wiki/Mirissa",
    "status": 429,
    "pages": [
     "town-mirissa.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Monaco",
+   "status": 429,
+   "pages": [
+    "town-monaco.html"
    ]
   },
   {
@@ -3014,10 +3233,24 @@
    ]
   },
   {
+   "url": "https://en.wikivoyage.org/wiki/Noosa",
+   "status": 429,
+   "pages": [
+    "town-noosa.html"
+   ]
+  },
+  {
    "url": "https://en.wikivoyage.org/wiki/Norderney",
    "status": 429,
    "pages": [
     "town-norderney.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Ocho_Rios",
+   "status": 429,
+   "pages": [
+    "town-ocho-rios.html"
    ]
   },
   {
@@ -3035,6 +3268,20 @@
    ]
   },
   {
+   "url": "https://en.wikivoyage.org/wiki/Piraeus",
+   "status": 429,
+   "pages": [
+    "town-piraeus.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Playa_del_Carmen",
+   "status": 429,
+   "pages": [
+    "town-playa-del-carmen.html"
+   ]
+  },
+  {
    "url": "https://en.wikivoyage.org/wiki/Positano",
    "status": 429,
    "pages": [
@@ -3046,6 +3293,20 @@
    "status": 429,
    "pages": [
     "town-prerow.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Puerto_Escondido",
+   "status": 429,
+   "pages": [
+    "town-puerto-escondido.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Puerto_Vallarta",
+   "status": 429,
+   "pages": [
+    "town-puerto-vallarta.html"
    ]
   },
   {
@@ -3102,6 +3363,13 @@
    "status": 429,
    "pages": [
     "town-castries.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/San_Diego",
+   "status": 429,
+   "pages": [
+    "town-san-diego.html"
    ]
   },
   {
@@ -3172,6 +3440,13 @@
    "status": 429,
    "pages": [
     "town-seminyak.html"
+   ]
+  },
+  {
+   "url": "https://en.wikivoyage.org/wiki/Singapore",
+   "status": 429,
+   "pages": [
+    "town-singapore.html"
    ]
   },
   {
@@ -3287,6 +3562,13 @@
    ]
   },
   {
+   "url": "https://en.wikivoyage.org/wiki/Tulum",
+   "status": 429,
+   "pages": [
+    "town-tulum.html"
+   ]
+  },
+  {
    "url": "https://en.wikivoyage.org/wiki/Uluwatu",
    "status": 429,
    "pages": [
@@ -3315,10 +3597,10 @@
    ]
   },
   {
-   "url": "https://en.wikivoyage.org/wiki/Venice",
+   "url": "https://en.wikivoyage.org/wiki/Vancouver",
    "status": 429,
    "pages": [
-    "town-venice.html"
+    "town-vancouver.html"
    ]
   },
   {
@@ -3350,82 +3632,6 @@
    ]
   },
   {
-   "url": "https://www.instagram.com/alaia.bay/",
-   "status": 429,
-   "pages": [
-    "surfing-switzerland.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/flusssurfen/",
-   "status": 429,
-   "pages": [
-    "surfing-switzerland.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/hensa_schiff/",
-   "status": 429,
-   "pages": [
-    "boat-rental-lake-zurich.html",
-    "water-sports-lake-zurich.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/motorboots_fahrschule.bw",
-   "status": 429,
-   "pages": [
-    "boat-rental-lake-zurich.html",
-    "water-sports-lake-zurich.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/oana.surf/",
-   "status": 429,
-   "pages": [
-    "surfing-switzerland.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/supkultur/",
-   "status": 429,
-   "pages": [
-    "sup-lake-zurich.html",
-    "water-sports-lake-zurich.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/swisskitesurf/",
-   "status": 429,
-   "pages": [
-    "kitesurfing-switzerland.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/tauchschule_poseidon/",
-   "status": 429,
-   "pages": [
-    "diving-lake-zurich.html",
-    "water-sports-lake-zurich.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/urbansurf.zrh/",
-   "status": 429,
-   "pages": [
-    "surfing-switzerland.html",
-    "water-sports-lake-zurich.html"
-   ]
-  },
-  {
-   "url": "https://www.instagram.com/zuerichseeschifffahrt/",
-   "status": 429,
-   "pages": [
-    "boat-rental-lake-zurich.html",
-    "water-sports-lake-zurich.html"
-   ]
-  },
-  {
    "url": "https://www.laplandhotels.com/en/hotels-and-destinations/rovaniemi/lapland-hotels-ounasvaara-chalets/kesarafla-sauna",
    "status": 429,
    "pages": [
@@ -3441,14 +3647,6 @@
     "new-curated-discoveries.html",
     "thermal-bath.html",
     "water-experiences-switzerland.html"
-   ]
-  },
-  {
-   "url": "https://eli.gov.pl/eli/DU/2023/1373/ogl/pol/pdf",
-   "status": 500,
-   "pages": [
-    "fishing-poland.html",
-    "fishing.html"
    ]
   },
   {
@@ -3477,6 +3675,13 @@
    ]
   },
   {
+   "url": "https://www.visitportugal.com/en/destinos/algarve/73802",
+   "status": 500,
+   "pages": [
+    "town-albufeira.html"
+   ]
+  },
+  {
    "url": "https://jonestravel.com.to/tours/seasonal-whale-watching/",
    "status": 502,
    "pages": [
@@ -3494,21 +3699,10 @@
    ]
   },
   {
-   "url": "https://dipmapper.com/town-hong-kong",
+   "url": "https://dipmapper.com/pick-beach-trunk-bay",
    "status": 503,
    "pages": [
-    "town-hong-kong.html"
-   ]
-  },
-  {
-   "url": "https://www.ningaloodiscovery.com.au/ningaloo-whale-shark-swims/",
-   "status": 503,
-   "pages": [
-    "pick-snorkel-ningaloo.html",
-    "snorkel.html",
-    "top-water-experiences.html",
-    "water-experiences-australia.html",
-    "water-experiences-indian-ocean.html"
+    "pick-beach-trunk-bay.html"
    ]
   },
   {
@@ -3935,8 +4129,8 @@
   },
   {
    "url": "https://aquarium.ucsd.edu/",
-   "status": 200,
-   "final": "https://aquarium.ucsd.edu/",
+   "status": 0,
+   "error": "URLError: <urlopen error timed out>",
    "pages": [
     "best-public-aquariums.html",
     "pick-aquarium-birch-scripps.html",
@@ -4019,7 +4213,7 @@
   {
    "url": "https://bahrainaquarium.com/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "aquariums-in-shopping-malls.html"
    ]
@@ -4027,7 +4221,7 @@
   {
    "url": "https://bahrainaquarium.com/contact-us/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "aquariums-in-shopping-malls.html",
     "picks.json#aquarium-bahrain"
@@ -4070,24 +4264,21 @@
   },
   {
    "url": "https://blog.padi.com/best-dive-resorts-in-the-philippines/",
-   "status": 200,
-   "final": "https://www.padi.com/us/en/blog/best-dive-resorts-in-the-philippines",
+   "status": 403,
    "pages": [
     "house-reef-hotels.html"
    ]
   },
   {
    "url": "https://blog.padi.com/best-dive-sites-in-the-red-sea/",
-   "status": 200,
-   "final": "https://www.padi.com/us/en/blog/best-dive-sites-in-the-red-sea",
+   "status": 403,
    "pages": [
     "unique-water-experiences.html"
    ]
   },
   {
    "url": "https://blog.padi.com/best-liveaboards-galapagos/",
-   "status": 200,
-   "final": "https://www.padi.com/us/en/blog/best-liveaboards-galapagos",
+   "status": 403,
    "pages": [
     "scuba.html",
     "top-water-experiences.html"
@@ -4095,8 +4286,7 @@
   },
   {
    "url": "https://blog.padi.com/koh-tao-marine-life/",
-   "status": 200,
-   "final": "https://www.padi.com/us/en/blog/koh-tao-marine-life",
+   "status": 403,
    "pages": [
     "diving.html",
     "pick-dive-koh-tao.html"
@@ -4104,8 +4294,7 @@
   },
   {
    "url": "https://blog.padi.com/resorts-with-the-best-house-reefs-for-scuba-diving/",
-   "status": 200,
-   "final": "https://www.padi.com/us/en/blog/resorts-with-the-best-house-reefs-for-scuba-diving",
+   "status": 403,
    "pages": [
     "house-reef-hotels.html"
    ]
@@ -4368,6 +4557,18 @@
    ]
   },
   {
+   "url": "https://curvescout.com",
+   "status": 200,
+   "final": "https://curvescout.com",
+   "pages": [
+    "404.html",
+    "about.html",
+    "activities.html",
+    "advertising.html",
+    "andaman-sea.html"
+   ]
+  },
+  {
    "url": "https://curvescout.com/",
    "status": 200,
    "final": "https://curvescout.com/",
@@ -4496,8 +4697,11 @@
    "status": 200,
    "final": "https://dipmapper.com/",
    "pages": [
-    "explore-classic.html",
-    "index.html"
+    "404.html",
+    "about.html",
+    "activities.html",
+    "advertising.html",
+    "andaman-sea.html"
    ]
   },
   {
@@ -5951,6 +6155,14 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/bathing-water-quality",
+   "status": 200,
+   "final": "https://dipmapper.com/bathing-water-quality",
+   "pages": [
+    "bathing-water-quality.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/beach",
    "status": 200,
    "final": "https://dipmapper.com/beach",
@@ -6087,6 +6299,14 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/blue-green-algae",
+   "status": 200,
+   "final": "https://dipmapper.com/blue-green-algae",
+   "pages": [
+    "blue-green-algae.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/boat-rental-lake-zurich",
    "status": 200,
    "final": "https://dipmapper.com/boat-rental-lake-zurich",
@@ -6103,11 +6323,43 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/browse",
+   "status": 200,
+   "final": "https://dipmapper.com/browse",
+   "pages": [
+    "browse.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/capabilities",
+   "status": 200,
+   "final": "https://dipmapper.com/capabilities",
+   "pages": [
+    "capabilities.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/cite",
    "status": 200,
    "final": "https://dipmapper.com/cite",
    "pages": [
     "cite.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/clean-drain-dry",
+   "status": 200,
+   "final": "https://dipmapper.com/clean-drain-dry",
+   "pages": [
+    "clean-drain-dry.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/cold-water-swimming",
+   "status": 200,
+   "final": "https://dipmapper.com/cold-water-swimming",
+   "pages": [
+    "cold-water-swimming.html"
    ]
   },
   {
@@ -6487,6 +6739,22 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/islands",
+   "status": 200,
+   "final": "https://dipmapper.com/islands",
+   "pages": [
+    "islands.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/jellyfish-and-stings",
+   "status": 200,
+   "final": "https://dipmapper.com/jellyfish-and-stings",
+   "pages": [
+    "jellyfish-and-stings.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/kayak",
    "status": 200,
    "final": "https://dipmapper.com/kayak",
@@ -6500,6 +6768,14 @@
    "final": "https://dipmapper.com/kitesurfing-switzerland",
    "pages": [
     "kitesurfing-switzerland.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/lake-swimming-safety",
+   "status": 200,
+   "final": "https://dipmapper.com/lake-swimming-safety",
+   "pages": [
+    "lake-swimming-safety.html"
    ]
   },
   {
@@ -6543,11 +6819,27 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/nature-explorer",
+   "status": 200,
+   "final": "https://dipmapper.com/nature-explorer",
+   "pages": [
+    "nature-explorer.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/new-curated-discoveries",
    "status": 200,
    "final": "https://dipmapper.com/new-curated-discoveries",
    "pages": [
     "new-curated-discoveries.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/open-water-swimming",
+   "status": 200,
+   "final": "https://dipmapper.com/open-water-swimming",
+   "pages": [
+    "open-water-swimming.html"
    ]
   },
   {
@@ -7984,8 +8276,7 @@
   },
   {
    "url": "https://dipmapper.com/pick-beach-trunk-bay",
-   "status": 200,
-   "final": "https://dipmapper.com/pick-beach-trunk-bay",
+   "status": 503,
    "pages": [
     "pick-beach-trunk-bay.html"
    ]
@@ -8847,6 +9138,14 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/press",
+   "status": 200,
+   "final": "https://dipmapper.com/press",
+   "pages": [
+    "press.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/privacy",
    "status": 200,
    "final": "https://dipmapper.com/privacy",
@@ -8879,11 +9178,27 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/reading-the-forecast",
+   "status": 200,
+   "final": "https://dipmapper.com/reading-the-forecast",
+   "pages": [
+    "reading-the-forecast.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/rhodes",
    "status": 200,
    "final": "https://dipmapper.com/rhodes",
    "pages": [
     "rhodes.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/rip-currents",
+   "status": 200,
+   "final": "https://dipmapper.com/rip-currents",
+   "pages": [
+    "rip-currents.html"
    ]
   },
   {
@@ -8975,6 +9290,14 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/snorkelling-for-beginners",
+   "status": 200,
+   "final": "https://dipmapper.com/snorkelling-for-beginners",
+   "pages": [
+    "snorkelling-for-beginners.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/sources",
    "status": 200,
    "final": "https://dipmapper.com/sources",
@@ -8999,6 +9322,14 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/sup-safety",
+   "status": 200,
+   "final": "https://dipmapper.com/sup-safety",
+   "pages": [
+    "sup-safety.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/surfing-switzerland",
    "status": 200,
    "final": "https://dipmapper.com/surfing-switzerland",
@@ -9015,11 +9346,27 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/swimmers-itch",
+   "status": 200,
+   "final": "https://dipmapper.com/swimmers-itch",
+   "pages": [
+    "swimmers-itch.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/swimming-discoveries",
    "status": 200,
    "final": "https://dipmapper.com/swimming-discoveries",
    "pages": [
     "swimming-discoveries.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/swimming-with-kids",
+   "status": 200,
+   "final": "https://dipmapper.com/swimming-with-kids",
+   "pages": [
+    "swimming-with-kids.html"
    ]
   },
   {
@@ -9039,11 +9386,27 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/thunderstorms-on-the-water",
+   "status": 200,
+   "final": "https://dipmapper.com/thunderstorms-on-the-water",
+   "pages": [
+    "thunderstorms-on-the-water.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/top-water-experiences",
    "status": 200,
    "final": "https://dipmapper.com/top-water-experiences",
    "pages": [
     "top-water-experiences.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/tour",
+   "status": 200,
+   "final": "https://dipmapper.com/tour",
+   "pages": [
+    "tour.html"
    ]
   },
   {
@@ -9528,7 +9891,8 @@
   },
   {
    "url": "https://dipmapper.com/town-hong-kong",
-   "status": 503,
+   "status": 200,
+   "final": "https://dipmapper.com/town-hong-kong",
    "pages": [
     "town-hong-kong.html"
    ]
@@ -10974,6 +11338,14 @@
    ]
   },
   {
+   "url": "https://dipmapper.com/water-know-how",
+   "status": 200,
+   "final": "https://dipmapper.com/water-know-how",
+   "pages": [
+    "water-know-how.html"
+   ]
+  },
+  {
    "url": "https://dipmapper.com/water-park",
    "status": 200,
    "final": "https://dipmapper.com/water-park",
@@ -10995,6 +11367,14 @@
    "final": "https://dipmapper.com/waterfront-towns",
    "pages": [
     "waterfront-towns.html"
+   ]
+  },
+  {
+   "url": "https://dipmapper.com/wetsuit-guide",
+   "status": 200,
+   "final": "https://dipmapper.com/wetsuit-guide",
+   "pages": [
+    "wetsuit-guide.html"
    ]
   },
   {
@@ -11636,8 +12016,8 @@
   },
   {
    "url": "https://elezioni2020.regione.veneto.it/documents/10701/10721074/Norme+Lago+di+Garda+2024+corrette/44f94120-785f-4051-9e78-a1eb1bd8c348",
-   "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "status": 200,
+   "final": "https://elezioni2020.regione.veneto.it/documents/10701/10721074/Norme+Lago+di+Garda+2024+corrette/44f94120-785f-4051-9e78-a1eb1bd8c348",
    "pages": [
     "fishing-italy.html",
     "fishing.html"
@@ -11645,7 +12025,8 @@
   },
   {
    "url": "https://eli.gov.pl/eli/DU/2023/1373/ogl/pol/pdf",
-   "status": 500,
+   "status": 200,
+   "final": "https://eli.gov.pl/api/acts/DU/2023/1373/text.pdf",
    "pages": [
     "fishing-poland.html",
     "fishing.html"
@@ -12840,7 +13221,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Mu_Ko_Similan_National_Park",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Mu_Ko_Similan_National_Park",
    "pages": [
     "wildlife-species-reef-manta-ray.html"
    ]
@@ -12856,7 +13238,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Myrtos",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Myrtos",
    "pages": [
     "pick-beach-myrtos.html",
     "picks.json#beach-myrtos"
@@ -12873,14 +13256,16 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/National_Marine_Park_of_Zakynthos",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/National_Marine_Park_of_Zakynthos",
    "pages": [
     "wildlife-species-loggerhead-turtle.html"
    ]
   },
   {
    "url": "https://en.wikipedia.org/wiki/Navagio",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Navagio",
    "pages": [
     "pick-beach-navagio.html",
     "picks.json#beach-navagio"
@@ -12888,7 +13273,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Navarre,_Florida",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Navarre,_Florida",
    "pages": [
     "pick-beach-navarre.html",
     "picks.json#beach-navarre"
@@ -12896,7 +13282,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Ningaloo_Coast",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Ningaloo_Coast",
    "pages": [
     "pick-beach-turquoise-bay.html",
     "picks.json#beach-turquoise-bay",
@@ -12905,7 +13292,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Nungwi",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Nungwi",
    "pages": [
     "pick-beach-nungwi.html",
     "picks.json#beach-nungwi"
@@ -12961,8 +13349,7 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Patara",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Patara",
+   "status": 429,
    "pages": [
     "pick-beach-patara.html",
     "picks.json#beach-patara"
@@ -12985,8 +13372,7 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Pfeiffer_Beach",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Pfeiffer_Beach",
+   "status": 429,
    "pages": [
     "pick-beach-pfeiffer.html",
     "picks.json#beach-pfeiffer"
@@ -12994,7 +13380,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Phu_Quoc",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Phu_Quoc",
    "pages": [
     "pick-beach-phu-quoc.html",
     "picks.json#beach-phu-quoc"
@@ -13017,8 +13404,7 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Playa_de_Las_Teresitas",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Playa_de_Las_Teresitas",
+   "status": 429,
    "pages": [
     "pick-beach-teresitas.html",
     "picks.json#beach-teresitas"
@@ -13050,7 +13436,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Providenciales",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Providenciales",
    "pages": [
     "pick-beach-grace-bay.html",
     "picks.json#beach-grace-bay"
@@ -13119,7 +13506,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Reynisfjara",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Reynisfjara",
    "pages": [
     "pick-beach-reynisfjara.html",
     "picks.json#beach-reynisfjara"
@@ -13189,8 +13577,7 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Sarakiniko_Beach",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Sarakiniko_Beach",
+   "status": 429,
    "pages": [
     "pick-beach-sarakiniko.html",
     "picks.json#beach-sarakiniko"
@@ -13253,7 +13640,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Siesta_Key",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Siesta_Key",
    "pages": [
     "pick-beach-siesta-key.html",
     "picks.json#beach-siesta-key"
@@ -13261,7 +13649,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Silfra",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Silfra",
    "pages": [
     "unique-water-experiences.html"
    ]
@@ -13347,8 +13736,7 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Tayrona_National_Natural_Park",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Tayrona_National_Natural_Park",
+   "status": 429,
    "pages": [
     "pick-beach-tayrona.html",
     "picks.json#beach-tayrona"
@@ -13356,14 +13744,16 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/The_Wave_(company)",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/The_Wave_(company)",
    "pages": [
     "unique-water-experiences.html"
    ]
   },
   {
    "url": "https://en.wikipedia.org/wiki/Tofino",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Tofino",
    "pages": [
     "wildlife-species-gray-whale.html",
     "wildlife-species-sea-otter.html"
@@ -13371,7 +13761,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Tofo",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Tofo",
    "pages": [
     "pick-beach-tofo.html",
     "picks.json#beach-tofo",
@@ -13382,14 +13773,16 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Tortuguero_National_Park",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Tortuguero_National_Park",
    "pages": [
     "wildlife-species-green-turtle.html"
    ]
   },
   {
    "url": "https://en.wikipedia.org/wiki/Troms%C3%B8",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Troms%C3%B8",
    "pages": [
     "wildlife-species-humpback-whale.html",
     "wildlife-species-killer-whale.html"
@@ -13405,8 +13798,7 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Trou-aux-Biches",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Trou-aux-Biches",
+   "status": 429,
    "pages": [
     "pick-beach-trou-aux-biches.html",
     "picks.json#beach-trou-aux-biches"
@@ -13430,7 +13822,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Tulum",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Tulum",
    "pages": [
     "pick-beach-playa-paraiso.html",
     "pick-beach-tulum.html",
@@ -13448,7 +13841,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Unawatuna",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Unawatuna",
    "pages": [
     "pick-beach-unawatuna.html",
     "picks.json#beach-unawatuna"
@@ -13472,29 +13866,31 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Vava%CA%BBu",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Vava%CA%BBu",
+   "status": 429,
    "pages": [
     "wildlife-species-humpback-whale.html"
    ]
   },
   {
    "url": "https://en.wikipedia.org/wiki/Vestmannaeyjar",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Vestmannaeyjar",
    "pages": [
     "wildlife-species-atlantic-puffin.html"
    ]
   },
   {
    "url": "https://en.wikipedia.org/wiki/Victor_Harbor,_South_Australia",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Victor_Harbor,_South_Australia",
    "pages": [
     "wildlife-species-southern-right-whale.html"
    ]
   },
   {
    "url": "https://en.wikipedia.org/wiki/Viti_Levu",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Viti_Levu",
    "pages": [
     "pick-beach-natadola.html",
     "picks.json#beach-natadola"
@@ -13502,8 +13898,7 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Wadden_Sea",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Wadden_Sea",
+   "status": 429,
    "pages": [
     "wildlife-species-gray-seal.html",
     "wildlife-species-harbor-seal.html"
@@ -13544,7 +13939,8 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Wharariki_Beach",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikipedia.org/wiki/Wharariki_Beach",
    "pages": [
     "pick-beach-wharariki.html",
     "picks.json#beach-wharariki"
@@ -13552,8 +13948,7 @@
   },
   {
    "url": "https://en.wikipedia.org/wiki/Wineglass_Bay",
-   "status": 200,
-   "final": "https://en.wikipedia.org/wiki/Wineglass_Bay",
+   "status": 429,
    "pages": [
     "pick-beach-wineglass.html",
     "picks.json#beach-wineglass"
@@ -13601,8 +13996,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Amsterdam",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Amsterdam",
+   "status": 429,
    "pages": [
     "town-amsterdam.html"
    ]
@@ -13623,8 +14017,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Aruba",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Aruba",
+   "status": 429,
    "pages": [
     "town-oranjestad.html"
    ]
@@ -13752,7 +14145,8 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Cape_May",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikivoyage.org/wiki/Cape_May",
    "pages": [
     "town-cape-may.html"
    ]
@@ -13766,8 +14160,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Civitavecchia",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Civitavecchia",
+   "status": 429,
    "pages": [
     "town-civitavecchia.html"
    ]
@@ -13859,24 +14252,21 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Fort_Lauderdale",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Fort_Lauderdale",
+   "status": 429,
    "pages": [
     "town-fort-lauderdale.html"
    ]
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Funchal",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Funchal",
+   "status": 429,
    "pages": [
     "town-funchal.html"
    ]
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Galveston",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Galveston",
+   "status": 429,
    "pages": [
     "town-galveston.html"
    ]
@@ -13925,7 +14315,8 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Hamburg",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikivoyage.org/wiki/Hamburg",
    "pages": [
     "town-hamburg.html"
    ]
@@ -13988,8 +14379,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Juneau",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Juneau",
+   "status": 429,
    "pages": [
     "town-juneau.html"
    ]
@@ -14024,24 +14414,21 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Ko_Lanta",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Ko_Lanta",
+   "status": 429,
    "pages": [
     "town-koh-lanta.html"
    ]
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Ko_Pha-ngan",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Ko_Pha-ngan",
+   "status": 429,
    "pages": [
     "town-ko-phangan.html"
    ]
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Ko_Samui",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Ko_Samui",
+   "status": 429,
    "pages": [
     "town-chaweng.html"
    ]
@@ -14055,8 +14442,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Kotor",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Kotor",
+   "status": 429,
    "pages": [
     "town-kotor.html"
    ]
@@ -14086,15 +14472,15 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Lagos_(Portugal)",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikivoyage.org/wiki/Lagos_(Portugal)",
    "pages": [
     "town-lagos.html"
    ]
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Laguna_Beach",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Laguna_Beach",
+   "status": 429,
    "pages": [
     "town-laguna-beach.html"
    ]
@@ -14165,8 +14551,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Miami",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Miami",
+   "status": 429,
    "pages": [
     "town-miami.html"
    ]
@@ -14180,8 +14565,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Monaco",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Monaco",
+   "status": 429,
    "pages": [
     "town-monaco.html"
    ]
@@ -14283,8 +14667,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Noosa",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Noosa",
+   "status": 429,
    "pages": [
     "town-noosa.html"
    ]
@@ -14298,8 +14681,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Ocho_Rios",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Ocho_Rios",
+   "status": 429,
    "pages": [
     "town-ocho-rios.html"
    ]
@@ -14320,16 +14702,14 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Piraeus",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Piraeus",
+   "status": 429,
    "pages": [
     "town-piraeus.html"
    ]
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Playa_del_Carmen",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Playa_del_Carmen",
+   "status": 429,
    "pages": [
     "town-playa-del-carmen.html"
    ]
@@ -14350,16 +14730,14 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Puerto_Escondido",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Puerto_Escondido",
+   "status": 429,
    "pages": [
     "town-puerto-escondido.html"
    ]
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Puerto_Vallarta",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Puerto_Vallarta",
+   "status": 429,
    "pages": [
     "town-puerto-vallarta.html"
    ]
@@ -14438,8 +14816,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/San_Diego",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/San_Diego",
+   "status": 429,
    "pages": [
     "town-san-diego.html"
    ]
@@ -14524,8 +14901,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Singapore",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Singapore",
+   "status": 429,
    "pages": [
     "town-singapore.html"
    ]
@@ -14652,8 +15028,7 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Tulum",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Tulum",
+   "status": 429,
    "pages": [
     "town-tulum.html"
    ]
@@ -14688,15 +15063,15 @@
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Vancouver",
-   "status": 200,
-   "final": "https://en.wikivoyage.org/wiki/Vancouver",
+   "status": 429,
    "pages": [
     "town-vancouver.html"
    ]
   },
   {
    "url": "https://en.wikivoyage.org/wiki/Venice",
-   "status": 429,
+   "status": 200,
+   "final": "https://en.wikivoyage.org/wiki/Venice",
    "pages": [
     "town-venice.html"
    ]
@@ -14823,8 +15198,8 @@
   },
   {
    "url": "https://evisa.gov.vn/",
-   "status": 0,
-   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
+   "status": 200,
+   "final": "https://evisa.gov.vn/",
    "pages": [
     "town-da-nang.html",
     "town-hoi-an.html",
@@ -15160,7 +15535,8 @@
   },
   {
    "url": "https://kiteboardingasia.com/hua-hin/",
-   "status": 403,
+   "status": 200,
+   "final": "https://kiteboardingasia.com/hua-hin/",
    "pages": [
     "town-hua-hin.html"
    ]
@@ -15390,8 +15766,8 @@
   },
   {
    "url": "https://lottemallwestlakehanoi.vn/en/aquarium",
-   "status": 200,
-   "final": "https://lottemallwestlakehanoi.vn/en/aquarium",
+   "status": 0,
+   "error": "TimeoutError: The read operation timed out",
    "pages": [
     "aquariums-in-shopping-malls.html",
     "best-public-aquariums.html",
@@ -15459,7 +15835,7 @@
   {
    "url": "https://mallofmuscat.com/aquarium/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "aquariums-in-shopping-malls.html",
     "picks.json#aquarium-oman"
@@ -16743,6 +17119,18 @@
    ]
   },
   {
+   "url": "https://nestlyzer.com",
+   "status": 200,
+   "final": "https://nestlyzer.com",
+   "pages": [
+    "404.html",
+    "about.html",
+    "activities.html",
+    "advertising.html",
+    "andaman-sea.html"
+   ]
+  },
+  {
    "url": "https://nestlyzer.com/",
    "status": 200,
    "final": "https://nestlyzer.com/",
@@ -16833,7 +17221,7 @@
   {
    "url": "https://oceanario.pt/en/contact-us/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "best-public-aquariums.html",
     "picks.json#aquarium-lisbon",
@@ -16844,7 +17232,7 @@
   {
    "url": "https://oceanario.pt/en/exhibitions/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "best-public-aquariums.html",
     "rainy-day-water-experiences.html",
@@ -16977,8 +17365,8 @@
   },
   {
    "url": "https://pae-paha.pacioos.hawaii.edu",
-   "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "status": 200,
+   "final": "https://pae-paha.pacioos.hawaii.edu",
    "pages": [
     "spots.html"
    ]
@@ -17601,7 +17989,7 @@
   {
    "url": "https://sodulich.ninhbinh.gov.vn/en/news-events/kayaking-service-rolls-out-new-way-to-discover-trang-an-complex-352.html",
    "status": 0,
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+   "error": "URLError: <urlopen error timed out>",
    "pages": [
     "picks.json#kayak-trangan",
     "water-experiences-viet-nam.html"
@@ -17666,6 +18054,18 @@
     "snorkel.html",
     "top-water-experiences.html",
     "water-experiences-indian-ocean.html"
+   ]
+  },
+  {
+   "url": "https://stoffknacker.com",
+   "status": 200,
+   "final": "https://stoffknacker.com",
+   "pages": [
+    "404.html",
+    "about.html",
+    "activities.html",
+    "advertising.html",
+    "andaman-sea.html"
    ]
   },
   {
@@ -18019,6 +18419,18 @@
    ]
   },
   {
+   "url": "https://tixterex.com",
+   "status": 200,
+   "final": "https://tixterex.com",
+   "pages": [
+    "404.html",
+    "about.html",
+    "activities.html",
+    "advertising.html",
+    "andaman-sea.html"
+   ]
+  },
+  {
    "url": "https://tixterex.com/",
    "status": 200,
    "final": "https://tixterex.com/",
@@ -18133,8 +18545,7 @@
   },
   {
    "url": "https://travel.padi.com/de/tauchcenter/schweiz/tsk-zurich/",
-   "status": 200,
-   "final": "https://travel.padi.com/de/tauchcenter/schweiz/tsk-zurich/",
+   "status": 403,
    "pages": [
     "diving-lake-zurich.html",
     "water-sports-lake-zurich.html"
@@ -18142,8 +18553,7 @@
   },
   {
    "url": "https://travel.padi.com/s/dive-resorts/kenya/",
-   "status": 200,
-   "final": "https://travel.padi.com/s/dive-resorts/kenya/",
+   "status": 403,
    "pages": [
     "snorkel-excursion.html",
     "top-water-experiences.html",
@@ -18536,7 +18946,7 @@
   {
    "url": "https://visitlagodigarda.it/en/lake-garda-beaches/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "beach.html",
     "lake-water-experiences.html",
@@ -18685,7 +19095,7 @@
   {
    "url": "https://vjw-lp.digital.go.jp/en/",
    "status": 200,
-   "final": "https://services.digital.go.jp/en/visit-japan-web/",
+   "final": "https://services.digital.go.jp/en/visit-japan-web",
    "pages": [
     "town-yokohama.html",
     "visa-and-entry.html"
@@ -19685,7 +20095,7 @@
   {
    "url": "https://www.basel.com/en/activities-excursions/swimming-rhine/wickelfisch",
    "status": 200,
-   "final": "https://www.basel.com/en/activities-excursions/swimming-rhine/wickelfisch",
+   "final": "https://www.basel.com/en/visit-basel/experience-basel/swimming-rhine/wickelfisch",
    "pages": [
     "unique-water-experiences.html"
    ]
@@ -19807,8 +20217,7 @@
   },
   {
    "url": "https://www.bristolaquarium.co.uk/discover/exhibits/",
-   "status": 200,
-   "final": "https://www.bristolaquarium.co.uk/discover/exhibits/",
+   "status": 403,
    "pages": [
     "best-public-aquariums.html",
     "pick-aquarium-bristol.html",
@@ -21383,8 +21792,7 @@
   },
   {
    "url": "https://www.fws.gov/refuge/crystal-river/visit-us",
-   "status": 200,
-   "final": "https://www.fws.gov/refuge/crystal-river/visit-us",
+   "status": 404,
    "pages": [
     "pick-wildlife-crystal-river.html",
     "picks.json#wildlife-crystal-river",
@@ -21396,7 +21804,7 @@
   {
    "url": "https://www.fws.gov/refuge/crystal-river/visit-us/activities/boating---non-motorized",
    "status": 200,
-   "final": "https://www.fws.gov/refuge/crystal-river/visit-us/activities/boating---non-motorized",
+   "final": "https://www.fws.gov/locations/crystal-river-national-wildlife-refuge/boating-non-motorized",
    "pages": [
     "pick-wildlife-crystal-river.html",
     "top-water-experiences.html",
@@ -21406,7 +21814,7 @@
   {
    "url": "https://www.fws.gov/refuge/crystal-river/visit-us/activities/scuba-diving",
    "status": 200,
-   "final": "https://www.fws.gov/refuge/crystal-river/visit-us/activities/scuba-diving",
+   "final": "https://www.fws.gov/locations/crystal-river-national-wildlife-refuge/scuba-diving",
    "pages": [
     "pick-wildlife-crystal-river.html",
     "top-water-experiences.html",
@@ -21582,8 +21990,8 @@
   },
   {
    "url": "https://www.gov.br/turismo/pt-br/assuntos/noticias/parque-nacional-de-jericoacoara-dunas-lagoas-e-mar-em-um-dos-destinos-mais-fascinantes-do-ceara",
-   "status": 0,
-   "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "status": 200,
+   "final": "https://www.gov.br/turismo/pt-br/assuntos/noticias/parque-nacional-de-jericoacoara-dunas-lagoas-e-mar-em-um-dos-destinos-mais-fascinantes-do-ceara",
    "pages": [
     "pick-beach-jericoacoara.html"
    ]
@@ -22724,21 +23132,24 @@
   },
   {
    "url": "https://www.instagram.com/alaia.bay/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Falaia.bay%2F&is_from_rle",
    "pages": [
     "surfing-switzerland.html"
    ]
   },
   {
    "url": "https://www.instagram.com/flusssurfen/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fflusssurfen%2F&is_from_rle",
    "pages": [
     "surfing-switzerland.html"
    ]
   },
   {
    "url": "https://www.instagram.com/hensa_schiff/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhensa_schiff%2F&is_from_rle",
    "pages": [
     "boat-rental-lake-zurich.html",
     "water-sports-lake-zurich.html"
@@ -22746,7 +23157,8 @@
   },
   {
    "url": "https://www.instagram.com/motorboots_fahrschule.bw",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmotorboots_fahrschule.bw&is_from_rle",
    "pages": [
     "boat-rental-lake-zurich.html",
     "water-sports-lake-zurich.html"
@@ -22754,14 +23166,16 @@
   },
   {
    "url": "https://www.instagram.com/oana.surf/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Foana.surf%2F&is_from_rle",
    "pages": [
     "surfing-switzerland.html"
    ]
   },
   {
    "url": "https://www.instagram.com/supkultur/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fsupkultur%2F&is_from_rle",
    "pages": [
     "sup-lake-zurich.html",
     "water-sports-lake-zurich.html"
@@ -22769,14 +23183,16 @@
   },
   {
    "url": "https://www.instagram.com/swisskitesurf/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fswisskitesurf%2F&is_from_rle",
    "pages": [
     "kitesurfing-switzerland.html"
    ]
   },
   {
    "url": "https://www.instagram.com/tauchschule_poseidon/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Ftauchschule_poseidon%2F&is_from_rle",
    "pages": [
     "diving-lake-zurich.html",
     "water-sports-lake-zurich.html"
@@ -22793,7 +23209,8 @@
   },
   {
    "url": "https://www.instagram.com/urbansurf.zrh/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Furbansurf.zrh%2F&is_from_rle",
    "pages": [
     "surfing-switzerland.html",
     "water-sports-lake-zurich.html"
@@ -22801,7 +23218,8 @@
   },
   {
    "url": "https://www.instagram.com/zuerichseeschifffahrt/",
-   "status": 429,
+   "status": 200,
+   "final": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fzuerichseeschifffahrt%2F&is_from_rle",
    "pages": [
     "boat-rental-lake-zurich.html",
     "water-sports-lake-zurich.html"
@@ -22972,7 +23390,7 @@
   {
    "url": "https://www.juneauwhalewatch.com/contact-us/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "picks.json#whale-juneau",
     "top-water-experiences.html",
@@ -22984,7 +23402,7 @@
   {
    "url": "https://www.juneauwhalewatch.com/f-a-q/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "top-water-experiences.html",
     "water-experiences-north-pacific.html",
@@ -23121,7 +23539,7 @@
   {
    "url": "https://www.kuyima.com/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "picks.json#whale-san-ignacio",
     "top-water-experiences.html",
@@ -23431,7 +23849,7 @@
   {
    "url": "https://www.malawitourism.com/experiences/lake/kayaking-sailing/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "lake-water-experiences.html",
     "picks.json#kayak-malawi"
@@ -23440,7 +23858,7 @@
   {
    "url": "https://www.malawitourism.com/experiences/lake/scuba-diving/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "lake-water-experiences.html",
     "picks.json#dive-domwe",
@@ -23799,8 +24217,7 @@
   },
   {
    "url": "https://www.myswitzerland.com/en-us/experiences/mineral-baths-spa-rigikaltbad/",
-   "status": 200,
-   "final": "https://www.myswitzerland.com/en-us/experiences/mineral-baths-spa-rigikaltbad/",
+   "status": 406,
    "pages": [
     "new-curated-discoveries.html",
     "picks.json#v5-rigi-kaltbad",
@@ -24238,7 +24655,8 @@
   },
   {
    "url": "https://www.ningaloodiscovery.com.au/ningaloo-whale-shark-swims/",
-   "status": 503,
+   "status": 200,
+   "final": "https://www.ningaloodiscovery.com.au/ningaloo-whale-shark-swims/",
    "pages": [
     "pick-snorkel-ningaloo.html",
     "snorkel.html",
@@ -25953,8 +26371,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/addu-atoll-seenu-atoll/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/addu-atoll-seenu-atoll/",
+   "status": 403,
    "pages": [
     "scuba.html",
     "top-water-experiences.html",
@@ -25963,8 +26380,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/cebu/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/cebu/",
+   "status": 403,
    "pages": [
     "scuba.html",
     "snorkel.html",
@@ -25974,8 +26390,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/egypt/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/egypt/",
+   "status": 403,
    "pages": [
     "scuba.html",
     "snorkel.html",
@@ -25984,8 +26399,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/gozo/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/gozo/",
+   "status": 403,
    "pages": [
     "mediterranean.html",
     "pick-dive-gozo-bluehole.html",
@@ -25995,8 +26409,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/indonesia/nusa-penida/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/indonesia/nusa-penida/",
+   "status": 403,
    "pages": [
     "pick-dive-nusa-penida.html",
     "scuba.html",
@@ -26006,8 +26419,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/koh-tao/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/koh-tao/",
+   "status": 403,
    "pages": [
     "pick-dive-koh-tao.html",
     "scuba.html",
@@ -26017,8 +26429,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/komodo/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/komodo/",
+   "status": 403,
    "pages": [
     "snorkel.html",
     "top-water-experiences.html",
@@ -26027,8 +26438,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/kwazulu-natal/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/kwazulu-natal/",
+   "status": 403,
    "pages": [
     "scuba.html",
     "top-water-experiences.html",
@@ -26038,8 +26448,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/malawi/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/malawi/",
+   "status": 403,
    "pages": [
     "lake-water-experiences.html",
     "scuba.html",
@@ -26048,8 +26457,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/north-male-atoll-kaafu-atoll/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/north-male-atoll-kaafu-atoll/",
+   "status": 403,
    "pages": [
     "scuba.html",
     "top-water-experiences.html",
@@ -26058,8 +26466,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/north-sulawesi/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/north-sulawesi/",
+   "status": 403,
    "pages": [
     "scuba.html",
     "snorkel.html",
@@ -26069,8 +26476,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/oman/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/oman/",
+   "status": 403,
    "pages": [
     "snorkel-excursion.html",
     "top-water-experiences.html"
@@ -26078,8 +26484,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/palau/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/palau/",
+   "status": 403,
    "pages": [
     "snorkel-excursion.html",
     "snorkel.html",
@@ -26088,8 +26493,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/raja-ampat/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/raja-ampat/",
+   "status": 403,
    "pages": [
     "scuba.html",
     "top-water-experiences.html",
@@ -26098,8 +26502,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/republic-of-mauritius/trou-aux-biches-grand-baie/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/republic-of-mauritius/trou-aux-biches-grand-baie/",
+   "status": 403,
    "pages": [
     "snorkel.html",
     "top-water-experiences.html",
@@ -26109,8 +26512,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/sharm-el-sheikh/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/sharm-el-sheikh/",
+   "status": 403,
    "pages": [
     "scuba.html",
     "top-water-experiences.html"
@@ -26118,8 +26520,7 @@
   },
   {
    "url": "https://www.padi.com/diving-in/thailand/",
-   "status": 200,
-   "final": "https://www.padi.com/diving-in/thailand/",
+   "status": 403,
    "pages": [
     "andaman-sea.html",
     "phuket.html",
@@ -26320,7 +26721,7 @@
   {
    "url": "https://www.ramayanawaterpark.com/",
    "status": 200,
-   "final": "https://www.ramayanawaterpark.com/",
+   "final": "https://ramayanawaterpark.com/",
    "pages": [
     "new-curated-discoveries.html",
     "picks.json#v5-ramayana",
@@ -26733,7 +27134,7 @@
   {
    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2117?lang=en",
    "status": 200,
-   "final": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2117?lang=fr",
+   "final": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2117?lang=en",
    "pages": [
     "fishing-france.html"
    ]
@@ -26771,8 +27172,8 @@
   },
   {
    "url": "https://www.sg.ch/umwelt-natur/jagd-fischerei/fischerei/fischereipatente/freiangelrecht.html",
-   "status": 200,
-   "final": "https://www.sg.ch/umwelt-natur/jagd-fischerei/fischerei/fischereipatente/freiangelrecht.html",
+   "status": 0,
+   "error": "URLError: <urlopen error timed out>",
    "pages": [
     "fishing.html"
    ]
@@ -27022,8 +27423,8 @@
   },
   {
    "url": "https://www.southernspirit.com.ar/en/servicio/traditional-whale-watching/",
-   "status": 200,
-   "final": "https://www.southernspirit.com.ar/en/servicio/traditional-whale-watching/",
+   "status": 0,
+   "error": "URLError: <urlopen error timed out>",
    "pages": [
     "picks.json#whale-puerto-piramides",
     "top-water-experiences.html",
@@ -27033,16 +27434,14 @@
   },
   {
    "url": "https://www.spain.info/en/nature/dunas-corralejo-natural-park/",
-   "status": 200,
-   "final": "https://www.spain.info/en/nature/dunas-corralejo-natural-park/",
+   "status": 403,
    "pages": [
     "pick-beach-corralejo.html"
    ]
   },
   {
    "url": "https://www.spain.info/en/top/spend-a-summer-holiday-on-the-best-beaches-in-balearic-islands/",
-   "status": 200,
-   "final": "https://www.spain.info/en/top/spend-a-summer-holiday-on-the-best-beaches-in-balearic-islands/",
+   "status": 403,
    "pages": [
     "beach.html",
     "mediterranean.html",
@@ -27054,7 +27453,7 @@
   {
    "url": "https://www.spiritofherveybay.com/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "pick-whale-hervey-bay.html",
     "picks.json#whale-hervey-bay",
@@ -27987,7 +28386,7 @@
   {
    "url": "https://www.turtlebaylodge.vu/kayaks-and-stand-up-paddleboards/",
    "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "picks.json#rental-matevulu"
    ]
@@ -28022,8 +28421,8 @@
   },
   {
    "url": "https://www.unesco.org/en/underwater-heritage",
-   "status": 200,
-   "final": "https://www.unesco.org/en/underwater-heritage",
+   "status": 0,
+   "error": "ConnectionResetError: [Errno 104] Connection reset by peer",
    "pages": [
     "shipwrecks.html"
    ]
@@ -28251,6 +28650,16 @@
    ]
   },
   {
+   "url": "https://www.visitfinland.com/",
+   "status": 200,
+   "final": "https://www.visitfinland.com/en/",
+   "pages": [
+    "kayak.html",
+    "new-curated-discoveries.html",
+    "water-experiences-finland.html"
+   ]
+  },
+  {
    "url": "https://www.visitfinland.com/en/product/02046198-5f19-49bc-ac79-06da7d12c6ca/cycling-adventure-cruise-in-punkaharju-lake-saimaa-region/",
    "status": 200,
    "final": "https://www.visitfinland.com/en/product/02046198-5f19-49bc-ac79-06da7d12c6ca/cycling-adventure-cruise-in-punkaharju-lake-saimaa-region/",
@@ -28298,10 +28707,7 @@
    "url": "https://www.visitfinland.com/en/product/116afc2e-0031-4079-b01d-31c46936fab3/guided-paddling-tour-in-saimaa-kayak-canoe-sup/",
    "status": 404,
    "pages": [
-    "kayak.html",
-    "new-curated-discoveries.html",
-    "picks.json#v5-olo-saimaa-paddle",
-    "water-experiences-finland.html"
+    "picks.json#v5-olo-saimaa-paddle"
    ]
   },
   {
@@ -28772,8 +29178,7 @@
   },
   {
    "url": "https://www.visitportugal.com/en/destinos/algarve/73802",
-   "status": 200,
-   "final": "https://www.visitportugal.com/en/destinos/algarve/73802",
+   "status": 500,
    "pages": [
     "town-albufeira.html"
    ]
@@ -29373,8 +29778,8 @@
   },
   {
    "url": "https://www.waikikiaquarium.org/",
-   "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "status": 200,
+   "final": "https://www.waikikiaquarium.org/",
    "pages": [
     "best-public-aquariums.html",
     "water-experiences-united-states.html"
@@ -29382,8 +29787,8 @@
   },
   {
    "url": "https://www.waikikiaquarium.org/experience/exhibits/",
-   "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "status": 200,
+   "final": "https://www.waikikiaquarium.org/experience/exhibits/",
    "pages": [
     "best-public-aquariums.html",
     "picks.json#aquarium-waikiki",
@@ -29392,8 +29797,8 @@
   },
   {
    "url": "https://www.waikikiaquarium.org/visit/admission-information/",
-   "status": 0,
-   "error": "URLError: <urlopen error timed out>",
+   "status": 200,
+   "final": "https://www.waikikiaquarium.org/visit/admission-information/",
    "pages": [
     "best-public-aquariums.html",
     "water-experiences-united-states.html"
@@ -29766,8 +30171,8 @@
   },
   {
    "url": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_1_vancouver_island.pdf",
-   "status": 200,
-   "final": "https://www2.gov.bc.ca/assets/gov/sports-recreation-arts-and-culture/outdoor-recreation/fishing-and-hunting/freshwater-fishing/region_1_vancouver_island.pdf",
+   "status": 0,
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "fishing-canada.html",
     "fishing.html"
@@ -29775,8 +30180,8 @@
   },
   {
    "url": "https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/fishing/recreational-freshwater-fishing-licence",
-   "status": 200,
-   "final": "https://www2.gov.bc.ca/gov/content/sports-culture/recreation/fishing-hunting/fishing/recreational-freshwater-fishing-licence",
+   "status": 0,
+   "error": "RemoteDisconnected: Remote end closed connection without response",
    "pages": [
     "fishing-canada.html"
    ]
