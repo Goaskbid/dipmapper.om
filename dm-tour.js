@@ -27,7 +27,7 @@
   function photo(q, wd, ll) {
     wd = wd || 1920;
     var minW = wd <= 800 ? 1000 : 1600;
-    var key = 'dm_tour_' + wd + '_' + q, c = null;
+    var key = 'dm_tour2_' + wd + '_' + q, c = null;
     try { c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t > 30 * 864e5) c = null; } catch (e) {}
     if (c) return Promise.resolve(c.v);
     var tries = [q + ' ' + FEAT, q + ' ' + QI, q];
@@ -42,7 +42,7 @@
         for (var n = 0; n < ps.length; n++) {
           var ii = ps[n].imageinfo && ps[n].imageinfo[0]; if (!ii) continue;
           var md = ii.extmetadata || {}, lic = (md.LicenseShortName && md.LicenseShortName.value) || '';
-          if (ii.width < minW || ii.width < ii.height * 1.2 || !/CC|Public domain|PD/i.test(lic)) continue;
+          if ((W.dmBadPhoto && W.dmBadPhoto(ii.url)) || ii.width < minW || ii.width < ii.height * 1.2 || !/CC|Public domain|PD/i.test(lic)) continue;
           var tmp = D.createElement('div'); tmp.innerHTML = (md.Artist && md.Artist.value) || ''; var by = (tmp.textContent || '').trim().slice(0, 60) || 'Wikimedia Commons';
           var v = { src: ii.thumburl || ii.url, page: ii.descriptionurl, by: by, lic: lic };
           try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}

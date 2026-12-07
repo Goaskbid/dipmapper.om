@@ -227,6 +227,16 @@ for f in pages:
     for i_ in ids:
         (dup if i_ in seen else seen).add(i_)
     if dup: fail['duplicate id on a page'].append('%s: %s' % (f, ', '.join(sorted(dup)[:5])))
+# 23 – no internal audit notes in the content, no placeholder or private contacts (owner rule, 23.99)
+_NOTE = re.compile(r"publisher page text|editorial candidate|destination-led|shortlist|external evidence|need(?:s)? date-specific|need(?:s)? separate (?:checks|confirmation|checking)|planning dataset|^Preserve |\. Preserve |separate checks|rather than a generic|missing fields remain unknown|visit-format|editorial season mapping|need(?:s)? separate confirmation|require(?:s)? (?:local|separate) (?:confirmation|checks)|not a verified entrance|source-reviewed destination|not a live sighting|not an established operating calendar|Published closure or restriction|not the selected travel month|for relevant cruises", re.I)
+_LEGAL = ('about.html', 'press.html', 'terms.html', 'privacy.html', 'imprint.html', 'disclaimer.html', 'cite.html', 'sources.html', 'facts.html', 'advertising.html', 'cookies.html', 'capabilities.html', '404.html', 'offline.html')
+for f in pages:
+    if f in _LEGAL or f.startswith('presskit/'): continue
+    v = visible(P[f]['h'])
+    m = _NOTE.search(v)
+    if m: fail['internal audit wording in the content'].append('%s: "%s"' % (f, m.group(0)))
+    m2 = re.search(r'mailto:(name@email\.com|[^"@]+@example\.[a-z]+)', P[f]['h'])
+    if m2: fail['placeholder e-mail address'].append('%s: %s' % (f, m2.group(1)))
 # 20 – page weight
 for f in indexable:
     kb = len(P[f]['h'].encode('utf8')) // 1024

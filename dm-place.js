@@ -85,23 +85,27 @@
     var W0 = 1000, H0 = 500, pts = j.pts, mm = [180, -180, 90, -90];
     pts.forEach(function (p) { mm[0] = Math.min(mm[0], p[2]); mm[1] = Math.max(mm[1], p[2]); mm[2] = Math.min(mm[2], p[1]); mm[3] = Math.max(mm[3], p[1]); });
     var col = {}; (j.cats || []).forEach(function (c) { col[c[0]] = c[2]; }); col[''] = j.col || '#0a8f88';
-    var dots = pts.map(function (p) { var x = (p[2] + 180) / 360 * W0, y = (90 - p[1]) / 180 * H0; return '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + (col[p[4]] || '#0a8f88') + '" stroke="#fff" stroke-width="1" style="cursor:pointer"><title>' + String(p[0]).replace(/</g, '&lt;') + '</title></circle>'; }).join('');
+    var MO1 = new Date().getMonth() + 1;
+    var dots = pts.map(function (p) { var x = (p[2] + 180) / 360 * W0, y = (90 - p[1]) / 180 * H0; return (Array.isArray(p[6]) && p[6].indexOf(MO1) >= 0 ? '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="rgba(22,163,74,.12)" stroke="#16a34a" stroke-width="2" pointer-events="none"/>' : '') + '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + (col[p[4]] || '#0a8f88') + '" stroke="#fff" stroke-width="1" style="cursor:pointer"><title>' + String(p[0]).replace(/</g, '&lt;') + '</title></circle>'; }).join('');
     var grid = ''; for (var g = -150; g <= 150; g += 30) grid += '<line x1="' + ((g + 180) / 360 * W0) + '" y1="0" x2="' + ((g + 180) / 360 * W0) + '" y2="' + H0 + '"/>'; for (var h = -60; h <= 60; h += 30) grid += '<line x1="0" y1="' + ((90 - h) / 180 * H0) + '" x2="' + W0 + '" y2="' + ((90 - h) / 180 * H0) + '"/>';
     return '<svg class="tmSvg" viewBox="0 0 ' + W0 + ' ' + H0 + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + pts.length + ' places on a world grid"><rect width="' + W0 + '" height="' + H0 + '" fill="#dceeed"/><g stroke="#c4dedc" stroke-width="1">' + grid + '</g>' + dots + '</svg>';
   }
   function tabMap(box) {
     var el = box.querySelector('.tmMap'), bar = box.querySelector('.tmBar'); if (!el) return;
     fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var MO = new Date().getMonth() + 1, MNS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      function inS(p) { return Array.isArray(p[6]) && p[6].indexOf(MO) >= 0; }   /* 23.99 ring = in season this month */
       var pts = j.pts || [], on = {}, cats = (j.cats || []).filter(function (c) { return pts.some(function (p) { return p[4] === c[0]; }); });
       cats.forEach(function (c) { on[c[0]] = true; });
       el.innerHTML = tmSvg(box, j);
       el.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.tmSvg circle'); if (c) location.href = c.getAttribute('data-u'); });
       if (bar) {
         bar.innerHTML = (cats.length > 1 ? cats.map(function (c) { var n = pts.filter(function (p) { return p[4] === c[0]; }).length; return '<button type="button" class="on" aria-pressed="true" data-c="' + c[0] + '"><i style="background:' + c[2] + '"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + (c[3] || j.ic || 'pin') + '"/></svg></i>' + c[1] + ' <small>' + n + '</small></button>'; }).join('') : '') +
+          (pts.some(inS) ? '<span class="tmInsK"><i aria-hidden="true"></i> In season now (' + MNS[MO - 1] + ') <small>' + pts.filter(inS).length + '</small></span>' : '') +
           '<button type="button" class="tmNear"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-locate"/></svg> Near me</button>';
       }
       var map = null, src = null;
-      function gj() { return { type: 'FeatureCollection', features: pts.filter(function (p) { return !p[4] || on[p[4]] !== false; }).map(function (p) { return { type: 'Feature', geometry: { type: 'Point', coordinates: [p[2], p[1]] }, properties: { n: p[0], u: p[3], c: p[4] || '', s: p[5] || '' } }; }) }; }
+      function gj() { return { type: 'FeatureCollection', features: pts.filter(function (p) { return !p[4] || on[p[4]] !== false; }).map(function (p) { return { type: 'Feature', geometry: { type: 'Point', coordinates: [p[2], p[1]] }, properties: { n: p[0], u: p[3], c: p[4] || '', s: p[5] || '', ins: inS(p) ? 1 : 0 } }; }) }; }
       if (bar) bar.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.classList.contains('tmNear')) {
@@ -124,6 +128,7 @@
             var expr = ['match', ['get', 'c']]; cats.forEach(function (c) { expr.push(c[0], c[2]); }); expr.push('#0a8f88');
             map.addSource('tm', { type: 'geojson', data: gj() }); src = map.getSource('tm');
             var defc = j.col || '#0a8f88', want = cats.length ? cats.map(function (c) { return ['tm-' + c[0], c[2], c[3] || j.ic || 'pin']; }) : [['tm-', defc, j.ic || 'pin']];
+            map.addLayer({ id: 'tmIns', type: 'circle', source: 'tm', filter: ['==', ['get', 'ins'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 9, 6, 14, 10, 18], 'circle-color': 'rgba(22,163,74,.12)', 'circle-stroke-color': '#16a34a', 'circle-stroke-width': 2.4 } });
             mapIcons(map, want).then(function (ok) {
               if (ok) {
                 var img = cats.length ? ['concat', 'tm-', ['get', 'c']] : 'tm-';
@@ -138,7 +143,7 @@
             map.on('mouseleave', 'tm', function () { map.getCanvas().style.cursor = ''; });
             map.on('click', 'tm', function (e) {
               var f = e.features && e.features[0]; if (!f) return; var q = f.properties;
-              new maplibregl.Popup({ offset: 10, maxWidth: '260px' }).setLngLat(f.geometry.coordinates).setHTML('<b class="tmPn">' + String(q.n).replace(/</g, '&lt;') + '</b>' + (q.s ? '<small class="tmPs">' + String(q.s).replace(/</g, '&lt;') + '</small>' : '') + '<a class="tmPa" href="' + q.u + '">Open the guide →</a>').addTo(map);
+              new maplibregl.Popup({ offset: 10, maxWidth: '260px' }).setLngLat(f.geometry.coordinates).setHTML('<b class="tmPn">' + String(q.n).replace(/</g, '&lt;') + '</b>' + (q.s ? '<small class="tmPs">' + String(q.s).replace(/</g, '&lt;') + '</small>' : '') + (q.ins == 1 ? '<small class="tmPin">In season now</small>' : '') + '<a class="tmPa" href="' + q.u + '">Open the guide →</a>').addTo(map);
             });
             el.classList.add('gl');
           });
@@ -180,7 +185,7 @@
   }
 
   /* 4 – house-reef hotel list: picture, official star category and map position from OpenStreetMap */
-  var OP = ['https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  var OP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
   function overpass(q, i) {
     i = i || 0;
     return fetch(OP[i], { method: 'POST', body: 'data=' + encodeURIComponent(q) }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
