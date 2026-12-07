@@ -25,7 +25,7 @@ let indexPromise=null, indexData=null;
 const kinds={'experience':'Things to do','town':'Town guide','water':'Fishing water','fish':'Fish guide','sea-life':'Sea life','fishing-guide':'Country fishing guide','guide':'Guide'};
 function loadIndex(){if(indexData)return Promise.resolve(indexData);if(indexPromise)return indexPromise;const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),10000);
  const embedded=D.getElementById('dmj-preview-data');
- const response=embedded?Promise.resolve({ok:true,json:()=>Promise.resolve(JSON.parse(embedded.textContent))}):fetch('/journey-index.json?v=98f6283dd7',{signal:ctl.signal,credentials:'same-origin'});
+ const response=embedded?Promise.resolve({ok:true,json:()=>Promise.resolve(JSON.parse(embedded.textContent))}):fetch('/journey-index.json?v=c7ad1a0d05',{signal:ctl.signal,credentials:'same-origin'});
  indexPromise=response.then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json()}).then(j=>{
  if(!j||j.schema!==1||!Array.isArray(j.records))throw Error('Invalid catalogue');const seen=new Set();indexData=j.records.filter(r=>r&&typeof r.title==='string'&&r.title.length&&kinds[r.type]&&route(r.url)&&!seen.has(r.url)&&seen.add(r.url)).map(r=>Object.assign({},r,{_title:normal(r.title),_key:normal([r.title,r.country,r.activity,r.summary].join(' '))}));if(!indexData.length)throw Error('Empty catalogue');return indexData;
  }).catch(e=>{indexPromise=null;throw e}).finally(()=>clearTimeout(timer));return indexPromise;

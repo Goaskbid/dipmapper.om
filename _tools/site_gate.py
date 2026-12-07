@@ -214,6 +214,19 @@ if _lc:
 # 15 – internal files never published in the site root (rule from 23.48)
 for f_ in ('CHANGELOG.md', 'DEVELOPER_GUIDE.md', 'build.py', 'UPLOAD_GUIDE.md', 'CNAME (1)', '_delete.txt'):
     if os.path.exists(os.path.join(ROOT, f_)): fail['internal file published in the site root'].append(f_)
+# 21 – no comparison pages with other apps or sites: DipMapper shows its own features only (owner rule, 23.98)
+for f in pages:
+    if re.match(r'(alternatives|compared?-|vs-|.*-vs-|.*-alternatives)', f):
+        fail['comparison page (forbidden)'].append(f)
+    elif re.search(r'\b(Surfline|Fishbrain|Fishing Points|Swim Guide)\b', visible(P[f]['h'])):
+        fail['other apps compared or named (forbidden)'].append(f)
+# 22 – every id attribute is unique on its page (anchors and map links jump to the right card)
+for f in pages:
+    ids = re.findall(r'\sid="([^"]+)"', re.sub(r'<script\b.*?</script>|<svg\b.*?</svg>', ' ', P[f]['h'], flags=re.S | re.I))
+    seen, dup = set(), set()
+    for i_ in ids:
+        (dup if i_ in seen else seen).add(i_)
+    if dup: fail['duplicate id on a page'].append('%s: %s' % (f, ', '.join(sorted(dup)[:5])))
 # 20 – page weight
 for f in indexable:
     kb = len(P[f]['h'].encode('utf8')) // 1024

@@ -468,7 +468,7 @@
       if (el.__ph) return; el.__ph = 1;
       lazy(el, function () {
         withTour(function () {
-          W.dmTourPhoto(el.getAttribute('data-q'), 800).then(function (v) {
+          W.dmTourPhoto(el.getAttribute('data-q'), 800, el.getAttribute('data-ll')).then(function (v) {
             if (!v) { el.classList.add('none'); return; }
             var im = new Image(); im.onload = function () { el.style.backgroundImage = 'url("' + v.src + '")'; el.classList.add('on'); };
             im.src = v.src;
@@ -654,7 +654,7 @@
         if (ok) hit++;
         c.hidden = !ok || (!t && ++n > lim);
       });
-      if (more) { more.parentNode.hidden = t || hit <= lim; more.textContent = 'Show more islands (' + (hit - Math.min(hit, lim)) + ' more)'; }
+      if (more) { more.parentNode.hidden = t || hit <= lim; more.textContent = 'Show more ' + (more.getAttribute('data-n') || 'islands') + ' (' + (hit - Math.min(hit, lim)) + ' more)'; }
     }
     nav.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; rg = b.dataset.rg; lim = 24;

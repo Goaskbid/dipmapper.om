@@ -32,7 +32,7 @@ Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 20
 - **Diving and snorkelling** (available, Seasons, spots, safety): When to go, what you see, conditions, venomous sea life and hotels with a house reef. https://dipmapper.com/diving
 
 ## Fishing
-- **Fishing waters with rules** (available, 166 waters in 41 countries): Fish, seasons, licences and where the official rules are; you choose the exact water and shore yourself. https://dipmapper.com/fishing
+- **Fishing waters with rules** (available, 195 waters in 41 countries): Fish, seasons, licences and where the official rules are; you choose the exact water and shore yourself. https://dipmapper.com/fishing
 - **Fishing weather and what it means** (available, Every water page): Three days of forecast with pressure trend, and good, fair or hard chances per fish group, with how to adapt your method. https://dipmapper.com/fishing
 - **Fish profiles** (available, 98 fish profiles): How to recognise it, when and how to fish it, how weather changes the odds, handling and release. https://dipmapper.com/fish/
 

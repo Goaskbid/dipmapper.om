@@ -5,7 +5,7 @@
   'use strict';
   var IC = function (n) { return '<svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + n + '"/></svg>'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var N = W.DM_TOUR_N || {"picks": 572, "towns": 185, "waters": 166, "fish": 94, "species": 65, "guides": 15};
+  var N = W.DM_TOUR_N || {"picks": 572, "towns": 185, "waters": 195, "fish": 94, "species": 65, "guides": 15};
   var SC = [
     { k: 'DipMapper', h: 'All things water.<br>One place.', p: 'Swim, paddle, dive, fish, watch whales – and know before you go.', q: 'turquoise sea beach aerial', art: 'wave' },
     { k: '1 · Find water', h: 'Swim spots near you', p: 'Beaches, lakes and baths on one map – with a 7-day swim score.', q: 'lake swimming Switzerland', art: 'pins' },
@@ -24,21 +24,25 @@
     isle: '<svg viewBox="0 0 240 120" class="tA tIsle"><path d="M0 90 Q60 80 120 90 T240 90" class="sea"/><path d="M60 90 Q90 54 120 90Z" class="land"/><path d="M150 90 Q170 70 190 90Z" class="land"/><path d="M90 90 V62 M90 62 q-10-6-18 0 M90 62 q10-6 18 0" class="palm"/><path d="M118 96 C140 100 150 100 170 96" class="ferry"/><rect x="150" y="96" width="18" height="6" rx="2" class="boat"/></svg>',
     plan: '<svg viewBox="0 0 240 120" class="tA tPlan"><g class="cal"><rect x="16" y="18" width="96" height="88" rx="10"/><path d="M16 38 H112"/><g class="d"><rect x="26" y="46" width="14" height="12" rx="3"/><rect x="46" y="46" width="14" height="12" rx="3" class="on"/><rect x="66" y="46" width="14" height="12" rx="3" class="on"/><rect x="86" y="46" width="14" height="12" rx="3"/><rect x="26" y="66" width="14" height="12" rx="3"/><rect x="46" y="66" width="14" height="12" rx="3" class="on"/></g></g><g class="cmp"><rect x="128" y="18" width="44" height="88" rx="10"/><rect x="180" y="18" width="44" height="88" rx="10"/><path d="M138 44 H162 M138 60 H158 M138 76 H164 M190 44 H214 M190 60 H210 M190 76 H216"/></g></svg>'
   };
-  function photo(q, wd) {
+  function photo(q, wd, ll) {
     wd = wd || 1920;
+    var minW = wd <= 800 ? 1000 : 1600;
     var key = 'dm_tour_' + wd + '_' + q, c = null;
     try { c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t > 30 * 864e5) c = null; } catch (e) {}
     if (c) return Promise.resolve(c.v);
     var tries = [q + ' ' + FEAT, q + ' ' + QI, q];
+    if (ll && /^-?[\d.]+\|-?[\d.]+$/.test(ll)) tries.push('@' + ll);   /* 23.98 last try: free photos taken within 10 km of the place */
     function one(i) {
       if (i >= tries.length) return Promise.resolve(null);
-      var u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' + encodeURIComponent(tries[i] + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=' + wd;
+      var u = tries[i].charAt(0) === '@'
+        ? 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius=10000&ggscoord=' + encodeURIComponent(tries[i].slice(1)) + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=' + wd
+        : 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' + encodeURIComponent(tries[i] + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=' + wd;
       return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
         var ps = j.query && j.query.pages ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); }) : [];
         for (var n = 0; n < ps.length; n++) {
           var ii = ps[n].imageinfo && ps[n].imageinfo[0]; if (!ii) continue;
           var md = ii.extmetadata || {}, lic = (md.LicenseShortName && md.LicenseShortName.value) || '';
-          if (ii.width < 1600 || ii.width < ii.height * 1.2 || !/CC|Public domain|PD/i.test(lic)) continue;
+          if (ii.width < minW || ii.width < ii.height * 1.2 || !/CC|Public domain|PD/i.test(lic)) continue;
           var tmp = D.createElement('div'); tmp.innerHTML = (md.Artist && md.Artist.value) || ''; var by = (tmp.textContent || '').trim().slice(0, 60) || 'Wikimedia Commons';
           var v = { src: ii.thumburl || ii.url, page: ii.descriptionurl, by: by, lic: lic };
           try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}

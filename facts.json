@@ -10,15 +10,15 @@
  "sea_life_seasons": 244,
  "shipwrecks_mapped": 1000,
  "house_reef_hotels_listed": 112,
- "fishing_countries": 36,
+ "fishing_countries": 42,
  "bathing_water_sites_eu": "22,000+",
- "version": "23.97.0",
+ "version": "23.98.0",
  "generated": "2026-11-28",
  "sources": "https://dipmapper.com/sources",
  "methodology": "https://dipmapper.com/about",
  "notes": {
   "places": "hand-picked water experiences in the catalogue that the map, Things to do and the planner share",
-  "fishing_countries": "Switzerland (lakes and cantonal rules) plus 35 country guides",
+  "fishing_countries": "Switzerland (lakes and cantonal rules) plus 41 country guides",
   "forecasts": "MET Norway forecasts; tides are modelled; EU bathing-water classifications are official annual results"
  }
 }

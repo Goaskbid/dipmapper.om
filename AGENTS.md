@@ -25,3 +25,6 @@ Development panels, test interfaces, internal settings, debug output, placeholde
 
 ## Every defect becomes a test
 When an audit finds a defect, add a check to `_tools/site_gate.py` (or a browser test) in the same release.
+
+## No comparisons
+DipMapper shows its own features. No pages or sections that compare DipMapper with other apps or websites, and no competitor names in the content. The release gate fails on both.
