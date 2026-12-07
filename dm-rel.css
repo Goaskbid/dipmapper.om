@@ -986,3 +986,15 @@ body:not(.dmHome2) main h1,.thero h1{font-family:Fraunces,Georgia,serif;font-wei
 @media (prefers-reduced-motion:reduce){#dmTour *{animation:none!important;transition:none!important}#dmTour .tPh{opacity:1}}
 @media (max-width:640px){body.dmHome2 #towns .hRow>a.hCard:nth-child(n+7),body.dmHome2 #sealife .hRow>a.hCard:nth-child(n+7){display:none}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .khCard,:root:not([data-theme="light"]) .khRelG a,:root:not([data-theme="light"]) .khToc a,:root:not([data-theme="light"]) details.dmTailMore{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#e6f4f1}:root:not([data-theme="light"]) .khToc,:root:not([data-theme="light"]) .khChk{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}:root:not([data-theme="light"]) .khCard small,:root:not([data-theme="light"]) .khBy{color:#a9c4c8}}
+
+/* 23.91 */
+.khMore{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;font-weight:800;font-size:14px;color:#06343c}.khMore>.ic{width:18px;height:18px;color:#0a8f88}
+.khMore a{display:inline-flex;padding:6px 12px;border-radius:999px;border:1px solid #d8e7e4;background:#fff;color:#0a6f69;text-decoration:none;font-weight:700}
+details.dmTrustD>summary{list-style:none;cursor:pointer}details.dmTrustD>summary::-webkit-details-marker{display:none}
+details.dmTrustD>summary h2{display:inline-flex;gap:8px;align-items:center;margin:0}details.dmTrustD>summary::after{content:" +";font-weight:800;color:#0a8f88}details.dmTrustD[open]>summary::after{content:" –"}
+.hHero[data-heroph]{position:relative;isolation:isolate}
+.hHero .hPh{position:absolute;inset:0;z-index:-1;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s ease}.hHero .hPh.on{opacity:1;animation:dmKB 9s ease-out both}
+.hHero .hPhS{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,30,38,.78),rgba(2,30,38,.55) 45%,rgba(2,30,38,.82))}
+.hHero .hPhC{position:absolute;right:10px;bottom:8px;margin:0;font-size:11px;color:rgba(255,255,255,.8);z-index:1;max-width:60%;text-align:right}.hHero .hPhC a{color:#fff}
+@keyframes dmKB{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hHero .hPh.on{animation:none}}

@@ -24,14 +24,15 @@
     isle: '<svg viewBox="0 0 240 120" class="tA tIsle"><path d="M0 90 Q60 80 120 90 T240 90" class="sea"/><path d="M60 90 Q90 54 120 90Z" class="land"/><path d="M150 90 Q170 70 190 90Z" class="land"/><path d="M90 90 V62 M90 62 q-10-6-18 0 M90 62 q10-6 18 0" class="palm"/><path d="M118 96 C140 100 150 100 170 96" class="ferry"/><rect x="150" y="96" width="18" height="6" rx="2" class="boat"/></svg>',
     plan: '<svg viewBox="0 0 240 120" class="tA tPlan"><g class="cal"><rect x="16" y="18" width="96" height="88" rx="10"/><path d="M16 38 H112"/><g class="d"><rect x="26" y="46" width="14" height="12" rx="3"/><rect x="46" y="46" width="14" height="12" rx="3" class="on"/><rect x="66" y="46" width="14" height="12" rx="3" class="on"/><rect x="86" y="46" width="14" height="12" rx="3"/><rect x="26" y="66" width="14" height="12" rx="3"/><rect x="46" y="66" width="14" height="12" rx="3" class="on"/></g></g><g class="cmp"><rect x="128" y="18" width="44" height="88" rx="10"/><rect x="180" y="18" width="44" height="88" rx="10"/><path d="M138 44 H162 M138 60 H158 M138 76 H164 M190 44 H214 M190 60 H210 M190 76 H216"/></g></svg>'
   };
-  function photo(q) {
-    var key = 'dm_tour_' + q, c = null;
+  function photo(q, wd) {
+    wd = wd || 1920;
+    var key = 'dm_tour_' + wd + '_' + q, c = null;
     try { c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t > 30 * 864e5) c = null; } catch (e) {}
     if (c) return Promise.resolve(c.v);
     var tries = [q + ' ' + FEAT, q + ' ' + QI, q];
     function one(i) {
       if (i >= tries.length) return Promise.resolve(null);
-      var u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' + encodeURIComponent(tries[i] + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1920';
+      var u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' + encodeURIComponent(tries[i] + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=' + wd;
       return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
         var ps = j.query && j.query.pages ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); }) : [];
         for (var n = 0; n < ps.length; n++) {
@@ -85,7 +86,7 @@
     function end() {
       clearTimeout(timer); i = SC.length; [].forEach.call(bars, function (b) { b.className = 'done'; });
       stage.innerHTML = '<div class="tScene tEnd"><p class="tK">How it works</p><h2>Where to?</h2><ol class="tHow"><li><b>Search</b> a town, lake or beach – or use your location</li><li><b>Pick</b> what you want: swim, things to do, sea life, diving, fishing</li><li><b>Open</b> a place for its score, season, map and tips</li></ol><form class="tF" action="/spots" method="get"><input name="q" type="search" placeholder="Town, island, lake or beach" aria-label="Where to"><button type="submit">' + IC('search') + ' Search</button></form>' +
-        '<div class="tGo"><button type="button" class="tLoc">' + IC('locate') + ' Swim spots near me</button><a href="/browse">' + IC('book') + ' Everything A–Z</a><a href="/compare">' + IC('columns') + ' Compare towns</a><a href="/water-know-how">' + IC('lifebuoy') + ' Know-how</a></div>' +
+        '<div class="tGo"><button type="button" class="tLoc">' + IC('locate') + ' Swim spots near me</button><a href="/browse">' + IC('book') + ' Everything A–Z</a><a href="/compare">' + IC('scale') + ' Compare towns</a><a href="/water-know-how">' + IC('lifebuoy') + ' Know-how</a></div>' +
         '<p><button type="button" class="tAgain">Watch again</button> · <button type="button" class="tClose">Start exploring</button></p></div>';
       stage.querySelector('.tLoc').onclick = function () { try { sessionStorage.setItem('dm_want_loc', '1'); } catch (e) {} close(); location.href = '/spots'; };
       stage.querySelector('.tAgain').onclick = function () { show(0); };
@@ -102,6 +103,7 @@
     if (reduce) end(); else show(0);
     if (reduce) setPhoto(0);
   }
-  W.dmTour = tour;
+  W.dmTour = tour; W.dmTourPhoto = photo;
   if (W.__dmTourQ) { var q = W.__dmTourQ; W.__dmTourQ = null; tour(q); }
+  if (W.__dmTourCb) { var cb = W.__dmTourCb; W.__dmTourCb = null; cb(); }
 })(window, document);

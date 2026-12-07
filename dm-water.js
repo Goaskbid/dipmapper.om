@@ -355,7 +355,7 @@
     function cmpBar() {
       try { sessionStorage.setItem('dm_cmp', JSON.stringify(cmp)); } catch (e) {}
       cB.hidden = !cmp.length;
-      cB.innerHTML = '<b>' + ic('columns') + ' Compare (' + cmp.length + ' of 3):</b> ' + cmp.map(function (c) { return '<span>' + esc(c.t) + ' <button type="button" data-x="' + esc(c.id) + '" aria-label="Remove ' + esc(c.t) + '">×</button></span>'; }).join('') + (cmp.length > 1 ? '<a class="brGo" href="/compare?t=' + cmp.map(function (c) { return c.id; }).join(',') + '">Compare now</a>' : '<small>Add one more place to compare</small>');
+      cB.innerHTML = '<b>' + ic('scale') + ' Compare (' + cmp.length + ' of 3):</b> ' + cmp.map(function (c) { return '<span>' + esc(c.t) + ' <button type="button" data-x="' + esc(c.id) + '" aria-label="Remove ' + esc(c.t) + '">×</button></span>'; }).join('') + (cmp.length > 1 ? '<a class="brGo" href="/compare?t=' + cmp.map(function (c) { return c.id; }).join(',') + '">Compare now</a>' : '<small>Add one more place to compare</small>');
       [].forEach.call(ul.querySelectorAll('.brAdd'), function (b) { var on = cmp.some(function (c) { return c.id === b.dataset.id; }); b.classList.toggle('on', on); b.textContent = on ? '✓ Comparing' : '+ Compare'; });
     }
     cB.addEventListener('click', function (e) { var b = e.target.closest('button[data-x]'); if (!b) return; cmp = cmp.filter(function (c) { return c.id !== b.dataset.x; }); cmpBar(); });
@@ -454,5 +454,28 @@
     W.dmBusy = go;
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', tapFeedback); else tapFeedback();
+
+  /* ---------- 23.91 the home hero carries a large free photo that changes every few seconds ---------- */
+  function heroPhotos() {
+    var h = D.querySelector('.hHero[data-heroph]'); if (!h || h.__ph) return; h.__ph = 1;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var Q = ['turquoise sea beach aerial', 'lake swimming Switzerland', 'coral reef snorkeling', 'humpback whale breaching', 'mountain lake', 'mediterranean harbour town'];
+    var wd = W.innerWidth > 900 ? 1920 : 1280, a = [], cur = 0;
+    var s1 = D.createElement('div'); s1.className = 'hPhS'; h.insertBefore(s1, h.firstChild);
+    var ph = [D.createElement('div'), D.createElement('div')]; ph.forEach(function (p) { p.className = 'hPh'; h.insertBefore(p, h.firstChild); });
+    var cr = D.createElement('p'); cr.className = 'hPhC'; h.appendChild(cr);
+    var front = 0, n = 0;
+    function show(v) { var im = new Image(); im.onload = function () { var nx = ph[1 - front]; nx.style.backgroundImage = 'url("' + v.src + '")'; nx.classList.add('on'); ph[front].classList.remove('on'); front = 1 - front; cr.innerHTML = 'Photo: <a href="' + esc(v.page) + '" target="_blank" rel="noopener">' + esc(v.by) + '</a> · ' + esc(v.lic); }; im.src = v.src; }
+    function next() { if (!a.length || D.hidden) return; show(a[cur % a.length]); cur++; }
+    function start() {
+      var P = W.dmTourPhoto; if (!P) return;
+      (reduce ? Q.slice(0, 1) : Q).forEach(function (q, i) { P(q, wd).then(function (v) { if (v) { a.push(v); if (a.length === 1) next(); } }); });
+      if (!reduce) setInterval(next, 7000);
+    }
+    var go = function () { if (W.dmTourPhoto) return start(); W.__dmTourCb = start; if (!D.getElementById('dmTourJs')) { var s = D.createElement('script'); s.id = 'dmTourJs'; s.src = '/dm-tour.js?v=' + (W.DM_TOUR_V || '0'); D.head.appendChild(s); } };
+    var idle = function () { if (W.requestIdleCallback) W.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 800); };
+    if (D.readyState === 'complete') idle(); else W.addEventListener('load', idle);
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', heroPhotos); else heroPhotos();
   W.DMKG = { nearbyQuery: nearbyQuery, rows: rows, sparql: sparql, thumb: commonsThumb, page: commonsPage, CLS: CLS, esc: esc, ic: ic, getJSON: getJSON, lsGet: lsGet, lsSet: lsSet, fmtN: fmtN };
 })(window, document);
