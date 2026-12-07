@@ -1,5 +1,5 @@
 {
  "ok": true,
- "when": "2026-11-30T16:29:08.046342Z",
- "log_tail": "folder unavailable on https://marine.discomap.eea.europa.eu/arcgis/rest/services failed https://marine.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json: <urlopen error timed out>\nfolder unavailable on https://water.discomap.eea.europa.eu/arcgis/rest/services failed https://water.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json: <urlopen error timed out>\nEEA bathing-water service unreachable (no BathingWater_Dyna_WM_YYYY service found) - the published data stays online unchanged; the next scheduled run tries again.\n"
+ "when": "2026-12-07T16:18:35.018855Z",
+ "log_tail": "folder unavailable on https://marine.discomap.eea.europa.eu/arcgis/rest/services failed https://marine.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json: HTTP Error 503: Service Temporarily Unavailable\nfolder unavailable on https://water.discomap.eea.europa.eu/arcgis/rest/services failed https://water.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json: HTTP Error 503: Service Temporarily Unavailable\nEEA bathing-water service unreachable (no BathingWater_Dyna_WM_YYYY service found) - the published data stays online unchanged; the next scheduled run tries again.\n"
 }
