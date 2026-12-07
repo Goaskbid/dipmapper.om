@@ -455,6 +455,31 @@
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', tapFeedback); else tapFeedback();
 
+  /* 23.95 – one loader for the photo module (hero photos and card photos share it) */
+  var TQ = [];
+  function withTour(f) {
+    if (W.dmTourPhoto) return f();
+    TQ.push(f); W.__dmTourCb = function () { var q = TQ; TQ = []; q.forEach(function (g) { try { g(); } catch (e) {} }); };
+    if (!D.getElementById('dmTourJs')) { var s = D.createElement('script'); s.id = 'dmTourJs'; s.src = '/dm-tour.js?v=' + (W.DM_TOUR_V || '0'); D.head.appendChild(s); }
+  }
+  /* 23.95 – card photos: free Wikimedia Commons pictures, author and licence on the card */
+  function cardPhotos() {
+    each('.dmPhoto[data-q]', function (el) {
+      if (el.__ph) return; el.__ph = 1;
+      lazy(el, function () {
+        withTour(function () {
+          W.dmTourPhoto(el.getAttribute('data-q'), 800).then(function (v) {
+            if (!v) { el.classList.add('none'); return; }
+            var im = new Image(); im.onload = function () { el.style.backgroundImage = 'url("' + v.src + '")'; el.classList.add('on'); };
+            im.src = v.src;
+            el.innerHTML = '<small class="phC">Photo: <a href="' + esc(v.page) + '" target="_blank" rel="noopener">' + esc(v.by) + '</a> · ' + esc(v.lic) + '</small>';
+          });
+        });
+      }, '500px');
+    });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', cardPhotos); else cardPhotos();
+
   /* ---------- 23.91 the home hero carries a large free photo that changes every few seconds ---------- */
   function heroPhotos() {
     var h = D.querySelector('[data-heroph]'); if (!h || h.__ph) return; h.__ph = 1;
@@ -472,7 +497,7 @@
       (reduce ? Q.slice(0, 1) : Q).forEach(function (q, i) { P(q, wd).then(function (v) { if (v) { a.push(v); if (a.length === 1) next(); } }); });
       if (!reduce) setInterval(next, 7000);
     }
-    var go = function () { if (W.dmTourPhoto) return start(); W.__dmTourCb = start; if (!D.getElementById('dmTourJs')) { var s = D.createElement('script'); s.id = 'dmTourJs'; s.src = '/dm-tour.js?v=' + (W.DM_TOUR_V || '0'); D.head.appendChild(s); } };
+    var go = function () { withTour(start); };
     var idle = function () { if (W.requestIdleCallback) W.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 800); };
     if (D.readyState === 'complete') idle(); else W.addEventListener('load', idle);
   }
@@ -621,11 +646,27 @@
   /* 23.95 – islands: region chips filter the cards */
   function islandChips() {
     var nav = D.querySelector('.isRg'); if (!nav) return;
+    var q = D.getElementById('isQ'), more = D.querySelector('.isMore'), rg = '', lim = 24, cards = [].slice.call(D.querySelectorAll('.isC'));
+    function draw() {
+      var t = (q && q.value || '').trim().toLowerCase(), n = 0, hit = 0;
+      cards.forEach(function (c) {
+        var ok = (!rg || c.dataset.rg === rg) && (!t || c.textContent.toLowerCase().indexOf(t) >= 0);
+        if (ok) hit++;
+        c.hidden = !ok || (!t && ++n > lim);
+      });
+      if (more) { more.parentNode.hidden = t || hit <= lim; more.textContent = 'Show more islands (' + (hit - Math.min(hit, lim)) + ' more)'; }
+    }
     nav.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return; var r = b.dataset.rg;
+      var b = e.target.closest('button'); if (!b) return; rg = b.dataset.rg; lim = 24;
       each('button', function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }, nav);
-      each('.isC', function (c) { c.hidden = !!r && c.dataset.rg !== r; });
+      draw();
     });
+    if (q) q.addEventListener('input', draw);
+    if (more) more.addEventListener('click', function () { lim += 24; draw(); });
+    if (location.hash && D.querySelector('.isC' + location.hash)) { var h = D.querySelector('.isC' + location.hash); h.hidden = false; }
+    draw();
+    var h2 = location.hash && D.querySelector('.isC' + location.hash); if (h2) { h2.hidden = false; }
+    W.addEventListener('hashchange', function () { var c = D.querySelector('.isC' + location.hash); if (c) { c.hidden = false; c.scrollIntoView(); } });
   }
   function run95() { catchLog(); islandChips(); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run95); else run95();

@@ -103,3 +103,8 @@ if os.environ.get('GITHUB_ACTIONS') == 'true' and changed:
                 rq = urllib.request.Request('https://api.indexnow.org/indexnow', data=body_ix, headers={'Content-Type': 'application/json; charset=utf-8'})
                 with urllib.request.urlopen(rq, timeout=30) as rs: print('IndexNow: %d URLs sent, HTTP %d' % (len(fresh[i:i + 10000]), rs.status))
             except Exception as ex: print('IndexNow not reached (no harm): %s' % ex)
+
+# ---- release gate after every deployment (docs/ANTI-REGRESSION.md): a failure turns the workflow red and emails the owner ----
+import subprocess
+r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_gate.py"), ROOT, "--ci"])
+if r.returncode and os.environ.get("GITHUB_ACTIONS") == "true": sys.exit(r.returncode)

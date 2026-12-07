@@ -1109,6 +1109,7 @@ details.dmTrustD>summary h2{display:inline-flex;gap:8px;align-items:center;margi
 .isC dd{margin:2px 0 0;font:400 14px/1.5 Manrope,system-ui,sans-serif;color:#24393d}
 .isA{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;padding-top:6px}.isA a{display:inline-flex;align-items:center;gap:5px;font:700 13px Manrope,system-ui,sans-serif;color:#0a6f6a;text-decoration:none}.isA a .ic{width:15px;height:15px}
 .isC[hidden]{display:none}
+.isFind{margin:4px 0 10px}.isFind input{width:100%;max-width:520px;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(6,52,60,.16);background:#fff;font:500 15px Manrope,system-ui,sans-serif;color:#06343c;box-sizing:border-box}.isMoreW{text-align:center;margin:18px 0}.isMore{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(6,52,60,.16);background:#fff;color:#06343c;font:700 14px Manrope,system-ui,sans-serif;cursor:pointer}
 .isHow{margin:26px 0;max-width:780px}.isHow p{font:400 15px/1.6 Manrope,system-ui,sans-serif;color:#33494d}
 /* 23.95 fish restaurants and beach bars – short, structured guides */
 .sfGuide,.bbGuide{margin:18px 0 24px}
@@ -1202,3 +1203,37 @@ main{--pc:var(--tabc)}
 .pkShots img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;border:1px solid rgba(6,52,60,.1);display:block}
 .pkLogos figcaption,.pkShots figcaption{margin-top:6px;font:500 13px/1.45 Manrope,system-ui,sans-serif;color:#4a6468}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pkBox,:root:not([data-theme="light"]) .pkBox p{background:#ffffff!important;color:#1f3337!important}}
+
+/* 23.95 one Places family, Sea life planner below the map */
+.isPh{position:relative;margin:-16px -16px 6px;height:170px;border-radius:22px 22px 0 0;background:linear-gradient(135deg,#0b4f57,#0a8f88 55%,#7fd3c8);background-size:cover;background-position:center;overflow:hidden}
+.isPh::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-opacity='.35' stroke-width='1.2'><path d='M2 14c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 5 0M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 5 0'/></svg>") center/56px no-repeat;transition:opacity .4s}
+.isPh.on::before{opacity:0}.isPh .phC{position:absolute;left:10px;bottom:8px;right:10px;font:500 10px/1.3 Manrope,system-ui,sans-serif;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.isPh .phC a{color:#fff}
+.isPh::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.slPlan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:0 0 22px}
+@media (max-width:820px){.slPlan{grid-template-columns:1fr}}
+.slPlan .seasonbox{position:relative!important;overflow:hidden;margin:0!important;width:auto!important;max-width:none!important;border-radius:22px!important;background:#06343c!important;color:#fff;padding:18px 20px!important}
+.slPlan .stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0!important}
+.slPlan .stat{background:#fff!important;border:1px solid rgba(6,52,60,.09)!important;border-radius:18px!important;padding:14px!important;color:#06343c!important;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 30px -14px rgba(6,52,60,.22)}
+.slPlan .stat b{font:600 30px/1 Fraunces,Georgia,serif!important;color:var(--tabc,#1d4ed8)!important}.slPlan .stat span{font:600 13px/1.3 Manrope,system-ui,sans-serif!important;color:#4a6468!important;margin-top:6px}
+.hrIntro .hrTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hrIntro .hrBig{background:#fff!important;border:1px solid rgba(6,52,60,.09)!important;border-radius:18px!important;color:#06343c!important;box-shadow:0 10px 30px -14px rgba(6,52,60,.22)}
+.hrIntro .hrBig b{font:600 30px/1 Fraunces,Georgia,serif!important;color:var(--tabc,#0f766e)!important}.hrIntro .hrBig span{color:#4a6468!important;font-weight:600!important}
+
+/* 23.95 photo-first headers: the picture shows, the text stays readable */
+[data-heroph]>.hPhS{background:linear-gradient(100deg,rgba(3,28,34,.88) 0%,rgba(3,28,34,.62) 42%,rgba(3,28,34,.18) 100%),linear-gradient(0deg,rgba(3,28,34,.55),transparent 40%)!important}
+@media (min-width:900px){.dmH94{min-height:400px;display:flex;align-items:flex-end}.dmH94>.wrap{width:100%}}
+.dmH94 h1{text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.dmH94 .lede{text-shadow:0 1px 10px rgba(0,0,0,.3)}
+/* no icon in front of every heading – that repeated badge is what looks generated */
+main h2>svg.ic:first-child,main h2>.ic:first-child,main h2>.dmI:first-child,.dmTabMap .tmHd h2 .ic,.isC .isBest .ic{display:none!important}
+main h2{font-weight:600!important;letter-spacing:-.015em}
+/* quieter chips */
+.isTags span{background:transparent!important;border:1px solid rgba(6,52,60,.14);color:#3d575b!important}
+
+/* 23.97 facts, comparison */
+.fxS{margin:26px 0}.fxT{overflow-x:auto;border:1px solid rgba(6,52,60,.1);border-radius:16px;background:#fff}
+.fxT table{width:100%;border-collapse:collapse;font:400 14.5px/1.45 Manrope,system-ui,sans-serif;color:#24393d}.fxT th,.fxT td{padding:9px 12px;border-bottom:1px solid #edf3f1;text-align:left;vertical-align:top}
+.fxT thead th{background:#f6faf9;font:800 12px Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#4a6468}.fxT .fNum{font-weight:800;color:#06343c;white-space:nowrap}
+.altT td.nv{color:#7b8c8f;font-style:italic}.altT tbody th{font-weight:700;color:#06343c;background:#fbfdfc}.altNote{font:400 14.5px/1.55 Manrope,system-ui,sans-serif;color:#4a6468;max-width:820px}
+.tourScenes{margin:26px 0}.tourScenes li{margin:6px 0;font:400 15px/1.55 Manrope,system-ui,sans-serif}
+.dmNoLink{color:inherit}

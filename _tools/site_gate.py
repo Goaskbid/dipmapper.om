@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""DipMapper release gate (docs/ANTI-REGRESSION.md). Static checks on a built or deployed site folder.
+Usage: python3 _tools/site_gate.py <site-root> [--json out.json]
+Exit code 1 when any MANDATORY check fails – the release zip must not be built or uploaded then.
+Every defect found by an audit gets a check here (see the CHECKS list at the bottom)."""
+import os, re, sys, json, html, collections, xml.etree.ElementTree as ET
+ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+BASE = 'https://dipmapper.com'
+SKIP_DIRS = ('_tools', '.git', '.github', 'presskit', 'vendor', 'sx', 'img', 'flags', 'og', 'feeds', 'node_modules')
+fail, warn, info = collections.defaultdict(list), collections.defaultdict(list), {}
+
+def rd(p): return open(os.path.join(ROOT, p), encoding='utf8', errors='ignore').read()
+def exists_url(path):
+    p = path.split('#')[0].split('?')[0].lstrip('/')
+    if p == '': return True
+    full = os.path.join(ROOT, p)
+    return os.path.isfile(full) or os.path.isfile(full + '.html') or os.path.isfile(os.path.join(full, 'index.html'))
+def meta(h, name, attr='name'):
+    m = re.search(r'<meta[^>]+%s=["\']%s["\'][^>]*content=["\']([^"\']*)' % (attr, re.escape(name)), h, re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*%s=["\']%s["\']' % (attr, re.escape(name)), h, re.I)
+    return html.unescape(m.group(1)) if m else None
+def visible(h):
+    b = re.search(r'<body[^>]*>(.*)</body>', h, re.S | re.I); h = b.group(1) if b else h
+    h = re.sub(r'<(script|style|noscript|svg|template)\b.*?</\1>', ' ', h, flags=re.S | re.I)
+    h = re.sub(r'</?(?:i|em|a|sup|sub|abbr|code|u|mark)\b[^>]*>', '', h, flags=re.I)   # inline tags: no extra space
+    t = re.sub(r'<[^>]+>', ' ', h); t = html.unescape(t)
+    return re.sub(r'\s+', ' ', t).strip()
+def main_text(h):
+    m = re.search(r'<main\b[^>]*>(.*?)</main>', h, re.S | re.I)
+    return visible('<body>' + (m.group(1) if m else '') + '</body>')
+
+# ---------- collect pages ----------
+pages = []
+for dp, dns, fns in os.walk(ROOT):
+    rel = os.path.relpath(dp, ROOT)
+    if rel != '.' and rel.split(os.sep)[0] in SKIP_DIRS: dns[:] = []; continue
+    for f in fns:
+        if f.endswith('.html'): pages.append(os.path.normpath(os.path.join(rel, f)).replace(os.sep, '/').lstrip('./') if rel != '.' else f)
+pages.sort()
+info['pages'] = len(pages)
+P = {}
+for f in pages:
+    h = rd(f)
+    robots = (meta(h, 'robots') or '').lower()
+    canon = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', h, re.I) or re.search(r'<link[^>]+href=["\']([^"\']+)["\'][^>]*rel=["\']canonical', h, re.I)
+    redirect = bool(re.search(r'<meta[^>]+http-equiv=["\']refresh', h, re.I))
+    system = f in ('404.html',) or re.fullmatch(r'google[0-9a-f]+\.html', f) is not None or f.startswith('embed-')
+    P[f] = dict(h=h, robots=robots, canon=canon.group(1).strip() if canon else None, redirect=redirect, system=system,
+                index=not ('noindex' in robots or redirect or system))
+indexable = [f for f in pages if P[f]['index']]
+info['indexable'] = len(indexable)
+def own_urls(f):
+    stem = f[:-5]
+    u = {BASE + '/' + stem, BASE + '/' + f}
+    if f == 'index.html': u |= {BASE + '/', BASE}
+    if f.endswith('/index.html'): u |= {BASE + '/' + f[:-10], BASE + '/' + f[:-11]}
+    return u
+
+# 1/3 – every page parses and has a document language
+for f in pages:
+    h = P[f]['h']
+    if not re.search(r'<html[^>]*\blang=["\'][a-z]{2}', h, re.I): fail['lang attribute missing'].append(f)
+    if P[f]['system']: continue
+    t = re.search(r'<title>(.*?)</title>', h, re.S | re.I)
+    P[f]['title'] = html.unescape(t.group(1).strip()) if t else ''
+    P[f]['desc'] = (meta(h, 'description') or '').strip()
+# 5 – canonical
+for f in indexable:
+    c = P[f]['canon']
+    if not c: fail['indexable page without canonical'].append(f)
+    elif c not in own_urls(f): fail['canonical not self-referencing'].append('%s -> %s' % (f, c))
+    elif not c.startswith(BASE + '/') and c != BASE: fail['canonical not absolute https://dipmapper.com'].append(f)
+# 8 – titles and descriptions
+for key, lab in (('title', 'title'), ('desc', 'meta description')):
+    seen = collections.defaultdict(list)
+    for f in indexable:
+        v = P[f].get(key, '')
+        if not v: fail['missing ' + lab].append(f)
+        else: seen[v.lower()].append(f)
+    for v, fs in seen.items():
+        if len(fs) > 1: fail['duplicate ' + lab].append('%s ×%d: %s' % (v[:60], len(fs), ', '.join(fs[:4])))
+    for f in indexable:
+        v = P[f].get(key, '')
+        if key == 'title' and len(v) > 70: warn['title longer than 70 characters'].append(f)
+        if key == 'desc' and v and not (50 <= len(v) <= 170): warn['description outside 50–170 characters'].append('%s (%d)' % (f, len(v)))
+# 9/10 – one H1, server-rendered main content
+for f in indexable:
+    h = P[f]['h']
+    n = len(re.findall(r'<h1\b', h, re.I))
+    if n != 1: fail['indexable page without exactly one H1'].append('%s (%d)' % (f, n))
+    mt = main_text(h) if '<main' in h else visible(h)
+    if len(mt) < 250: fail['indexable page with almost no server-rendered text'].append('%s (%d chars)' % (f, len(mt)))
+# 11 – structured data parses
+for f in pages:
+    for blk in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', P[f]['h'], re.S | re.I):
+        try:
+            d = json.loads(blk)
+            for x in (d if isinstance(d, list) else [d]):
+                if isinstance(x, dict) and '@context' not in x and '@graph' not in x: fail['JSON-LD without @context'].append(f)
+        except Exception as e:
+            fail['JSON-LD does not parse'].append('%s: %s' % (f, str(e)[:60]))
+# 4/16/17 – internal links, moved pages, assets, alt texts
+moved = set()
+if os.path.exists(os.path.join(ROOT, '404.html')):
+    m = re.search(r'var M=\[(.*?)\]', rd('404.html'), re.S)
+    if m: moved = set(json.loads('[' + m.group(1) + ']'))
+linked = collections.Counter()
+for f in pages:
+    h = P[f]['h']
+    body = re.sub(r'<script\b.*?</script>', ' ', h, flags=re.S | re.I)
+    for u in re.findall(r'\shref=["\'](/[^"\'#?]*)', body):
+        if u.startswith('//'): continue
+        u2 = u.rstrip('/') or '/'
+        if not exists_url(u2):
+            slug = u2.strip('/').split('/')[-1].replace('.html', '')
+            if slug in moved: fail['internal link to a moved page (link the new URL directly)'].append('%s -> %s' % (f, u))
+            else: fail['broken internal link'].append('%s -> %s' % (f, u))
+        else:
+            p = u2.strip('/') or 'index'
+            linked[p if p.endswith('.html') else p + '.html'] += 1
+            if os.path.isdir(os.path.join(ROOT, p)): linked[p + '/index.html'] += 1
+    for src in re.findall(r'<(?:img|source)\b[^>]*\s(?:src|srcset)=["\'](/[^"\'\s?]+)', body, re.I):
+        if src.startswith('//'): continue
+        if not os.path.isfile(os.path.join(ROOT, src.lstrip('/'))): fail['missing image or asset'].append('%s -> %s' % (f, src))
+    for tag in re.findall(r'<img\b[^>]*>', body, re.I):
+        if not re.search(r'\salt=', tag): fail['image without alt attribute'].append(f)
+    for src in re.findall(r'<(?:script|link)\b[^>]*\s(?:src|href)=["\'](/[^"\'?]+\.(?:js|css))', h, re.I):
+        if not os.path.isfile(os.path.join(ROOT, src.lstrip('/'))): fail['missing script or stylesheet'].append('%s -> %s' % (f, src))
+# orphan pages
+for f in indexable:
+    if f != 'index.html' and linked[f] == 0: warn['indexable page not linked from any other page'].append(f)
+# 13/14/15 – leaks in visible text
+LEAK = [(r'(?<!\ban )(?<!\ba )\bundefined\b', 'undefined'), (r'\bNaN\b', 'NaN'), (r'\{\{|\}\}|\$\{', 'template braces'), (r'(?<![\w-])null(?![\w-])', 'null'),
+        (r'\b(?:at|in|from|near|of|by)\s+[.,;:)](?!\w)', 'empty value before punctuation'), (r'\[object Object\]', 'object'),
+        (r'\bTODO\b|\bFIXME\b|lorem ipsum|\bXXX\b', 'placeholder text'), (r'\bBuild \d{4}-\d{2}-\d{2}\b', 'stale build label'),
+        (r'localhost|127\.0\.0\.1|\bdebug panel\b|\btest lab\b|\brelay setup\b', 'developer text'), (r'internal:[a-z]', 'internal identifier')]
+for f in pages:
+    if P[f]['system']: continue
+    t = visible(P[f]['h'])
+    for rx, lab in LEAK:
+        m = re.search(rx, t, re.I if lab not in ('NaN', 'null') else 0)
+        if m: fail['visible ' + lab].append('%s: …%s…' % (f, t[max(0, m.start() - 40):m.end() + 20]))
+    for a in re.findall(r'<a\b[^>]*\shref=["\'](?:#|javascript:[^"\']*)?["\'][^>]*>', re.sub(r'<script\b.*?</script>', ' ', P[f]['h'], flags=re.S | re.I), re.I):
+        if not re.search(r'role=|data-|onclick|aria-controls|class="[^"]*(skip|dm)', a, re.I): fail['placeholder link (href="#" or empty)'].append('%s: %s' % (f, a[:80]))
+# 6/7 – robots.txt and sitemap
+rb = rd('robots.txt') if os.path.exists(os.path.join(ROOT, 'robots.txt')) else ''
+if 'Sitemap: ' + BASE + '/sitemap.xml' not in rb: fail['robots.txt does not reference the sitemap'].append('robots.txt')
+grp = re.split(r'(?im)^\s*User-agent:', rb)
+for g in grp:
+    lines = g.strip().splitlines()
+    if not lines: continue
+    ua = lines[0].strip().lower()
+    if ua in ('*', 'googlebot', 'bingbot'):
+        for l in lines[1:]:
+            if re.match(r'(?i)disallow:\s*/\s*$', l.strip()): fail['robots.txt blocks a search engine from the whole site'].append(ua)
+            if re.match(r'(?i)disallow:.*\.(css|js)', l.strip()): fail['robots.txt blocks CSS or JS'].append(l)
+sm = os.path.join(ROOT, 'sitemap.xml')
+if os.path.exists(sm):
+    NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    locs = [u.findtext(NS + 'loc').strip() for u in ET.parse(sm).getroot().iter(NS + 'url')]
+    info['sitemap_urls'] = len(locs)
+    byurl = {}
+    for f in pages:
+        for u in own_urls(f): byurl[u] = f
+    canon_of = {P[f]['canon']: f for f in indexable if P[f]['canon']}
+    for l in locs:
+        f = canon_of.get(l) or byurl.get(l)
+        if not f: fail['sitemap URL without a page'].append(l)
+        elif not P[f]['index']: fail['sitemap lists a noindex or redirect page'].append(l)
+    sl = set(locs)
+    for f in indexable:
+        if P[f]['canon'] and P[f]['canon'] not in sl: fail['indexable page missing from the sitemap'].append(f)
+    if '?' in ' '.join(locs): fail['parameter URL in sitemap'].append('sitemap.xml')
+else:
+    fail['sitemap.xml missing'].append('-')
+# D6 – application states: parameter URLs must canonicalise to the clean page
+for f, want in (('spots.html', BASE + '/spots'), ('index.html', BASE + '/'), ('explore.html', BASE + '/explore'), ('nature-explorer.html', BASE + '/nature-explorer')):
+    if f in P and P[f]['canon'] not in (want, want.rstrip('/'), want + '.html'): fail['app page canonical must be the clean URL (no parameters)'].append('%s -> %s' % (f, P[f]['canon']))
+# 16 – duplicate content across indexable pages
+sigs = collections.defaultdict(list)
+for f in indexable:
+    mt = main_text(P[f]['h'])
+    if len(mt) > 400: sigs[hash(mt)].append(f)
+for k, fs in sigs.items():
+    if len(fs) > 1: fail['identical main content on several indexable pages'].append(', '.join(fs[:5]))
+# 12 – public counts against the registry
+reg_p = os.path.join(ROOT, 'counts.json')
+if os.path.exists(reg_p):
+    REG = json.load(open(reg_p, encoding='utf8'))
+    for f in pages:
+        if P[f]['system']: continue
+        t = visible(P[f]['h'])
+        for c in REG.get('claims', []):
+            for m in re.finditer(c['rx'], t):
+                n = int(m.group(1).replace(',', ''))
+                if n != REG['counts'][c['key']]['value']:
+                    fail['public count disagrees with counts.json'].append('%s: "%s" (registry %s = %s)' % (f, m.group(0), c['key'], REG['counts'][c['key']]['value']))
+else:
+    fail['counts.json registry missing'].append('-')
+# D4 – "official" only for verified links: public authority domain or OK in the last link check
+_lc = {}
+if os.path.exists(os.path.join(ROOT, 'linkcheck.json')):
+    try: _lc = {r['url']: r.get('status', 0) for r in json.load(open(os.path.join(ROOT, 'linkcheck.json'), encoding='utf8'))['all']}
+    except Exception: _lc = {}
+GOV = re.compile(r'https?://([a-z0-9-]+\.)*(gov(\.[a-z]{2})?|gouv\.[a-z]{2}|gob\.[a-z]{2}|go\.[a-z]{2}|admin\.ch|gv\.at|bund\.de|europa\.eu|govt\.nz|gc\.ca|canada\.ca|gov\.uk|[a-z]{2,3}\.gov\.au|regione\.[a-z-]+\.it|[a-z]{2}\.ch|kws\.go\.ke|dnp\.go\.th|noaa\.gov|nps\.gov|fws\.gov|un\.org|unesco\.org|iucn\.org|parks\.[a-z.]+|parkscanada\.gc\.ca|doc\.govt\.nz)(/|$)')
+if _lc:
+    for f in pages:
+        body = re.sub(r'<script\b.*?</script>', ' ', P[f]['h'], flags=re.S | re.I)
+        for m in re.finditer(r'<a\b[^>]*href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', body, re.S):
+            if 'fficial' not in m.group(2): continue
+            u = html.unescape(m.group(1)); st = _lc.get(u)
+            if not ((st is not None and 200 <= st < 400) or GOV.match(u)):
+                # after deployment (--ci) a link that fails the weekly check is reported, not fatal: the next release relabels it
+                (warn if '--ci' in sys.argv else fail)['"official" label on an unverified link'].append('%s -> %s' % (f, u[:80]))
+# 15 – internal files never published in the site root (rule from 23.48)
+for f_ in ('CHANGELOG.md', 'DEVELOPER_GUIDE.md', 'build.py', 'UPLOAD_GUIDE.md', 'CNAME (1)', '_delete.txt'):
+    if os.path.exists(os.path.join(ROOT, f_)): fail['internal file published in the site root'].append(f_)
+# 20 – page weight
+for f in indexable:
+    kb = len(P[f]['h'].encode('utf8')) // 1024
+    if kb > 900: fail['HTML page heavier than 900 KB'].append('%s (%d KB)' % (f, kb))
+    elif kb > 500: warn['HTML page heavier than 500 KB'].append('%s (%d KB)' % (f, kb))
+
+nf = sum(len(v) for v in fail.values()); nw = sum(len(v) for v in warn.values())
+out = {'info': info, 'fail': {k: v for k, v in fail.items()}, 'warn': {k: v for k, v in warn.items()}}
+if '--json' in sys.argv: json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1, ensure_ascii=False)
+print('site gate: %d pages, %d indexable, %s sitemap URLs' % (info['pages'], info['indexable'], info.get('sitemap_urls', '?')))
+for k, v in sorted(fail.items(), key=lambda x: -len(x[1])): print('  FAIL %-58s %5d   e.g. %s' % (k, len(v), v[0][:110]))
+for k, v in sorted(warn.items(), key=lambda x: -len(x[1])): print('  warn %-58s %5d   e.g. %s' % (k, len(v), v[0][:110]))
+print('GATE %s (%d mandatory failures, %d warnings)' % ('PASSED' if nf == 0 else 'FAILED', nf, nw))
+sys.exit(1 if nf else 0)

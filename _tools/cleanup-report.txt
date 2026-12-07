@@ -1,21 +1,26 @@
 DipMapper repo clean-up check
 
-Website files: 2725, 71.6 MB (GitHub Pages limit 1 GB)
-Git history: count: 16, in-pack: 55787, size-pack: 1.05 GiB
+Website files: 2740, 75.2 MB (GitHub Pages limit 1 GB)
+Git history: count: 19, in-pack: 58177, size-pack: 1.08 GiB
 
 Junk in the repository root (removed by the next deploy): 0
 
-Possibly unused (report only – needs the owner's yes before removal): 3
-  VERSION.json
-  dipmapper-logo.png
-  sx/4e0712a1516e.js
+Possibly unused (report only – needs the owner's yes before removal): 8
+  sx/66a31013b3fa.js
+  sx/8b91f7dcab73.js
+  sx/b007cd49d311.js
+  sx/m-dive-3ccfba47f4.json
+  sx/m-islands-09bce2c07f.json
+  sx/m-sealife-d083261c10.json
+  sx/m-towns-95563efbde.json
+  sx/m-waters-fb94004413.json
 
 Largest files:
   5.9 MB  explore-classic-data.json
   0.8 MB  top-water-experiences.html
-  0.8 MB  vendor/maplibre-gl@4.7.1/maplibre-gl.js
   0.8 MB  linkcheck.json
+  0.8 MB  vendor/maplibre-gl@4.7.1/maplibre-gl.js
+  0.6 MB  presskit/dipmapper-diving.png
   0.6 MB  new-curated-discoveries.html
-  0.5 MB  journey-index.json
-  0.5 MB  fishing.html
-  0.4 MB  best-public-aquariums.html
+  0.6 MB  presskit/dipmapper-islands.png
+  0.6 MB  presskit/dipmapper-home-map.png

@@ -1,0 +1,233 @@
+{
+ "version": "23.97.0",
+ "generated": "2026-12-07",
+ "note": "Every count on dipmapper.com is computed from these definitions at build time. Different numbers measure different things – they are not interchangeable.",
+ "counts": {
+  "experiences": {
+   "value": 775,
+   "definition": "Water experiences in the catalogue (picks.json): hand-picked trips, beaches, wildlife trips, aquariums, baths and more, each with a map position."
+  },
+  "experience_countries": {
+   "value": 102,
+   "definition": "Countries and territories with at least one experience in the catalogue."
+  },
+  "experience_guides": {
+   "value": 283,
+   "definition": "Experiences with their own indexable guide page (/pick-…)."
+  },
+  "experience_records": {
+   "value": 203,
+   "definition": "Experiences with a map record page (/p/pick-…, not indexed – shown from the map)."
+  },
+  "experience_detail_pages": {
+   "value": 486,
+   "definition": "Guide pages plus map record pages."
+  },
+  "top_ranking": {
+   "value": 200,
+   "definition": "Experiences in the ranked Top list (/top-water-experiences)."
+  },
+  "aquarium_ranking": {
+   "value": 100,
+   "definition": "Aquariums in the ranked list of best public aquariums."
+  },
+  "towns": {
+   "value": 185,
+   "definition": "Beach and waterfront town guides."
+  },
+  "town_countries": {
+   "value": 50,
+   "definition": "Countries with at least one town guide."
+  },
+  "fishing_waters": {
+   "value": 166,
+   "definition": "Fishing waters with their own page (lakes, rivers, coasts, flats)."
+  },
+  "water_countries": {
+   "value": 36,
+   "definition": "Countries with at least one fishing water page."
+  },
+  "waters_with_rules": {
+   "value": 40,
+   "definition": "Fishing waters whose closed seasons, minimum sizes and limits are taken from an official source and shown as a table."
+  },
+  "rules_countries": {
+   "value": 22,
+   "definition": "Countries of the waters with official rules."
+  },
+  "licence_countries": {
+   "value": 35,
+   "definition": "Countries with a fishing-licence guide (/fishing-…)."
+  },
+  "fish_profiles": {
+   "value": 98,
+   "definition": "Fish profile pages (/fish/…)."
+  },
+  "fish_guides": {
+   "value": 94,
+   "definition": "Fish profiles with seasons and methods (indexed); the others are biology-only profiles."
+  },
+  "species_guides": {
+   "value": 65,
+   "definition": "Sea-life species guides."
+  },
+  "house_reef_hotels": {
+   "value": 112,
+   "definition": "Hotels and dive resorts listed with a house reef (research candidates)."
+  },
+  "islands": {
+   "value": 189,
+   "definition": "Islands in the editorial islands guide."
+  },
+  "dive_spots": {
+   "value": 89,
+   "definition": "Dive and snorkel spots on the diving map."
+  },
+  "sealife_places": {
+   "value": 60,
+   "definition": "Wildlife-watching places on the sea-life map."
+  },
+  "knowhow_guides": {
+   "value": 15,
+   "definition": "Water know-how guides."
+  },
+  "sealife_seasons": {
+   "value": 123,
+   "definition": "Sea-life season windows, each with its published source."
+  }
+ },
+ "claims": [
+  {
+   "rx": "(\\d[\\d,]*) hand-picked (?:places|water trips|water experiences|picks)",
+   "key": "experiences"
+  },
+  {
+   "rx": "(\\d[\\d,]*) water experiences in \\d+ countries",
+   "key": "experiences"
+  },
+  {
+   "rx": "Top (\\d+) water experiences",
+   "key": "top_ranking"
+  },
+  {
+   "rx": "(?:experiences|picks|places|trips|fishing) in (\\d+) countries",
+   "key": "experience_countries"
+  },
+  {
+   "rx": "(\\d+) detail pages",
+   "key": "experience_detail_pages"
+  },
+  {
+   "rx": "(\\d+) best public aquariums",
+   "key": "aquarium_ranking"
+  },
+  {
+   "rx": "All (\\d+) beach towns",
+   "key": "towns"
+  },
+  {
+   "rx": "(\\d+) towns, fish restaurants",
+   "key": "towns"
+  },
+  {
+   "rx": "(\\d+) towns in \\d+ countries",
+   "key": "towns"
+  },
+  {
+   "rx": "(\\d+) towns and resorts in",
+   "key": "towns"
+  },
+  {
+   "rx": "(\\d+) beach towns, wildlife",
+   "key": "towns"
+  },
+  {
+   "rx": "(\\d+) beach and cruise-port towns",
+   "key": "towns"
+  },
+  {
+   "rx": "(\\d+) waterfront towns",
+   "key": "towns"
+  },
+  {
+   "rx": "towns (?:and resorts )?in (\\d+) countries",
+   "key": "town_countries"
+  },
+  {
+   "rx": "(\\d+) (?:fishing )?waters in \\d+ countries",
+   "key": "fishing_waters"
+  },
+  {
+   "rx": "of our (\\d+) waters",
+   "key": "fishing_waters"
+  },
+  {
+   "rx": "(\\d+) fishing waters",
+   "key": "fishing_waters"
+  },
+  {
+   "rx": "(\\d+) waters · ",
+   "key": "fishing_waters"
+  },
+  {
+   "rx": "\\d+ (?:fishing )?waters in (\\d+) countries",
+   "key": "water_countries"
+  },
+  {
+   "rx": "(\\d+) of our \\d+ waters",
+   "key": "waters_with_rules"
+  },
+  {
+   "rx": "\\d+ of our \\d+ waters in (\\d+) countries",
+   "key": "rules_countries"
+  },
+  {
+   "rx": "licences for (\\d+) countries",
+   "key": "licence_countries"
+  },
+  {
+   "rx": "Fishing licences abroad: (\\d+) countries",
+   "key": "licence_countries"
+  },
+  {
+   "rx": "fish profiles · (\\d+) countries",
+   "key": "licence_countries"
+  },
+  {
+   "rx": "(\\d+) fish profiles",
+   "key": "fish_profiles"
+  },
+  {
+   "rx": "Fish guide: (\\d+) fish",
+   "key": "fish_profiles"
+  },
+  {
+   "rx": "waters and (\\d+) fish\\b",
+   "key": "fish_profiles"
+  },
+  {
+   "rx": "(\\d+) species (?:field )?guides",
+   "key": "species_guides"
+  },
+  {
+   "rx": "(\\d+) hotels (?:listed|and dive resorts)",
+   "key": "house_reef_hotels"
+  },
+  {
+   "rx": "(\\d+) house-reef hotels",
+   "key": "house_reef_hotels"
+  },
+  {
+   "rx": "(\\d+) islands worth",
+   "key": "islands"
+  },
+  {
+   "rx": "(\\d+) watching places on the map",
+   "key": "sealife_places"
+  },
+  {
+   "rx": "(\\d+) season windows with a source",
+   "key": "sealife_seasons"
+  }
+ ]
+}
