@@ -998,3 +998,25 @@ details.dmTrustD>summary h2{display:inline-flex;gap:8px;align-items:center;margi
 .hHero .hPhC{position:absolute;right:10px;bottom:8px;margin:0;font-size:11px;color:rgba(255,255,255,.8);z-index:1;max-width:60%;text-align:right}.hHero .hPhC a{color:#fff}
 @keyframes dmKB{from{transform:scale(1.08)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.hHero .hPh.on{animation:none}}
+
+/* 23.94 – one header for the six main tabs: same crumb, eyebrow, title and intro; only the accent colour differs */
+.dmH94 .dmCrumb{display:block;font:600 13px/1.4 Manrope,system-ui,sans-serif;margin:0 0 12px;order:0}
+.dmH94 .dmCrumb a,.dmH94 .dmCrumb span{color:#bfe9e4!important;text-decoration:none}
+.dmH94 .eyebrow{display:flex!important;gap:8px;align-items:center;font:800 12.5px/1.3 Manrope,system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px!important}
+.dmH94 .eyebrow .ic{width:20px;height:20px;flex:0 0 auto}
+.dmH94 h1{font:600 clamp(32px,4.6vw,54px)/1.08 Fraunces,Georgia,serif!important;letter-spacing:-.01em;margin:0 0 12px!important;color:#fff!important}
+.dmH94 .lede,.dmH94 p.lede{font:400 clamp(16px,1.5vw,19px)/1.55 Manrope,system-ui,sans-serif!important;color:#d6f3ef!important;max-width:780px;margin:0!important}
+.dmH94.a-todo .eyebrow{color:#ffd58a!important}.dmH94.a-places .eyebrow{color:#9fe8de!important}.dmH94.a-sea .eyebrow{color:#a5d8ff!important}.dmH94.a-dive .eyebrow{color:#c4b5fd!important}.dmH94.a-fish .eyebrow{color:#86efac!important}
+/* one chip style for the filters and section links under every tab header */
+.xseg button,.xchips button,.dmPlSw a,.dmIdToc a,.dmChipRow button,.brTypes button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #d8e7e4;background:#fff;color:#06343c;font:700 14px/1.2 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:none;cursor:pointer}
+.xseg button .ic,.xchips button .ic,.dmPlSw a .ic,.dmIdToc a .ic,.dmChipRow button .ic{width:16px;height:16px;color:#0a8f88}
+.xseg button.on,.xchips button.on,.xchips button[aria-pressed="true"],.dmPlSw a.on,.dmPlSw a[aria-current="page"],.dmChipRow button.on,.brTypes button.on{background:#06343c;color:#fff;border-color:#06343c}
+.xseg button.on .ic,.xchips button.on .ic,.dmPlSw a.on .ic,.dmPlSw a[aria-current="page"] .ic,.dmChipRow button.on .ic{color:#9fe8de}
+.dmPlSw{display:flex;flex-wrap:wrap;gap:8px}
+.dmH94 .dmCrumb{margin:12px 0 0!important}
+.dmH94.a-sea{position:relative;border-radius:0!important;margin:0!important;padding-bottom:64px!important;box-shadow:none!important}
+.dmH94.a-sea::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path d='M0 34 C 220 64 470 6 720 28 C 970 50 1210 10 1440 30 L1440 60 L0 60 Z' fill='%23f8f5ef'/></svg>") bottom/100% 100% no-repeat!important}
+[data-heroph]{position:relative;isolation:isolate;overflow:hidden}
+[data-heroph]>.hPh{position:absolute;inset:0;z-index:-1;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s ease}[data-heroph]>.hPh.on{opacity:1;animation:dmKB 9s ease-out both}
+[data-heroph]>.hPhS{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,30,38,.80),rgba(2,30,38,.58) 45%,rgba(2,30,38,.86))}
+[data-heroph]>.hPhC{position:absolute;right:10px;bottom:8px;margin:0;font-size:11px;color:rgba(255,255,255,.8);z-index:1;max-width:60%;text-align:right}[data-heroph]>.hPhC a{color:#fff}.xseg{display:inline-flex;flex-wrap:wrap;gap:6px;background:none;border:0;padding:0}

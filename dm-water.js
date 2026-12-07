@@ -457,9 +457,9 @@
 
   /* ---------- 23.91 the home hero carries a large free photo that changes every few seconds ---------- */
   function heroPhotos() {
-    var h = D.querySelector('.hHero[data-heroph]'); if (!h || h.__ph) return; h.__ph = 1;
+    var h = D.querySelector('[data-heroph]'); if (!h || h.__ph) return; h.__ph = 1;
     var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var Q = ['turquoise sea beach aerial', 'lake swimming Switzerland', 'coral reef snorkeling', 'humpback whale breaching', 'mountain lake', 'mediterranean harbour town'];
+    var Q = h.getAttribute('data-heroph') ? h.getAttribute('data-heroph').split('|') : ['turquoise sea beach aerial', 'lake swimming Switzerland', 'coral reef snorkeling', 'humpback whale breaching', 'mountain lake', 'mediterranean harbour town'];
     var wd = W.innerWidth > 900 ? 1920 : 1280, a = [], cur = 0;
     var s1 = D.createElement('div'); s1.className = 'hPhS'; h.insertBefore(s1, h.firstChild);
     var ph = [D.createElement('div'), D.createElement('div')]; ph.forEach(function (p) { p.className = 'hPh'; h.insertBefore(p, h.firstChild); });

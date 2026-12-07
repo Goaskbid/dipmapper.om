@@ -2,7 +2,7 @@
 
 > DipMapper is a free guide to all things water: swim spots and beaches, beach towns, water experiences, sea life, diving, fishing and nature – worldwide, with the best time to go, live conditions and the rules that matter.
 
-Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 2026-12-05.
+Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 2026-12-07.
 
 ## Find water near you
 - **Live swim map** (available, Worldwide, from OpenStreetMap): Beaches, lake and river baths, pools, thermal baths and wild swimming spots around any place or your location, with radius 5–50 km, 20 swim filters and a ranked list. https://dipmapper.com/spots
@@ -51,6 +51,10 @@ Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 20
 - Texts, selection and rankings: DipMapper (quote with a link; see https://dipmapper.com/cite).
 
 ## Version history
+- 2026-12-07 (23.94): One header design for all six main tabs with large changing photos; one chip style for all filters; the last SEO details fixed.
+- 2026-12-07 (23.93): 69 map record pages and 52 more towns rewritten; the five-site footer on every page; version fingerprints on every file.
+- 2026-12-05 (23.92): 50 more towns with real food, nights-out and shopping lines; 4.7 MB of repeated pictures turned into shared cached files; tidy sea-life species lines.
+- 2026-12-05 (23.91): Map page 77% lighter; changing photos on the home page; 26 place pages rewritten; know-how links on every place and town; a sorted menu.
 - 2026-12-05 (23.90): Water know-how: 15 practical guides; ferry ports and lines in the Nature explorer; forecasts from MET Norway and NOAA on every page; page-specific sources on all fish and water pages; a calmer home page, a tidy spots page and compact swim guides.
 - 2026-12-05 (23.89): Should I dip? score for every place and town; water body profiles, nature and wildlife nearby from Wikidata and GBIF; Nature explorer; quick search; posters, offline copies and embeds; Zurich as the start example and your last place remembered; all filters back under the map.
 - 2026-11-30 (23.88): Fishing weather on every water page; about three times the guidance on fish, places, towns and sea life; Places section; picture cards instead of link lists.
@@ -66,3 +70,79 @@ Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 20
 - https://dipmapper.com/fishing
 - https://dipmapper.com/nature-explorer
 - https://dipmapper.com/plan
+
+## Water know-how (practical guides)
+### Cold-water swimming: how to start and stay safe
+https://dipmapper.com/cold-water-swimming
+Cold water is the reason most swimmers get into trouble – not distance, not waves. Here is what actually happens to your body below 15 °C and how regular winter swimmers handle it.
+Checklist: Swim with a friend who stays on the shore or swims next to you; Know your exit before you go in; Short swims first – minutes, not distance; Warm clothes laid out in the order you put them on; Skip it if you are unwell, have heart problems or have been drinking.
+
+### Rip currents: how to spot them and get out
+https://dipmapper.com/rip-currents
+Rip currents are the main danger on surf beaches worldwide. They do not pull you under – they carry you away from the beach. Knowing that changes everything.
+Checklist: Watch the water for two minutes first; Swim between the flags; Never fight the current – float, signal, swim sideways; Throw, don’t go: help with something that floats.
+
+### Lake and river swimming: the rules locals know
+https://dipmapper.com/lake-swimming-safety
+Lakes look calm and friendly, which is exactly why people underestimate them. Most drownings in Switzerland happen in lakes and rivers, not in pools.
+Checklist: Swim along the shore, not straight out; Bright cap and tow float on open water; Watch the storm lights; Rivers: dry bag, known exit, never after heavy rain.
+
+### Thunderstorms on the water: when to get out
+https://dipmapper.com/thunderstorms-on-the-water
+Summer storms build fast over lakes and coasts, often on the hottest afternoons. The rule is simple: when you hear thunder, you are close enough to be hit.
+Checklist: Thunder heard = out of the water; Wait 30 minutes after the last rumble; Morning sessions on hot, humid days; Shelter in a car or building, not under a tree.
+
+### Jellyfish, weever fish and sea urchins: stings and first aid
+https://dipmapper.com/jellyfish-and-stings
+Most stings are painful rather than dangerous. A few are serious. Knowing which is which – and what not to do – makes a beach day much less stressful.
+Checklist: Look for the purple flag; Water shoes on rocks and sand; Seawater rinse, tweezers, hot water; Emergency help for breathing problems or box jellyfish.
+
+### Swimmer’s itch in lakes: what it is and how to avoid it
+https://dipmapper.com/swimmers-itch
+Swimmer’s itch is a harmless but very annoying summer rash from lakes. It has nothing to do with poor hygiene – it comes from a tiny parasite of water birds.
+Checklist: Swim from a jetty, not through the shallows; Offshore wind shores in summer; Towel off hard straight away; Don’t feed the ducks.
+
+### Blue-green algae: when to stay out of the water
+https://dipmapper.com/blue-green-algae
+In hot, calm late summers some lakes and ponds turn green and soupy. Behind it are cyanobacteria – and some of them make toxins.
+Checklist: Green, soupy or scummy: stay out; Dogs on the lead near blooms; Shower after swimming in doubtful water; Vet straight away if a dog falls ill after a swim.
+
+### Bathing-water quality: what the tests and labels mean
+https://dipmapper.com/bathing-water-quality
+Clear water is not always clean water, and murky water is not always dirty. Official tests measure what you cannot see: bacteria from sewage and animals.
+Checklist: Official bathing spots are tested in season; Skip river mouths and harbours after heavy rain; Signs on site beat any website; Keep cuts covered, shower afterwards.
+
+### Which wetsuit for which water temperature
+https://dipmapper.com/wetsuit-guide
+The right wetsuit turns a shivering ten minutes into a comfortable hour. The thickness you need depends on the water temperature, how long you stay in and how much you move.
+Checklist: Pick by water temperature, then add a step for long or still sessions; Snug fit everywhere; Cap first when you feel cold; Rinse, shade-dry, hang.
+
+### Reading the forecast for the water: wind, waves and more
+https://dipmapper.com/reading-the-forecast
+A sunny forecast can still be a bad day on the water. Wind direction and gusts matter more than the temperature, and a metre of swell is not the same as a metre of chop.
+Checklist: Look at gusts, not just the average wind; Offshore wind: no inflatables; Long-period swell breaks harder; Heavy rain lately: murkier water.
+
+### Stand-up paddling safely: leash, life jacket and wind
+https://dipmapper.com/sup-safety
+Stand-up paddling is easy to learn and lovely on a calm morning – and the board is a big sail. Almost every SUP emergency starts with wind.
+Checklist: Wind under 15 km/h, not offshore; Leash on, buoyancy aid on; Upwind first, home with the wind; Phone on your body.
+
+### Open-water swimming: from the pool to lakes and the sea
+https://dipmapper.com/open-water-swimming
+Open water is freedom – no walls, no lanes, no chlorine. It also takes a few skills the pool never teaches.
+Checklist: Bright cap, tow float, buddy; Swim along the shore; Sight every 6–10 strokes; Turn back while you feel fresh.
+
+### Snorkelling for beginners: gear, technique and reef manners
+https://dipmapper.com/snorkelling-for-beginners
+Snorkelling is the easiest way to see what lives under the surface. A well-fitting mask and calm water matter more than any expensive gear.
+Checklist: Mask passes the sniff test; Calm, clear day, buddy along; Snorkel vest for beginners; Hands off the reef.
+
+### Swimming with children: lakes, sea and pools
+https://dipmapper.com/swimming-with-kids
+Drowning is fast and silent – children slip under without shouting or splashing. A few habits make a family day at the water relaxed and safe.
+Checklist: One adult watching, phone away; Life jackets on boats and boards; Shallow, lifeguarded spots; Out of the water at the first shiver.
+
+### Clean, drain, dry: stop invasive species between lakes
+https://dipmapper.com/clean-drain-dry
+The quagga mussel has spread through several big lakes in Switzerland and its neighbours, clogging water intakes and changing whole ecosystems. It travels mostly on boats and gear.
+Checklist: Check, clean, drain, dry – every time you change lakes; Don’t move live bait between waters; Ask about cleaning rules at the slipway.

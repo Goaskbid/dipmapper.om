@@ -6,6 +6,139 @@
  "license": "CC BY 4.0 – credit DipMapper with a link",
  "items": [
   {
+   "id": "https://dipmapper.com/cold-water-swimming",
+   "url": "https://dipmapper.com/cold-water-swimming",
+   "title": "Cold-water swimming: how to start and stay safe",
+   "content_text": "Cold shock, the 1-10-1 rule, how to get used to cold water, what to wear and how to warm up after a winter dip in a lake or the sea.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/rip-currents",
+   "url": "https://dipmapper.com/rip-currents",
+   "title": "Rip currents: how to spot them and get out",
+   "content_text": "How to recognise a rip current from the beach, what to do if one pulls you out, and how to help someone else without becoming a second victim.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/lake-swimming-safety",
+   "url": "https://dipmapper.com/lake-swimming-safety",
+   "title": "Lake and river swimming: the rules locals know",
+   "content_text": "The six Swiss bathing rules, storm-warning lights on lakes, boat traffic, river swimming with a dry bag, and what makes lakes different from the sea.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/thunderstorms-on-the-water",
+   "url": "https://dipmapper.com/thunderstorms-on-the-water",
+   "title": "Thunderstorms on the water: when to get out",
+   "content_text": "Why water and lightning do not mix, the 30-30 rule, what to do on a paddleboard or boat when a storm comes, and how to read the warning signs.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/jellyfish-and-stings",
+   "url": "https://dipmapper.com/jellyfish-and-stings",
+   "title": "Jellyfish, weever fish and sea urchins: stings and first aid",
+   "content_text": "Which jellyfish and other stingers swimmers meet in Europe and the tropics, how to avoid them and what helps after a sting – and when to get medical help.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/swimmers-itch",
+   "url": "https://dipmapper.com/swimmers-itch",
+   "title": "Swimmer’s itch in lakes: what it is and how to avoid it",
+   "content_text": "Why some lake swimmers get itchy red spots in summer, where and when it is most common, and simple ways to avoid it.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/blue-green-algae",
+   "url": "https://dipmapper.com/blue-green-algae",
+   "title": "Blue-green algae: when to stay out of the water",
+   "content_text": "How to recognise a cyanobacteria bloom in a lake, why it is dangerous for dogs and children, and what to do if you have swum in it.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/bathing-water-quality",
+   "url": "https://dipmapper.com/bathing-water-quality",
+   "title": "Bathing-water quality: what the tests and labels mean",
+   "content_text": "How bathing water is tested in the EU and Switzerland, what excellent, good, sufficient and poor mean, and when to stay out even at a clean beach.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/wetsuit-guide",
+   "url": "https://dipmapper.com/wetsuit-guide",
+   "title": "Which wetsuit for which water temperature",
+   "content_text": "Wetsuit thickness by water temperature, full suit or shorty, swimming suit or surf suit, plus gloves, socks and caps – a simple chart for swimmers, divers and paddlers.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/reading-the-forecast",
+   "url": "https://dipmapper.com/reading-the-forecast",
+   "title": "Reading the forecast for the water: wind, waves and more",
+   "content_text": "What wind speeds, gusts, wave heights, swell period and wind direction mean for swimming, paddling, snorkelling and boat trips – with a simple Beaufort table.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/sup-safety",
+   "url": "https://dipmapper.com/sup-safety",
+   "title": "Stand-up paddling safely: leash, life jacket and wind",
+   "content_text": "How to choose a calm day for SUP, which leash and buoyancy aid to use, the Swiss life-jacket rule, and what to do when wind pushes you out.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/open-water-swimming",
+   "url": "https://dipmapper.com/open-water-swimming",
+   "title": "Open-water swimming: from the pool to lakes and the sea",
+   "content_text": "How to make the step from the pool to open water: sighting, breathing in waves, tow floats, cold, boats and planning your first longer swims.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/snorkelling-for-beginners",
+   "url": "https://dipmapper.com/snorkelling-for-beginners",
+   "title": "Snorkelling for beginners: gear, technique and reef manners",
+   "content_text": "How to choose a mask that fits, stop it fogging, breathe calmly through a snorkel, use fins and protect reefs – plus how to choose a good snorkelling day.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/swimming-with-kids",
+   "url": "https://dipmapper.com/swimming-with-kids",
+   "title": "Swimming with children: lakes, sea and pools",
+   "content_text": "How to keep children safe at the beach and the lake: arm’s-reach supervision, swim aids versus life jackets, sun and choosing the right spot.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "https://dipmapper.com/clean-drain-dry",
+   "url": "https://dipmapper.com/clean-drain-dry",
+   "title": "Clean, drain, dry: stop invasive species between lakes",
+   "content_text": "Why quagga mussels and other invasive species spread between lakes on boats, paddleboards and gear – and the simple clean, drain, dry routine that stops them.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "DipMapper 23.942026-12-07",
+   "url": "https://dipmapper.com/capabilities#cap-history",
+   "title": "DipMapper 23.94",
+   "content_text": "One header design for all six main tabs with large changing photos; one chip style for all filters; the last SEO details fixed.",
+   "date_published": "2026-12-07T06:00:00Z"
+  },
+  {
+   "id": "DipMapper 23.932026-12-07",
+   "url": "https://dipmapper.com/capabilities#cap-history",
+   "title": "DipMapper 23.93",
+   "content_text": "69 map record pages and 52 more towns rewritten; the five-site footer on every page; version fingerprints on every file.",
+   "date_published": "2026-12-07T06:00:00Z"
+  },
+  {
+   "id": "DipMapper 23.922026-12-05",
+   "url": "https://dipmapper.com/capabilities#cap-history",
+   "title": "DipMapper 23.92",
+   "content_text": "50 more towns with real food, nights-out and shopping lines; 4.7 MB of repeated pictures turned into shared cached files; tidy sea-life species lines.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
+   "id": "DipMapper 23.912026-12-05",
+   "url": "https://dipmapper.com/capabilities#cap-history",
+   "title": "DipMapper 23.91",
+   "content_text": "Map page 77% lighter; changing photos on the home page; 26 place pages rewritten; know-how links on every place and town; a sorted menu.",
+   "date_published": "2026-12-05T06:00:00Z"
+  },
+  {
    "id": "DipMapper 23.902026-12-05",
    "url": "https://dipmapper.com/capabilities#cap-history",
    "title": "DipMapper 23.90",
