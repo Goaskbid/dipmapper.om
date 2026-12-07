@@ -63,6 +63,67 @@
       } catch (e) { box.classList.add('nomap'); }
     });
   }
+
+  /* 23.95 – every main tab opens with a map of what it covers (one MapLibre map, points from a small JSON file) */
+  function tmSvg(box, j) {
+    // drawn at once and kept if the map tiles cannot load: every point on a simple world grid
+    var W0 = 1000, H0 = 500, pts = j.pts, mm = [180, -180, 90, -90];
+    pts.forEach(function (p) { mm[0] = Math.min(mm[0], p[2]); mm[1] = Math.max(mm[1], p[2]); mm[2] = Math.min(mm[2], p[1]); mm[3] = Math.max(mm[3], p[1]); });
+    var col = {}; (j.cats || []).forEach(function (c) { col[c[0]] = c[2]; });
+    var dots = pts.map(function (p) { var x = (p[2] + 180) / 360 * W0, y = (90 - p[1]) / 180 * H0; return '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + (col[p[4]] || '#0a8f88') + '" stroke="#fff" stroke-width="1" style="cursor:pointer"><title>' + String(p[0]).replace(/</g, '&lt;') + '</title></circle>'; }).join('');
+    var grid = ''; for (var g = -150; g <= 150; g += 30) grid += '<line x1="' + ((g + 180) / 360 * W0) + '" y1="0" x2="' + ((g + 180) / 360 * W0) + '" y2="' + H0 + '"/>'; for (var h = -60; h <= 60; h += 30) grid += '<line x1="0" y1="' + ((90 - h) / 180 * H0) + '" x2="' + W0 + '" y2="' + ((90 - h) / 180 * H0) + '"/>';
+    return '<svg class="tmSvg" viewBox="0 0 ' + W0 + ' ' + H0 + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + pts.length + ' places on a world grid"><rect width="' + W0 + '" height="' + H0 + '" fill="#dceeed"/><g stroke="#c4dedc" stroke-width="1">' + grid + '</g>' + dots + '</svg>';
+  }
+  function tabMap(box) {
+    var el = box.querySelector('.tmMap'), bar = box.querySelector('.tmBar'); if (!el) return;
+    fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var pts = j.pts || [], on = {}, cats = (j.cats || []).filter(function (c) { return pts.some(function (p) { return p[4] === c[0]; }); });
+      cats.forEach(function (c) { on[c[0]] = true; });
+      el.innerHTML = tmSvg(box, j);
+      el.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.tmSvg circle'); if (c) location.href = c.getAttribute('data-u'); });
+      if (bar) {
+        bar.innerHTML = (cats.length > 1 ? cats.map(function (c) { var n = pts.filter(function (p) { return p[4] === c[0]; }).length; return '<button type="button" class="on" aria-pressed="true" data-c="' + c[0] + '"><i style="background:' + c[2] + '"></i>' + c[1] + ' <small>' + n + '</small></button>'; }).join('') : '') +
+          '<button type="button" class="tmNear"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-locate"/></svg> Near me</button>';
+      }
+      var map = null, src = null;
+      function gj() { return { type: 'FeatureCollection', features: pts.filter(function (p) { return !p[4] || on[p[4]] !== false; }).map(function (p) { return { type: 'Feature', geometry: { type: 'Point', coordinates: [p[2], p[1]] }, properties: { n: p[0], u: p[3], c: p[4] || '', s: p[5] || '' } }; }) }; }
+      if (bar) bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.classList.contains('tmNear')) {
+          if (!navigator.geolocation) return; b.disabled = true;
+          navigator.geolocation.getCurrentPosition(function (p) { b.disabled = false; if (map) map.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 5 }); }, function () { b.disabled = false; }, { timeout: 9000, maximumAge: 6e5 });
+          return;
+        }
+        var c = b.dataset.c; on[c] = !on[c]; b.classList.toggle('on', on[c]); b.setAttribute('aria-pressed', String(on[c]));
+        if (src) src.setData(gj());
+        each('.tmSvg circle', function (ci) { var p = pts.filter(function (x) { return x[3] === ci.getAttribute('data-u'); })[0]; ci.style.display = p && p[4] && !on[p[4]] ? 'none' : ''; }, el);
+      });
+      loadML(function (err) {
+        if (err || !W.maplibregl) return;
+        try {
+          var host = D.createElement('div'); host.className = 'tmGl'; el.appendChild(host);
+          map = new maplibregl.Map({ container: host, style: 'https://tiles.openfreemap.org/styles/liberty', center: [10, 25], zoom: 1, attributionControl: { compact: true }, cooperativeGestures: true });
+          map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+          map.on('error', function () {});
+          map.on('load', function () {
+            var expr = ['match', ['get', 'c']]; cats.forEach(function (c) { expr.push(c[0], c[2]); }); expr.push('#0a8f88');
+            map.addSource('tm', { type: 'geojson', data: gj() }); src = map.getSource('tm');
+            map.addLayer({ id: 'tm', type: 'circle', source: 'tm', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 4.5, 6, 8], 'circle-color': cats.length ? expr : '#0a8f88', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
+            var b = new maplibregl.LngLatBounds(); pts.forEach(function (p) { b.extend([p[2], p[1]]); });
+            if (pts.length) map.fitBounds(b, { padding: 36, maxZoom: 6, duration: 0 });
+            map.on('mouseenter', 'tm', function () { map.getCanvas().style.cursor = 'pointer'; });
+            map.on('mouseleave', 'tm', function () { map.getCanvas().style.cursor = ''; });
+            map.on('click', 'tm', function (e) {
+              var f = e.features && e.features[0]; if (!f) return; var q = f.properties;
+              new maplibregl.Popup({ offset: 10, maxWidth: '260px' }).setLngLat(f.geometry.coordinates).setHTML('<b class="tmPn">' + String(q.n).replace(/</g, '&lt;') + '</b>' + (q.s ? '<small class="tmPs">' + String(q.s).replace(/</g, '&lt;') + '</small>' : '') + '<a class="tmPa" href="' + q.u + '">Open the guide →</a>').addTo(map);
+            });
+            el.classList.add('gl');
+          });
+        } catch (e) {}
+      });
+    }).catch(function () { box.classList.add('nomap'); });
+  }
+  function tabMaps() { each('.dmTabMap', function (b) { if (seen(b, 'tm')) return; lazy(b, function () { tabMap(b); }, '300px'); }); }
   function minis() { each('.dmMini', function (b) { if (seen(b, 'mm')) return; lazy(b, function () { mini(b); }, '500px'); }); }
 
   /* 3 – map page: one filter row in the panel for every activity, from Swim to Ice */
@@ -286,7 +347,7 @@
     b.querySelector('.fwxB').innerHTML = '<p class="fwxNote">Loading the forecast…</p>'; fishWx(b);
   });
 
-  function run() { months(); minis(); selRow(); hotels(); fishWxAll(); destBox(); }
+  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
   W.addEventListener('load', run);
   if (D.getElementById('dmActBar') || D.getElementById('resultsPanel')) { setInterval(function () { selRow(); destBox(); }, 700); W.addEventListener('resize', function () { setTimeout(selRow, 50); }); }

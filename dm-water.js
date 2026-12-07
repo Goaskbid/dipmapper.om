@@ -103,7 +103,7 @@
       html += '<div class="dipC"><h4>' + ic('bag') + ' Pack for today</h4><ul>' + gear.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
       html += '<p class="dipNote">How the score works: it starts at 100 and loses points for cool air or water, wind, gusts, waves and rain (every factor is listed above). Forecast: MET Norway (CC BY 4.0). Waves: NOAA WAVEWATCH III; sea temperature: NOAA Coral Reef Watch satellite analysis (both public domain). It is a planning aid, not a safety assessment – flags, lifeguards and local rules always come first.</p>';
       body.innerHTML = html;
-    }).catch(function () { body.innerHTML = '<p class="dipNote">The weather service did not answer right now, so no score is shown – nothing is guessed. Try again later.</p>'; });
+    }).catch(function () { var sc0 = body.closest('section') || body.parentNode; if (sc0) sc0.hidden = true; });
   }
 
   /* ---------- 2. Water and nature around this place: Wikidata (facts, relations) and GBIF (species) ---------- */
@@ -162,9 +162,9 @@
           return '<li>' + (r.img ? '<img src="' + esc(commonsThumb(r.img, 120)) + '" alt="" loading="lazy">' : '<span class="kgI">' + ic(groups[g].ic) + '</span>') + '<span><a href="' + (r.la != null ? '/spots?lat=' + r.la.toFixed(5) + '&amp;lon=' + r.lo.toFixed(5) + '&amp;name=' + encodeURIComponent(r.n) : 'https://www.wikidata.org/wiki/' + r.id) + '">' + esc(r.n) + '</a><small>' + r.d.toFixed(1) + ' km' + (r.area ? ' · ' + fmtN(r.area, 'km²') : '') + (r.pop ? ' · ' + Math.round(r.pop).toLocaleString('en') + ' people' : '') + '</small></span></li>';
         }).join('') + '</ul></section>';
       }).join('') + '</div>';
-      if (!html) { html = '<p class="kgNote">No lakes, rivers, waterfalls, islands or nature reserves are recorded in Wikidata within 15 km of ' + esc(name) + '.</p>'; }
+      if (!html) { var sc2 = body.closest('section'); if (sc2) sc2.hidden = true; return; }
       body.innerHTML = html + '<p class="kgNote">Facts, relations and nearby places: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0), within 15 km. Photos: Wikimedia Commons, author and licence on each file page. Wikidata is edited by volunteers – it says nothing about swimming permission, water quality or safety.</p>';
-    }).catch(function () { body.innerHTML = '<p class="kgNote">Wikidata did not answer right now – try again later. Nothing is shown rather than guessed.</p>'; });
+    }).catch(function () { var sc0 = body.closest('section') || body.parentNode; if (sc0) sc0.hidden = true; });
   }
   var KIN = { Aves: ['Birds', 'bird'], Actinopterygii: ['Fish', 'fish'], Mammalia: ['Mammals', 'seal'], Reptilia: ['Reptiles', 'turtle'], Amphibia: ['Amphibians', 'leaf'], Insecta: ['Insects', 'leaf'], Magnoliopsida: ['Plants', 'leaf'], Liliopsida: ['Plants', 'leaf'], Elasmobranchii: ['Sharks and rays', 'shark'], Anthozoa: ['Corals and anemones', 'coral'], Cephalopoda: ['Octopus and squid', 'jelly'], Gastropoda: ['Snails and slugs', 'leaf'], Malacostraca: ['Crabs and shrimps', 'fish'], Scyphozoa: ['Jellyfish', 'jelly'] };
   function bio(box) {
@@ -177,9 +177,9 @@
       return Promise.all(cs.slice(0, 16).map(function (c) { return getJSON('https://api.gbif.org/v1/species/' + c.name).then(function (s) { return { k: c.name, c: c.count, sci: s.canonicalName || s.scientificName, en: s.vernacularName || '', cls: s['class'] || '', kd: s.kingdom || '' }; }).catch(function () { return null; }); })).then(function (sp) { var v = { total: j.count || 0, sp: sp.filter(Boolean) }; lsSet(key, v); return v; });
     });
     go.then(function (v) {
-      if (!v.sp.length) { body.innerHTML = '<p class="kgNote">No openly licensed species records within about 5 km in GBIF yet.</p>'; return; }
+      if (!v.sp.length) { var sc1 = body.closest('section'); if (sc1) sc1.hidden = true; return; }
       body.innerHTML = '<p class="bioSum"><b>' + v.total.toLocaleString('en') + '</b> openly licensed observations of plants and animals within about 5 km. The species seen most often:</p><ul class="bioL">' + v.sp.map(function (s) { var k = KIN[s.cls] || [s.kd === 'Plantae' ? 'Plants' : s.cls || 'Other', s.kd === 'Plantae' ? 'leaf' : 'binoculars']; return '<li><span class="kgI">' + ic(k[1]) + '</span><span><a href="https://www.gbif.org/species/' + esc(s.k) + '" target="_blank" rel="noopener">' + esc(s.en || s.sci) + '</a><small>' + (s.en ? '<i>' + esc(s.sci) + '</i> · ' : '') + esc(k[0]) + ' · ' + s.c.toLocaleString('en') + ' records</small></span></li>'; }).join('') + '</ul><p class="kgNote">Species records: <a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF.org</a>, only records under CC0 or CC BY 4.0. Counts show where people looked, not how common an animal is; sensitive species are hidden or blurred by the data publishers.</p>';
-    }).catch(function () { body.innerHTML = '<p class="kgNote">GBIF did not answer right now – try again later.</p>'; });
+    }).catch(function () { var sc0 = body.closest('section') || body.parentNode; if (sc0) sc0.hidden = true; });
   }
 
   /* ---------- 3. Welcome intro at the start of the site – all things water ---------- */
@@ -463,7 +463,7 @@
     var wd = W.innerWidth > 900 ? 1920 : 1280, a = [], cur = 0;
     var s1 = D.createElement('div'); s1.className = 'hPhS'; h.insertBefore(s1, h.firstChild);
     var ph = [D.createElement('div'), D.createElement('div')]; ph.forEach(function (p) { p.className = 'hPh'; h.insertBefore(p, h.firstChild); });
-    var cr = D.createElement('p'); cr.className = 'hPhC'; h.appendChild(cr);
+    var cr = D.createElement('p'); cr.className = 'hPhC'; (h.querySelector('.wrap') || h).appendChild(cr);
     var front = 0, n = 0;
     function show(v) { var im = new Image(); im.onload = function () { var nx = ph[1 - front]; nx.style.backgroundImage = 'url("' + v.src + '")'; nx.classList.add('on'); ph[front].classList.remove('on'); front = 1 - front; cr.innerHTML = 'Photo: <a href="' + esc(v.page) + '" target="_blank" rel="noopener">' + esc(v.by) + '</a> · ' + esc(v.lic); }; im.src = v.src; }
     function next() { if (!a.length || D.hidden) return; show(a[cur % a.length]); cur++; }
@@ -477,5 +477,159 @@
     if (D.readyState === 'complete') idle(); else W.addEventListener('load', idle);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', heroPhotos); else heroPhotos();
+
+  /* ---------- 23.95 Sun, moon and solunar fishing times – computed in the browser (astronomy after SunCalc, BSD) ---------- */
+  var AS = (function () {
+    var R = Math.PI / 180, e = R * 23.4397;
+    function days(ms) { return ms / 864e5 - 0.5 + 2440588 - 2451545; }
+    function ra(l, b) { return Math.atan2(Math.sin(l) * Math.cos(e) - Math.tan(b) * Math.sin(e), Math.cos(l)); }
+    function dec(l, b) { return Math.asin(Math.sin(b) * Math.cos(e) + Math.cos(b) * Math.sin(e) * Math.sin(l)); }
+    function alt(H, phi, d) { return Math.asin(Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(H)); }
+    function sid(d, lw) { return R * (280.16 + 360.9856235 * d) - lw; }
+    function sun(d) { var M = R * (357.5291 + 0.98560028 * d), L = M + R * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + R * 102.9372 + Math.PI; return { dec: dec(L, 0), ra: ra(L, 0) }; }
+    function moon(d) { var L = R * (218.316 + 13.176396 * d), M = R * (134.963 + 13.064993 * d), F = R * (93.272 + 13.229350 * d), l = L + R * 6.289 * Math.sin(M), b = R * 5.128 * Math.sin(F); return { ra: ra(l, b), dec: dec(l, b), dist: 385001 - 20905 * Math.cos(M) }; }
+    function sunAlt(ms, la, lo) { var d = days(ms), c = sun(d); return alt(sid(d, R * -lo) - c.ra, R * la, c.dec) / R; }
+    function moonAlt(ms, la, lo) { var d = days(ms), c = moon(d); return alt(sid(d, R * -lo) - c.ra, R * la, c.dec) / R; }
+    function illum(ms) { var d = days(ms), s = sun(d), m = moon(d), sd = 149598000, ph = Math.acos(Math.sin(s.dec) * Math.sin(m.dec) + Math.cos(s.dec) * Math.cos(m.dec) * Math.cos(s.ra - m.ra)), inc = Math.atan2(sd * Math.sin(ph), m.dist - sd * Math.cos(ph)), an = Math.atan2(Math.cos(s.dec) * Math.sin(s.ra - m.ra), Math.sin(s.dec) * Math.cos(m.dec) - Math.cos(s.dec) * Math.sin(m.dec) * Math.cos(s.ra - m.ra)); return { f: (1 + Math.cos(inc)) / 2, p: 0.5 + 0.5 * inc * (an < 0 ? -1 : 1) / Math.PI }; }
+    function day(t0, t1, la, lo) {
+      var st = 3e5, out = { mr: null, ms: null, sr: null, ss: null, tr: null, uf: null }, pm = moonAlt(t0, la, lo), ps = sunAlt(t0, la, lo), mx = -99, mn = 99, last = t0;
+      for (var t = t0 + st; t <= t1; t += st) {
+        var m = moonAlt(t, la, lo), s = sunAlt(t, la, lo);
+        var x = function (a, b, h) { return t - st * (b - h) / (b - a); };
+        if (pm < 0.13 && m >= 0.13 && !out.mr) out.mr = x(pm, m, 0.13); if (pm >= 0.13 && m < 0.13 && !out.ms) out.ms = x(pm, m, 0.13);
+        if (ps < -0.833 && s >= -0.833 && !out.sr) out.sr = x(ps, s, -0.833); if (ps >= -0.833 && s < -0.833 && !out.ss) out.ss = x(ps, s, -0.833);
+        if (m > mx) { mx = m; out.tr = t; } if (m < mn) { mn = m; out.uf = t; }
+        pm = m; ps = s; last = t;
+      }
+      // a maximum or minimum at the very edge of the day belongs to the neighbouring day
+      if (out.tr <= t0 + st || out.tr >= last) out.tr = null; if (out.uf <= t0 + st || out.uf >= last) out.uf = null;
+      out.il = illum((t0 + t1) / 2); return out;
+    }
+    return { day: day, illum: illum };
+  })();
+  // time zone of the water (IANA name set at build time; the visitor's own zone for "near me")
+  function tzOff(tz, t) {
+    try { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(t)).forEach(function (x) { p[x.type] = +x.value; });
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute) - Math.floor(t / 6e4) * 6e4; } catch (e) { return null; }
+  }
+  function zoneFor(box) {
+    var tz = box.dataset.tz || (box.dataset.here ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : ''), lo = +box.dataset.lo;
+    var off = function (t) { var o = tz ? tzOff(tz, t) : null; return o == null ? 36e5 * Math.round(lo / 15) : o; };
+    return { off: off, named: !!tz };
+  }
+  function moonSvg(p, f) {
+    var waxing = p < 0.5, w = (14 * Math.abs(1 - 2 * f)).toFixed(2), gib = f > 0.5, d;
+    if (waxing) d = 'M16 2A14 14 0 0 1 16 30A' + w + ' 14 0 0 ' + (gib ? 1 : 0) + ' 16 2Z';
+    else d = 'M16 2A14 14 0 0 0 16 30A' + w + ' 14 0 0 ' + (gib ? 0 : 1) + ' 16 2Z';
+    return '<svg class="mnI" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#24404a"/>' + (f > 0.02 ? '<path d="' + d + '" fill="#fff4c2"/>' : '') + '<circle cx="16" cy="16" r="14" fill="none" stroke="rgba(255,255,255,.25)"/></svg>';
+  }
+  function phaseName(p) { return p < 0.03 || p > 0.97 ? 'New moon' : p < 0.22 ? 'Waxing crescent' : p < 0.28 ? 'First quarter' : p < 0.47 ? 'Waxing gibbous' : p < 0.53 ? 'Full moon' : p < 0.72 ? 'Waning gibbous' : p < 0.78 ? 'Last quarter' : 'Waning crescent'; }
+  function nextPhases(now) {
+    var nf = null, nn = null, pp = AS.illum(now).p;
+    for (var h = 1; h < 31 * 24 && (nf == null || nn == null); h++) { var p = AS.illum(now + h * 36e5).p; if (nf == null && pp < 0.5 && p >= 0.5) nf = h; if (nn == null && pp > 0.9 && p < 0.1) nn = h; pp = p; }
+    return { full: nf, nw: nn };
+  }
+  function solunar(box) {
+    var la = +box.dataset.la, lo = +box.dataset.lo; if (!okLL(la, lo)) return;
+    var out = box.querySelector('.slB') || box, Z = zoneFor(box), now = Date.now(), rows = [], best = null;
+    var f = function (t) { if (t == null) return '–'; return new Date(t + Z.off(t)).toISOString().slice(11, 16); };
+    var mid = function (t) { var o = Z.off(t), l = new Date(t + o); return Date.UTC(l.getUTCFullYear(), l.getUTCMonth(), l.getUTCDate()) - o; };
+    var t0 = mid(now), win = function (c, h) { return c == null ? null : [c - h, c + h]; };
+    for (var k = 0; k < 7; k++) {
+      var a = mid(t0 + k * 864e5 + 432e5), z = mid(a + 864e5 + 432e5), d = AS.day(a, z, la, lo), ph = d.il.p;
+      var maj = [win(d.tr, 36e5), win(d.uf, 36e5)].filter(Boolean).sort(function (x, y) { return x[0] - y[0]; }), mnr = [win(d.mr, 18e5), win(d.ms, 18e5)].filter(Boolean).sort(function (x, y) { return x[0] - y[0]; });
+      var sc = 1, dn = Math.min(ph, 1 - ph), fu = Math.abs(ph - 0.5);
+      if (dn < 0.07 || fu < 0.07) sc += 2; else if (dn < 0.15 || fu < 0.15) sc += 1;
+      var near = function (w) { return [d.sr, d.ss].some(function (s) { return s && w[0] < s + 36e5 && w[1] > s - 36e5; }); };
+      if (maj.concat(mnr).some(near)) sc += 1; sc = Math.min(4, sc);
+      var dl = new Date(a + Z.off(a) + 432e5).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+      var r = { dl: dl, d: d, maj: maj, mnr: mnr, sc: sc, ph: ph, f: d.il.f }; rows.push(r);
+      if (!best || sc > best.sc) best = r;
+    }
+    var r0 = rows[0], np = nextPhases(now), span = function (w) { return f(w[0]) + '–' + f(w[1]); };
+    var dots = function (n) { return '<span class="slS" role="img" aria-label="Rating ' + n + ' of 4"><b>' + '●●●●'.slice(0, n) + '</b>' + '●●●●'.slice(n) + '</span>'; };
+    var nx = (np.full != null ? 'Full moon in ' + Math.max(1, Math.round(np.full / 24)) + ' d' : '') + (np.full != null && np.nw != null ? ' · ' : '') + (np.nw != null ? 'new moon in ' + Math.max(1, Math.round(np.nw / 24)) + ' d' : '');
+    out.innerHTML = '<div class="slTop">' + moonSvg(r0.ph, r0.f) + '<div class="slTx"><b>' + phaseName(r0.ph) + ' · ' + Math.round(r0.f * 100) + '% lit</b><small>' + nx + '</small></div><div class="slToday">' + dots(r0.sc) + '<small>today</small></div></div>' +
+      '<div class="slGrid"><div><span class="slH">Major</span><p>' + (r0.maj.length ? r0.maj.map(span).join('<br>') : '–') + '</p></div>' +
+      '<div><span class="slH">Minor</span><p>' + (r0.mnr.length ? r0.mnr.map(span).join('<br>') : '–') + '</p></div>' +
+      '<div><span class="slH">Sunrise – sunset</span><p>' + f(r0.d.sr) + ' – ' + f(r0.d.ss) + '</p></div>' +
+      '<div><span class="slH">Moonrise – moonset</span><p>' + f(r0.d.mr) + ' – ' + f(r0.d.ms) + '</p></div></div>' +
+      '<p class="slKey"><b>Major</b>: moon overhead or underfoot, about two hours – the strongest windows. <b>Minor</b>: moonrise and moonset, about an hour. Periods that meet dawn or dusk, and days near new or full moon, rate higher.</p>' +
+      '<span class="slH slWkH">Next 7 days</span><ol class="slWeek">' + rows.map(function (r) { return '<li' + (r === best ? ' class="best"' : '') + '>' + moonSvg(r.ph, r.f) + '<b>' + esc(r.dl) + '</b>' + dots(r.sc) + '<small>' + (r.maj[0] ? span(r.maj[0]) : '–') + '</small></li>'; }).join('') + '</ol>' +
+      '<p class="slNote">Local time at this water' + (Z.named ? '' : ' (approximate)') + ', calculated from the positions of sun and moon. A rule of thumb – wind, pressure, tide and water temperature matter at least as much.</p>';
+  }
+  function moonTonight(box) {
+    var la = +box.dataset.la, lo = +box.dataset.lo; if (!okLL(la, lo)) return;
+    var out = box.querySelector('.slB') || box, Z = zoneFor(box), now = Date.now(), rows = [];
+    for (var k = 0; k < 30; k++) { var tt = now + k * 864e5, il = AS.illum(tt); rows.push({ t: tt, f: il.f, p: il.p }); }
+    var dark = rows.filter(function (r) { return r.f < 0.15; }), r0 = rows[0];
+    var dl = function (t) { return new Date(t + Z.off(t)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); };
+    var verdict = r0.f < 0.15 ? 'A dark night – the best conditions for glowing water and stars.' : r0.f < 0.45 ? 'Some moonlight – still good, best after moonset.' : 'A bright moon – the glow is much weaker; pick a darker night if you can.';
+    out.innerHTML = '<div class="slTop">' + moonSvg(r0.p, r0.f) + '<div class="slTx"><b>Tonight: ' + phaseName(r0.p) + ' · ' + Math.round(r0.f * 100) + '% lit</b><small>' + verdict + '</small></div></div>' +
+      '<p class="mnDark"><b>Darkest nights in the next 30 days:</b> ' + (dark.length ? dark.slice(0, 9).map(function (r) { return esc(dl(r.t)); }).join(' · ') : 'none in this window') + '</p>' +
+      '<p class="slNote">Bioluminescence, night snorkels and star-gazing are best on dark, moonless nights. Calculated here from the moon\'s phase.</p>';
+  }
+  function astro() {
+    each('.dmSol', function (b) { lazy(b, function () { solunar(b); }); });
+    each('.dmMoon', function (b) { lazy(b, function () { moonTonight(b); }); });
+    var hb = D.getElementById('slHub'); if (!hb) return;
+    var lb = D.getElementById('slWhere');
+    var set = function (la, lo, name) { hb.dataset.la = (+la).toFixed(3); hb.dataset.lo = (+lo).toFixed(3); hb.dataset.here = '1'; if (lb) lb.textContent = name; solunar(hb); };
+    var o = lastPlace(); set(o ? o.lat : 47.37, o ? o.lon : 8.54, o ? String(o.label || 'your last search').split(',')[0] : 'Zurich');
+    var bt = D.getElementById('slFind');
+    if (bt) bt.addEventListener('click', function () {
+      if (!navigator.geolocation) return; bt.disabled = true; bt.textContent = 'Finding you …';
+      navigator.geolocation.getCurrentPosition(function (p) { set(p.coords.latitude, p.coords.longitude, 'your location'); bt.disabled = false; bt.textContent = 'Use my location'; },
+        function () { bt.disabled = false; bt.textContent = 'Use my location'; }, { timeout: 9000, maximumAge: 6e5 });
+    });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', astro); else astro();
+
+  /* 23.95 – catch log, kept only in this browser */
+  function catchLog() {
+    var sec = D.getElementById('catch-log'); if (!sec) return;
+    var f = sec.querySelector('.lgF'), out = sec.querySelector('.lgList'), K = 'dm_catch';
+    var load = function () { try { var a = JSON.parse(LS.getItem(K) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+    var save = function (a) { try { LS.setItem(K, JSON.stringify(a.slice(0, 500))); } catch (e) {} };
+    var o = lastPlace(); if (o && f.wa && !f.wa.value) f.wa.placeholder = String(o.label || '').split(',')[0] || f.wa.placeholder;
+    function draw() {
+      var a = load();
+      if (!a.length) { out.innerHTML = '<p class="lgSum">No catches yet – your first one will appear here.</p>'; return; }
+      var rel = a.filter(function (x) { return x.rl; }).length, big = a.reduce(function (m, x) { return +x.cm > +(m && m.cm || 0) ? x : m; }, null);
+      out.innerHTML = '<p class="lgSum">' + a.length + ' catch' + (a.length > 1 ? 'es' : '') + ' · ' + rel + ' released' + (big && big.cm ? ' · longest: ' + esc(big.sp) + ' ' + esc(big.cm) + ' cm' : '') + '</p>' +
+        '<table><thead><tr><th>Date</th><th>Fish</th><th>Where</th><th>Size</th><th>Method</th><th>Moon</th><th></th></tr></thead><tbody>' +
+        a.map(function (x, i) { return '<tr><td>' + esc(x.d) + '</td><td><b>' + esc(x.sp) + '</b>' + (x.rl ? ' · released' : '') + '</td><td>' + esc(x.wa || '') + '</td><td>' + (x.cm ? esc(x.cm) + ' cm' : '') + (x.kg ? ' ' + esc(x.kg) + ' kg' : '') + '</td><td>' + esc(x.me || '') + '</td><td>' + esc(x.mn || '') + '</td><td><button type="button" class="lgDel" data-i="' + i + '" aria-label="Delete this catch">Delete</button></td></tr>'; }).join('') +
+        '</tbody></table><div class="lgTools"><button type="button" class="lgCsv">Download as CSV</button></div>';
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var il = AS.illum(Date.now()), a = load();
+      a.unshift({ d: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), sp: f.sp.value.trim(), wa: f.wa.value.trim(), cm: f.cm.value, kg: f.kg.value, me: f.me.value.trim(), rl: f.rl.checked, mn: phaseName(il.p) + (/moon/i.test(phaseName(il.p)) ? '' : ' moon') + ', ' + Math.round(il.f * 100) + '% lit' });
+      save(a); f.reset(); draw();
+      var b = f.querySelector('.lgSave'); if (b) { b.classList.add('dmTap'); setTimeout(function () { b.classList.remove('dmTap'); }, 400); }
+    });
+    out.addEventListener('click', function (e) {
+      var d = e.target.closest('.lgDel'); if (d) { var a = load(); a.splice(+d.dataset.i, 1); save(a); draw(); return; }
+      if (e.target.closest('.lgCsv')) {
+        var rows = [['date', 'fish', 'water', 'length_cm', 'weight_kg', 'method', 'released', 'moon']].concat(load().map(function (x) { return [x.d, x.sp, x.wa, x.cm, x.kg, x.me, x.rl ? 'yes' : 'no', x.mn]; }));
+        var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+        var u = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), l = D.createElement('a'); l.href = u; l.download = 'dipmapper-catch-log.csv'; D.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+      }
+    });
+    draw();
+  }
+  /* 23.95 – islands: region chips filter the cards */
+  function islandChips() {
+    var nav = D.querySelector('.isRg'); if (!nav) return;
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; var r = b.dataset.rg;
+      each('button', function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }, nav);
+      each('.isC', function (c) { c.hidden = !!r && c.dataset.rg !== r; });
+    });
+  }
+  function run95() { catchLog(); islandChips(); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run95); else run95();
+  W.dmAstro = AS;
+
   W.DMKG = { nearbyQuery: nearbyQuery, rows: rows, sparql: sparql, thumb: commonsThumb, page: commonsPage, CLS: CLS, esc: esc, ic: ic, getJSON: getJSON, lsGet: lsGet, lsSet: lsSet, fmtN: fmtN };
 })(window, document);

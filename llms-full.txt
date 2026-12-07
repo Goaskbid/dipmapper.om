@@ -2,7 +2,7 @@
 
 > DipMapper is a free guide to all things water: swim spots and beaches, beach towns, water experiences, sea life, diving, fishing and nature – worldwide, with the best time to go, live conditions and the rules that matter.
 
-Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 2026-12-07.
+Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 2026-12-05.
 
 ## Find water near you
 - **Live swim map** (available, Worldwide, from OpenStreetMap): Beaches, lake and river baths, pools, thermal baths and wild swimming spots around any place or your location, with radius 5–50 km, 20 swim filters and a ranked list. https://dipmapper.com/spots
@@ -51,11 +51,11 @@ Operator: Torsten Sauter, Meilen, Switzerland. Free, no account. Last updated 20
 - Texts, selection and rankings: DipMapper (quote with a link; see https://dipmapper.com/cite).
 
 ## Version history
+- 2026-12-05 (23.90): Water know-how: 15 practical guides; ferry ports and lines in the Nature explorer; forecasts from MET Norway and NOAA on every page; page-specific sources on all fish and water pages; a calmer home page, a tidy spots page and compact swim guides.
 - 2026-12-07 (23.94): One header design for all six main tabs with large changing photos; one chip style for all filters; the last SEO details fixed.
 - 2026-12-07 (23.93): 69 map record pages and 52 more towns rewritten; the five-site footer on every page; version fingerprints on every file.
 - 2026-12-05 (23.92): 50 more towns with real food, nights-out and shopping lines; 4.7 MB of repeated pictures turned into shared cached files; tidy sea-life species lines.
 - 2026-12-05 (23.91): Map page 77% lighter; changing photos on the home page; 26 place pages rewritten; know-how links on every place and town; a sorted menu.
-- 2026-12-05 (23.90): Water know-how: 15 practical guides; ferry ports and lines in the Nature explorer; forecasts from MET Norway and NOAA on every page; page-specific sources on all fish and water pages; a calmer home page, a tidy spots page and compact swim guides.
 - 2026-12-05 (23.89): Should I dip? score for every place and town; water body profiles, nature and wildlife nearby from Wikidata and GBIF; Nature explorer; quick search; posters, offline copies and embeds; Zurich as the start example and your last place remembered; all filters back under the map.
 - 2026-11-30 (23.88): Fishing weather on every water page; about three times the guidance on fish, places, towns and sea life; Places section; picture cards instead of link lists.
 - 2026-11-30 (23.87): Minimaps on all place pages; month letters and this month marked on season bars; world fishing map; fish drawings and hotel photos in lists.
@@ -146,3 +146,184 @@ Checklist: One adult watching, phone away; Life jackets on boats and boards; Sha
 https://dipmapper.com/clean-drain-dry
 The quagga mussel has spread through several big lakes in Switzerland and its neighbours, clogging water intakes and changing whole ecosystems. It travels mostly on boats and gear.
 Checklist: Check, clean, drain, dry – every time you change lakes; Don’t move live bait between waters; Ask about cleaning rules at the slipway.
+
+## Islands worth the crossing (DipMapper editors)
+https://dipmapper.com/islands
+### Mallorca
+Best: May–Jun, Sep–Oct. Getting there: Palma airport has flights from most of Europe; overnight and fast ferries from Barcelona, Valencia and Dénia. Far bigger and more varied than its party reputation: the Serra de Tramuntana drops into the sea in the north-west, the east coast is a string of small calas with pine trees down to the water, and Palma is a proper city with a cathedral on the shore. Water: Clear, calm and warm from June; the calas in the south-east (Mondragó, s’Almunia, Llombards) are shallow and sandy, the north-west is deep and rocky. Tip: Most calas have no shade and tiny car parks that fill by 10:00 in July and August – go early or late, or walk in from the next bay.
+
+### Menorca
+Best: Jun, Sep. Getting there: Flights to Mahón; ferries from Barcelona, Valencia and Alcúdia (Mallorca) to Ciutadella. A UNESCO biosphere reserve with very little high-rise. The Camí de Cavalls footpath runs all the way round, linking the white-sand coves of the south with the darker, wilder north. Water: The southern coves (Macarella, Turqueta, Mitjana) are sheltered and turquoise; the north shore catches the tramontana wind and can be rough. Tip: In high season some southern coves cap car access – the bus from Ciutadella or a walk on the Camí de Cavalls is the stress-free way in.
+
+### Ibiza and Formentera
+Best: Jun, Sep. Getting there: Flights to Ibiza; ferries from Barcelona, Valencia and Dénia. Formentera is only reached by boat from Ibiza town (about 30 minutes). Two islands with opposite moods: Ibiza for sunsets, beach clubs and hidden north-coast coves; Formentera for long white beaches, bikes and water that looks Caribbean. Water: The posidonia seagrass meadows between the two islands keep the water exceptionally clear – they are protected, so anchoring on them is banned. Tip: On Formentera rent a bike or e-bike; the whole island is flat and the beaches are a short ride apart.
+
+### Sardinia
+Best: Jun, Sep. Getting there: Flights to Olbia, Cagliari and Alghero; ferries from Genoa, Livorno, Civitavecchia and Piombino. Some of the clearest water in the Mediterranean, and a coast that changes completely from one side to the other – granite in the north-east, long dunes in the west, limestone cliffs in the Gulf of Orosei. Water: The Gulf of Orosei coves (Cala Goloritzé, Cala Mariolu) are reached by boat or long hikes; La Pelosa near Stintino needs a booked, paid entry in summer. Tip: Taking sand, pebbles or shells off a Sardinian beach is illegal and fined – leave it all where it is.
+
+### Sicily and the Aeolian Islands
+Best: May–Jun, Sep–Oct. Getting there: Flights to Catania and Palermo; hydrofoils to the Aeolians from Milazzo, and in summer from Naples and Messina. Seven volcanic islands north of Sicily: Stromboli still erupts every few minutes, Vulcano has warm sulphur springs in the sea, Salina is green and grows capers and Malvasia wine. Water: Black-sand and pebble beaches, deep blue water close to shore, and bubbling gas vents off Vulcano. Tip: For Stromboli’s summit you need a licensed guide; the boat tours that watch the eruptions from the sea after dark are open to everyone.
+
+### Corsica
+Best: Jun, Sep. Getting there: Flights to Ajaccio, Bastia, Calvi and Figari; ferries from Marseille, Nice, Toulon, Livorno and Savona. A mountain in the sea: the GR20 crosses it, and almost every road is a slow coastal switchback. The Scandola reserve on the west coast is a UNESCO site of red rock and sea caves. Water: The south (Palombaggia, Santa Giulia, Rondinara) has very clear, shallow water; around Bonifacio limestone cliffs drop straight into it. Tip: Driving times are double what the map suggests – plan one base per region rather than touring every day.
+
+### Crete
+Best: May–Jun, Sep–Oct. Getting there: Flights to Heraklion and Chania; overnight ferries from Piraeus. Greece’s largest island has a long season, gorges to walk down to the sea (Samaria, Imbros) and some of the country’s best food – this is where the Cretan diet comes from. Water: Balos and Falassarna in the west, the pink-tinted sand of Elafonissi, and the warmest sea of the Greek islands on the south coast. Tip: The south coast faces Africa and stays swimmable well into October; the meltemi wind in July and August is weaker there than on the north coast.
+
+### Santorini
+Best: May, late Sep–Oct. Getting there: Flights to Thira; ferries and fast boats from Piraeus and the other Cyclades. The flooded caldera of a volcano, with villages on the rim 300 metres above the water. Spectacular, small and very busy when cruise ships are in. Water: Volcanic beaches of red, black and white pebbles; the best swims are from caldera boat trips that stop at the hot springs. Tip: Check the cruise-ship calendar and plan Oia for the days with fewest ships in port.
+
+### Naxos and Paros
+Best: Jun, Sep. Getting there: Ferries and fast boats from Piraeus and Rafina (about 3–6 hours); small airports with flights from Athens. The greener, more relaxed heart of the Cyclades. Naxos has long sandy beaches and mountain villages; Paros has fishing harbours and Antiparos a short ferry away. Water: Shallow sandy bays on the west of Naxos (Plaka, Agios Prokopios) suit children; the meltemi makes the east and south of Paros a kitesurf spot. Tip: Ferries are the backbone of island-hopping – in August book the main crossings ahead and allow a spare day in case wind cancels a fast boat.
+
+### Corfu
+Best: May–Jun, Sep. Getting there: Flights to Corfu; ferries from Igoumenitsa, Brindisi, Bari and Ancona. Green, Venetian, and close to Albania. The old town is a UNESCO site, and the north-west coast around Paleokastritsa is a run of small coves backed by olive groves. Water: Calmer, warmer Ionian water than the Aegean; caves and arches to swim into at Paleokastritsa. Tip: Day trips to the tiny Diapontia islands or to Paxos and Antipaxos leave from the north and from Corfu town.
+
+### Zakynthos
+Best: Jun, Sep. Getting there: Flights to Zakynthos; ferries from Kyllini on the Peloponnese. Famous for Navagio, the shipwreck cove under white cliffs, and for Laganas Bay, one of the Mediterranean’s main nesting beaches for loggerhead turtles. Water: Blue caves along the north coast are best seen from a small boat in the morning light. Tip: Parts of Laganas Bay are a marine park with night-time beach closures and speed limits for boats – they protect nesting turtles.
+
+### Malta and Gozo
+Best: May–Jun, Sep–Nov. Getting there: Flights to Malta; the Gozo ferry runs from Ċirkewwa about every 45 minutes; fast ferries from Sicily. Small, dense and full of history – and one of Europe’s best dive destinations, with wrecks, caves and very clear water. Water: Gozo’s shore dives (the Blue Hole, Inland Sea) and Comino’s Blue Lagoon; the sea stays warm into November. Tip: Comino’s Blue Lagoon now limits visitor numbers in summer – book the time slot before you take the boat.
+
+### Hvar and the Dalmatian islands
+Best: Jun, Sep. Getting there: Catamarans and car ferries from Split to Hvar, Brač, Vis and Korčula; flights to Split and Dubrovnik. A coast of more than a thousand islands. Hvar is the lively one with lavender fields; Vis was a military zone until 1989 and is still quiet; Korčula has a walled old town. Water: Pebble beaches and crystal water; the Blue Cave on Biševo (off Vis) glows electric blue around midday. Tip: The catamarans fill up in summer – buy tickets the day before and arrive early for the car ferries.
+
+### Cyprus
+Best: Apr–Jun, Sep–Nov. Getting there: Flights to Larnaca and Paphos. The warmest sea in Europe and a very long season. Ayia Napa’s beaches in the east, the Akamas peninsula’s wild coast in the west. Water: The Zenobia wreck off Larnaca is one of the world’s best-known wreck dives; Fig Tree Bay is shallow and calm. Tip: The sea is warm enough for most people from May to November – the best months avoid the August heat.
+
+### Madeira
+Best: all year. Getting there: Flights to Funchal; a ferry to Porto Santo (about 2.5 hours). A steep, green volcanic island with walking trails along old irrigation channels (levadas). Swimming here means natural lava pools and lidos rather than beaches – the long sandy beach is on Porto Santo. Water: Natural rock pools at Porto Moniz and Seixal; whales and dolphins all year off the south coast. Tip: Swim only in the pools and lidos when the Atlantic swell is up – it is powerful on the north coast.
+
+### Tenerife and the Canary Islands
+Best: all year. Getting there: Flights to all main islands; inter-island ferries between Tenerife, La Gomera, Gran Canaria and La Palma. Spring-like weather all year. Tenerife has Teide, Spain’s highest mountain, and a resident pod of pilot whales between it and La Gomera. Water: Atlantic water: around 18–19 °C in late winter and 22–24 °C in late summer; black volcanic sand on many beaches. Tip: Choose a licensed whale-watching boat – the Canary Islands have a blue-flag scheme for operators that keep distance and limits.
+
+### The Azores
+Best: May–Sep. Getting there: Flights to Ponta Delgada (São Miguel) and Terceira, then inter-island flights and summer ferries. Nine green volcanic islands in mid-Atlantic: crater lakes, hot springs and some of Europe’s best whale watching, with sperm whales present all year. Water: Cooler water than the Mediterranean (about 17–23 °C); swim in natural lava pools and hot springs such as Ponta da Ferraria where the hot spring meets the sea. Tip: Weather changes by the hour – keep a flexible day for boat trips cancelled by swell.
+
+### Sylt
+Best: Jun–Sep. Getting there: The car train from Niebüll across the Hindenburgdamm, a car ferry from Rømø in Denmark, or flights to Westerland. Germany’s northernmost island: 40 km of sandy beach, dunes, thatched villages and a famous wind- and kitesurf world-cup. Water: North Sea water around 17–19 °C in summer; strong currents near the tips – swim at lifeguarded beaches only. Tip: Beach baskets (Strandkörbe) are rented by the day or week at the beach kiosks – the best way to sit out the wind.
+
+### Isles of Scilly
+Best: Jun–Sep. Getting there: The Scillonian ferry from Penzance (about 2 h 45 min, roughly March to November) or small planes from Land’s End and Newquay. Five inhabited islands 45 km off Cornwall, with white-sand beaches and water that looks tropical even if it is not. Grey seals and puffins in season. Water: Very clear but cool water (about 15–17 °C in summer); snorkel with seals off the Eastern Isles with a licensed boat. Tip: Inter-island launches leave from St Mary’s quay each morning – the boards there list the day’s trips.
+
+### Puerto Rico and Vieques
+Best: Dec–Apr. Getting there: Flights to San Juan; ferries or short flights from Ceiba to Vieques and Culebra. Vieques has one of the brightest bioluminescent bays in the world (Mosquito Bay); Culebra’s Flamenco Beach is regularly named among the best beaches anywhere. Water: Warm all year (around 26–29 °C). The bio bays are best on dark, moonless nights – see the moon calendar below. Tip: Swimming is not allowed in the bio bays; you see the glow from a kayak or electric boat with a licensed guide.
+
+### Barbados
+Best: Dec–Apr. Getting there: Flights to Bridgetown from Europe and North America. A coral island with two very different coasts: the calm, turquoise west (Platinum Coast) and the Atlantic-battered east around Bathsheba, a surf spot. Water: Swim with turtles off the west coast; Carlisle Bay has shipwrecks a short swim from shore. Tip: Friday night fish fry at Oistins on the south coast is the island’s best-known food night.
+
+### Aruba, Bonaire and Curaçao
+Best: all year. Getting there: Flights from the Netherlands and the Americas; short flights between the three. Dry, sunny islands outside the main hurricane belt. Aruba for beaches, Bonaire for shore diving (the whole coast is a marine park), Curaçao for a mix of both and Willemstad’s colourful waterfront. Water: Bonaire has dozens of marked shore-dive sites – yellow stones by the roadside show where to enter. Tip: Bonaire’s marine park requires a nature fee (tag) for every diver and snorkeller.
+
+### The Bahamas – Exumas
+Best: Dec–May. Getting there: Flights to Nassau, then to George Town (Great Exuma) or Staniel Cay; boats between the cays. A chain of 365 cays with shallow sandbars, the Thunderball Grotto snorkel cave and the Exuma Cays Land and Sea Park, one of the oldest marine parks in the Caribbean. Water: Some of the clearest, shallowest turquoise water on earth – sandbars appear and vanish with the tide. Tip: Thunderball Grotto is easiest at slack low tide; ask locally for the time.
+
+### US Virgin Islands – St John
+Best: Dec–Apr. Getting there: Flights to St Thomas, then the ferry from Red Hook or Charlotte Amalie to Cruz Bay. Two-thirds of St John is a national park, so the beaches are backed by forest rather than hotels. Trunk Bay has an underwater snorkel trail with signs. Water: Calm, clear bays on the north shore (Trunk, Cinnamon, Maho – turtles graze in Maho Bay). Tip: Reef-safe sunscreen only: the USVI ban oxybenzone sunscreens.
+
+### Roatán
+Best: Mar–Aug. Getting there: Flights from the US and via mainland Honduras; ferry from La Ceiba. Part of the Mesoamerican Reef, the second-largest barrier reef in the world, and one of the cheapest places to learn to dive. Water: The reef starts a few metres off West End and West Bay – snorkel straight from the beach. Tip: Roatán is a common cruise stop – on ship days pick the far end of West Bay or go out with a dive boat.
+
+### Cozumel
+Best: Mar–Jun. Getting there: Ferries from Playa del Carmen (about 45 minutes); flights to Cozumel. Mexico’s diving island: drift dives along walls in very clear water carried by the current. Water: Visibility often above 30 metres; the current is part of the experience, so dives are drift dives. Tip: The reefs are a national park: a park bracelet is paid per diver, and gloves and touching the reef are not allowed.
+
+### Galápagos
+Best: Dec–May (warm), Jun–Nov (wildlife peak). Getting there: Flights from Quito or Guayaquil to Baltra or San Cristóbal; a park entry fee and transit card are paid on arrival. Sea lions on the benches, marine iguanas, penguins on the equator. Wildlife here has no fear of people, which is exactly why the rules are strict. Water: The cold Humboldt current brings rich life: snorkel with sea lions, turtles and rays even from public beaches. Tip: Keep two metres from animals and visit protected sites only with a licensed naturalist guide.
+
+### Maldives (local islands)
+Best: Dec–Apr. Getting there: Flights to Malé; public ferries and speedboats to inhabited islands such as Maafushi, Thulusdhoo and Dhigurah. You do not need a resort: since guesthouses were allowed on local islands, the Maldives can be done on a modest budget, with day trips to sandbanks and reefs. Water: Whale sharks year-round in South Ari; manta rays gather at Hanifaru Bay (Baa Atoll) in the south-west monsoon. Tip: On local islands swim at the marked “bikini beach”; elsewhere cover up and remember alcohol is only served on resorts and liveaboards.
+
+### Bali, Nusa Penida and the Gilis
+Best: Apr–Oct. Getting there: Flights to Denpasar; fast boats from Sanur to Nusa Penida and Lembongan, and from Padang Bai or Serangan to the Gili islands. Bali itself for temples, rice terraces and surf; Nusa Penida for manta rays and cliffs; the Gilis for car-free islands where you snorkel with turtles off the beach. Water: Manta Point off Nusa Penida has mantas most of the year; mola mola (sunfish) appear at Crystal Bay from about July to October in cold upwellings. Tip: Fast boats run in open water – pick an operator with life jackets for everyone and avoid late-afternoon crossings when the sea builds.
+
+### Koh Tao, Koh Phangan and Koh Samui
+Best: Feb–Sep. Getting there: Flights to Koh Samui; ferries from Chumphon and Surat Thani; boats between the three islands. On the Gulf side of Thailand, with a different monsoon from Phuket – good when the Andaman side is rainy. Koh Tao is one of the world’s busiest places to learn to dive. Water: Shark Bay and Japanese Gardens off Koh Tao for snorkelling; whale sharks pass Chumphon Pinnacle in some seasons. Tip: October to December is the Gulf side’s wet season – the Andaman side is the better choice then.
+
+### Phi Phi and Koh Lanta
+Best: Nov–Apr. Getting there: Ferries and speedboats from Phuket, Krabi and Ao Nang. Limestone islands in the Andaman Sea. Phi Phi is famous and crowded; Koh Lanta is longer, flatter and quieter with long west-facing beaches for sunsets. Water: Maya Bay reopened with limits: swimming is not allowed there and boats land on the far side. Tip: Visit Phi Phi Leh and Bamboo Island on the first boat of the morning before the day-trip crowds.
+
+### Palawan – El Nido and Coron
+Best: Dec–May. Getting there: Flights to Puerto Princesa, El Nido or Busuanga (Coron); ferries between El Nido and Coron. Karst lagoons, sheltered coves and island-hopping boats; Coron adds some of the best World War II wreck dives in Asia. Water: El Nido’s Big and Small Lagoon are visited by kayak; Coron’s Kayangan and Barracuda lakes mix fresh and salt water. Tip: El Nido’s lagoons are on a permit and time-slot system – your boat operator books them.
+
+### Sri Lanka – south coast
+Best: Dec–Apr. Getting there: Flights to Colombo; train or road along the coast to Galle, Unawatuna and Mirissa. Not an island-hopping trip but an island in itself: colonial Galle Fort, surf at Weligama, blue whales off Mirissa and turtles at Hikkaduwa. Water: The south and west coasts are calm in the north-east monsoon (December–April); the east coast (Trincomalee, Arugam Bay) takes over from May to September. Tip: Blue whales feed off Mirissa from about December to April – choose boats that respect the distance code.
+
+### Zanzibar
+Best: Jun–Oct, Dec–Feb. Getting there: Flights to Zanzibar; fast ferries from Dar es Salaam (about 2 hours). Stone Town’s spice-trade history, white-sand east-coast beaches with seaweed farms in the lagoon, and dives around Mnemba Atoll. Water: On the east coast the tide goes out a very long way – the west and north (Nungwi, Kendwa) are swimmable at all tides. Tip: Cover shoulders and knees in Stone Town and villages; beachwear is for the beach.
+
+### Seychelles – Praslin and La Digue
+Best: Apr–May, Oct–Nov. Getting there: Flights to Mahé; ferries and short flights to Praslin; ferry from Praslin to La Digue. Granite boulders on white sand – Anse Source d’Argent on La Digue is one of the most photographed beaches in the world. Vallée de Mai on Praslin is a UNESCO palm forest. Water: The calmest, clearest water is in the change-over months between the monsoons; some beaches get seaweed and swell at other times. Tip: On La Digue you move by bike or on foot; there are hardly any cars.
+
+### Mauritius
+Best: May–Dec. Getting there: Flights to Port Louis (SSR airport). Almost entirely ringed by a coral reef, so the lagoons are calm and shallow; Le Morne’s mountain and lagoon are a UNESCO site and a famous kite spot. Water: Blue Bay marine park in the south-east is the easiest snorkelling from shore. Tip: The east coast is windier in the austral winter (June–August); the west coast is then calmer and sunnier.
+
+### Bora Bora and Moorea
+Best: May–Oct. Getting there: Flights to Tahiti (Papeete), then short flights to Bora Bora; ferries from Papeete to Moorea (about 30–45 minutes). Lagoons in impossible shades of blue around old volcanoes. Moorea is the affordable, greener neighbour of Tahiti; Bora Bora the postcard. Water: Snorkel with blacktip reef sharks and rays in the lagoon; humpback whales visit from about July to October. Tip: The water is safe for snorkelling, but stay in marked areas away from boat channels.
+
+### Fiji – Mamanuca and Yasawa
+Best: May–Oct. Getting there: Flights to Nadi; island ferries and boat transfers from Port Denarau. Small coral islands within a few hours of Nadi, with village visits and some of the best soft-coral diving in the world further out. Water: Shallow house reefs at most island resorts; manta rays near the Yasawa islands from about May to October. Tip: Bring a sulu (sarong) for village visits – shoulders and knees covered, hats off.
+
+### Whitsunday Islands
+Best: Jun–Oct. Getting there: Flights to Proserpine (Whitsunday Coast) or Hamilton Island; boats from Airlie Beach. 74 islands inside the Great Barrier Reef with Whitehaven Beach’s almost pure silica sand. Sailing trips are the classic way to see them. Water: Stinger season runs roughly November to May – swim in a full-body stinger suit then. Tip: The outer reef is a long boat ride away; check how much reef time a day trip actually includes.
+
+### Hawaii – Maui and the Big Island
+Best: Apr–Jun, Sep–Oct; whales Dec–Apr. Getting there: Flights to Kahului (Maui) and Kona (Big Island); inter-island flights. Humpback whales breed off Maui in winter; manta rays feed at night off Kona; you can stand at the edge of an active volcano. Water: Winter swell makes north shores dangerous – the west and south sides are usually calmer for snorkelling. Tip: Green turtles rest on Hawaiian beaches: by law keep your distance and never touch them.
+
+### Lofoten
+Best: Jun–Aug; aurora Sep–Mar. Getting there: Flights to Svolvær and Leknes; the coastal ferry and car ferry from Bodø. Granite peaks straight out of the sea, red fishing cabins (rorbuer) and white beaches – with the midnight sun in summer and northern lights in winter. Water: Water stays cold (about 10–14 °C in summer) but beaches like Haukland and Utakleiv are as turquoise as the tropics. Tip: Stockfish dries on wooden racks from February to June – the reason these islands exist.
+
+### Stockholm archipelago
+Best: Jun–Aug. Getting there: Waxholmsbolaget and Cinderella boats from central Stockholm to hundreds of islands. Around 30,000 islands and skerries, many with public swimming rocks, cafés and simple hostels; the right of public access lets you swim and picnic almost anywhere. Water: Brackish, clean water around 18–21 °C in July and August; swim from smooth granite rocks. Tip: An SL travel card covers many archipelago boats – check before buying single tickets.
+
+## What to order at fish restaurants, by country
+https://dipmapper.com/fish-restaurants
+- Aruba: Keshi yena (stuffed cheese), fresh wahoo or mahi-mahi “Creole style”, funchi on the side. Fish of the day is usually caught off the island that morning – ask what came in.
+- Australia: Barramundi, Moreton Bay bugs, Sydney rock oysters, flathead and chips, grilled snapper. Fish markets (Sydney Fish Market, Mooloolaba) sell cooked seafood to eat outside – cheaper than restaurants.
+- Bahamas: Conch salad (raw, citrus-cured), cracked conch, grouper fingers, spiny lobster in season. Conch salad is made to order at shacks like the ones at Arawak Cay in Nassau – watch it being chopped.
+- Barbados: Flying fish and cou-cou (the national dish), grilled mahi-mahi, fish cakes. The Friday fish fry at Oistins is the island’s big night out with grilled fish straight off the boats.
+- Belgium: Moules-frites (mussels and fries), shrimp croquettes with North Sea grey shrimp, tomate-crevette. Mussels are best from about July to April; grey shrimp are hand-peeled and costly – real ones are tiny.
+- Brazil: Moqueca (fish stew with coconut milk and dendê oil), grilled whole fish, shrimp in pumpkin (camarão na moranga). Moqueca capixaba (from Espírito Santo) uses no coconut; the Bahian version does – try both.
+- Canada: Atlantic lobster, PEI mussels, Pacific salmon, halibut and chips, fresh oysters on both coasts. Lobster season varies by district along the Atlantic coast – out of season it is usually frozen or from storage pounds.
+- Cayman Islands: Cayman-style fish (stewed with peppers and tomato), conch fritters, turtle stew (farmed). Lionfish is on many menus – an invasive species, so eating it helps the reef.
+- Croatia: Black risotto (crni rižot), grilled fish by weight, buzara (mussels or scampi in wine), Ston oysters. Fish is often priced per kilo – choose your fish and ask the weight before it goes on the grill.
+- Curaçao: Piská hasá (fried fish) with funchi, kabritu stew, ceviche, fresh wahoo. The waterfront stalls at Caracasbaai and the old market in Willemstad are local favourites.
+- Denmark: Smørrebrød with herring and shrimp, fiskefrikadeller (fish cakes), Skagen shrimp, smoked fish from Bornholm. Look for a røgeri (smokehouse) on the coast for hot-smoked herring and mackerel.
+- Egypt: Grilled fish chosen by weight, sayadeya (spiced fish with rice), shrimp tagine, calamari. In Red Sea towns pick your fish at the counter and have it grilled or fried; ask the price per kilo first.
+- Estonia: Kiluvõileib (sprat sandwich on dark rye), smoked flounder, Baltic herring. Smoked fish from roadside smokehouses on Saaremaa is a tradition.
+- Finland: Lohikeitto (salmon soup), smoked vendace (muikku), whitefish, crayfish parties in August. Muikku fried in rye flour is a summer market classic in the Lakeland.
+- France: Bouillabaisse in Marseille, plateau de fruits de mer, moules marinières, Arcachon and Cancale oysters, sole meunière. A real bouillabaisse is served in two courses – the broth first, then the fish – and costs accordingly.
+- Germany: Fischbrötchen (herring, Bismarck or Matjes rolls), Labskaus, smoked eel, North Sea crab (Krabben). New-season Matjes herring arrive in June; harbour kiosks are the classic place to eat a Fischbrötchen.
+- Greece: Grilled octopus, whole fish by weight (sea bream, red mullet), fried calamari, kakavia fish soup. A tavern with octopus hanging out to dry is a good sign; fish priced per kilo is weighed before cooking.
+- Honduras: Sopa de caracol (conch soup with coconut milk), fried whole snapper with tostones, baleadas. Garifuna villages on the coast serve hudut, fish cooked in coconut broth with mashed plantain.
+- Hong Kong: Steamed garoupa, salt-and-pepper mantis shrimp, typhoon-shelter crab, dim sum with shrimp (har gow). At Lei Yue Mun and Sai Kung you buy live seafood at the market and a restaurant cooks it.
+- Iceland: Plokkfiskur (fish and potato stew), langoustine (humar), cod, Arctic char, dried fish (harðfiskur). Höfn in the south-east calls itself the langoustine capital.
+- Indonesia: Ikan bakar (grilled fish with sambal), Jimbaran seafood on the beach, sate lilit (minced fish satay). At Jimbaran you pick fish and prawns at the counter; they are weighed and grilled over coconut husks.
+- Italy: Spaghetti alle vongole, frittura di paranza (mixed small fried fish), crudo, branzino al sale, brodetto. Look for “pescato del giorno” and avoid “surgelato” (frozen), which must be marked on Italian menus.
+- Jamaica: Escovitch fish, ackee and saltfish (the national dish), pepper shrimp, fish tea. Middle Quarters on the south coast is famous for spicy pepper shrimp sold by the roadside.
+- Japan: Sushi and sashimi, kaisendon (raw seafood bowl), grilled saba, oysters in Hiroshima. Fish markets like Tsukiji’s outer market and Hakodate morning market serve breakfast seafood bowls.
+- Malaysia: Ikan bakar, chilli crab, assam laksa (sour fish noodle soup in Penang), fish-head curry. Penang’s assam laksa is made with mackerel – a hawker-stall dish rather than a restaurant one.
+- Maldives: Mas huni (tuna, coconut and onion for breakfast), garudhiya (fish broth), grilled reef fish, tuna curry. Maldivian tuna is pole-and-line caught – one of the more sustainable tuna fisheries.
+- Malta: Lampuki pie (dorado, in season Aug–Dec), aljotta fish soup, octopus stew, fresh swordfish. Marsaxlokk’s Sunday market is full of the morning’s catch.
+- Mexico: Fish tacos (Baja style), ceviche, aguachile, pescado zarandeado, coctel de camarón. Fish tacos are best at small stands near the harbour, often only until early afternoon.
+- Monaco: Barbagiuan, stocafi (dried cod stew), Mediterranean fish à la plancha, socca. Stocafi is a local tradition shared with Nice – stockfish cooked with tomatoes and olives.
+- Montenegro: Black risotto, grilled squid, buzara mussels, fish from Lake Skadar (carp, bleak). Around the Bay of Kotor mussels are farmed in the bay itself.
+- Netherlands: Raw herring (Hollandse Nieuwe), kibbeling (battered cod pieces), Zeeland mussels and oysters. The new herring season starts in June; eat it with onions or, in Amsterdam, with pickles.
+- New Zealand: Green-lipped mussels, Bluff oysters, whitebait fritters, fish and chips with gurnard or snapper. Bluff oysters are a winter delicacy (about March to August).
+- Norway: Fiskesuppe (creamy fish soup), skrei (winter cod), king crab, gravlaks, shrimp from the boat in Bergen. Skrei, the migrating Arctic cod, is at its best from January to April.
+- Philippines: Kinilaw (citrus-cured raw fish), sinigang na isda (sour soup), grilled squid, bangus (milkfish). In “paluto” markets you buy seafood and pay a restaurant to cook it your way.
+- Portugal: Grilled sardines (June–Sep), bacalhau, arroz de marisco, cataplana, percebes (goose barnacles). Sardines are at their fattest in summer – the June saints’ festivals are their peak.
+- Puerto Rico: Mofongo with shrimp, empanadillas de chapín (trunkfish), arroz con jueyes (land crab), fresh red snapper. Kioskos de Luquillo, a row of stalls by the beach, are the easy introduction.
+- Saint Lucia: Green fig and saltfish (national dish), grilled mahi-mahi, lambi (conch) creole, fish broth. The Friday night fish fry at Anse La Raye is the island’s local seafood night.
+- Singapore: Chilli crab, black-pepper crab, sambal stingray, fish-head curry, oyster omelette. Hawker centres such as East Coast Lagoon serve the classics for a fraction of restaurant prices.
+- Sint Maarten: Johnny cakes with saltfish, grilled lobster, conch and dumplings, fried snapper. Grand Case on the French side is known for its lolos – open-air barbecue stands.
+- South Africa: Snoek braai with apricot glaze, Cape Malay pickled fish, kingklip, West Coast crayfish (rock lobster). Kalk Bay harbour near Cape Town sells fish straight from the boats when they come in.
+- Spain: Paella and arroz negro, pulpo a la gallega, boquerones, pescaíto frito in Andalusia, txangurro in the Basque Country. In Andalusia order fried fish by the “ración” or half-ración and share.
+- Sri Lanka: Ambul thiyal (sour fish curry), crab curry, grilled seer fish, isso wade (prawn fritters). Negombo’s fish market and the beach stalls in the south serve the morning catch.
+- Sweden: Kräftskiva (crayfish party in August), pickled herring, gravad lax, shrimp sandwiches on the west coast. Fresh west-coast shrimp eaten peeled by hand on the harbour is a Swedish summer ritual.
+- Thailand: Pla pao (salt-crusted grilled fish), tom yum goong, pla neung manao (steamed fish with lime), crab curry. Pick seafood from ice displays and agree the price per kilo and the cooking style before it goes in the pan.
+- Türkiye: Balık ekmek (fish sandwich), hamsi (anchovies, winter), grilled levrek and çipura, midye dolma (stuffed mussels). Fish is seasonal and the menu changes with it – bonito in autumn, anchovies in winter.
+- US Virgin Islands: Fungi and fish, conch in butter sauce, johnny cakes, grilled wahoo. Local fish fries and food stalls are cheaper and more local than hotel restaurants.
+- United Arab Emirates: Machboos with fish, grilled hammour (grouper), saloona fish stew, Lebanese-style seafood. Hammour has been over-fished – choose other local fish such as sheri or farmed fish where offered.
+- United Kingdom: Fish and chips (cod or haddock), Cornish crab, Whitstable oysters, Cullen skink in Scotland, kippers. Look for MSC-certified fish; many seaside chippies display where their fish was landed.
+- United States: New England lobster rolls and clam chowder, Gulf shrimp, Maryland blue crabs, Florida stone crab, Pacific Dungeness crab. Stone crab season in Florida runs mid-October to May; only the claws are taken and the crab is returned.
+- Vietnam: Chả cá (turmeric fish with dill), grilled squid, banh xeo with prawns, seafood hotpot (lẩu hải sản). In Nha Trang and Da Nang beach restaurants weigh live seafood from tanks – agree price and dish first.

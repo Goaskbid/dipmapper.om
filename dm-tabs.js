@@ -1,4 +1,4 @@
-/*! DipMapper 23.85 audit candidate: template-aware sections; original nodes and URLs retained. */
+/*! DipMapper 23.95 (tab row: tabs and 'show all' share one sticky strip) 23.85 audit candidate: template-aware sections; original nodes and URLs retained. */
 (function (W, D) {
   'use strict';
   var path = location.pathname.replace(/\.html$/, ''), kind = /^\/waters\/.+/.test(path) ? 'water' : /^\/fish\/.+/.test(path) ? 'fish' : /^\/(p\/)?pick-/.test(path) ? 'pick' : /^\/town-/.test(path) ? 'town' : path === '/fishing' ? 'fishing' : /^\/fishing-/.test(path) ? 'fcountry' : /^\/wildlife-species-/.test(path) ? 'species' : path === '/wildlife-calendar' ? 'wildcal' : path === '/diving' ? 'diving' : '';
@@ -78,7 +78,7 @@
   var blocks = [], current = orderByKind[kind][0], pinned = [], lead = [];
   function add(el, grid) {
     if (/^(SCRIPT|STYLE|TEMPLATE|FOOTER)$/.test(el.tagName) || el.matches('.dmTocD,nav.fgToc,nav.t63Toc,nav.dmIdToc')) { pinned.push(el); return; }
-    if (!blocks.length && el.matches('.hero,.dmTripBar,.dmSpHero,.dmSpGal,.dmRot,.dmPHw')) { lead.push(el); return; }
+    if (!blocks.length && el.matches('.hero,.dmTripBar,.dmSpHero,.dmSpGal,.dmRot,.dmPHw,.dmTabMap')) { lead.push(el); return; }
     var heads = el.querySelectorAll('h2');
     // Unknown mixed containers are never hidden under the label of their first heading.
     var label = heads.length > 1 && !el.matches('.fGuide,.fWaterG2') ? orderByKind[kind][0] : classify(el);
@@ -116,7 +116,7 @@
     });
   });
   grids.forEach(function (g) { if (!g.children.length) g.remove(); });
-  var anchor = lead.length ? lead[lead.length - 1].nextSibling : box.firstChild; box.insertBefore(controls, anchor); box.insertBefore(bar, controls);
+  var anchor = lead.length ? lead[lead.length - 1].nextSibling : box.firstChild; var row = D.createElement('div'); row.className = 'dmTabRow'; row.appendChild(bar); row.appendChild(controls); box.insertBefore(row, anchor);
   var footer = pinned.find(function (p) { return p.tagName === 'FOOTER'; });
   order.forEach(function (g) { box.insertBefore(panels[g], footer || null); });
   pinned.filter(function (p) { return p.matches('.dmTocD,nav.fgToc,nav.t63Toc,nav.dmIdToc'); }).forEach(function (p) { p.hidden = true; });
