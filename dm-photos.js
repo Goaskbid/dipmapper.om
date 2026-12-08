@@ -15,12 +15,14 @@ function licence(label,link){
  if(link){var clean=url(link,/^creativecommons\.org$/i);if(!clean||clean.replace(/deed\.[a-z-]+$/i,'').replace(/\/$/,'')!==canonical.replace(/\/$/,''))return null;}
  return {label:text,url:canonical};
 }
+/* 24.1: lookup of the photos checked in advance – one small file per 10° area */
+if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLowerCase();if(!n)return null;return n+'|'+(la==null?'-':(+la).toFixed(2))+'|'+(lo==null?'-':(+lo).toFixed(2))};W.dmPre=function(k){var p=k.split('|'),la=parseFloat(p[p.length-2]),lo=parseFloat(p[p.length-1]),f=isFinite(la)&&isFinite(lo)?Math.floor(la/10)*10+'_'+Math.floor(lo/10)*10:'nogeo';if(!W.dmPreIx)W.dmPreIx=fetch('/water/index.json').then(function(r){return r.ok?r.json():{}}).then(function(j){return Array.isArray(j.photos)?j.photos:[]}).catch(function(){return[]});if(!PRE[f])PRE[f]=W.dmPreIx.then(function(ix){return ix.indexOf(f)<0?{}:fetch('/water/photos/'+f+'.json').then(function(r){return r.ok?r.json():{}})}).catch(function(){return{}});return PRE[f].then(function(d){var e=d&&d[k];return e&&Array.isArray(e.r)?e.r:[]})}}
 function row(p,approved){
  if(!p||typeof p!=='object')return null;
  var src=url(p.src,/^upload\.wikimedia\.org$/i),page=url(p.page,/^commons\.wikimedia\.org$/i),l=licence(p.licence,p.licence_url),author=plain(p.author),alt=plain(p.alt),title=plain(p.title);
  if(!src||!page||!/^\/wiki\/File:/i.test(new URL(page).pathname)||!l||!author||author.length>6000)return null;
  if(approved&&(p.subject_verified!==true||p.rights_reviewed!==true||!alt))return null;
- return {src:src,page:page,author:author,licence:l.label,licence_url:l.url,alt:approved?alt:'Unverified reference image: '+(title||'Wikimedia Commons file'),title:title,subject_verified:!!approved,attribution:plain(p.attribution)};
+ return {src:src,page:page,author:author,licence:l.label,licence_url:l.url,alt:approved?alt:(p.pre&&alt?alt:'Unverified reference image: '+(title||'Wikimedia Commons file')),title:title,subject_verified:!!approved,pre:!!p.pre,attribution:plain(p.attribution)};
 }
 function rows(list,approved){var seen=new Set();return (Array.isArray(list)?list:[]).map(function(p){return row(p,approved)}).filter(function(p){if(!p||seen.has(p.src))return false;seen.add(p.src);return true}).slice(0,5)}
 function pick(pages){var out=[];Object.keys(pages||{}).forEach(function(key){var p=pages[key],i=p&&p.imageinfo&&p.imageinfo[0];if(!i||i.mime!=='image/jpeg'||!(i.width>=900)||i.height>i.width*1.2||BAD.test(p.title||''))return;var m=i.extmetadata||{},value=function(k){return m[k]&&m[k].value||''};out.push({src:i.thumburl,page:i.descriptionurl,author:value('Artist'),licence:value('LicenseShortName'),licence_url:value('LicenseUrl'),title:p.title,attribution:value('Attribution')})});return rows(out,false)}
@@ -30,7 +32,7 @@ function show(box,photos){
  if(!photos.length){ph(box,'none');return;}
  box.classList.remove('dmPh0');
  box.hidden=false;box.classList.add('on');box.replaceChildren();box.setAttribute('role','region');box.setAttribute('aria-label','Reference photographs');
- var verified=photos.every(function(p){return p.subject_verified}),note=element('p',verified?'Reviewed photographs of this subject':box.dataset.q?'Free photos from Wikimedia Commons, found by name':'Free photos from Wikimedia Commons, of and around this place');note.className='dmPhotoSource';box.appendChild(note);
+ var verified=photos.every(function(p){return p.subject_verified}),pre=photos.every(function(p){return p.pre}),note=element('p',verified?'Reviewed photographs of this subject':pre?'Free photos from Wikimedia Commons – checked for licence, size and place':box.dataset.q?'Free photos from Wikimedia Commons, found by name':'Free photos from Wikimedia Commons, of and around this place');note.className='dmPhotoSource';box.appendChild(note);
  var slides=element('div');slides.className='dmRotS';var figures=[];
  photos.forEach(function(p,i){var f=element('figure');f.className='dmRotF'+(i?'':' cur');f.hidden=!!i;var im=element('img');im.src=p.src;im.alt=p.alt;im.loading=i?'lazy':'eager';im.decoding='async';im.referrerPolicy='no-referrer';f.appendChild(im);var cap=element('figcaption');cap.append(D.createTextNode(p.author+' | '),link(p.licence,p.licence_url),D.createTextNode(' | '),link('Source file',p.page));if(p.attribution)cap.appendChild(element('span',' | '+p.attribution));f.appendChild(cap);slides.appendChild(f);figures.push(f);im.addEventListener('error',function(){im.hidden=true;f.classList.add('bad');cap.prepend(D.createTextNode('Image unavailable. '));if(figures.every(function(x){return x.classList.contains('bad')}))ph(box,'none');});});box.appendChild(slides);
  var controls=element('div');controls.className='dmPhotoControls';var previous=element('button','Previous'),next=element('button','Next'),status=element('span');previous.type=next.type='button';status.className='dmPhotoStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');controls.append(previous,status,next);box.appendChild(controls);var current=0;
@@ -62,6 +64,9 @@ function load(box){
  try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&typeof c.at==='number'&&c.at<=Date.now()&&Date.now()-c.at<TTL){var cached=rows(c.rows,false);if(cached.length){show(box,cached);return;}}}catch(e){}
  ph(box,'load');
  var got=[];
+ /* 24.1: photos checked in advance by the weekly job (licence, size, distance to the place, name) come first */
+ var pk=W.dmPreKey&&W.dmPreKey(q||nm,geo?a:null,geo?b:null);
+ if(pk){W.dmPre(pk).then(function(list){var pr=rows((list||[]).map(function(x){return {src:x.s,page:x.p,author:x.a,licence:x.l,licence_url:x.u,title:x.t,alt:x.t?x.t.replace(/^File:|\.jpe?g$/gi,'').replace(/_/g,' '):'',pre:true}}),false);if(pr.length>=2){show(box,pr);return}got=pr;one(0)});return;}
  function one(i){
   if(i>=reqs.length||got.length>=3){var photos=rows(got,false);if(photos.length){try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),rows:photos}))}catch(e){}}show(box,photos);return;}
   var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},8000);

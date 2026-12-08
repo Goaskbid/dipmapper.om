@@ -163,7 +163,10 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception:
+        import traceback; traceback.print_exc()  # 24.1: the town lists and photo checks still run
 
 
 # ---- 24.0: weekly fish-restaurant, waterfront and beach-bar lists for every beach town (OpenStreetMap, ODbL) ----
@@ -187,7 +190,7 @@ def osm_lists(out='water/osm'):
     age = lambda t: os.path.getmtime(os.path.join(out, '%.2f_%.2f.json' % (t['la'], t['lo']))) if isinstance(t.get('la'), (int, float)) and isinstance(t.get('lo'), (int, float)) and os.path.exists(os.path.join(out, '%.2f_%.2f.json' % (t['la'], t['lo']))) else 0
     towns = sorted(towns, key=age)
     for t in towns:
-        if time.time() - _T0 > 24 * 60: print('osm lists: time budget reached, rest next week'); break
+        if time.time() - _T0 > 13 * 60: print('osm lists: time budget reached, rest next week'); break
         la, lo = t.get('la'), t.get('lo')
         if not isinstance(la, (int, float)) or not isinstance(lo, (int, float)): continue
         key = '%.2f_%.2f' % (la, lo)
@@ -215,3 +218,77 @@ if __name__ == '__main__':
         osm_lists()
     except Exception as e:
         print('osm lists failed', e)
+
+
+# ---- 24.1: photos checked in advance (Wikimedia Commons) – licence, size, shape, distance to the place and name are checked here, weekly ----
+def photo_audit(out='water/photos', budget_min=26):
+    import json, os, time, math, re, unicodedata, urllib.request, urllib.parse, html
+    try: T = json.load(open('_tools/photo-targets.json', encoding='utf8'))
+    except Exception as e: print('photo audit: no target list', e); return
+    os.makedirs(out, exist_ok=True)
+    API = 'https://commons.wikimedia.org/w/api.php'
+    UA = {'User-Agent': 'DipMapperPhotoCheck/1.0 (https://dipmapper.com; weekly licence and location check)'}
+    BAD = re.compile(r'map|karte|carte|mapa|logo|icon|flag|coat[_ ]of[_ ]arms|wappen|diagram|chart|graph|plan\b|sign|schild|poster|stamp|coin|banknote|document|scan|text|screenshot|drawing|painting|engraving|lithograph|postcard|svg|pdf|tif|museum[_ ]specimen|skeleton|dead|cadaver|portrait|selfie|crowd|protest|police|accident|fire|flood[_ ]damage', re.I)
+    LIC = re.compile(r'^(cc[- ]by(-sa)?[- ]\d(\.\d)?|cc0|public domain|pd)', re.I)
+    fold = lambda s: ''.join(c for c in unicodedata.normalize('NFKD', s.lower()) if not unicodedata.combining(c))
+    STOP = set('the and of on in at la le les el los las de del di da do dos das der die das und an a au aux beach lake river sea bay island isla isola ile plage playa spiaggia praia strand see lac lago mer mar pool baths bath falls park national cove'.split())
+    def km(a, b, c, d):
+        r = math.pi / 180; x = (d - b) * r * math.cos((a + c) / 2 * r); y = (c - a) * r; return 6371 * math.hypot(x, y)
+    def api(params):
+        params.update({'action': 'query', 'format': 'json', 'prop': 'imageinfo|coordinates', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': '1280', 'maxlag': '5'})
+        req = urllib.request.Request(API + '?' + urllib.parse.urlencode(params), headers=UA)
+        return json.load(urllib.request.urlopen(req, timeout=40)).get('query', {}).get('pages', {}) or {}
+    def plain(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
+    def check(pages, n, la, lo, need_token, maxkm):
+        toks = [w for w in re.findall(r'[a-z0-9]{4,}', fold(n)) if w not in STOP]
+        res = []
+        for p in pages.values():
+            ii = (p.get('imageinfo') or [{}])[0]; md = ii.get('extmetadata') or {}; title = p.get('title', '')
+            if ii.get('mime') != 'image/jpeg' or (ii.get('width') or 0) < 1200 or (ii.get('width') or 0) < 1.2 * (ii.get('height') or 1): continue
+            if BAD.search(title) or not ii.get('thumburl') or 'upload.wikimedia.org' not in ii.get('thumburl', ''): continue
+            lic = plain((md.get('LicenseShortName') or {}).get('value'))
+            if not LIC.match(lic): continue
+            co = (p.get('coordinates') or [{}])[0]
+            d = km(la, lo, co['lat'], co['lon']) if la is not None and 'lat' in co else None
+            if d is not None and d > maxkm: continue
+            hit = sum(1 for w in toks if w in fold(title))
+            if need_token and toks and not hit: continue
+            if la is not None and d is None and not hit: continue
+            res.append((-(hit * 2 + (1 if d is not None and d < 1 else 0)), title, {'s': ii['thumburl'], 'p': ii.get('descriptionurl'), 'a': plain((md.get('Artist') or {}).get('value'))[:90] or 'Wikimedia Commons', 'l': lic, 'u': plain((md.get('LicenseUrl') or {}).get('value')), 't': title}))
+        res.sort(key=lambda x: x[0]); out2, seen = [], set()
+        for _, t, r in res:
+            if t not in seen: seen.add(t); out2.append(r)
+        return out2
+    files = {}
+    def bucket(la, lo): return 'nogeo' if la is None else '%d_%d' % (math.floor(la / 10) * 10, math.floor(lo / 10) * 10)
+    def load(b):
+        if b not in files:
+            try: files[b] = json.load(open(os.path.join(out, b + '.json'), encoding='utf8'))
+            except Exception: files[b] = {}
+        return files[b]
+    todo = sorted(T, key=lambda kv: (load(bucket(kv[1][1], kv[1][2])).get(kv[0], {}).get('at', ''), kv[0]))
+    done = 0; t0 = time.time()
+    for k, (n, la, lo) in todo:
+        if time.time() - _T0 > budget_min * 60 or time.time() - t0 > (budget_min - 2) * 60: print('photo audit: time budget reached, rest next week'); break
+        try:
+            r = check(api({'generator': 'search', 'gsrnamespace': '6', 'gsrlimit': '20', 'gsrsearch': 'filetype:bitmap "%s"' % n}), n, la, lo, True, 15)
+            if len(r) < 3 and la is not None:
+                time.sleep(0.6)
+                r += [x for x in check(api({'generator': 'geosearch', 'ggsnamespace': '6', 'ggslimit': '30', 'ggsradius': '2000', 'ggscoord': '%s|%s' % (la, lo)}), n, la, lo, False, 2.5) if x['s'] not in {y['s'] for y in r}]
+            load(bucket(la, lo))[k] = {'at': time.strftime('%Y-%m-%d'), 'r': r[:4]}; done += 1
+        except Exception as e:
+            print('photo audit', n, e); time.sleep(5)
+        time.sleep(0.6)
+    for b, d in files.items():
+        json.dump(d, open(os.path.join(out, b + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    try:   # the page only asks for area files that exist – listed in water/index.json
+        ix = json.load(open('water/index.json', encoding='utf8'))
+        ix['photos'] = sorted(f[:-5] for f in os.listdir(out) if f.endswith('.json'))
+        json.dump(ix, open('water/index.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    except Exception as e: print('photo audit: index not updated', e)
+    have = sum(1 for d in files.values() for v in d.values() if v.get('r'))
+    print('photo audit: %d places checked this run, %d of %d with checked photos so far' % (done, have, len(T)))
+
+
+if __name__ == '__main__':
+    photo_audit()
