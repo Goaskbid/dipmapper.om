@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper 23.90 – Nature explorer: islands, waterfalls, lakes, wetlands, hot springs, reserves, beaches, lighthouses (Wikidata, CC0) and ferry ports and lines (OpenStreetMap, ODbL) around any place. */
 (function (W, D) {
   'use strict';

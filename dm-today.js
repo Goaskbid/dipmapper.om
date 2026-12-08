@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper (c) 2026 Torsten Sauter. All rights reserved. dipmapper.com/terms */
 /* Review patch 23.70.0-audit1. Forecasts, astronomical estimates and annual
    classifications are different products. Never infer missing values as zero. */

@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /* DipMapper fishing rules (23.83: no closure listed is never shown as permission; destination date; invalid dates are unknown) (23.81): which closed seasons run today on each water, a "today at the water" panel for
    every country page, the country switcher on the fishing page and the today line in the closed-season charts.
    Dates come from the official rules printed on the page; nothing is fetched. */

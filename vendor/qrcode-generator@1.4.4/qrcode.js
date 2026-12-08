@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript

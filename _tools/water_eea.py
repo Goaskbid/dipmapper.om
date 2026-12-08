@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import time as _tm0
+_T0 = _tm0.time()  # 24.0: start time, keeps the weekly run inside its limit
 """DipMapper official bathing-water quality (EU Bathing Water Directive).
 
 Source: European Environment Agency, bathing water data and coordinates from
@@ -162,3 +164,54 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ---- 24.0: weekly fish-restaurant, waterfront and beach-bar lists for every beach town (OpenStreetMap, ODbL) ----
+def osm_lists(out='water/osm'):
+    import json, os, time, urllib.request, urllib.parse
+    try:
+        towns = json.load(open('plan-index.json', encoding='utf8'))['towns']
+    except Exception as e:
+        print('osm lists: no town index', e); return
+    os.makedirs(out, exist_ok=True)
+    A = lambda r, la, lo: '(around:%d,%s,%s)' % (r, la, lo)
+    def q(la, lo):
+        b = A(6000, la, lo); f = A(8000, la, lo); w = A(2500, la, lo)
+        return ('[out:json][timeout:60];('
+                'nwr%s[amenity~"^(bar|cafe|restaurant|pub|biergarten)$"][name~"beach|plage|strand|playa|spiaggia|praia|lido|chiringuito|plaj|paralia|seebad|badi|strandbad|beach club",i];nwr%s[leisure=beach_resort][name];'
+                'nwr%s[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|oyster",i][name];'
+                'nwr%s[amenity~"^(restaurant|bar|cafe)$"][name~"lake|lac|lago|see|sea|mare|meer|port|porto|harbour|harbor|hafen|haven|marina|quai|quay|kai|ufer|shore|beach|plage|strand|playa|spiaggia|praia|bay|baia|bahia|pier|jetty|fisch|fish|poisson|pesce|pescado|peixe|ocean|island|isla|isola|lido",i];'
+                ');out center 120;') % (b, b, f, w)
+    ok = 0
+    # oldest (or missing) files first, and stop well inside the workflow's 30-minute limit; the rest follow next week
+    age = lambda t: os.path.getmtime(os.path.join(out, '%.2f_%.2f.json' % (t['la'], t['lo']))) if isinstance(t.get('la'), (int, float)) and isinstance(t.get('lo'), (int, float)) and os.path.exists(os.path.join(out, '%.2f_%.2f.json' % (t['la'], t['lo']))) else 0
+    towns = sorted(towns, key=age)
+    for t in towns:
+        if time.time() - _T0 > 24 * 60: print('osm lists: time budget reached, rest next week'); break
+        la, lo = t.get('la'), t.get('lo')
+        if not isinstance(la, (int, float)) or not isinstance(lo, (int, float)): continue
+        key = '%.2f_%.2f' % (la, lo)
+        for host in ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'):
+            try:
+                req = urllib.request.Request(host, data=urllib.parse.urlencode({'data': q(la, lo)}).encode(), headers={'User-Agent': 'DipMapper weekly town lists (dipmapper.com)'})
+                j = json.load(urllib.request.urlopen(req, timeout=90))
+                el = [x for x in j.get('elements', []) if x.get('tags', {}).get('name')]
+                bars, food, fish = [], [], []
+                for x in el:
+                    tg = x['tags']; nm = tg['name'].lower(); am = tg.get('amenity', ''); cu = tg.get('cuisine', '').lower()
+                    if tg.get('leisure') == 'beach_resort' or any(w in nm for w in ('beach', 'plage', 'strand', 'playa', 'spiaggia', 'praia', 'lido', 'chiringuito', 'badi', 'seebad')): bars.append(x)
+                    if any(w in cu for w in ('seafood', 'fish', 'oyster')): fish.append(x); food.append(x)
+                    elif am in ('restaurant', 'bar', 'cafe'): food.append(x)
+                json.dump({'at': time.strftime('%Y-%m-%d'), 'bars': bars[:60], 'food': food[:80], 'fish': fish[:60]}, open(os.path.join(out, key + '.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+                ok += 1; break
+            except Exception as e:
+                print('osm list', t.get('id'), host, e); time.sleep(5)
+        time.sleep(2)
+    print('osm town lists written:', ok, 'of', len(towns))
+
+
+if __name__ == '__main__':
+    try:
+        osm_lists()
+    except Exception as e:
+        print('osm lists failed', e)

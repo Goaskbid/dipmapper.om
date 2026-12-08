@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /* DipMapper release layer – always fetched fresh */
 /* Navigation is immediately usable; no forced launch interstitial. */
 

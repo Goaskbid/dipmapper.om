@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper review 23.70.0: shared validated climatology, no invented months. */
 (function(W,D){'use strict';
 var M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],days=[31,28.25,31,30,31,30,31,31,30,31,30,31],states=new WeakMap(),pending={};

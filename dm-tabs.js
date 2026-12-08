@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper 23.95 (tab row: tabs and 'show all' share one sticky strip) 23.85 audit candidate: template-aware sections; original nodes and URLs retained. */
 (function (W, D) {
   'use strict';

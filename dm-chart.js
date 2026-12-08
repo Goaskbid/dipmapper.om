@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /* DipMapper charts (23.78): one chart style for every page. Charts are drawn at their real pixel width, so text never
    stretches or grows with the screen; they redraw when the box changes size. Tide curves keep their shape but their
    time labels and dots become crisp HTML that cannot be distorted. */

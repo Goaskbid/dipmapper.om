@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 (function(){var T=document.querySelectorAll('.nearT');if(!T.length)return;var M=document.querySelector('.nearMsg');
 function km(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
 var lists=[].slice.call(document.querySelectorAll('ol')).filter(function(o){return o.querySelector(':scope>li[data-la]')});

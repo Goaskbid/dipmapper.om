@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 :root{--ink:#06323a;--brand:#0a8a84;--brand2:#0fb3a6;--line:#e2eeec;--muted:#5d7b83;--bg:#f4faf9;--gold:#e6a700}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--brand)}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}

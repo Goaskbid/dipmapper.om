@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 (function(){var ols=[].slice.call(document.querySelectorAll('ol')).filter(function(o){return o.querySelector(':scope>li.card')});if(!ols.length)return;
 var NM=new Date().getMonth()+1;ols.forEach(function(o){[].slice.call(o.children).forEach(function(li,i){li.dataset.o=i})});
 var w=document.createElement('label');w.className='dmSort';w.innerHTML='<span>Sort</span><select aria-label="Sort the list"><option value="rank">Ranking</option><option value="near">Nearest to me</option><option value="now">In season now first</option><option value="long">⏳ Longest season first</option><option value="name">Name A–Z</option><option value="country">Country A–Z</option></select>';

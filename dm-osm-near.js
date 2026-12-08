@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper (c) 2026 Torsten Sauter. All rights reserved. dipmapper.com/terms */
 /* Live OpenStreetMap samples near a point or in a map view (beach bars, fish and waterside dining, piers). Bounded samples, not complete inventories;
    a mapped feature is not a verified entrance or boarding point. Review fixes from the 23.72 audit included. Data (c) OpenStreetMap contributors, ODbL. */
@@ -109,7 +110,7 @@
   }
   function list(k,la,lo){
     if(!Q[k]||!point(la,lo))return Promise.reject(Error('Invalid point'));
-    return get(Q[k](la.toFixed(4),lo.toFixed(4))).then(function(j){return items(j,k).map(function(x){return Object.assign({},x,{wb:safeWebsite(x.wb),im:(/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//.test(x.im||'')?x.im:''),o:typeof x.o==='string'?x.o:'',d:km(la,lo,x.la,x.lo)})}).sort(function(a,b){return a.d-b.d})});
+    return baked(k,la,lo).catch(function(){return get(Q[k](la.toFixed(4),lo.toFixed(4)))}).then(function(j){return items(j,k).map(function(x){return Object.assign({},x,{wb:safeWebsite(x.wb),im:(/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//.test(x.im||'')?x.im:''),o:typeof x.o==='string'?x.o:'',d:km(la,lo,x.la,x.lo)})}).sort(function(a,b){return a.d-b.d})});
   }
   function bbox(k,s,w,n,e){
     if(!F[k]||k==='food'||![s,w,n,e].every(number)||s< -90||n>90||s>=n)return Promise.reject(Error('Invalid map bounds'));
@@ -122,6 +123,7 @@
   }
   function safeWebsite(v){try{var u=new URL(v);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:''}catch(e){return ''}}
   function validStored(c){return c&&c.version===4&&number(c.at)&&c.at<=Date.now()&&Date.now()-c.at<TTL&&Array.isArray(c.rows)&&c.rows.every(function(x){return x&&point(x.la,x.lo)&&typeof x.n==='string'&&typeof x.t==='string'&&/^(node|way|relation)\/[1-9]\d*$/.test(x.id)&&(!x.wb||!!safeWebsite(x.wb))})}
+  function baked(k,la,lo){return fetch('/water/osm/'+la.toFixed(2)+'_'+lo.toFixed(2)+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var e=j&&j[k==='piers'?'none':k];if(!Array.isArray(e)||!e.length)throw 0;return{elements:e,osm3s:{timestamp_osm_base:j.at}}})}
   function render(el,force){
     if(!el||!Q[el.dataset.k])return;
     var a=el.dataset.la,b=el.dataset.lo,la=Number(a),lo=Number(b),k=el.dataset.k;
@@ -131,12 +133,12 @@
     var state={key:key,at:Date.now()};states.set(el,state);
     function active(){return states.get(el)===state}
     var title=k==='bars'?'Sundowner: beach bars nearby':k==='food'?'Fish restaurants and dining by the water':k==='fish'?'Fish and seafood restaurants nearby':'Piers, ferry terminals and marinas nearby';
-    el.hidden=false;el.innerHTML=(el.dataset.cards?'':'<h3>'+ic(k==='bars'?'sunrise':(k==='food'||k==='fish')?'fish':'boat')+' '+title+'</h3>')+'<p class="osmS"></p><div class="osmB" role="status" aria-live="polite">Looking around on OpenStreetMap…</div><p class="osmC">Live from OpenStreetMap (© contributors, ODbL)'+(k==='food'?': fish and seafood restaurants within 8 km, and places by the water within 2.5 km':'')+'. Distances are straight lines – check opening times before you go.</p>';
+    el.hidden=false;el.innerHTML=(el.dataset.cards?'':'<h3>'+ic(k==='bars'?'sunrise':(k==='food'||k==='fish')?'fish':'boat')+' '+title+'</h3>')+'<p class="osmS"></p><div class="osmB" role="status" aria-live="polite">Looking around on OpenStreetMap…</div><p class="osmC">From OpenStreetMap (© contributors, ODbL)'+(k==='food'?': fish and seafood restaurants within 8 km, and places by the water within 2.5 km':'')+'. Distances are straight lines – check opening times before you go.</p>';
     var body=el.querySelector('.osmB'),storageKey='dm_osm_'+key;
     function more(){var q=k==='bars'?'beach bar':(k==='food'||k==='fish')?'seafood restaurant':'ferry terminal',p=D.createElement('p');p.className='osmMore';p.innerHTML='<a href="https://www.google.com/maps/search/'+encodeURIComponent(q)+'/@'+la.toFixed(4)+','+lo.toFixed(4)+',14z" target="_blank" rel="noopener">'+ic('map')+' Show '+(k==='bars'?'beach bars':(k==='food'||k==='fish')?'seafood restaurants':'ferry terminals')+' around here on Google Maps</a>';return p}
     if(k==='bars'&&W.DMToday&&W.DMToday.sunForDay){try{var tz=el.dataset.tz;if(!tz)throw Error('Destination timezone missing');new Intl.DateTimeFormat('en',{timeZone:tz}).format();var ss=W.DMToday.sunForDay(Date.now(),la,lo,tz).set;if(number(ss))el.querySelector('.osmS').textContent='Sunset today: '+new Date(ss).toLocaleString('en-GB',{timeZone:tz,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' local time – be there half an hour early.'}catch(e){}}
     var stored=null;try{var v=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(!force&&validStored(v))stored=v;else if(v)sessionStorage.removeItem(storageKey)}catch(e){}
-    var job=stored?Promise.resolve(stored):get(Q[k](la.toFixed(4),lo.toFixed(4))).then(function(j){var v={version:4,at:Date.now(),rows:items(j,k),limited:j.elements.length>=(k==='food'?60:40),base:j.osm3s&&j.osm3s.timestamp_osm_base||null};try{sessionStorage.setItem(storageKey,JSON.stringify(v))}catch(e){}return v});
+    var job=stored?Promise.resolve(stored):baked(k,la,lo).catch(function(){return get(Q[k](la.toFixed(4),lo.toFixed(4)))}).then(function(j){var v={version:4,at:Date.now(),rows:items(j,k),limited:j.elements.length>=(k==='food'?60:40),base:j.osm3s&&j.osm3s.timestamp_osm_base||null};try{sessionStorage.setItem(storageKey,JSON.stringify(v))}catch(e){}return v});
     job.then(function(v){if(!active())return;var seen=new Set();var o=v.rows.filter(function(x){if(seen.has(x.id))return false;seen.add(x.id);return true}).map(function(x){return Object.assign({},x,{wb:safeWebsite(x.wb),im:(/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//.test(x.im||'')?x.im:''),o:typeof x.o==='string'?x.o:'',d:km(la,lo,x.la,x.lo)})}).sort(function(a,b){return a.d-b.d}).slice(0,el.dataset.cards?16:(k==='food'?10:8));
       var fetched=' Retrieved '+new Date(v.at).toISOString().replace('T',' ').slice(0,16)+' UTC.';
       
@@ -148,7 +150,7 @@
           +'<p class="osmX"><a href="/spots?lat='+x.la.toFixed(5)+'&amp;lon='+x.lo.toFixed(5)+'&amp;name='+encodeURIComponent(x.n)+'">'+ic('map')+' Map</a>'+(safeWebsite(x.wb)?'<a href="'+E(x.wb)+'" target="_blank" rel="noopener nofollow">'+ic('globe')+' Website</a>':'')+'</p></div></article>'}).join('')+'</div>';
         [].forEach.call(body.querySelectorAll('.osmPh img'),function(im){im.addEventListener('error',function(){im.parentNode.classList.add('none');im.parentNode.innerHTML=ic(k==='bars'?'sunrise':'fish')})});return}
       body.innerHTML='<ul class="osmL">'+o.map(function(x){return '<li><a href="https://www.openstreetmap.org/'+x.id+'" target="_blank" rel="noopener"><b>'+E(x.n)+'</b><small>'+E(x.t)+' | '+(x.d<1?Math.round(x.d*1000)+' m':x.d.toFixed(1)+' km')+' straight line'+(function(){var q=openNow(x.o,el.dataset.tz);return q?' | '+q.txt:''})()+'</small></a><a class="osmGo" href="https://www.openstreetmap.org/?mlat='+x.la.toFixed(5)+'&amp;mlon='+x.lo.toFixed(5)+'#map=16/'+x.la.toFixed(5)+'/'+x.lo.toFixed(5)+'" target="_blank" rel="noopener" aria-label="View mapped location of '+E(x.n)+'">'+ic('locate')+'</a></li>'}).join('')+'</ul>';
-    }).catch(function(){if(!active())return;body.innerHTML='The live list is busy right now. <button type="button" class="osmR">Try again</button>';body.appendChild(more());body.querySelector('.osmR').onclick=function(){render(el,true)}});
+    }).catch(function(){if(!active())return;body.innerHTML='This list could not load just now. <button type="button" class="osmR">Try again</button>';body.appendChild(more());body.querySelector('.osmR').onclick=function(){render(el,true)}});
   }
   var io='IntersectionObserver'in W?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);render(e.target)}})},{rootMargin:'300px'}):null;
   function all(){D.querySelectorAll('.dmOsm').forEach(function(el){if(!io){render(el);return}if(!observed.has(el)){observed.add(el);io.observe(el)}})}

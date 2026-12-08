@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 (function(){
  'use strict';
  var D=document,KEY='dm_pass',buttons=Array.from(D.querySelectorAll('.ppB'));

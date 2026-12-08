@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 (function(){
  'use strict';var D=document,b=D.querySelector('.dmMenuBtn'),m=D.getElementById('dmMenu');if(!b||!m)return;
  var previous=null,blocked=[];

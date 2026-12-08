@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper (c) 2026 Torsten Sauter. All rights reserved. dipmapper.com/terms
  * 23.90 – the DipMapper tour: a 10-second animated film of what the site does, over large free photos from Wikimedia Commons
  * (featured and quality images, author and licence shown on screen). Pure HTML, CSS and SVG – no video file to download. */
@@ -26,12 +27,13 @@
   };
   function photo(q, wd, ll) {
     wd = wd || 1920;
-    var minW = wd <= 800 ? 1000 : 1600;
+    var minW = wd <= 800 ? 800 : 1600, ratio = wd <= 800 ? 1.1 : 1.2;
     var key = 'dm_tour2_' + wd + '_' + q, c = null;
     try { c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t > 30 * 864e5) c = null; } catch (e) {}
     if (c) return Promise.resolve(c.v);
-    var tries = [q + ' ' + FEAT, q + ' ' + QI, q];
-    if (ll && /^-?[\d.]+\|-?[\d.]+$/.test(ll)) tries.push('@' + ll);   /* 23.98 last try: free photos taken within 10 km of the place */
+    var geo = ll && /^-?[\d.]+\|-?[\d.]+$/.test(ll);
+    /* 24.0: card pictures try the plain name first (best hit rate), then photos taken at the place; big hero pictures prefer featured and quality images */
+    var tries = wd <= 800 ? [q, q + ' ' + QI].concat(geo ? ['@' + ll] : []) : [q + ' ' + FEAT, q + ' ' + QI, q].concat(geo ? ['@' + ll] : []);   /* 23.98 last try: free photos taken within 10 km of the place */
     function one(i) {
       if (i >= tries.length) return Promise.resolve(null);
       var u = tries[i].charAt(0) === '@'
@@ -42,7 +44,7 @@
         for (var n = 0; n < ps.length; n++) {
           var ii = ps[n].imageinfo && ps[n].imageinfo[0]; if (!ii) continue;
           var md = ii.extmetadata || {}, lic = (md.LicenseShortName && md.LicenseShortName.value) || '';
-          if ((W.dmBadPhoto && W.dmBadPhoto(ii.url)) || ii.width < minW || ii.width < ii.height * 1.2 || !/CC|Public domain|PD/i.test(lic)) continue;
+          if ((W.dmBadPhoto && W.dmBadPhoto(ii.url)) || ii.width < minW || ii.width < ii.height * ratio || !/CC|Public domain|PD/i.test(lic)) continue;
           var tmp = D.createElement('div'); tmp.innerHTML = (md.Artist && md.Artist.value) || ''; var by = (tmp.textContent || '').trim().slice(0, 60) || 'Wikimedia Commons';
           var v = { src: ii.thumburl || ii.url, page: ii.descriptionurl, by: by, lic: lic };
           try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}

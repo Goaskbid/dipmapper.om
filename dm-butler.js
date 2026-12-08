@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper (c) 2026 Torsten Sauter. All rights reserved. dipmapper.com/terms */
 /* Water butler: the best hours today from the MET Norway forecast, tonight's sunset with the nearest beach bar, dinner by the water,
    what to bring, add to calendar, share – plus a saved list. Forecast: MET Norway (CC BY 4.0). Places: OpenStreetMap (ODbL). */

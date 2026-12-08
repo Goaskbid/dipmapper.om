@@ -1,0 +1,12 @@
+# Response headers for Cloudflare Pages (ignored by GitHub Pages)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=()
+  X-Robots-Tag: noai, noimageai
+/embed-*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
+/_tools/*
+  X-Robots-Tag: noindex

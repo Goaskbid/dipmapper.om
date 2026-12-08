@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper 23.87 – source-labelled photo galleries (3–5 photos), full credit and licence links, Previous/Next, gentle rotation with Pause. No image is approved by this code. */
 (function(W,D){
 'use strict';
@@ -29,7 +30,7 @@ function show(box,photos){
  if(!photos.length){ph(box,'none');return;}
  box.classList.remove('dmPh0');
  box.hidden=false;box.classList.add('on');box.replaceChildren();box.setAttribute('role','region');box.setAttribute('aria-label','Reference photographs');
- var verified=photos.every(function(p){return p.subject_verified}),note=element('p',verified?'Reviewed photographs of this subject':box.dataset.q?'Reference search images. Species match not verified.':'Nearby reference images. Destination match not verified.');note.className='dmPhotoSource';box.appendChild(note);
+ var verified=photos.every(function(p){return p.subject_verified}),note=element('p',verified?'Reviewed photographs of this subject':box.dataset.q?'Free photos from Wikimedia Commons, found by name':'Free photos from Wikimedia Commons, of and around this place');note.className='dmPhotoSource';box.appendChild(note);
  var slides=element('div');slides.className='dmRotS';var figures=[];
  photos.forEach(function(p,i){var f=element('figure');f.className='dmRotF'+(i?'':' cur');f.hidden=!!i;var im=element('img');im.src=p.src;im.alt=p.alt;im.loading=i?'lazy':'eager';im.decoding='async';im.referrerPolicy='no-referrer';f.appendChild(im);var cap=element('figcaption');cap.append(D.createTextNode(p.author+' | '),link(p.licence,p.licence_url),D.createTextNode(' | '),link('Source file',p.page));if(p.attribution)cap.appendChild(element('span',' | '+p.attribution));f.appendChild(cap);slides.appendChild(f);figures.push(f);im.addEventListener('error',function(){im.hidden=true;f.classList.add('bad');cap.prepend(D.createTextNode('Image unavailable. '));if(figures.every(function(x){return x.classList.contains('bad')}))ph(box,'none');});});box.appendChild(slides);
  var controls=element('div');controls.className='dmPhotoControls';var previous=element('button','Previous'),next=element('button','Next'),status=element('span');previous.type=next.type='button';status.className='dmPhotoStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');controls.append(previous,status,next);box.appendChild(controls);var current=0;
@@ -51,14 +52,22 @@ function load(box){
  var manifest=W.DM_APPROVED_PHOTOS;
  if(manifest&&manifest.schema===1&&manifest.records&&Object.prototype.hasOwnProperty.call(manifest.records,path())){show(box,rows(manifest.records[path()],true));return;}
  var rawA=box.dataset.la,rawB=box.dataset.lo,a=Number(rawA),b=Number(rawB),q=box.dataset.q,request;
- if(q)request=API+'&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch='+encodeURIComponent('filetype:bitmap "'+q+'"');
- else if(rawA&&rawB&&Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180)request=API+'&generator=geosearch&ggsnamespace=6&ggslimit=20&ggsradius=8000&ggscoord='+a+'|'+b;
- else{box.hidden=true;return;}
+ /* 24.0: several searches in turn – exact name, then photos taken at the place, then the plain name – until there are three photos */
+ var S=function(x){return API+'&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch='+encodeURIComponent('filetype:bitmap '+x)},nm=(box.dataset.name||'').trim(),geo=rawA&&rawB&&Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180,reqs=[];
+ if(q){reqs.push(S('"'+q+'"'),S(q));}
+ else{if(nm)reqs.push(S('"'+nm+'"'));if(geo)reqs.push(API+'&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius=3000&ggscoord='+a+'|'+b);if(nm)reqs.push(S(nm));if(geo)reqs.push(API+'&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius=10000&ggscoord='+a+'|'+b);}
+ if(!reqs.length){box.hidden=true;return;}
+ request=reqs[0];
  var key='dm_refphotos_v2_'+(q||a.toFixed(3)+','+b.toFixed(3));
  try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&typeof c.at==='number'&&c.at<=Date.now()&&Date.now()-c.at<TTL){var cached=rows(c.rows,false);if(cached.length){show(box,cached);return;}}}catch(e){}
  ph(box,'load');
- var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},10000);
- fetch(request,{signal:controller.signal,credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Photo service unavailable');return r.json()}).then(function(j){if(j.error)throw Error('Photo query rejected');var photos=pick(j.query&&j.query.pages);try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),rows:photos}))}catch(e){}show(box,photos)}).catch(function(){ph(box,'none');}).finally(function(){clearTimeout(timer)});
+ var got=[];
+ function one(i){
+  if(i>=reqs.length||got.length>=3){var photos=rows(got,false);if(photos.length){try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),rows:photos}))}catch(e){}}show(box,photos);return;}
+  var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},8000);
+  fetch(reqs[i],{signal:controller.signal,credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Photo service unavailable');return r.json()}).then(function(j){if(j.error)throw Error('Photo query rejected');var bad=W.dmBadPhoto;pick(j.query&&j.query.pages).forEach(function(p){if(!(bad&&bad(p.src))&&!got.some(function(g){return g.src===p.src}))got.push(p)})}).catch(function(){}).then(function(){clearTimeout(timer);one(i+1)});
+ }
+ one(0);
 }
 function init(){D.querySelectorAll('.dmRot:not(.done)').forEach(function(b){b.classList.add('done');load(b)})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();

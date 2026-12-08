@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 (function(){var h=document.querySelector('main h1');if(!h||!/wildlife-species-/.test(location.pathname))return;var n=h.textContent.trim(),K='dm_sp1_'+n;
 function put(u,pg){if(!u)return;var f=document.createElement('figure');f.className='spx';f.innerHTML='<img alt="'+n.replace(/"/g,'')+'" src="'+u+'"><figcaption><a href="'+pg+'" target="_blank" rel="noopener">Photo: Wikipedia</a></figcaption>';h.parentNode.insertBefore(f,h.nextSibling.nextSibling||null)}
 try{var c=JSON.parse(localStorage.getItem(K)||'null');if(c){put(c.u,c.p);return}}catch(e){}

@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /* DipMapper conditions pack (23.77): sea temperature and waves, validated clear-sky UV references, lunar timing references,
    and a personal water log. No account, nothing leaves the device except the public data requests below.
    Sea: MET Norway Oceanforecast 2.0 (CC BY 4.0, north-west Europe), NOAA WaveWatch III global waves and

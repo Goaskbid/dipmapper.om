@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper journey refinement, 23.84 review candidate. No third-party requests or new persistent storage. */
 (function(){
 'use strict';

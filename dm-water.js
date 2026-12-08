@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /*! DipMapper 23.89 – "Should I dip?" score, nature and water knowledge (Wikidata, GBIF), welcome intro, quick search (Ctrl+K), poster, offline copy and embed. dipmapper.com/terms */
 (function (W, D) {
   'use strict';

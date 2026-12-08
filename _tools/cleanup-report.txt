@@ -1,30 +1,30 @@
 DipMapper repo clean-up check
 
-Website files: 2791, 75.0 MB (GitHub Pages limit 1 GB)
-Git history: count: 24, in-pack: 63022, size-pack: 1.12 GiB
+Website files: 2800, 74.4 MB (GitHub Pages limit 1 GB)
+Git history: count: 24, in-pack: 65497, size-pack: 1.15 GiB
 
 Junk in the repository root (removed by the next deploy): 0
 
 Possibly unused (report only – needs the owner's yes before removal): 12
-  sx/66a31013b3fa.js
-  sx/8b91f7dcab73.js
-  sx/b007cd49d311.js
-  sx/d-2d4d754ec0ef.js
-  sx/d-39fc21be0caa.js
-  sx/m-dive-3ccfba47f4.json
-  sx/m-islands-09bce2c07f.json
-  sx/m-islands-ceb8e5e50c.json
-  sx/m-sealife-d083261c10.json
-  sx/m-towns-95563efbde.json
-  sx/m-waters-d59530727e.json
-  sx/m-waters-fb94004413.json
+  VERSION.json
+  sx/4e0712a1516e.js
+  sx/d-a28870027ab1.js
+  sx/m-alpine-swim-b7316a1665.json
+  sx/m-dive-1576d936a2.json
+  sx/m-eat-cf5c46a93c.json
+  sx/m-islands-472d92141c.json
+  sx/m-islands-ebecade5e7.json
+  sx/m-reef-07d15ffb08.json
+  sx/m-sealife-3d36d6855b.json
+  sx/m-towns-82472bc652.json
+  sx/m-waters-bf9beeea2e.json
 
 Largest files:
-  5.9 MB  explore-classic-data.json
+  5.8 MB  explore-classic-data.json
   0.8 MB  linkcheck.json
   0.8 MB  vendor/maplibre-gl@4.7.1/maplibre-gl.js
   0.7 MB  top-water-experiences.html
+  0.6 MB  journey-index.json
   0.6 MB  presskit/dipmapper-diving.png
   0.6 MB  presskit/dipmapper-islands.png
   0.6 MB  presskit/dipmapper-home-map.png
-  0.5 MB  journey-index.json

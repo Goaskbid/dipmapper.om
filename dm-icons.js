@@ -1,3 +1,4 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
 /* DipMapper icons (23.80): every emoji pictogram in page text is drawn with DipMapper's own icon set, also in content
    that scripts add later (map lists, sea panels, butler). Titles, form options and copied share texts are left alone. */
 (function (W, D) {
