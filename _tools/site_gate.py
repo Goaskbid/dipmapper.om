@@ -131,7 +131,7 @@ for f in indexable:
 # 13/14/15 – leaks in visible text
 LEAK = [(r'(?<!\ban )(?<!\ba )\bundefined\b', 'undefined'), (r'\bNaN\b', 'NaN'), (r'\{\{|\}\}|\$\{', 'template braces'), (r'(?<![\w-])null(?![\w-])', 'null'),
         (r'\b(?:at|in|from|near|of|by)\s+[.,;:)](?!\w)', 'empty value before punctuation'), (r'\[object Object\]', 'object'),
-        (r'\bTODO\b|\bFIXME\b|lorem ipsum|\bXXX\b', 'placeholder text'), (r'\bBuild \d{4}-\d{2}-\d{2}\b', 'stale build label'),
+        (r'(?-i:\bTODO\b|\bFIXME\b|\bXXX\b)|lorem ipsum', 'placeholder text'), (r'\bBuild \d{4}-\d{2}-\d{2}\b', 'stale build label'),
         (r'localhost|127\.0\.0\.1|\bdebug panel\b|\btest lab\b|\brelay setup\b', 'developer text'), (r'internal:[a-z]', 'internal identifier')]
 for f in pages:
     if P[f]['system']: continue

@@ -1335,15 +1335,36 @@ main h2{font-weight:600!important;letter-spacing:-.015em}
 .woR{padding-left:18px}.woR li{margin:6px 0}.woE{display:grid;gap:10px}.woE div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:10px;align-items:start}.woE dd{margin:0}
 @media (max-width:620px){.woT thead{display:none}.woT tr{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid #e3ecea}.woT th,.woT td{border:0;padding:2px 0}.woE div{grid-template-columns:minmax(0,1fr)}}
 
+/* 24.5 atlas */
+.atG{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.atC{border:1px solid #e1ebe8;border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:auto 420px}
+.atC figure{margin:0;position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3b43,#0a8f88)}.atC img{width:100%;height:100%;object-fit:cover;display:block}
+.atC figcaption{position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}.atC figcaption a{color:inherit}
+.atB{padding:12px 14px 14px;display:grid;gap:6px}.atB h3{margin:0;font:700 17px/1.25 Manrope,system-ui,sans-serif;overflow-wrap:anywhere}.atB h3 span{color:#0a8f88;font-weight:800;margin-right:6px}
+.atB p{margin:0;color:#3d5256;font-size:14px;line-height:1.5}.atK{display:flex;flex-wrap:wrap;gap:6px}.atK span,.atK a{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;background:#f2f7f6;color:#0b3b43;font:700 12px Manrope,system-ui,sans-serif;text-decoration:none}
+.atK a{border:1px solid #cfe0dc;background:#fff}.atK .ic{width:14px;height:14px;color:#0a8f88}
+.atT{width:100%;border-collapse:collapse;font-size:14px}.atT th,.atT td{text-align:left;padding:7px 8px;border-bottom:1px solid #e5eeec;overflow-wrap:anywhere}
+.atH{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}.atH a{display:grid;gap:4px;padding:14px;border:1px solid #dfe9e6;border-radius:16px;text-decoration:none;color:#0b3b43;background:#fff}.atH a .ic{width:24px;height:24px;color:#0a8f88}.atH b{font:800 15px Manrope,system-ui,sans-serif}.atH small{color:#4a6468;font-size:12.5px}
+
+/* 24.5 ice skating */
+.icR{padding-left:18px}.icR li{margin:6px 0}.icC .atB p b{color:#0b3b43}
+
+/* 24.5 fish & bars town boxes with content */
+.eatT{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.eatT a{display:grid!important;gap:6px;align-content:start;padding:14px!important;border-radius:16px!important;border:1px solid #dfe9e6!important;background:#fff!important;text-decoration:none;color:#0b3b43!important;transition:border-color .2s,transform .2s}
+.eatT a:hover{border-color:#0a8f88!important;transform:translateY(-1px)}
+.eatT .eatX{color:#3d5256!important;font:500 13.5px/1.45 Manrope,system-ui,sans-serif!important}
+.eatT .eatB{color:#0a6f69;font:700 12px Manrope,system-ui,sans-serif}.eatT .eatN{font:800 12.5px Manrope,system-ui,sans-serif;font-style:normal;color:#0b3b43}.eatT .eatV{color:#4a6468;font-size:12.5px}
+
 /* 24.4 explorer layout – reduce to the max, one look on every Places page, mobile first */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.dmPlSw{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px!important;margin:14px 0 12px!important;padding:0!important;flex-wrap:nowrap!important}
+.dmPlSw{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;margin:14px 0 12px!important;padding:0!important;flex-wrap:nowrap!important}
 .dmPlSw a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:64px;padding:8px 4px!important;border-radius:14px!important;border:1px solid #dfe9e6!important;background:#fff!important;color:#0b3b43!important;text-decoration:none;box-shadow:none!important;text-align:center}
 .dmPlSw a .ic{width:22px!important;height:22px!important;color:#0a8f88!important;flex:none}
 .dmPlSw a .plL{font:700 11.5px/1.15 Manrope,system-ui,sans-serif;overflow-wrap:normal;word-break:normal;hyphens:manual;max-width:100%}
 @media (max-width:400px){.dmPlSw{gap:5px!important}.dmPlSw a{padding:8px 2px!important}.dmPlSw a .plL{font-size:10.5px;letter-spacing:-.1px}}
 .dmPlSw a[aria-current],.dmPlSw a.on,.dmPlSw a.is-on{background:#0b3b43!important;border-color:#0b3b43!important;color:#fff!important}.dmPlSw a[aria-current] .ic,.dmPlSw a.on .ic,.dmPlSw a.is-on .ic{color:#7fe0d6!important}
-@media (min-width:900px){.dmPlSw{grid-template-columns:repeat(10,minmax(0,1fr))}.dmPlSw a .plL{font-size:12px}}
+@media (min-width:600px){.dmPlSw{grid-template-columns:repeat(6,minmax(0,1fr))}}@media (min-width:900px){.dmPlSw{grid-template-columns:repeat(11,minmax(0,1fr))}.dmPlSw a .plL{font-size:12px}}
 .dmTabMap .tmCtl{display:grid;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #e6efed}
 .dmTabMap .tmCtl .isFind{position:relative;margin:0!important;max-width:none!important}.dmTabMap .tmCtl .isFind .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#5b7377;pointer-events:none}
 .dmTabMap .tmCtl .isFind input{width:100%!important;box-sizing:border-box;height:42px;padding:0 14px 0 36px!important;border-radius:12px!important;border:1px solid #d6e3e0!important;font:500 15px Manrope,system-ui,sans-serif;background:#f7faf9}
@@ -1358,6 +1379,36 @@ main h2{font-weight:600!important;letter-spacing:-.015em}
 
 /* 24.4 speed: cards far below the screen are laid out only when they come near */
 .isC{content-visibility:auto;contain-intrinsic-size:auto 460px}
+
+/* 24.5 section tabs with icons – same look as the rest */
+.dmTabs button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px}.dmTabs button .ic{width:16px;height:16px;color:#0a8f88;flex:none}
+.dmTabs button[aria-selected="true"] .ic{color:#0b3b43}
+@media (max-width:520px){.dmTabs button{flex-direction:column;gap:3px;min-height:52px!important;padding:6px 2px!important;font-size:11.5px!important;line-height:1.15}.dmTabs button .ic{width:18px;height:18px}}
+
+/* 24.5 near me: you and the closest place */
+.tmMe{width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 2px rgba(37,99,235,.35),0 2px 6px rgba(0,0,0,.3)}
+.tmClosest{flex:1 1 100%;margin:6px 0 0;font:700 13.5px Manrope,system-ui,sans-serif;color:#0b3b43;overflow-wrap:anywhere}.tmClosest a{color:#0a6f69}
+
+/* 24.5 mobile first: section tabs as one even row, a lighter page head, compact action buttons */
+@media (max-width:520px){
+.dmTabs{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px!important}
+.dmTabs button{width:100%;min-width:0;white-space:normal;overflow-wrap:normal;text-align:center}
+button.dmSave,button.ppB,button.lgB{min-height:34px!important;height:auto!important;padding:4px 12px!important;font-size:13px!important}
+.tCta a{min-height:36px!important;padding:6px 12px!important;font-size:13.5px!important}
+.fbBand{display:grid!important;grid-template-columns:minmax(0,1fr) 116px;gap:8px 10px!important;align-items:center;padding:10px!important}
+.fbBand .fbBtn{grid-column:1/-1;justify-content:center}
+.fbBand>span{font-size:12.5px!important;line-height:1.4!important}
+.fbBand .pwMini{justify-self:end}.fbBand .pwMb,.fbBand .pwMp{width:112px}.fbBand .pwMc{grid-template-columns:1fr 50px}
+}
+
+/* 24.5 switched-off map layers look switched off, not crossed out */
+.hmL[aria-pressed=false],.dmTabMap .tmBar button[aria-pressed="false"]{text-decoration:none!important;opacity:.6;filter:grayscale(1)}
+
+/* 24.5 bigger, readable logo */
+.bar .logo{gap:8px!important}.bar .logo img{height:50px!important;width:auto}
+.bar .logo .lgW{display:inline!important;font:700 22px/1 Fraunces,Georgia,serif;letter-spacing:-.01em;color:#06343c;white-space:nowrap}
+@media (max-width:520px){.bar .logo img{height:42px!important}.bar .logo .lgW{font-size:19px}}
+@media (max-width:360px){.bar .logo .lgW{display:none!important}}
 
 /* 24.3 feedback */
 .dmFb{border:1px dashed #b9d2cd;border-radius:18px;padding:14px 16px;background:#f7fbfa}.dmFbB{display:flex;flex-wrap:wrap;gap:8px}.dmFbN{background:#fff!important;color:#0b3b43!important;border:1.5px solid #cfe0dc;box-shadow:none!important}.dmFbN .ic{color:#0b3b43!important}

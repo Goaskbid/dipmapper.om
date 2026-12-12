@@ -110,7 +110,20 @@
         var b = e.target.closest('button'); if (!b) return;
         if (b.classList.contains('tmNear')) {
           if (!navigator.geolocation) return; b.disabled = true;
-          navigator.geolocation.getCurrentPosition(function (p) { b.disabled = false; if (map) map.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 5 }); }, function () { b.disabled = false; }, { timeout: 9000, maximumAge: 6e5 });
+          navigator.geolocation.getCurrentPosition(function (p) {
+            b.disabled = false; var ula = p.coords.latitude, ulo = p.coords.longitude, R = Math.PI / 180, best = null;
+            // 24.5: "Near me" always brings the closest place into view together with you, and names it
+            pts.forEach(function (x) { if (x[4] && on[x[4]] === false) return; var dx = (x[2] - ulo) * R * Math.cos((x[1] + ula) / 2 * R), dy = (x[1] - ula) * R, d = 6371 * Math.sqrt(dx * dx + dy * dy); if (!best || d < best.d) best = { p: x, d: d }; });
+            if (map) {
+              try { if (el._me) el._me.remove(); var mk = D.createElement('div'); mk.className = 'tmMe'; el._me = new maplibregl.Marker({ element: mk }).setLngLat([ulo, ula]).addTo(map); } catch (e2) {}
+              if (best) map.fitBounds([[Math.min(ulo, best.p[2]), Math.min(ula, best.p[1])], [Math.max(ulo, best.p[2]), Math.max(ula, best.p[1])]], { padding: 70, maxZoom: 12, duration: 900 });
+              else map.flyTo({ center: [ulo, ula], zoom: 8 });
+            }
+            var nb = bar.querySelector('.tmClosest'); if (!nb) { nb = D.createElement('p'); nb.className = 'tmClosest'; bar.appendChild(nb); }
+            if (best) { var dk = best.d < 1 ? Math.round(best.d * 1000) + ' m' : best.d < 10 ? best.d.toFixed(1) + ' km' : Math.round(best.d) + ' km', nm = String(best.p[0]).replace(/[&<>"]/g, ''), u = String(best.p[3] || '');
+              nb.innerHTML = 'Closest to you: ' + (u ? '<a href="' + u.replace(/"/g, '') + '">' + nm + '</a>' : '<b>' + nm + '</b>') + ' · ' + dk; }
+            else nb.textContent = 'Nothing from this list is shown right now – switch a category back on.';
+          }, function () { b.disabled = false; var nb = bar.querySelector('.tmClosest'); if (!nb) { nb = D.createElement('p'); nb.className = 'tmClosest'; bar.appendChild(nb); } nb.textContent = 'Your location is not available – allow it in the browser to see the closest place.'; }, { timeout: 9000, maximumAge: 6e5 });
           return;
         }
         var c = b.dataset.c; on[c] = !on[c]; b.classList.toggle('on', on[c]); b.setAttribute('aria-pressed', String(on[c]));

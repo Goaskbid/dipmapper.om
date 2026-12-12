@@ -17,6 +17,7 @@
 - [Fishing](https://dipmapper.com/fishing): fishing guides for 41 countries (licences, prices, rules and official sources), Swiss lakes, fly fishing and famous fishing spots worldwide. The official rules stay binding.
 - [Sunsets, beach bars and drive-on beaches](https://dipmapper.com/beach-life)
 - [Sea-risk calendar](https://dipmapper.com/sea-risk-calendar): jellyfish, storm and rough-sea months by region.
+- [Atlas of water places](https://dipmapper.com/water-atlas): 29,943 beaches, waterfalls, lagoons, fjords and hot springs from open data, ranked by country.
 - [The water ontology](https://dipmapper.com/water-ontology): what DipMapper describes, how the things connect and the five kinds of evidence (also as [JSON](https://dipmapper.com/water-ontology.json)).
 - [Sources and licences](https://dipmapper.com/sources) · [Cite and reuse](https://dipmapper.com/cite) · [About](https://dipmapper.com/about)
 

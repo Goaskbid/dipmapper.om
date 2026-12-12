@@ -12,9 +12,10 @@ T0 = time.time(); DEADLINE = T0 + 75 * 60
 UA = 'DipMapper places crawler/1.0 (+https://dipmapper.com; info@dipmapper.com)'
 HOSTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
 SEM = {h: threading.Semaphore(1) for h in HOSTS}
-BAD = {h: 0 for h in HOSTS}  # servers that keep failing are tried last
+BAD = {h: 0 for h in HOSTS}
+DIAG = []  # servers that keep failing are tried last
 AM = 'restaurant|bar|cafe|pub|biergarten|ice_cream'
-KEEP = ('cuisine', 'opening_hours', 'website', 'contact:website', 'phone', 'contact:phone', 'outdoor_seating', 'wheelchair', 'reservation', 'takeaway',
+KEEP = ('sport', 'covered', 'indoor', 'fee', 'operator', 'season', 'cuisine', 'opening_hours', 'website', 'contact:website', 'phone', 'contact:phone', 'outdoor_seating', 'wheelchair', 'reservation', 'takeaway',
         'diet:vegetarian', 'diet:vegan', 'addr:street', 'addr:housenumber', 'addr:city', 'addr:postcode', 'description', 'name:en', 'brand', 'stars', 'smoking', 'dog', 'internet_access', 'payment:cards')
 
 def km(a, b, c, d):
@@ -30,7 +31,10 @@ def overpass(q, tag):
                     r = urllib.request.urlopen(urllib.request.Request(h, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': UA}), timeout=150)
                     b = r.read()
                     if not b.strip().startswith(b'{'): raise ValueError('not JSON (server busy)')
-                    j = json.loads(b); time.sleep(1.0); BAD[h] = max(0, BAD[h] - 1); return j
+                    j = json.loads(b)
+                    if j.get('remark') and not j.get('elements'):
+                        DIAG.append(tag + ': ' + j['remark'][:200]); raise ValueError('remark: ' + j['remark'][:80])
+                    time.sleep(1.0); BAD[h] = max(0, BAD[h] - 1); return j
                 except Exception as e:
                     BAD[h] += 1; print('overpass', tag, h.split('/')[2], str(e)[:70])
         time.sleep(min(60, 8 * (k + 1)))
@@ -39,26 +43,27 @@ def overpass(q, tag):
 def q_town(la, lo):
     c = '%.5f,%.5f' % (la, lo)
     return ('[out:json][timeout:120];'
+            'nwr(around:6000,%s)[amenity~"^(%s)$"][name]->.cand;'
             'way(around:6000,%s)[natural=coastline]->.cl;nwr(around:6000,%s)[natural=beach]->.be;'
-            'way(around:6000,%s)[natural=water]->.lk;rel(around:6000,%s)[natural=water]->.lr;'
-            '(nwr(around.cl:180)[amenity~"^(%s)$"][name](around:6000,%s);)->.s;'
-            '(nwr(around.be:180)[amenity~"^(%s)$"][name];)->.b;'
-            '(nwr(around.lk:120)[amenity~"^(%s)$"][name](around:6000,%s);nwr(around.lr:120)[amenity~"^(%s)$"][name](around:6000,%s);)->.l;'
-            '(nwr(around:9000,%s)[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|oyster|sushi",i][name];)->.f;'
-            '(nwr(around:6000,%s)[leisure=beach_resort][name];)->.r;'
-            '.s out center tags qt 300;out count;.b out center tags qt 300;out count;.l out center tags qt 300;out count;.f out center tags qt 150;out count;.r out center tags qt 80;out count;'
-            '(.s;.b;.l;.f;.r;)->.v;nwr(around.v:400)[amenity=parking];out center tags qt 600;') % (c, c, c, c, AM, c, AM, AM, c, AM, c, c, c)
+            '(way(around:6000,%s)[natural=water];rel(around:6000,%s)[natural=water];)->.wt;'
+            'nwr.cand(around.cl:180)->.s;nwr.cand(around.be:180)->.b;nwr.cand(around.wt:120)->.l;'
+            'nwr(around:9000,%s)[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|oyster|sushi",i][name]->.f;'
+            'nwr(around:6000,%s)[leisure=beach_resort][name]->.r;'
+            'nwr(around:15000,%s)[leisure=ice_rink]->.i;'
+            '.s out tags center qt 300;out count;.b out tags center qt 300;out count;.l out tags center qt 300;out count;.f out tags center qt 150;out count;.r out tags center qt 80;out count;.i out tags center qt 60;out count;'
+            '(.s;.b;.l;.f;.r;.i;)->.v;nwr(around.v:400)[amenity=parking]->.p;.p out tags center qt 600;') % (c, AM, c, c, c, c, c, c, c)
 
 def q_water(la, lo):
     c = '%.5f,%.5f' % (la, lo)
     return ('[out:json][timeout:150];is_in(%s)->.a;(way(pivot.a)[natural=water];rel(pivot.a)[natural=water];)->.in;'
             '(way(around:1500,%s)[natural=water];rel(around:1500,%s)[natural=water];)->.nr;'
             'way(around:2500,%s)[waterway~"^(river|canal)$"]->.rv;'
-            '(nwr(around.in:150)[amenity~"^(%s)$"][name];)->.l;(nwr(around.nr:150)[amenity~"^(%s)$"][name](around:15000,%s);)->.n;'
-            '(nwr(around.rv:90)[amenity~"^(%s)$"][name];)->.r;'
+            'nwr(around.in:150)[amenity~"^(%s)$"][name]->.l;'
+            'nwr(around:15000,%s)[amenity~"^(%s)$"][name]->.cand;nwr.cand(around.nr:150)->.n;nwr.cand(around.rv:90)->.r;'
             '(nwr(around.in:2500)[amenity=restaurant][cuisine~"fish|seafood",i][name];nwr(around:10000,%s)[amenity=restaurant][cuisine~"fish",i][name];)->.f;'
-            '.l out center tags qt 300;out count;.n out center tags qt 200;out count;.r out center tags qt 120;out count;.f out center tags qt 80;out count;'
-            '(.l;.n;.r;.f;)->.v;nwr(around.v:400)[amenity=parking];out center tags qt 800;') % (c, c, c, c, AM, AM, c, AM, c)
+            'nwr(around:15000,%s)[leisure=ice_rink]->.i;'
+            '.l out tags center qt 300;out count;.n out tags center qt 200;out count;.r out tags center qt 120;out count;.f out tags center qt 80;out count;.i out tags center qt 60;out count;'
+            '(.l;.n;.r;.f;.i;)->.v;nwr(around.v:400)[amenity=parking]->.p;.p out tags center qt 800;') % (c, c, c, c, AM, c, AM, c, c)
 
 def pos(x):
     if 'lat' in x: return x['lat'], x['lon']
@@ -78,7 +83,7 @@ def venues(t):
         cur.append(x)
     groups.append(cur)
     flat = [x for g in groups for x in g]
-    names = ('sea', 'beach', 'lake', 'fish', 'beach') if t['k'] == 'town' else ('lake', 'lake', 'river', 'fish')
+    names = ('sea', 'beach', 'lake', 'fish', 'beach', 'ice') if t['k'] == 'town' else ('lake', 'lake', 'river', 'fish', 'ice')
     park = groups[len(names)] if len(groups) > len(names) else []
     out, seen = [], set()
     def add(x, w):
@@ -105,9 +110,9 @@ def venues(t):
     return {'id': t['id'], 'k': t['k'], 'n': t['n'], 'la': la, 'lo': lo, 'at': time.strftime('%Y-%m-%d'), 'v': out[:400], 'parking_seen': len(park)}
 
 def wikidata():
-    CLS = {'beach': ('Q40080', 1), 'cove': ('Q31615', 1), 'bay': ('Q39594', 3), 'lagoon': ('Q187223', 1), 'lake': ('Q23397', 3), 'reservoir': ('Q131681', 3),
+    CLS = {'beach': ('Q40080', 1), 'cove': ('Q31615', 1), 'bay': ('Q39594', 3), 'lagoon': ('Q187223', 1), 'lake': ('Q23397', 6), 'reservoir': ('Q131681', 3),
            'waterfall': ('Q34038', 1), 'spring': ('Q124714', 2), 'hot-spring': ('Q177380', 1), 'fjord': ('Q45776', 1), 'island': ('Q23442', 4),
-           'marina': ('Q721207', 1), 'lighthouse': ('Q39715', 2)}
+           'marina': ('Q721207', 1), 'lighthouse': ('Q39715', 2), 'ice-rink': ('Q1060829', 1)}
     H = {'User-Agent': UA, 'Accept': 'application/sparql-results+json'}
     res = {}
     for name, (q, mins) in CLS.items():
@@ -133,6 +138,7 @@ def wikidata():
             except Exception: continue
             seen[qid] = [qid, b.get('l', {}).get('value', ''), la, lo, b.get('cc', {}).get('value', ''), urllib.parse.unquote(b.get('img', {}).get('value', '').rsplit('/', 1)[-1]),
                          int(b['sl']['value']), b.get('wp', {}).get('value', '').rsplit('/', 1)[-1], b.get('d', {}).get('value', '')[:120]]
+        if not seen: continue
         res[name] = {'class': q, 'rows': sorted(seen.values(), key=lambda r: -r[6])}
         print('wikidata %s: %d places' % (name, len(seen)))
         time.sleep(4)
@@ -151,7 +157,7 @@ if __name__ == '__main__':
             if i % 25 == 0: print('venues', i, 'of', len(targets), 'areas done,', sum(len(x['v']) for x in result['venues']), 'venues', int(time.time() - T0), 's')
     raw = json.dumps(result, ensure_ascii=False, separators=(',', ':')).encode()
     json.dump({'at': result['at'], 'format': 'gzip+base64 JSON, read by the DipMapper build', 'areas': len(result['venues']),
-               'venues': sum(len(x['v']) for x in result['venues']), 'wikidata': {k: len(v['rows']) for k, v in result['wd'].items()},
+               'venues': sum(len(x['v']) for x in result['venues']), 'diag': DIAG[:30], 'wikidata': {k: len(v['rows']) for k, v in result['wd'].items()},
                'gz': base64.b64encode(gzip.compress(raw, 9)).decode()}, open('data-collect2.json', 'w'))
     print('done: %d areas, %d venues, wikidata %s, %.1f MB raw, %.1f min' % (len(result['venues']), sum(len(x['v']) for x in result['venues']),
           {k: len(v['rows']) for k, v in result['wd'].items()}, len(raw) / 1e6, (time.time() - T0) / 60))

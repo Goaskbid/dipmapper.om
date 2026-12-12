@@ -18,6 +18,7 @@
     wildcal: ['Calendar', 'Species guides', 'More'],
     diving: ['When & what', 'Spots & hotels', 'Safety', 'Sources']
   };
+  var TIC = {'Overview': 'compass', 'Things to do': 'star', 'Food & services': 'bowl', 'Conditions': 'wind', 'More': 'menu', 'Nearby': 'pin', 'Sources': 'book', 'Fishing': 'fish', 'Rules': 'shield', 'Where': 'pin', 'Fish & methods': 'fish', 'Nearby & sources': 'pin', 'Waters & rules': 'river', 'Map & conditions': 'map', 'Fish guides': 'fish', 'Waters': 'river', 'Fish': 'fish', 'Where & when': 'calendar', 'Watching well': 'binoculars'};
   function title(el) { var h = el.tagName === 'H2' ? el : el.querySelector('h2'); return h ? h.textContent.trim().toLowerCase() : ''; }
   function classify(el) {
     var h = title(el), id = el.id || '', cls = el.className || '';
@@ -104,7 +105,7 @@
   order.forEach(function (g) {
     var id = availableId('tab-' + g.toLowerCase().replace(/[^a-z]+/g, '-'));
     var p = D.createElement('section'); p.id = id; p.className = 'dmTabP'; p.setAttribute('role', 'tabpanel'); p.tabIndex = 0;
-    var b = D.createElement('button'); b.type = 'button'; b.id = id + '-b'; b.textContent = g; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', id); p.setAttribute('aria-labelledby', b.id);
+    var b = D.createElement('button'); b.type = 'button'; b.id = id + '-b'; b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + (TIC[g] || 'compass') + '"/></svg><span>' + g.replace(/&/g, '&amp;') + '</span>'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', id); p.setAttribute('aria-labelledby', b.id);
     panels[g] = p; buttons[g] = b; bar.appendChild(b);
     var wrappers = new Map();
     blocks.filter(function (x) { return x.group === g; }).forEach(function (x) {
