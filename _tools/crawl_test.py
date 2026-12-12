@@ -44,7 +44,7 @@ pages = {}  # url -> (file, html)
 for f in sorted(os.listdir(ROOT)):
     if f.endswith('.html'):
         pages[BASE + '/' + (f[:-5] if f != 'index.html' else '')] = os.path.join(ROOT, f)
-for d in ('guides', 'waters', 'fish'):
+for d in ('guides', 'waters', 'fish', 'bathing-waters'):
     if os.path.isdir(os.path.join(ROOT, d)):
         for f in sorted(os.listdir(os.path.join(ROOT, d))):
             if f.endswith('.html') and f != 'index.html': pages[BASE + '/' + d + '/' + f[:-5]] = os.path.join(ROOT, d, f)

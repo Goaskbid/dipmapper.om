@@ -290,5 +290,40 @@ def photo_audit(out='water/photos', budget_min=26):
     print('photo audit: %d places checked this run, %d of %d with checked photos so far' % (done, have, len(T)))
 
 
+# ---- 24.2: open place data from Wikidata (CC0) – beaches, waterfalls, hot springs, lagoons, fjords and lakes with a Wikipedia article,
+# their coordinates, country, a Commons photo and the number of Wikipedia language versions (used as a transparent popularity measure) ----
+def wd_harvest(out='water/wd'):
+    import json, os, time, urllib.request, urllib.parse
+    os.makedirs(out, exist_ok=True)
+    CLS = {'beach': ('Q40080', 3), 'waterfall': ('Q34038', 3), 'hot-spring': ('Q177380', 2), 'lagoon': ('Q187223', 3), 'fjord': ('Q45776', 3), 'lake': ('Q23397', 8)}
+    UA = {'User-Agent': 'DipMapperOpenData/1.0 (https://dipmapper.com; weekly open-data refresh)', 'Accept': 'application/sparql-results+json'}
+    for name, (q, mins) in CLS.items():
+        sp = ('SELECT ?i ?l ?lat ?lon ?cc ?img ?sl ?wp WHERE { ?i wdt:P31 wd:%s; wikibase:sitelinks ?sl. FILTER(?sl >= %d) '
+              '?i p:P625/psv:P625 [wikibase:geoLatitude ?lat; wikibase:geoLongitude ?lon]. '
+              'OPTIONAL { ?i wdt:P17 ?c. ?c wdt:P297 ?cc } OPTIONAL { ?i wdt:P18 ?img } '
+              'OPTIONAL { ?wp schema:about ?i; schema:isPartOf <https://en.wikipedia.org/> } '
+              'OPTIONAL { ?i rdfs:label ?l. FILTER(LANG(?l) = "en") } }') % (q, mins)
+        try:
+            req = urllib.request.Request('https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': sp, 'format': 'json'}), headers=UA)
+            rows = json.load(urllib.request.urlopen(req, timeout=120))['results']['bindings']
+        except Exception as e:
+            print('wikidata', name, e); time.sleep(5); continue
+        seen = {}
+        for b in rows:
+            qid = b['i']['value'].rsplit('/', 1)[-1]
+            if qid in seen: continue
+            try: la, lo = round(float(b['lat']['value']), 5), round(float(b['lon']['value']), 5)
+            except Exception: continue
+            seen[qid] = [qid, b.get('l', {}).get('value', ''), la, lo, b.get('cc', {}).get('value', ''), urllib.parse.unquote(b.get('img', {}).get('value', '').rsplit('/', 1)[-1]), int(b['sl']['value']), b.get('wp', {}).get('value', '').rsplit('/', 1)[-1]]
+        data = sorted(seen.values(), key=lambda r: -r[6])
+        json.dump({'class': q, 'name': name, 'licence': 'CC0 (Wikidata)', 'at': time.strftime('%Y-%m-%d'), 'rows': data}, open(os.path.join(out, name + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+        print('wikidata %s: %d places' % (name, len(data)))
+        time.sleep(3)
+
+
 if __name__ == '__main__':
+    try:
+        wd_harvest()
+    except Exception as e:
+        print('wikidata harvest failed', e)
     photo_audit()

@@ -237,6 +237,17 @@ for f in pages:
     if m: fail['internal audit wording in the content'].append('%s: "%s"' % (f, m.group(0)))
     m2 = re.search(r'mailto:(name@email\.com|[^"@]+@example\.[a-z]+)', P[f]['h'])
     if m2: fail['placeholder e-mail address'].append('%s: %s' % (f, m2.group(1)))
+# 24 – the owner's private e-mail address never appears anywhere in the published site; the public contact is info@dipmapper.com (owner rule, 24.2)
+_PRIV = re.compile(r'torsten[._%-]?(?:2e)?sauter\s*(?:@|%40|\[at\]|\(at\)|&#64;|&#x40;)|@icloud\.com|icloud%2ecom', re.I)
+for _r, _ds, _fs in os.walk(ROOT):
+    if '/.git' in _r or '/_tools' in _r: continue
+    for _f in _fs:
+        if not _f.endswith(('.html', '.js', '.txt', '.json', '.xml', '.webmanifest', '.css', '.md')): continue
+        _p = os.path.join(_r, _f)
+        try: _h = open(_p, encoding='utf8', errors='ignore').read()
+        except Exception: continue
+        _m = _PRIV.search(_h)
+        if _m: fail['private e-mail address published'].append('%s: %s' % (os.path.relpath(_p, ROOT), _m.group(0)))
 # 20 – page weight
 for f in indexable:
     kb = len(P[f]['h'].encode('utf8')) // 1024
