@@ -154,6 +154,36 @@
   }
 
   /* ---------- attach to the water butler ---------- */
+
+  /* ---------- 24.3 official river and lake gauges nearby (UK Environment Agency, German WSV PEGELONLINE, USGS) ---------- */
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function gj(u){return fetch(u,{headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw Error('gauge '+r.status);return r.json()})}
+  function km(a,b,c,d){var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(s))}
+  function inUK(la,lo){return la>49.8&&la<55.9&&lo>-6.5&&lo<2&&!(la<51&&lo>0.9)}
+  function inDE(la,lo){return la>47.2&&la<55.1&&lo>5.8&&lo<15.1}
+  function inUS(la,lo){return la>24.4&&la<49.5&&lo>-125&&lo<-66.8}
+  function gaugeEA(la,lo){return gj('https://environment.data.gov.uk/flood-monitoring/id/stations?parameter=level&lat='+la.toFixed(4)+'&long='+lo.toFixed(4)+'&dist=10').then(function(j){
+    var s=(j.items||[]).filter(function(x){return num(x.lat)!==null&&num(x.long)!==null&&x.stationReference}).map(function(x){x._d=km(la,lo,x.lat,x.long);return x}).sort(function(a,b){return a._d-b._d})[0];if(!s)return null;
+    return gj('https://environment.data.gov.uk/flood-monitoring/id/stations/'+encodeURIComponent(s.stationReference)+'/readings?latest').then(function(r){var v=(r.items||[]).filter(function(x){return num(x.value)!==null&&/level/i.test(String(x.measure||''))})[0]||(r.items||[])[0];if(!v||num(v.value)===null)return null;
+      return {src:'ea',name:String(s.label||'Gauge').slice(0,80),river:String(s.riverName||'').slice(0,60),d:s._d,val:+v.value,unit:'m',t:Date.parse(v.dateTime),state:null,link:'https://check-for-flooding.service.gov.uk/station/'+encodeURIComponent(s.notation||s.stationReference)}})})}
+  function gaugePO(la,lo){return gj('https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude='+la.toFixed(4)+'&longitude='+lo.toFixed(4)+'&radius=10&timeseries=W&includeTimeseries=true&includeCurrentMeasurement=true').then(function(a){
+    var s=(a||[]).filter(function(x){return num(x.latitude)!==null&&x.timeseries&&x.timeseries.some(function(t){return t.shortname==='W'&&t.currentMeasurement&&num(t.currentMeasurement.value)!==null})}).map(function(x){x._d=km(la,lo,x.latitude,x.longitude);return x}).sort(function(a,b){return a._d-b._d})[0];if(!s)return null;
+    var w=s.timeseries.filter(function(t){return t.shortname==='W'})[0],m=w.currentMeasurement,st={low:'low',normal:'normal',high:'high'}[m.stateMnwMhw]||null;
+    return {src:'po',name:String(s.longname||s.shortname||'Gauge').slice(0,80),river:String(s.water&&s.water.longname||'').slice(0,60),d:s._d,val:+m.value,unit:String(w.unit||'cm').slice(0,6),t:Date.parse(m.timestamp),state:st,link:'https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr='+encodeURIComponent(s.number||'')}})}
+  function gaugeUS(la,lo){var b=[lo-0.09,la-0.09,lo+0.09,la+0.09].map(function(x){return x.toFixed(4)}).join(',');return gj('https://waterservices.usgs.gov/nwis/iv/?format=json&siteStatus=active&parameterCd=00065&bBox='+b).then(function(j){
+    var s=((j.value||{}).timeSeries||[]).map(function(x){var g=((x.sourceInfo||{}).geoLocation||{}).geogLocation||{},v=(((x.values||[])[0]||{}).value||[]).slice(-1)[0];return v&&num(+v.value)!==null&&+v.value>-999?{src:'us',name:String((x.sourceInfo||{}).siteName||'Gauge').slice(0,80),river:'',d:km(la,lo,+g.latitude,+g.longitude),val:+v.value*0.3048,unit:'m',t:Date.parse(v.dateTime),state:null,link:'https://waterdata.usgs.gov/monitoring-location/'+encodeURIComponent((((x.sourceInfo||{}).siteCode||[])[0]||{}).value||'')+'/'}:null}).filter(Boolean).sort(function(a,b){return a.d-b.d})[0];return s||null})}
+  function gauge(la,lo){
+    if(!validPoint(la,lo))return Promise.resolve(null);
+    var f=inUK(la,lo)?gaugeEA:inDE(la,lo)?gaugePO:inUS(la,lo)?gaugeUS:null;if(!f)return Promise.resolve(null);
+    var k='dm_gauge_243_'+la.toFixed(2)+'_'+lo.toFixed(2),c=null;try{c=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}if(c&&c.v!==undefined&&typeof c.at==='number'&&Date.now()-c.at<30*60*1000&&Date.now()>=c.at)return Promise.resolve(c.v&&typeof c.v.name==='string'&&num(c.v.val)!==null?c.v:null);
+    return f(la,lo).then(function(v){if(v&&(!isFinite(v.t)||Date.now()-v.t>3*DAY))v=null;try{sessionStorage.setItem(k,JSON.stringify({v:v,at:Date.now()}))}catch(e){}return v},function(){return null})}
+  function gaugeHtml(v){
+    var A={ea:'Environment Agency real-time flood and river level data (Open Government Licence). This uses Environment Agency flood and river level data from the real-time data API (Beta).',po:'Federal Waterways and Shipping Administration (WSV), PEGELONLINE – data licence Germany Zero 2.0.',us:'U.S. Geological Survey water data (public domain).'};
+    var ago=Math.max(0,Math.round((Date.now()-v.t)/60000)),when=ago<90?ago+' min ago':Math.round(ago/60)+' h ago';
+    var val=v.unit==='cm'?Math.round(v.val)+' cm':v.val.toFixed(2)+' m';
+    var st=v.state?' · <b>'+(v.state==='high'?'above the usual range':v.state==='low'?'below the usual range':'within the usual range')+'</b>':'';
+    return '<h3>'+ic('wave')+' River level nearby</h3><p><b>'+esc(v.name)+'</b>'+(v.river?' ('+esc(v.river)+')':'')+', '+v.d.toFixed(1)+' km away: '+val+st+', measured '+when+'.</p><p class="btNote">The gauge height is a local reference level, not water depth. High or fast-rising water means strong currents – do not swim in floodwater. <a href="'+esc(v.link)+'" target="_blank" rel="noopener">Official gauge page</a></p><p class="btSrc"><small>'+A[v.src]+'</small></p>';
+  }
   function slot(el, cls) { var g = el.querySelector('.btG2'); if (!g) return null; var c = g.querySelector('.' + cls); if (!c) { c = D.createElement('div'); c.className = 'btC ' + cls; c.hidden = true; g.appendChild(c); } return c; }
   function attach(el, pt, tz, mode, tok) {
     var la = pt.la, lo = pt.lo, st = el._cond = { tok: tok, sea: null, p: null, j: null };
@@ -161,6 +191,8 @@
     if (sl && (!el.classList.contains('btPick') || el.dataset.fish === '1')) { sl.innerHTML = solCard(la, lo, tz, ''); sl.hidden = false; } else if (sl) sl.remove();
     if (sc && mode !== 'out' && el.dataset.sea !== '0') sea(la, lo).then(function (v) { if (el._tok !== tok) return; st.sea = v || { T: null, wh: null }; if (v && (v.T !== null || v.wh !== null)) { sc.innerHTML = seaHtml(v); sc.hidden = false; } else sc.remove(); good(el); }, function () { sc.remove(); });
     else if (sc) sc.remove();
+    var gc = (inUK(la, lo) || inDE(la, lo) || inUS(la, lo)) ? slot(el, 'btGauge') : null;
+    if (gc) gauge(la, lo).then(function (v) { if (el._tok !== tok || !gc.isConnected) return; if (v) { gc.innerHTML = gaugeHtml(v); gc.hidden = false; } else gc.remove(); });
   }
   function wx(el, p, jf, tz) { var st = el._cond; if (!st) return; st.p = p; st.j = jf; st.tz = tz; good(el); }
   function good(el) {

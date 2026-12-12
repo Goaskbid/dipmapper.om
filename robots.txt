@@ -61,3 +61,40 @@ Disallow: /
 User-agent: PanguBot
 Disallow: /
 
+# AI search and user-directed assistants may read and cite public pages (no training use – see https://dipmapper.com/terms#rights)
+User-agent: OAI-SearchBot
+Disallow: /_tools/
+Disallow: /docs/
+Disallow: /AGENTS.md
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /_tools/
+Disallow: /docs/
+Disallow: /AGENTS.md
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /_tools/
+Disallow: /docs/
+Disallow: /AGENTS.md
+Allow: /
+
+User-agent: Claude-User
+Disallow: /_tools/
+Disallow: /docs/
+Disallow: /AGENTS.md
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /_tools/
+Disallow: /docs/
+Disallow: /AGENTS.md
+Allow: /
+
+User-agent: Perplexity-User
+Disallow: /_tools/
+Disallow: /docs/
+Disallow: /AGENTS.md
+Allow: /
+

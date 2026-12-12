@@ -27,6 +27,7 @@ ol b{font-weight:700;overflow-wrap:anywhere}ol small{grid-column:1;color:var(--m
 .ft a{color:var(--acc);font-weight:800;text-decoration:none}.ft a:hover{text-decoration:underline}
 .cta{display:block;margin-top:10px;text-align:center;padding:10px 12px;border-radius:999px;background:var(--acc);color:var(--accInk);font-weight:800;text-decoration:none}
 .sk{background:linear-gradient(90deg,var(--chip),var(--line),var(--chip));background-size:200% 100%;animation:sk 1.2s infinite;color:transparent!important}@keyframes sk{to{background-position:-200% 0}}
+.ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ac span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--chip);font-size:12px;font-weight:700}.ac b{width:8px;height:8px;border-radius:50%;display:inline-block}.ac .g{background:#0b6b45}.ac .f{background:#b7791f}.ac .p{background:#b91c1c}
 html[data-s=compact] .ph{display:none}html[data-s=compact] .near,html[data-s=compact] .bwq{display:none}
 html:not([data-s=compact]) .hd{display:none}
 html[data-s=large] .ph{height:220px}
@@ -36,7 +37,7 @@ html[data-s=large] .ph{height:220px}
 <div class="hd"><h1 id="T2">On the water near you</h1><p id="S2">Today</p></div>
 <div class="bd">
 <div class="cg" id="CG"><div class="c"><b class="sk">00°</b><span>Air</span></div><div class="c"><b class="sk">00°</b><span>Water</span></div><div class="c"><b class="sk">00</b><span>Wind</span></div><div class="c"><b class="sk">00:00</b><span>Sunset</span></div></div>
-<p class="v" id="V" hidden></p>
+<p class="v" id="V" hidden></p><div class="ac" id="AC" hidden></div>
 <div class="near"><h2>Nearby on DipMapper</h2><ol id="NL"><li><a href="https://dipmapper.com/spots" target="_blank" rel="noopener"><b>Swim spots and things to do</b><small>Loading …</small><i></i></a></li></ol></div>
 <div class="bwq" id="BWQ" hidden><h2>Official bathing water</h2><div class="bw" id="BW"></div></div>
 <a class="cta" id="CTA" href="https://dipmapper.com/spots" target="_blank" rel="noopener">Find swim spots nearby</a>
@@ -80,6 +81,7 @@ function draw(){
     else if(s!=null&&s<14)v='Cold water – for hardy swimmers, or a sauna and a dip';
     else if(w!=null&&w>=10)v='Windy – better for a walk by the water';
     else v='Check the spot before you go in';
+    if(w!=null&&!t){var A=[['Stand-up paddling / kayak',w>6?0:w<=4?2:1],['Sailing',w>=3&&w<=9?2:w<=12?1:0],['Kitesurfing',w>=7&&w<=14?2:w>=5.5&&w<=16?1:0]];$('AC').innerHTML=A.map(function(x){return '<span title="'+(x[1]===2?'suits':x[1]===1?'maybe':'not today')+' – from the forecast wind"><b class="'+(x[1]===2?'g':x[1]===1?'f':'p')+'"></b>'+x[0]+'</span>'}).join('');$('AC').hidden=false}
     $('V').innerHTML=E(v)+'<small>A rough guide from today’s forecast – not a safety check. Lifeguards and local signs come first.</small>';$('V').hidden=false}
 }
 draw();

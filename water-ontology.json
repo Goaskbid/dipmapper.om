@@ -1,0 +1,175 @@
+{
+ "name": "DipMapper water ontology",
+ "version": "24.3.0",
+ "url": "https://dipmapper.com/water-ontology",
+ "licence": "Schema description © DipMapper.com. Reuse of the structure with a link is welcome; content terms at https://dipmapper.com/terms#rights",
+ "evidence_levels": [
+  {
+   "id": "official",
+   "label": "Official",
+   "meaning": "Published by an authority: EU bathing-water classes, river gauges, fishing rules, emergency numbers. Shown as published, with the authority named."
+  },
+  {
+   "id": "measured",
+   "label": "Measured or modelled",
+   "meaning": "Weather, sea temperature, waves and river levels from national services and research models, always with the time of the reading."
+  },
+  {
+   "id": "curated",
+   "label": "Curated",
+   "meaning": "Written and checked by us: towns, experiences, seasons, risks. Each season says what kind it is – animals present, an operator’s programme or simply the best travel months."
+  },
+  {
+   "id": "community",
+   "label": "Community",
+   "meaning": "OpenStreetMap, Wikidata and Wikimedia Commons: large and open, but only as good as the local volunteers. Shown with the source so you can judge it."
+  },
+  {
+   "id": "calculated",
+   "label": "Calculated",
+   "meaning": "Our own reading of the data – the swim and activity verdicts, rankings, the Dip score. Labelled as a guide, never as a safety check."
+  }
+ ],
+ "classes": [
+  {
+   "name": "Water body",
+   "covers": "Sea, lake, river, lagoon, fjord, spring",
+   "source": "OpenStreetMap, Wikidata",
+   "evidence": "community",
+   "identifier": "OSM / Wikidata ID"
+  },
+  {
+   "name": "Bathing water",
+   "covers": "22,289 official sites with four seasons of classes",
+   "source": "European Environment Agency",
+   "evidence": "official",
+   "identifier": "EEA bathing-water ID"
+  },
+  {
+   "name": "Swim spot and access point",
+   "covers": "Beaches, lake baths, pools, piers, slipways, harbours",
+   "source": "OpenStreetMap, checked weekly",
+   "evidence": "community",
+   "identifier": "OSM ID"
+  },
+  {
+   "name": "Town",
+   "covers": "185 beach towns and cruise ports",
+   "source": "DipMapper",
+   "evidence": "curated",
+   "identifier": "Page address"
+  },
+  {
+   "name": "Experience",
+   "covers": "Boat trips, diving, wildlife, spas – 283 with their own page",
+   "source": "DipMapper, with official links",
+   "evidence": "curated",
+   "identifier": "Page address"
+  },
+  {
+   "name": "River or lake gauge",
+   "covers": "Live level near the place, in England, Germany and the USA",
+   "source": "Environment Agency, WSV PEGELONLINE, USGS",
+   "evidence": "measured",
+   "identifier": "Station number"
+  },
+  {
+   "name": "Conditions",
+   "covers": "Air, wind, waves, sea temperature, sunset – for a place and an hour",
+   "source": "MET Norway, NOAA, NASA JPL, PacIOOS",
+   "evidence": "measured",
+   "identifier": "Place + time"
+  },
+  {
+   "name": "Verdict",
+   "covers": "Swim, paddle, sail, kite, snorkel, surf – today",
+   "source": "Calculated in your browser",
+   "evidence": "calculated",
+   "identifier": "Place + time"
+  },
+  {
+   "name": "Species and season",
+   "covers": "65 species with where and when to see them",
+   "source": "DipMapper, GBIF records",
+   "evidence": "curated",
+   "identifier": "Species page"
+  },
+  {
+   "name": "Fish, fishing water and rule",
+   "covers": "98 fish and 195 water profiles; licences and limits for 41 countries",
+   "source": "Authorities, DipMapper",
+   "evidence": "official",
+   "identifier": "Page address"
+  },
+  {
+   "name": "Hazard",
+   "covers": "Jellyfish, storms, currents, stinging animals, algae",
+   "source": "Authorities and DipMapper",
+   "evidence": "curated",
+   "identifier": "Page address"
+  },
+  {
+   "name": "Ferry route and island",
+   "covers": "Mapped lines between ports and islands",
+   "source": "OpenStreetMap",
+   "evidence": "community",
+   "identifier": "OSM ID"
+  },
+  {
+   "name": "Photo",
+   "covers": "Checked for licence, author and size",
+   "source": "Wikimedia Commons",
+   "evidence": "community",
+   "identifier": "Commons file"
+  },
+  {
+   "name": "Correction",
+   "covers": "A visitor reports what they found on the spot",
+   "source": "People on the water",
+   "evidence": "community",
+   "identifier": "Message, checked by us"
+  }
+ ],
+ "relations": [
+  {
+   "subject": "A bathing water",
+   "predicate": "lies on",
+   "object": "a water body, near a town and its swim spots"
+  },
+  {
+   "subject": "A gauge",
+   "predicate": "measures",
+   "object": "a river or lake near a place"
+  },
+  {
+   "subject": "Conditions",
+   "predicate": "describe",
+   "object": "a place at an hour; a verdict is calculated from them"
+  },
+  {
+   "subject": "A species",
+   "predicate": "is seen at",
+   "object": "experiences and towns, in named months"
+  },
+  {
+   "subject": "A fishing rule",
+   "predicate": "applies to",
+   "object": "a water and a fish, set by an authority"
+  },
+  {
+   "subject": "A hazard",
+   "predicate": "affects",
+   "object": "a region in named months"
+  },
+  {
+   "subject": "A ferry route",
+   "predicate": "connects",
+   "object": "ports and islands"
+  },
+  {
+   "subject": "A correction",
+   "predicate": "changes",
+   "object": "any of the above, once checked"
+  }
+ ]
+}

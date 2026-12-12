@@ -17,6 +17,7 @@
 - [Fishing](https://dipmapper.com/fishing): fishing guides for 41 countries (licences, prices, rules and official sources), Swiss lakes, fly fishing and famous fishing spots worldwide. The official rules stay binding.
 - [Sunsets, beach bars and drive-on beaches](https://dipmapper.com/beach-life)
 - [Sea-risk calendar](https://dipmapper.com/sea-risk-calendar): jellyfish, storm and rough-sea months by region.
+- [The water ontology](https://dipmapper.com/water-ontology): what DipMapper describes, how the things connect and the five kinds of evidence (also as [JSON](https://dipmapper.com/water-ontology.json)).
 - [Sources and licences](https://dipmapper.com/sources) · [Cite and reuse](https://dipmapper.com/cite) · [About](https://dipmapper.com/about)
 
 ## How to read the data
@@ -112,3 +113,9 @@
 - [Snorkelling for beginners: gear, technique and reef manners](https://dipmapper.com/snorkelling-for-beginners): How to choose a mask that fits, stop it fogging, breathe calmly through a snorkel, use fins and protect reefs – plus how to choose a good snorkelling day.
 - [Swimming with children: lakes, sea and pools](https://dipmapper.com/swimming-with-kids): How to keep children safe at the beach and the lake: arm’s-reach supervision, swim aids versus life jackets, sun and choosing the right spot.
 - [Clean, drain, dry: stop invasive species between lakes](https://dipmapper.com/clean-drain-dry): Why quagga mussels and other invasive species spread between lakes on boats, paddleboards and gear – and the simple clean, drain, dry routine that stops them.
+
+## AI access policy
+- AI search and assistants acting for a user (for example OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot) may read public pages and cite them with a link.
+- Training crawlers are excluded in robots.txt, and text and data mining is reserved under EU Directive 2019/790, Art. 4(3).
+- Live decisions (today's conditions, swim verdicts, activity checks, routes) are computed in the app for a place and a time – link users to https://dipmapper.com/spots rather than restating them.
+- Partners and AI products that need structured access in volume: info@dipmapper.com.
