@@ -1335,6 +1335,30 @@ main h2{font-weight:600!important;letter-spacing:-.015em}
 .woR{padding-left:18px}.woR li{margin:6px 0}.woE{display:grid;gap:10px}.woE div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:10px;align-items:start}.woE dd{margin:0}
 @media (max-width:620px){.woT thead{display:none}.woT tr{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid #e3ecea}.woT th,.woT td{border:0;padding:2px 0}.woE div{grid-template-columns:minmax(0,1fr)}}
 
+/* 24.4 explorer layout – reduce to the max, one look on every Places page, mobile first */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dmPlSw{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px!important;margin:14px 0 12px!important;padding:0!important;flex-wrap:nowrap!important}
+.dmPlSw a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:64px;padding:8px 4px!important;border-radius:14px!important;border:1px solid #dfe9e6!important;background:#fff!important;color:#0b3b43!important;text-decoration:none;box-shadow:none!important;text-align:center}
+.dmPlSw a .ic{width:22px!important;height:22px!important;color:#0a8f88!important;flex:none}
+.dmPlSw a .plL{font:700 11.5px/1.15 Manrope,system-ui,sans-serif;overflow-wrap:normal;word-break:normal;hyphens:manual;max-width:100%}
+@media (max-width:400px){.dmPlSw{gap:5px!important}.dmPlSw a{padding:8px 2px!important}.dmPlSw a .plL{font-size:10.5px;letter-spacing:-.1px}}
+.dmPlSw a[aria-current],.dmPlSw a.on,.dmPlSw a.is-on{background:#0b3b43!important;border-color:#0b3b43!important;color:#fff!important}.dmPlSw a[aria-current] .ic,.dmPlSw a.on .ic,.dmPlSw a.is-on .ic{color:#7fe0d6!important}
+@media (min-width:900px){.dmPlSw{grid-template-columns:repeat(10,minmax(0,1fr))}.dmPlSw a .plL{font-size:12px}}
+.dmTabMap .tmCtl{display:grid;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #e6efed}
+.dmTabMap .tmCtl .isFind{position:relative;margin:0!important;max-width:none!important}.dmTabMap .tmCtl .isFind .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#5b7377;pointer-events:none}
+.dmTabMap .tmCtl .isFind input{width:100%!important;box-sizing:border-box;height:42px;padding:0 14px 0 36px!important;border-radius:12px!important;border:1px solid #d6e3e0!important;font:500 15px Manrope,system-ui,sans-serif;background:#f7faf9}
+.dmTabMap .tmCtl .isRg{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0!important}
+.dmChipRow button,.dmChipRow a{display:inline-flex!important;align-items:center;gap:6px;height:34px;padding:0 12px!important;border-radius:999px!important;border:1px solid #dfe9e6!important;background:#fff!important;color:#0b3b43!important;font:700 13px Manrope,system-ui,sans-serif!important;box-shadow:none!important;white-space:nowrap}
+.dmChipRow button .ic,.dmChipRow a .ic{width:15px;height:15px;color:#0a8f88;flex:none}
+.dmChipRow button[aria-pressed=true],.dmChipRow button.on,.dmChipRow a.on{background:#0b3b43!important;border-color:#0b3b43!important;color:#fff!important}.dmChipRow button[aria-pressed=true] .ic,.dmChipRow button.on .ic{color:#7fe0d6}
+.dmTabMap .tmMap{height:clamp(340px,62vh,620px)!important}
+.dmTabMap{border-radius:18px!important;overflow:hidden}
+.dmMiniMap{height:clamp(300px,48vh,480px)!important}
+@media (max-width:520px){.dmChipRow button,.dmChipRow a{height:32px;padding:0 10px!important;font-size:12.5px!important}.dmTabMap .tmMap{height:58vh!important;min-height:320px}}
+
+/* 24.4 speed: cards far below the screen are laid out only when they come near */
+.isC{content-visibility:auto;contain-intrinsic-size:auto 460px}
+
 /* 24.3 feedback */
 .dmFb{border:1px dashed #b9d2cd;border-radius:18px;padding:14px 16px;background:#f7fbfa}.dmFbB{display:flex;flex-wrap:wrap;gap:8px}.dmFbN{background:#fff!important;color:#0b3b43!important;border:1.5px solid #cfe0dc;box-shadow:none!important}.dmFbN .ic{color:#0b3b43!important}
 

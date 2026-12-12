@@ -1,109 +1,157 @@
-"""DipMapper data collector v2 (GitHub Actions). Finds (1) real map positions for picks that only have an area/country centre,
-(2) candidate piers / harbours / marinas for trips whose operator sets the departure point, (3) phone and e-mail published on the
-provider's own website (home page + up to 3 contact/about/booking pages). Results are CANDIDATES with their source; DipMapper
-reviews them before anything is published. Respects Nominatim's usage policy (max 1 request/second, identifying User-Agent)."""
-import json, re, ssl, time, html, sys, threading, urllib.request, urllib.parse, concurrent.futures
-T0 = time.time(); DEADLINE = T0 + 70 * 60  # finish well inside the 90-minute job limit
+"""DipMapper places crawler (GitHub Actions, "Data collector 2" workflow, started by hand).
+1. Waterfront venues for every beach town and every lake or river profile: restaurants, bars, cafés, pubs, beer gardens and ice-cream
+   places on the shore (sea, beach, lake, river) and seafood restaurants nearby, with opening hours, terrace, wheelchair, website,
+   phone and the nearest car park - from OpenStreetMap (ODbL, attribution on every page that uses it).
+2. Open place data from Wikidata (CC0): beaches, coves, bays, lagoons, lakes, reservoirs, waterfalls, springs, hot springs, fjords,
+   islands, marinas and lighthouses with coordinates, country, a Commons photo and a popularity measure (Wikipedia language versions).
+Result: data-collect2.json (gzip + base64 inside JSON, read by the DipMapper build). Polite: identifying User-Agent, two requests at a
+time per Overpass server, pauses between requests, hard deadline well inside the job limit."""
+import json, time, gzip, base64, threading, urllib.request, urllib.parse, concurrent.futures, os
 from math import radians, sin, cos, asin, sqrt
-UA = 'DipMapper-data-collector/2.0 (+https://dipmapper.com)'
-BUA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
-ctx = ssl.create_default_context()
-def get(u, ua=UA, t=25):
-    r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': ua, 'Accept-Language': 'en'}), timeout=t, context=ctx)
-    return r.read(2_000_000).decode('utf8', 'ignore'), r.geturl()
+T0 = time.time(); DEADLINE = T0 + 75 * 60
+UA = 'DipMapper places crawler/1.0 (+https://dipmapper.com; info@dipmapper.com)'
+HOSTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
+SEM = {h: threading.Semaphore(1) for h in HOSTS}
+BAD = {h: 0 for h in HOSTS}  # servers that keep failing are tried last
+AM = 'restaurant|bar|cafe|pub|biergarten|ice_cream'
+KEEP = ('cuisine', 'opening_hours', 'website', 'contact:website', 'phone', 'contact:phone', 'outdoor_seating', 'wheelchair', 'reservation', 'takeaway',
+        'diet:vegetarian', 'diet:vegan', 'addr:street', 'addr:housenumber', 'addr:city', 'addr:postcode', 'description', 'name:en', 'brand', 'stars', 'smoking', 'dog', 'internet_access', 'payment:cards')
+
 def km(a, b, c, d):
     x = sin(radians(c - a) / 2); y = sin(radians(d - b) / 2); return 12742 * asin(sqrt(x * x + cos(radians(a)) * cos(radians(c)) * y * y))
-_last = [0.0]
-def nom(q, extra=''):
-    if time.time() > DEADLINE: return []
-    w = 1.1 - (time.time() - _last[0])
-    if w > 0: time.sleep(w)
-    _last[0] = time.time()
-    try:
-        return json.loads(get('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=0&extratags=0&q=' + urllib.parse.quote(q) + extra, t=10)[0])
-    except Exception as e:
-        return []
-GENERIC = r'\b(diving|dive|snorkelling|snorkeling|snorkel|tour|tours|trip|excursion|day|boat|cruise|kayaking|kayak|watching|whale|whales|reef|and|seasonal|scenic|experience|expedition|swim|swimming|discovery|outing|feeding|season|shore-based|safari|crossing|journey)\b'
-P = json.load(open('picks.json', encoding='utf8'))
-out = {'collected_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'positions': {}, 'piers': {}, 'contacts': {}, 'attribution': 'Positions and piers: © OpenStreetMap contributors (ODbL) via Nominatim; Wikipedia (CC BY-SA). Contacts: the providers\' own websites.'}
-# 3) contacts, deeper crawl
-TEL = re.compile(r'href=["\']tel:([^"\']+)["\']', re.I); MAIL = re.compile(r'href=["\']mailto:([^"\'?]+)', re.I)
-LD = re.compile(r'"(telephone|email)"\s*:\s*"([^"]{5,80})"', re.I)
-LINK = re.compile(r'<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
-KEY = re.compile(r'contact|kontakt|contatti|contacto|impressum|imprint|about|booking|book|reserv|info', re.I)
-def contacts(p):
-    res = {'tel': [], 'mail': [], 'src': []}
-    try: h, final = get(p['u'], BUA)
-    except Exception as e: return p['id'], {'error': type(e).__name__}
-    host = urllib.parse.urlsplit(final).netloc; pages = [(final, h)]; urls = []
-    for href, txt in LINK.findall(h):
-        u = urllib.parse.urljoin(final, html.unescape(href))
-        if urllib.parse.urlsplit(u).netloc == host and (KEY.search(href) or KEY.search(re.sub('<[^>]+>', '', txt))) and u not in urls and u != final: urls.append(u)
-    for u in urls[:3]:
-        try: pages.append((u, get(u, BUA)[0]))
-        except Exception: pass
-    for u, h in pages:
-        f = False
-        for t in TEL.findall(h):
-            t = urllib.parse.unquote(html.unescape(t)).strip()
-            if 7 <= len(re.sub(r'\D', '', t)) <= 15 and t not in res['tel']: res['tel'].append(t); f = True
-        for e in MAIL.findall(h):
-            e = urllib.parse.unquote(html.unescape(e)).strip()
-            if re.fullmatch(r'[^@\s]+@[^@\s]+\.[a-z]{2,}', e, re.I) and e.lower() not in [x.lower() for x in res['mail']]: res['mail'].append(e); f = True
-        for k, v in LD.findall(h):
-            v = html.unescape(v).strip()
-            if k.lower() == 'telephone' and 7 <= len(re.sub(r'\D', '', v)) <= 15 and v not in res['tel']: res['tel'].append(v); f = True
-            if k.lower() == 'email' and '@' in v and v not in res['mail']: res['mail'].append(v); f = True
-        if f: res['src'].append(u)
-    res['tel'] = res['tel'][:3]; res['mail'] = res['mail'][:3]
-    return p['id'], res
-need = [p for p in P if p.get('u') and not (p.get('p') and p.get('e'))]
-def run_contacts():
-    with concurrent.futures.ThreadPoolExecutor(10) as ex:
-        futs = [ex.submit(contacts, p) for p in need]
-        for f in concurrent.futures.as_completed(futs):
+
+def overpass(q, tag):
+    # the public Overpass servers answer 502/429 or an empty page when busy: try every server, back off, try again (up to ~4 minutes per area)
+    for k in range(8):
+        if time.time() > DEADLINE: return None
+        for h in sorted(HOSTS, key=lambda x: BAD[x]):
+            with SEM[h]:
+                try:
+                    r = urllib.request.urlopen(urllib.request.Request(h, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': UA}), timeout=150)
+                    b = r.read()
+                    if not b.strip().startswith(b'{'): raise ValueError('not JSON (server busy)')
+                    j = json.loads(b); time.sleep(1.0); BAD[h] = max(0, BAD[h] - 1); return j
+                except Exception as e:
+                    BAD[h] += 1; print('overpass', tag, h.split('/')[2], str(e)[:70])
+        time.sleep(min(60, 8 * (k + 1)))
+    return None
+
+def q_town(la, lo):
+    c = '%.5f,%.5f' % (la, lo)
+    return ('[out:json][timeout:120];'
+            'way(around:6000,%s)[natural=coastline]->.cl;nwr(around:6000,%s)[natural=beach]->.be;'
+            'way(around:6000,%s)[natural=water]->.lk;rel(around:6000,%s)[natural=water]->.lr;'
+            '(nwr(around.cl:180)[amenity~"^(%s)$"][name](around:6000,%s);)->.s;'
+            '(nwr(around.be:180)[amenity~"^(%s)$"][name];)->.b;'
+            '(nwr(around.lk:120)[amenity~"^(%s)$"][name](around:6000,%s);nwr(around.lr:120)[amenity~"^(%s)$"][name](around:6000,%s);)->.l;'
+            '(nwr(around:9000,%s)[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|oyster|sushi",i][name];)->.f;'
+            '(nwr(around:6000,%s)[leisure=beach_resort][name];)->.r;'
+            '.s out center tags qt 300;out count;.b out center tags qt 300;out count;.l out center tags qt 300;out count;.f out center tags qt 150;out count;.r out center tags qt 80;out count;'
+            '(.s;.b;.l;.f;.r;)->.v;nwr(around.v:400)[amenity=parking];out center tags qt 600;') % (c, c, c, c, AM, c, AM, AM, c, AM, c, c, c)
+
+def q_water(la, lo):
+    c = '%.5f,%.5f' % (la, lo)
+    return ('[out:json][timeout:150];is_in(%s)->.a;(way(pivot.a)[natural=water];rel(pivot.a)[natural=water];)->.in;'
+            '(way(around:1500,%s)[natural=water];rel(around:1500,%s)[natural=water];)->.nr;'
+            'way(around:2500,%s)[waterway~"^(river|canal)$"]->.rv;'
+            '(nwr(around.in:150)[amenity~"^(%s)$"][name];)->.l;(nwr(around.nr:150)[amenity~"^(%s)$"][name](around:15000,%s);)->.n;'
+            '(nwr(around.rv:90)[amenity~"^(%s)$"][name];)->.r;'
+            '(nwr(around.in:2500)[amenity=restaurant][cuisine~"fish|seafood",i][name];nwr(around:10000,%s)[amenity=restaurant][cuisine~"fish",i][name];)->.f;'
+            '.l out center tags qt 300;out count;.n out center tags qt 200;out count;.r out center tags qt 120;out count;.f out center tags qt 80;out count;'
+            '(.l;.n;.r;.f;)->.v;nwr(around.v:400)[amenity=parking];out center tags qt 800;') % (c, c, c, c, AM, AM, c, AM, c)
+
+def pos(x):
+    if 'lat' in x: return x['lat'], x['lon']
+    c = x.get('center') or {}
+    return c.get('lat'), c.get('lon')
+
+def venues(t):
+    if time.time() > DEADLINE: return None
+    la, lo = t['la'], t['lo']
+    j = overpass(q_town(la, lo) if t['k'] == 'town' else q_water(la, lo), t['id'])
+    if not j: return None
+    els = j.get('elements', [])
+    # the "out" statements come in a fixed order; a count element separates the first set from the rest - rebuild sets by order of appearance
+    groups, cur = [], []
+    for x in els:
+        if x.get('type') == 'count': groups.append(cur); cur = []; continue
+        cur.append(x)
+    groups.append(cur)
+    flat = [x for g in groups for x in g]
+    names = ('sea', 'beach', 'lake', 'fish', 'beach') if t['k'] == 'town' else ('lake', 'lake', 'river', 'fish')
+    park = groups[len(names)] if len(groups) > len(names) else []
+    out, seen = [], set()
+    def add(x, w):
+        key = (x['type'], x['id'])
+        if key in seen: return
+        tg = x.get('tags', {}); la2, lo2 = pos(x)
+        if la2 is None or not tg.get('name') or tg.get('amenity') == 'parking': return
+        seen.add(key)
+        pk = None
+        for p in park:
+            pla, plo = pos(p)
+            if pla is None: continue
+            d = km(la2, lo2, pla, plo) * 1000
+            if d <= 400 and (pk is None or d < pk[0]): pk = (d, p.get('tags', {}))
+        cu = tg.get('cuisine', '').lower()
+        rec = {'o': x['type'][0] + str(x['id']), 'n': tg['name'][:90], 'a': tg.get('amenity') or tg.get('leisure', ''), 'la': round(la2, 5), 'lo': round(lo2, 5),
+               'w': w, 'd': round(km(la, lo, la2, lo2), 2), 'fish': any(s in cu for s in ('fish', 'seafood', 'oyster'))}
+        for k in KEEP:
+            if tg.get(k): rec[k] = tg[k][:160]
+        if pk: rec['pk'] = {'m': int(pk[0]), 'n': pk[1].get('name', '')[:60], 'fee': pk[1].get('fee', ''), 'cap': pk[1].get('capacity', ''), 'acc': pk[1].get('access', '')}
+        out.append(rec)
+    for g, w in zip(groups, names):
+        for x in g: add(x, w)
+    return {'id': t['id'], 'k': t['k'], 'n': t['n'], 'la': la, 'lo': lo, 'at': time.strftime('%Y-%m-%d'), 'v': out[:400], 'parking_seen': len(park)}
+
+def wikidata():
+    CLS = {'beach': ('Q40080', 1), 'cove': ('Q31615', 1), 'bay': ('Q39594', 3), 'lagoon': ('Q187223', 1), 'lake': ('Q23397', 3), 'reservoir': ('Q131681', 3),
+           'waterfall': ('Q34038', 1), 'spring': ('Q124714', 2), 'hot-spring': ('Q177380', 1), 'fjord': ('Q45776', 1), 'island': ('Q23442', 4),
+           'marina': ('Q721207', 1), 'lighthouse': ('Q39715', 2)}
+    H = {'User-Agent': UA, 'Accept': 'application/sparql-results+json'}
+    res = {}
+    for name, (q, mins) in CLS.items():
+        sp = ('SELECT ?i ?l ?d ?lat ?lon ?cc ?img ?sl ?wp WHERE { ?i wdt:P31 wd:%s; wikibase:sitelinks ?sl. FILTER(?sl >= %d) '
+              '?i p:P625/psv:P625 [wikibase:geoLatitude ?lat; wikibase:geoLongitude ?lon]. '
+              'OPTIONAL { ?i wdt:P17 ?c. ?c wdt:P297 ?cc } OPTIONAL { ?i wdt:P18 ?img } '
+              'OPTIONAL { ?wp schema:about ?i; schema:isPartOf <https://en.wikipedia.org/> } '
+              'OPTIONAL { ?i rdfs:label ?l. FILTER(LANG(?l) = "en") } OPTIONAL { ?i schema:description ?d. FILTER(LANG(?d) = "en") } }') % (q, mins)
+        rows = None
+        for k in range(4):
+            if k: sp = sp.replace('FILTER(?sl >= %d)' % mins, 'FILTER(?sl >= %d)' % (mins * 2)); mins *= 2
             try:
-                pid, r = f.result()
-                out['contacts'][pid] = r
+                r = urllib.request.urlopen(urllib.request.Request('https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': sp, 'format': 'json'}), headers=H), timeout=180)
+                rows = json.load(r)['results']['bindings']; break
             except Exception as e:
-                pass
-            if time.time() > DEADLINE: break
-def save():
-    json.dump(out, open('data-collect2.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-th = threading.Thread(target=run_contacts, daemon=True); th.start()
-try:
-    # 1) positions
-    for p in P:
-        if p.get('x') not in (1, 2) or p.get('la') is None: continue
-        core = re.sub(r'\s+', ' ', re.sub(GENERIC, ' ', p['n'], flags=re.I)).strip(' ,-')
-        hits = []
-        for q in [core + ', ' + p['c'], p['n'] + ', ' + p['c'], (p.get('ar') or '') + ', ' + p['c']]:
-            if not q.strip(', '): continue
-            for r in nom(q):
-                try: la, lo = float(r['lat']), float(r['lon'])
-                except Exception: continue
-                hits.append({'q': q, 'name': r.get('name') or r.get('display_name', '')[:80], 'display': r.get('display_name', '')[:200], 'cls': r.get('category') or r.get('class'), 'type': r.get('type'), 'la': round(la, 5), 'lo': round(lo, 5), 'km_from_old': round(km(p['la'], p['lo'], la, lo)), 'osm': '%s/%s' % (r.get('osm_type'), r.get('osm_id'))})
-            if hits: break
-        out['positions'][p['id']] = hits[:5]
-    # 2) piers for trips with an operator-set departure (place text in picks.json "g")
-    seen = {}
-    for p in P:
-        g = p.get('g') or ''
-        if not g or p.get('gl') not in ('Starts from', 'Area'): continue
-        if g not in seen:
-            cand = []
-            for kind in ['pier', 'harbour']:
-                for r in nom(g.split(',')[0] + ' ' + kind + ', ' + p['c']):
-                    c = r.get('category') or r.get('class'); t = r.get('type')
-                    if (c, t) in (('man_made', 'pier'), ('amenity', 'ferry_terminal'), ('leisure', 'marina'), ('landuse', 'harbour'), ('harbour', 'yes'), ('waterway', 'dock'), ('man_made', 'breakwater'), ('place', 'locality')) or c in ('harbour',) or 'pier' in (r.get('name') or '').lower() or 'port' in (r.get('name') or '').lower():
-                        cand.append({'kind': kind, 'name': r.get('name') or '', 'display': r.get('display_name', '')[:200], 'cls': c, 'type': t, 'la': round(float(r['lat']), 5), 'lo': round(float(r['lon']), 5), 'osm': '%s/%s' % (r.get('osm_type'), r.get('osm_id'))})
-                if len(cand) >= 3: break
-            seen[g] = cand
-        out['piers'][p['id']] = {'place': g, 'candidates': [dict(c, km_from_pick=round(km(p['la'], p['lo'], c['la'], c['lo']))) for c in seen[g]][:4]}
-except Exception as e:
-    out['error_geo'] = repr(e)
-th.join(max(0, DEADLINE - time.time()))
-out['finished_at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()); out['minutes'] = round((time.time() - T0) / 60, 1)
-save()
-print('positions', sum(1 for v in out['positions'].values() if v), '/', len(out['positions']), '| piers', sum(1 for v in out['piers'].values() if v['candidates']), '/', len(out['piers']), '| contacts', sum(1 for v in out['contacts'].values() if v.get('tel') or v.get('mail')), '/', len(need), '|', out['minutes'], 'min')
-sys.exit(0)
+                print('wikidata', name, e); time.sleep(20)
+        if rows is None: continue
+        seen = {}
+        for b in rows:
+            qid = b['i']['value'].rsplit('/', 1)[-1]
+            if qid in seen: continue
+            try: la, lo = round(float(b['lat']['value']), 5), round(float(b['lon']['value']), 5)
+            except Exception: continue
+            seen[qid] = [qid, b.get('l', {}).get('value', ''), la, lo, b.get('cc', {}).get('value', ''), urllib.parse.unquote(b.get('img', {}).get('value', '').rsplit('/', 1)[-1]),
+                         int(b['sl']['value']), b.get('wp', {}).get('value', '').rsplit('/', 1)[-1], b.get('d', {}).get('value', '')[:120]]
+        res[name] = {'class': q, 'rows': sorted(seen.values(), key=lambda r: -r[6])}
+        print('wikidata %s: %d places' % (name, len(seen)))
+        time.sleep(4)
+    return res
+
+if __name__ == '__main__':
+    targets = json.load(open('_tools/crawl-targets.json', encoding='utf8'))
+    result = {'at': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'licence': {'venues': 'OpenStreetMap contributors, ODbL 1.0', 'wikidata': 'CC0'}, 'venues': [], 'wd': {}}
+    try:
+        result['wd'] = wikidata()
+    except Exception as e:
+        print('wikidata failed', e)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for i, r in enumerate(ex.map(venues, targets)):
+            if r: result['venues'].append(r)
+            if i % 25 == 0: print('venues', i, 'of', len(targets), 'areas done,', sum(len(x['v']) for x in result['venues']), 'venues', int(time.time() - T0), 's')
+    raw = json.dumps(result, ensure_ascii=False, separators=(',', ':')).encode()
+    json.dump({'at': result['at'], 'format': 'gzip+base64 JSON, read by the DipMapper build', 'areas': len(result['venues']),
+               'venues': sum(len(x['v']) for x in result['venues']), 'wikidata': {k: len(v['rows']) for k, v in result['wd'].items()},
+               'gz': base64.b64encode(gzip.compress(raw, 9)).decode()}, open('data-collect2.json', 'w'))
+    print('done: %d areas, %d venues, wikidata %s, %.1f MB raw, %.1f min' % (len(result['venues']), sum(len(x['v']) for x in result['venues']),
+          {k: len(v['rows']) for k, v in result['wd'].items()}, len(raw) / 1e6, (time.time() - T0) / 60))

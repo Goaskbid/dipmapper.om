@@ -1,80 +1,23 @@
 DipMapper repo clean-up check
 
-Website files: 3448, 100.4 MB (GitHub Pages limit 1 GB)
-Git history: count: 44, in-pack: 73682, size-pack: 1.21 GiB
+Website files: 3582, 102.9 MB (GitHub Pages limit 1 GB)
+Git history: count: 134, in-pack: 76557, size-pack: 1.24 GiB
 
 Junk in the repository root (removed by the next deploy): 0
 
-Possibly unused (report only – needs the owner's yes before removal): 69
-  near/-10_-70.json
-  near/-10_20.json
-  near/-20_-60.json
-  near/-20_-70.json
-  near/-20_20.json
-  near/-30_-60.json
-  near/-30_20.json
-  near/0_-80.json
-  near/0_-90.json
-  near/0_100.json
-  near/0_110.json
-  near/0_120.json
-  near/0_130.json
-  near/0_70.json
-  near/0_80.json
-  near/0_90.json
-  near/10_50.json
-  near/10_70.json
-  near/10_90.json
-  near/20_-70.json
-  near/20_140.json
-  near/20_30.json
-  near/20_40.json
-  near/20_50.json
-  near/20_60.json
-  near/20_70.json
-  near/30_-110.json
-  near/30_-70.json
-  near/30_0.json
-  near/30_10.json
-  near/30_20.json
-  near/30_30.json
-  near/40_-100.json
-  near/40_-120.json
-  near/40_-90.json
-  near/40_0.json
-  near/40_10.json
-  near/40_100.json
-  near/40_20.json
-  near/40_30.json
-  near/40_40.json
-  near/50_-120.json
-  near/50_0.json
-  near/50_10.json
-  near/50_100.json
-  near/50_20.json
-  near/50_30.json
-  near/60_0.json
-  near/60_10.json
-  near/60_20.json
-  near/60_30.json
-  near/60_40.json
-  near/70_10.json
-  near/70_20.json
-  near/70_30.json
-  sx/66a31013b3fa.js
-  sx/8b91f7dcab73.js
-  sx/b007cd49d311.js
-  sx/d-2d4d754ec0ef.js
-  sx/d-39fc21be0caa.js
-  sx/m-dive-3ccfba47f4.json
-  sx/m-islands-09bce2c07f.json
-  sx/m-islands-ceb8e5e50c.json
-  sx/m-reef-3ee65a7be5.json
-  sx/m-reef-9cd040fe4a.json
-  sx/m-sealife-d083261c10.json
-  sx/m-towns-95563efbde.json
-  sx/m-waters-d59530727e.json
-  sx/m-waters-fb94004413.json
+Possibly unused (report only – needs the owner's yes before removal): 12
+  VERSION.json
+  sx/4e0712a1516e.js
+  sx/d-a28870027ab1.js
+  sx/m-alpine-swim-b7316a1665.json
+  sx/m-dive-1576d936a2.json
+  sx/m-eat-cf5c46a93c.json
+  sx/m-islands-472d92141c.json
+  sx/m-islands-ebecade5e7.json
+  sx/m-reef-07d15ffb08.json
+  sx/m-sealife-3d36d6855b.json
+  sx/m-towns-82472bc652.json
+  sx/m-waters-bf9beeea2e.json
 
 Largest files:
   5.9 MB  explore-classic-data.json

@@ -32,8 +32,25 @@ html[data-s=compact] .ph{display:none}html[data-s=compact] .near,html[data-s=com
 html:not([data-s=compact]) .hd{display:none}
 html[data-s=large] .ph{height:220px}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
+/* 24.4 eye candy: drifting waves, live weather glyphs, a water-temperature bar, staggered entrance – all calm, all off with reduced motion */
+.wv{position:absolute;left:0;right:0;bottom:-1px;height:20px;z-index:1;pointer-events:none;overflow:hidden}.wv svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.wv .w1{fill:var(--bg);opacity:.55;animation:wv 14s linear infinite}.wv .w2{fill:var(--bg);animation:wv 9s linear infinite reverse}
+@keyframes wv{to{transform:translateX(-50%)}}
+.ph h1{bottom:46px}.ph p{bottom:26px}
+.c{position:relative;overflow:hidden;animation:cin .5s cubic-bezier(.2,.7,.2,1) both}.c:nth-child(2){animation-delay:.06s}.c:nth-child(3){animation-delay:.12s}.c:nth-child(4){animation-delay:.18s}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}}
+.c .g{position:absolute;right:7px;top:7px;width:26px;height:26px}
+.g .ray{transform-origin:13px 13px;animation:spin 18s linear infinite}.g .cl{animation:drift 6s ease-in-out infinite alternate}.g .dr{animation:drop 1.4s linear infinite}.g .dr:nth-of-type(2){animation-delay:.45s}.g .dr:nth-of-type(3){animation-delay:.9s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{to{transform:translateX(3px)}}@keyframes drop{from{transform:translateY(-3px);opacity:0}40%{opacity:1}to{transform:translateY(5px);opacity:0}}
+.tb{display:block;height:5px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}.tb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#3b82c4,#0a8f88,#e0a43a,#e0613a);background-size:var(--tw,100%) 100%;width:var(--tp,0%);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.c.sun{background:linear-gradient(160deg,color-mix(in srgb,#f3b35a 18%,var(--chip)),var(--chip) 70%)}
+.wa{display:inline-block;width:12px;height:12px;margin-left:4px;vertical-align:-1px;transition:transform 1s}
+.v{position:relative;padding-left:40px!important}.v::before{content:"";position:absolute;left:12px;top:11px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--acc) 20%);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 45%,transparent);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.wv .w1,.wv .w2,.c,.g *,.v::before{animation:none!important}.tb i{transition:none}}
+
 </style></head><body><div class="w" id="W">
-<div class="ph" id="PH"><small id="PC"></small><h1 id="T1">On the water near you</h1><p id="S1">Today</p></div>
+<div class="ph" id="PH"><small id="PC"></small><h1 id="T1">On the water near you</h1><p id="S1">Today</p><div class="wv" aria-hidden="true"><svg viewBox="0 0 1200 34" preserveAspectRatio="none"><path class="w1" d="M0 16 Q75 6 150 16 T300 16 T450 16 T600 16 T750 16 T900 16 T1050 16 T1200 16 V34 H0Z"/><path class="w2" d="M0 22 Q100 12 200 22 T400 22 T600 22 T800 22 T1000 22 T1200 22 V34 H0Z"/></svg></div></div>
 <div class="hd"><h1 id="T2">On the water near you</h1><p id="S2">Today</p></div>
 <div class="bd">
 <div class="cg" id="CG"><div class="c"><b class="sk">00°</b><span>Air</span></div><div class="c"><b class="sk">00°</b><span>Water</span></div><div class="c"><b class="sk">00</b><span>Wind</span></div><div class="c"><b class="sk">00:00</b><span>Sunset</span></div></div>
@@ -67,12 +84,15 @@ var ss=sunset();
 var C={air:null,sym:'',wind:null,rain:null,sea:null};
 function wword(ms){var k=ms*3.6;return k<6?'calm':k<20?'light':k<29?'moderate':k<39?'fresh':k<50?'strong':'gale'}
 var SYM={clearsky:'Clear',fair:'Fair',partlycloudy:'Partly cloudy',cloudy:'Cloudy',fog:'Fog',lightrain:'Light rain',rain:'Rain',heavyrain:'Heavy rain',lightrainshowers:'Showers',rainshowers:'Showers',heavyrainshowers:'Heavy showers',lightsnow:'Light snow',snow:'Snow',heavysnow:'Heavy snow',sleet:'Sleet',lightsleet:'Sleet',rainandthunder:'Thunder',rainshowersandthunder:'Thunder',heavyrainandthunder:'Thunder',snowshowers:'Snow showers',lightsnowshowers:'Snow showers',sleetshowers:'Sleet showers'};
+function GL(s){s=String(s||'').toLowerCase();var sun='<g class="ray" stroke="#f3b35a" stroke-width="1.6" stroke-linecap="round"><path d="M13 2v3M13 21v3M2 13h3M21 13h3M5.2 5.2l2.1 2.1M18.7 18.7l2.1 2.1M5.2 20.8l2.1-2.1M18.7 7.3l2.1-2.1"/></g><circle cx="13" cy="13" r="5" fill="#f3b35a"/>',cl='<path class="cl" d="M8 20h11a4 4 0 0 0 0-8 6 6 0 0 0-11.3 1.6A3.3 3.3 0 0 0 8 20z" fill="#cfdde0" stroke="#8fa9ae" stroke-width="1"/>',dr='<path class="dr" d="M10 21l-1 3" stroke="#3b82c4" stroke-width="1.6" stroke-linecap="round"/><path class="dr" d="M14 21l-1 3" stroke="#3b82c4" stroke-width="1.6" stroke-linecap="round"/><path class="dr" d="M18 21l-1 3" stroke="#3b82c4" stroke-width="1.6" stroke-linecap="round"/>';
+  var g=/thunder/.test(s)?cl+'<path d="M14 18l-3 5h3l-2 3" stroke="#e0a43a" stroke-width="1.6" fill="none"/>':/rain|shower|sleet|drizzle/.test(s)?cl.replace('20h11','17h11').replace('A3.3 3.3 0 0 0 8 20z','A3.3 3.3 0 0 0 8 17z')+dr:/snow/.test(s)?cl+'<circle cx="10" cy="23" r="1.2" fill="#9fc3e0"/><circle cx="15" cy="24" r="1.2" fill="#9fc3e0"/>':/fog|cloudy/.test(s)&&!/partly/.test(s)?cl:/partly|fair/.test(s)?'<g transform="translate(-3 -3) scale(.85)">'+sun+'</g>'+cl:sun;
+  return '<svg class="g" viewBox="0 0 26 26" aria-hidden="true" fill="none">'+g+'</svg>'}
 function draw(){
   var c=[],w=C.wind;
-  c.push('<div class="c"><b>'+(C.air==null?'–':Math.round(C.air)+'°')+'</b><span>Air'+(C.sym?' · '+E(C.sym):'')+'</span></div>');
-  c.push('<div class="c"><b>'+(C.sea==null?'–':Math.round(C.sea)+'°')+'</b><span>'+(C.sea==null?(C.seaDone?'Water · no sea reading here':'Water'):'Sea surface')+'</span></div>');
-  c.push('<div class="c"><b>'+(w==null?'–':Math.round(w*3.6)+' km/h')+'</b><span>Wind'+(w==null?'':' · '+wword(w))+'</span></div>');
-  c.push('<div class="c"><b>'+(ss?ss.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'–')+'</b><span>Sunset</span></div>');
+  c.push('<div class="c">'+(C.air==null?'':GL(C.sym))+'<b>'+(C.air==null?'–':Math.round(C.air)+'°')+'</b><span>Air'+(C.sym?' · '+E(C.sym):'')+'</span></div>');
+  c.push('<div class="c"><b>'+(C.sea==null?'–':Math.round(C.sea)+'°')+'</b><span>'+(C.sea==null?(C.seaDone?'Water · no sea reading here':'Water'):'Sea surface')+'</span>'+(C.sea==null?'':'<span class="tb" title="0–30 °C"><i style="--tp:'+Math.max(4,Math.min(100,C.sea/30*100)).toFixed(0)+'%;--tw:'+(3000/Math.max(4,Math.min(100,C.sea/30*100))).toFixed(0)+'%"></i></span>')+'</div>');
+  c.push('<div class="c"><b>'+(w==null?'–':Math.round(w*3.6)+' km/h')+'</b><span>Wind'+(w==null?'':' · '+wword(w))+(C.wdir==null?'':'<svg class="wa" viewBox="0 0 12 12" style="transform:rotate('+Math.round(C.wdir+180)+'deg)" aria-label="wind from '+Math.round(C.wdir)+'°"><path d="M6 1v10M6 1L3 4M6 1l3 3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>')+'</span></div>');
+  c.push('<div class="c sun"><b>'+(ss?ss.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'–')+'</b><span>Sunset</span></div>');
   $('CG').innerHTML=c.join('');
   if(C.air!=null){var v,s=C.sea,a=C.air,t=/thunder/i.test(C.sym);
     if(t)v='Thunder about – stay out of the water while it lasts';
@@ -85,7 +105,7 @@ function draw(){
     $('V').innerHTML=E(v)+'<small>A rough guide from today’s forecast – not a safety check. Lifeguards and local signs come first.</small>';$('V').hidden=false}
 }
 draw();
-fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+la.toFixed(3)+'&lon='+lo.toFixed(3)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var ts=j.properties.timeseries,i=0;while(i<ts.length-1&&Date.parse(ts[i].time)<Date.now()-36e5)i++;var t=ts[i].data,de=t.instant.details;C.air=de.air_temperature;C.wind=de.wind_speed;var sy=(t.next_1_hours||t.next_6_hours||{}).summary;C.sym=sy?(SYM[String(sy.symbol_code).replace(/_(day|night|polartwilight)$/,'')]||''):'';draw()}).catch(function(){draw()});
+fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+la.toFixed(3)+'&lon='+lo.toFixed(3)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var ts=j.properties.timeseries,i=0;while(i<ts.length-1&&Date.parse(ts[i].time)<Date.now()-36e5)i++;var t=ts[i].data,de=t.instant.details;C.air=de.air_temperature;C.wind=de.wind_speed;C.wdir=typeof de.wind_from_direction==='number'?de.wind_from_direction:null;var sy=(t.next_1_hours||t.next_6_hours||{}).summary;C.sym=sy?(SYM[String(sy.symbol_code).replace(/_(day|night|polartwilight)$/,'')]||''):'';draw()}).catch(function(){draw()});
 /* sea surface temperature: NOAA/JPL MUR SST via the ERDDAP JSONP interface */
 (function(){var cb='__dmsst',s=D.createElement('script'),q='[(last)]['+(la-0.06).toFixed(2)+':'+(la+0.06).toFixed(2)+']['+(lo-0.06).toFixed(2)+':'+(lo+0.06).toFixed(2)+']';
 q='[(last)][('+(la-0.06).toFixed(2)+'):('+(la+0.06).toFixed(2)+')][('+(lo-0.06).toFixed(2)+'):('+(lo+0.06).toFixed(2)+')]';
