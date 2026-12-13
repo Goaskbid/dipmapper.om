@@ -76,7 +76,7 @@
   function run(box, la, lo, where) {
     var now = new Date(), m = now.getMonth(), h = now.getHours();
     box.querySelector('.t3S').innerHTML = '<i class="eaSpin"></i> Reading today’s weather and seasons around ' + E(where) + ' …';
-    Promise.all([fetch('/picks.json').then(function (r) { return r.json(); }), weather(la, lo)]).then(function (res) {
+    Promise.all([(window.dmPicksP=window.dmPicksP||fetch('/picks.json').then(function(r){if(!r.ok)throw Error('Catalogue unavailable');return r.json()}).catch(function(e){window.dmPicksP=null;throw e})), weather(la, lo)]).then(function (res) {
       var P = res[0].filter(function (p) { return p.la != null; }), wx = res[1], mo = mood(wx, m, h);
       var pool = P.map(function (p) { return [p, km(la, lo, p.la, p.lo)]; }).filter(function (x) { return x[1] <= 250; });
       if (pool.length < 6) pool = P.map(function (p) { return [p, km(la, lo, p.la, p.lo)]; }).filter(function (x) { return x[1] <= 900; });

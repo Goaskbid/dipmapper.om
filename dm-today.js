@@ -203,7 +203,7 @@
       '<section class="tdC tdMo">'+moonSvg(m.p)+'<div><h3 class="tdL">Approximate moon phase</h3><p><b>'+m.name+'</b>, about '+Math.round(m.ill*100)+'% lit<br><span class="tdS">Mean full moon around '+date(m.full,tz)+'; new moon around '+date(m.nw,tz)+'.</span></p></div></section>'+
       card(icon('wave')+' Reference tide model','tdTi','Checking model coverage...')+
       card(icon('wind')+' Weather forecast','tdWx','Loading forecast...')+
-      card(icon('drop')+' Annual bathing-water classification','tdWq','Checking published site records...')+'</div><p class="tdNote">Sun and moon are approximate calculations. Forecasts and reference tide times are not observations or swimming-safety assessments. Annual water classifications do not establish current conditions at this point.</p>';
+      card(icon('drop')+' Annual bathing-water classification','tdWq','Checking the official water data…')+'</div><p class="tdNote">Sun and moon are approximate calculations. Forecasts and reference tide times are not observations or swimming-safety assessments. Annual water classifications do not establish current conditions at this point.</p>';
     el.hidden=false;
     var tlBox=D.createElement('section');tlBox.className='tdTl';tlBox.hidden=true;el.appendChild(tlBox);
     var ev=moonEvents(now,pt.la,pt.lo,tz),mo=el.querySelector('.tdMo p');

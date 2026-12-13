@@ -1714,3 +1714,48 @@ html body .tlT button.on{background-color:#06343c!important;color:#fff;border-co
 .hLeg .hLegT{opacity:.8;font-weight:500}
 @media (max-width:640px){.hQk{gap:6px;margin-top:8px}.hQkB{min-height:38px;padding:0 11px;font-size:12px}.hLeg{font-size:11px;gap:3px 9px}.hLeg .hLegT{display:none}}
 @media (max-width:340px){html body header.bar .dmMenuBtn{padding:0 9px!important;gap:5px}html body header.bar .wrap{gap:6px!important;padding-left:10px!important;padding-right:10px!important}}
+/* 24.9.9 bars and restaurants by the water */
+#edApp .edTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}
+#edApp .edNear{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:3px 18px 3px 18px;background:#0a8f88;background-image:var(--dmWave);background-size:100% 6px;background-position:bottom;background-repeat:no-repeat;color:#fff;font:700 14px Manrope,system-ui,sans-serif;cursor:pointer}
+#edApp .edNear.busy,#edApp .edCt.busy{opacity:.75;cursor:progress}
+#edApp #edCount{font:600 13px Manrope,system-ui,sans-serif;color:#4a6b6e}
+#edApp .edTags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#edApp .edTags button{min-height:38px;padding:0 14px;border:1px solid #cfe3e0;border-radius:3px 14px 3px 14px;background:#fff;color:#103f43;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+#edApp .edTags button[aria-pressed="true"]{background:#103f43;color:#fff;border-color:#103f43}
+#edApp .edReg{margin:28px 0 12px;font-size:24px}
+#edApp .edReg small{font:600 13px Manrope,system-ui,sans-serif;color:#4a6b6e;margin-left:6px}
+#edApp #edList{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+#edApp #edList .edReg{grid-column:1/-1}
+#edApp .edC{display:flex;flex-direction:column;background:#fff;border-radius:4px 22px 4px 22px;overflow:hidden;box-shadow:0 16px 34px -24px rgba(16,63,67,.55);border:1px solid #e3efed;min-width:0}
+#edApp .edC[hidden],#edApp .edReg[hidden]{display:none}
+#edApp .edPh{position:relative;margin:0;aspect-ratio:16/9;background:linear-gradient(135deg,#0a8f88,#103f43 60%,#f08c00);background-size:cover;background-position:center}
+#edApp .edPh .edPi{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.85)}
+#edApp .edPh .edPi .ic{width:40px;height:40px}
+#edApp .edPh.on .edPi{display:none}
+#edApp .edPh .phC{position:absolute;left:8px;bottom:6px;right:8px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#edApp .edPh .phC a{color:#fff}
+#edApp .edB{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#edApp .edK{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:600 12px Manrope,system-ui,sans-serif;color:#4a6b6e}
+#edApp .edT{display:inline-block;padding:3px 9px;border-radius:2px 10px 2px 10px;background:var(--c);color:#fff;font-weight:700}
+#edApp .edDist{margin-left:auto;font-weight:800;color:#103f43}
+#edApp .edC h3{margin:0;font-size:20px}
+#edApp .edW{margin:0;font-size:14px;line-height:1.55}
+#edApp .edD{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13px}
+#edApp .edD dt{display:flex;align-items:center;gap:5px;font-weight:700;color:#103f43}
+#edApp .edD dd{margin:0}
+#edApp .edA{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#edApp .edA .edL,#edApp .edCt,#edApp .edMore{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #cfe3e0;border-radius:3px 12px 3px 12px;background:#f3faf9;color:#103f43;font:600 13px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#edApp .edCt{background:#103f43;color:#fff;border-color:#103f43}
+#edApp .edLs{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+#edApp .edLs .edL,#edApp .edLv .edL{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border-radius:3px 12px 3px 12px;background:#e6f6f4;color:#103f43;font:700 13px Manrope,system-ui,sans-serif;text-decoration:none;word-break:break-all}
+#edApp .edNt{margin:0;display:flex;flex-direction:column;gap:2px;font-size:13px;color:#33555a}
+#edApp .edSrc{margin:0;font-size:11px;color:#6b8a8d}
+#edApp .edWait{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:#33555a}
+#edApp .edWait i{width:16px;height:16px;border-radius:50%;border:2px solid #cfe3e0;border-top-color:#0a8f88;animation:edSpin .8s linear infinite}
+@keyframes edSpin{to{transform:rotate(360deg)}}
+#edApp .edLive{margin:34px 0 10px;padding:20px;border-radius:4px 24px 4px 24px;background:#eef8f6}
+#edApp .edLv{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+#edApp .edLv li{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:#fff;border-radius:3px 16px 3px 16px;min-width:0}
+#edApp .edLv li small{color:#4a6b6e;font-size:12px}
+@media (max-width:640px){#edApp #edList{grid-template-columns:1fr}#edApp .edReg{font-size:20px}}
+#edApp .edD dd,#edApp .edD dt{font-size:13px;line-height:1.45}

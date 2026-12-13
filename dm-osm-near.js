@@ -22,7 +22,7 @@
   function around(k, la, lo) { return '(around:' + RAD[k] + ',' + la + ',' + lo + ')'; }
   var Q = {
     bars: function (la, lo) { return '[out:json][timeout:20];(' + F.bars(around('bars', la, lo)) + ');out center 40;'; },
-    fish: function (la, lo) { return '[out:json][timeout:15];(' + F.fish(around('fish', la, lo)) + ');out center 40;'; },
+    fish: function (la, lo) { return '[out:json][timeout:25];(' + F.fish(around('fish', la, lo)) + ')->.a;(' + F.fish('(around:25000,' + la + ',' + lo + ')') + ')->.b;.a out center 40;.b out center 25;'; },
     piers: function (la, lo) { return '[out:json][timeout:20];(' + F.piers(around('piers', la, lo)) + ');out center 40;'; },
     food: function (la, lo) { return '[out:json][timeout:25];(' + F.fish(around('fish', la, lo)) + F.water(around('water', la, lo)) + ');out center 60;'; }
   };
@@ -58,6 +58,8 @@
     if(PX&&PX.at<=Date.now()&&Date.now()-PX.at<300000)return PX.p;
     var p=timed('/api/osm/ping',{credentials:'omit',cache:'no-store'},3000).then(function(r){if(r.status===204)return true;if(r.status===404||r.status===405)return false;throw Error('Discovery service unavailable')}).catch(function(e){PX=null;throw e});PX={at:Date.now(),p:p};return p;
   }
+  function one(u,q){return timed(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'omit'},25000).then(function(r){if(!r.ok)throw Error('OSM service unavailable ('+r.status+')');return r.json()}).then(function(j){if(!j||!Array.isArray(j.elements)||j.error)throw Error('Incomplete OSM response');if(j.remark&&!j.elements.length)throw Error('OSM runtime');if(j.remark)delete j.remark;return j})}
+  function hedge(q){return new Promise(function(res,rej){var done=false,started=0,failed=0;function go(k){if(done||k<started||k>=MIR.length)return;started=k+1;one(MIR[k],q).then(function(j){if(!done){done=true;res(j)}},function(e){failed++;if(failed>=MIR.length&&!done)rej(e);else go(started)})}go(0);setTimeout(function(){go(1)},3500);setTimeout(function(){go(2)},8000)})}
   async function request(q,i){
     i=i||0;if(!i&&!budget())throw Error('Hourly lookup limit reached');
     if(!i&&await proxy()){
@@ -65,6 +67,7 @@
       if(!pr.ok)throw Error('Shared discovery service unavailable ('+pr.status+')');
       var pj=await pr.json();if(!pj||!Array.isArray(pj.elements)||pj.remark||pj.error)throw Error('Incomplete shared discovery response');return pj;
     }
+    if(!i)return hedge(q);
     try{
       var r=await timed(MIR[i],{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'omit'},30000);
       if(!r.ok){var e=Error('OSM service unavailable ('+r.status+')');e.retryable=r.status>=500||r.status===429;throw e}
