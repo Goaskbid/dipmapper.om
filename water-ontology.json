@@ -1,6 +1,6 @@
 {
  "name": "DipMapper water ontology",
- "version": "24.9.14",
+ "version": "24.9.15",
  "url": "https://dipmapper.com/water-ontology",
  "licence": "Schema description © DipMapper.com. Reuse of the structure with a link is welcome; content terms at https://dipmapper.com/terms#rights",
  "evidence_levels": [
@@ -170,6 +170,13 @@
    "source": "Governments, tourism authorities, local press",
    "evidence": "official",
    "identifier": "Country / region code"
+  },
+  {
+   "name": "Known water place",
+   "covers": "About 22,700 beaches, coves, hot springs, waterfalls and lagoons worldwide, seeding every map search",
+   "source": "Wikidata, DipMapper picks",
+   "evidence": "community",
+   "identifier": "Wikidata QID / pick ID"
   }
  ],
  "relations": [
@@ -237,6 +244,11 @@
    "subject": "An ice model",
    "predicate": "describes",
    "object": "ponds and lakes near a place in winter; only an official release makes ice walkable"
+  },
+  {
+   "subject": "A known water place",
+   "predicate": "seeds",
+   "object": "the swim map wherever you search, before any live map data arrives"
   }
  ]
 }

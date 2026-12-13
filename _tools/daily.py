@@ -92,5 +92,8 @@ for name, u in SRC.items():
     reg[name] = e; time.sleep(1)
 json.dump(reg, open(reg_p, 'w'), indent=1)
 print('source health:', {k: v['status'] for k, v in reg.items()})
+try:  # 24.9.15: the world base (water/wb) follows the latest Wikidata collection and picks every night
+    subprocess.run([sys.executable, '_tools/world_base.py', '.'], timeout=300)
+except Exception as e: print('world base not rebuilt:', e)
 if os.environ.get('GITHUB_ACTIONS'):
-    subprocess.run(['git', 'add', '--', 'water/photos', 'water/nx', 'water/og', 'water/index.json'])
+    subprocess.run(['git', 'add', '--', 'water/wb', 'water/photos', 'water/nx', 'water/og', 'water/index.json'])
