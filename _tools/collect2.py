@@ -71,7 +71,7 @@ def venues(t):
     if time.time() > DEADLINE: return None
     from math import cos, radians, hypot
     la, lo = t['la'], t['lo']
-    j = overpass(query(la, lo, 5 if t['k'] == 'town' else 14), t['id'])
+    j = overpass(query(la, lo, 5 if t['k'] in ('town', 'pick') else 14), t['id'])
     if not j: return None
     groups, cur = [], []
     for x in j.get('elements', []):

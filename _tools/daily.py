@@ -2,8 +2,8 @@
 Also each night, inside the same job: photos found in advance (_tools/photo_bake.py, 20 min) and the nature index (_tools/nature_index.py, 15 min).
 First run (or after a long outage): the complete sweep of all towns, lakes and rivers plus the open place data (about an hour).
 Every other day, about 20 minutes: a rotating share of the data, so everything is re-checked many times a year without heavy runs.
-1. Waterfront venues for 14 areas a day (oldest first): restaurants, bars, cafés, ice rinks with hours and parking ->
-   water/osm/<lat>_<lon>.json, read live by the town pages and baked into their "Eat and drink" box. All 380 areas are refreshed about once a month.
+1. Waterfront venues for 24 areas a day (oldest first, all six continents): restaurants, bars, cafés, ice rinks with hours and parking ->
+   water/osm/<lat>_<lon>.json, read live by the town pages and baked into their "Eat and drink" box. All 576 areas are refreshed about once a month.
 2. Source health: one tiny request to every data source the site depends on -> water/source-health.json (status, last good date).
    A failing source never deletes data: the last good files stay online; after seven failures in a row the register marks the
    source "needs replacement".
@@ -32,7 +32,7 @@ if FULL:
     res = json.loads(gzip.decompress(base64.b64decode(json.load(open('data-collect2.json'))['gz'])))
     BY = {a['id']: a for a in res.get('venues', [])}
 done = 0
-for t in (targets if FULL else sorted(targets, key=age)[:14]):
+for t in (targets if FULL else sorted(targets, key=age)[:24]):
     if not FULL and time.time() > C.DEADLINE: break
     r = BY.get(t['id']) if FULL else C.venues(t)
     if not r: print('venues: no answer for', t['id'], '- the last good file stays online'); continue
