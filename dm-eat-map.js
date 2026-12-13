@@ -109,8 +109,31 @@
       layer.addEventListener('click', function (e) { var b = e.target.closest('.eaPin'); if (b) { e.preventDefault(); e.stopPropagation(); show(b.getAttribute('data-id')); } }, true); }
     if (!sheet || !map.contains(sheet)) { sheet = D.createElement('div'); sheet.className = 'eaSheet'; sheet.hidden = true; map.appendChild(sheet); }
   }
+
+  /* 24.8.1: official beach programmes outside Europe (US EPA BEACH Act, NSW Beachwatch) – always shown when zoomed in */
+  var OGI = null, ogT = {}, ogL = null, ogSig = '';
+  var OGS = { epa: ['US EPA BEACH Act', 'Monitored for water quality by the state under the US BEACH Act. Check the local advisory before you swim.'], nsw: ['NSW Beachwatch', 'Monitored by NSW Beachwatch. Rating of the latest sample: 1 = good … 4 = poor.'] };
+  function og() {
+    var v = view(); if (!v || !map) return;
+    if (!ogL || !map.contains(ogL)) { ogL = D.createElement('div'); ogL.className = 'eaLayer ogLayer'; var ov = map.querySelector('.dmOverlay'); if (ov) map.insertBefore(ogL, ov); else map.appendChild(ogL);
+      ogL.addEventListener('click', function (e) { var b = e.target.closest('.ogPin'); if (!b) return; e.preventDefault(); e.stopPropagation(); var r = JSON.parse(b.getAttribute('data-r')), S2 = OGS[r[4]] || ['Official programme', ''];
+        sheet.innerHTML = '<button type="button" class="eaX" aria-label="Close">×</button><p class="eaK">' + ic('shield') + 'Official beach · ' + E(S2[0]) + (r[5] ? ' · ' + E(r[4] === 'nsw' ? 'latest rating ' + r[5] : r[5]) : '') + '</p><h3>' + E(r[2]) + '</h3><p class="eaC" style="font-size:.85rem;color:#24393e">' + E(S2[1]) + '</p><p class="eaA"><a href="https://www.openstreetmap.org/directions?to=' + r[0] + '%2C' + r[1] + '" target="_blank" rel="noopener">' + ic('pin') + ' Directions</a><a href="' + E(r[6]) + '" target="_blank" rel="noopener">' + ic('globe') + ' Source</a></p>';
+        sheet.hidden = false; sheet.querySelector('.eaX').onclick = function () { sheet.hidden = true; }; }, true); }
+    if (v.z < 8) { ogL.innerHTML = ''; return; }
+    if (!OGI) OGI = fetch('/water/og/index.json').then(function (r) { return r.ok ? r.json() : { tiles: [] }; }).catch(function () { return { tiles: [] }; });
+    OGI.then(function (ix) {
+      var ks = (ix.tiles || []).filter(function (k) { var a = k.split('_').map(Number); return a[0] <= v.n && a[0] + 2 >= v.s && a[1] <= v.e && a[1] + 2 >= v.wst; }).slice(0, 6);
+      return Promise.all(ks.map(function (k) { return ogT[k] || (ogT[k] = fetch('/water/og/' + k + '.json').then(function (r) { return r.ok ? r.json() : { p: [] }; }).catch(function () { return { p: [] }; })); }));
+    }).then(function (ts) {
+      var v2 = view(); if (!v2) return; var h = '';
+      ts.forEach(function (t) { (t.p || []).forEach(function (r) { if (r[0] < v2.s || r[0] > v2.n || r[1] < v2.wst || r[1] > v2.e) return; var p = P(r[0], r[1], v2.z);
+        h += '<button type="button" class="ogPin" style="left:' + (p[0] - v2.x0).toFixed(1) + 'px;top:' + (p[1] - v2.y0).toFixed(1) + 'px" data-r="' + E(JSON.stringify(r)) + '" aria-label="' + E(r[2]) + ' – official beach">' + ic('shield') + '</button>'; }); });
+      ogL.innerHTML = h;
+    });
+  }
   function loop() {
     ensureLayer();
+    var s0 = S(), c0 = s0 && (s0.mapCenter || s0.center); var g0 = c0 ? c0[0].toFixed(3) + c0[1].toFixed(3) + s0.zoom : ''; if (g0 && g0 !== ogSig) { ogSig = g0; og(); }
     if (on) { var s = S(), c = s && (s.mapCenter || s.center), r = map.getBoundingClientRect(); var g = c ? c[0].toFixed(4) + c[1].toFixed(4) + s.zoom + '|' + Math.round(r.width) + 'x' + Math.round(r.height) : '';
       if (g !== sig) { sig = g; draw(); clearTimeout(liveT); liveT = setTimeout(refresh, 450); } }
     W.requestAnimationFrame(loop);

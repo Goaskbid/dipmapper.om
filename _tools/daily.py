@@ -57,6 +57,10 @@ try:
     if m > 3: photo_bake.main(m)  # photos found in advance: hero and card pictures show at once
 except Exception as e: print('photos not checked:', e)
 try:
+    import official_beaches
+    if left(10) > 4: official_beaches.main(not os.path.exists('water/og/index.json'))  # official beach programmes outside Europe, weekly
+except Exception as e: print('official beaches not collected:', e)
+try:
     import nature_index; m = left(15)
     if m > 3: nature_index.main(m)  # nature explorer answers at once from the index
 except Exception as e: print('nature index not built:', e)
@@ -89,4 +93,4 @@ for name, u in SRC.items():
 json.dump(reg, open(reg_p, 'w'), indent=1)
 print('source health:', {k: v['status'] for k, v in reg.items()})
 if os.environ.get('GITHUB_ACTIONS'):
-    subprocess.run(['git', 'add', '--', 'water/photos', 'water/nx', 'water/index.json'])
+    subprocess.run(['git', 'add', '--', 'water/photos', 'water/nx', 'water/og', 'water/index.json'])

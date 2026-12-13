@@ -1600,3 +1600,18 @@ html body .pwTabs button.on{background-color:#06343c!important;border-color:#063
 .tEat .pin{animation:dmDrop .6s cubic-bezier(.3,1.6,.5,1) both}.tEat .e1{animation-delay:.2s}.tEat .e2{animation-delay:.6s}.tEat .e3{animation-delay:1s}.tEat .sun{fill:#ffcf6a;animation:dmPop .8s ease both}
 @media (prefers-reduced-motion:reduce){.tCount .gl,.tLive .ring circle{animation:none}}
 .hTL24{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+/* 24.8 home: what DipMapper does, at first glance */
+.hGl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0 18px;max-width:1100px}
+.hGl a{position:relative;display:flex;flex-direction:column;gap:1px;padding:12px 12px 14px;border-radius:4px 22px 4px 22px;background:rgba(255,255,255,.95);color:#06343c;text-decoration:none;min-width:0;overflow:hidden;box-shadow:0 14px 30px -18px rgba(0,0,0,.55);transition:transform .15s}
+.hGl a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c);opacity:.85}
+.hGl a:hover{transform:translateY(-3px)}
+.hGlI .ic{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--c);color:#fff;box-sizing:border-box;display:block;margin-bottom:6px}
+.hGl b{font:800 .95rem Manrope,system-ui,sans-serif}
+.hGlN{font:700 1.35rem/1.1 Fraunces,Georgia,serif;color:var(--c)}
+.hGl small{color:#4a6468;font-weight:700;font-size:.74rem;line-height:1.25}
+@media (max-width:900px){.hGl{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media (max-width:640px){.hGl{gap:6px;margin:12px 0 14px}.hGl a{padding:9px 8px 11px;border-radius:3px 16px 3px 16px}.hGlI .ic{width:28px;height:28px;padding:6px;margin-bottom:4px}.hGl b{font-size:.82rem}.hGlN{font-size:1.1rem}.hGl small{font-size:.68rem}}
+.hGl .hGlI{display:block;line-height:0}.hGl .hGlI .ic{width:34px!important;height:34px!important;min-width:34px;flex:none;aspect-ratio:1}
+@media (max-width:640px){.hGl .hGlI .ic{width:28px!important;height:28px!important;min-width:28px}}
+.ogPin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:2px solid #fff;border-radius:6px 6px 11px 11px;background:#2b5f9e;color:#fff;pointer-events:auto;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 8px -3px rgba(6,52,60,.6)}
+.ogPin .ic{width:12px;height:12px}
