@@ -1,0 +1,97 @@
+{
+ "MET Norway forecast": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "MET Norway ocean": {
+  "checked": "2026-12-13",
+  "status": "failing",
+  "detail": "HTTP Error 422: Unprocessable Entity",
+  "fails_in_a_row": 1,
+  "needs_replacement": false
+ },
+ "NOAA CoastWatch ERDDAP (sea temperature)": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "PacIOOS ERDDAP (waves)": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "Environment Agency flood monitoring": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "PEGELONLINE": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "USGS water services": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "OpenStreetMap Overpass": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "Wikidata query service": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "Wikimedia Commons API": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "NASA POWER climate": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ },
+ "OpenFreeMap tiles": {
+  "checked": "2026-12-13",
+  "status": "ok",
+  "detail": "200",
+  "last_ok": "2026-12-13",
+  "fails_in_a_row": 0,
+  "needs_replacement": false
+ }
+}
