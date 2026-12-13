@@ -12,7 +12,7 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
   var N = W.DM_TOUR_N || {"picks": 775, "towns": 185, "waters": 195, "fish": 98, "species": 65, "guides": 15};   /* from counts.json */
   var SC = [
     { k: 'Why DipMapper', h: 'All things water.<br>One place.', p: 'One free map for swimming, boats, sea life, diving and fishing – with official water grades, real seasons and the source behind every fact.', q: 'turquoise sea beach aerial', art: 'wave', logo: 1 },
-    { k: 'A big catalogue', h: (N.picks || 775) + ' experiences<br>in 102 countries', p: (N.towns || 185) + ' beach towns · ' + (N.waters || 195) + ' fishing waters · 22,000 official bathing waters · every continent.', q: 'tropical island aerial lagoon', art: 'count' },
+    { k: 'What we do', h: 'We know what’s around you – and what you need today', p: 'Water quality, weather, tides, sea temperature, seasons and places, read together for where you are. Built on 22,000 graded bathing waters, live sea and weather data and ' + (N.picks || 775) + ' curated experiences in more than 100 countries.', q: 'tropical island aerial lagoon', art: 'count' },
     { k: '1 · The live map', h: 'Every pin is a place<br>worth the trip', p: 'Tap a pin: photos, today’s water and weather, the swim score and directions. A green ring means in season right now.', q: 'lake swimming Switzerland', art: 'live' },
     { k: '2 · Eat & drink', h: 'Fish restaurants and<br>beach bars on the map', p: 'One tap on “Eat & drink” – opening hours, open now, parking and the way there.', q: 'seafood restaurant harbour', art: 'eat' },
     { k: '3 · Things to do', h: 'Boats, reefs, whales,<br>thermal baths', p: 'With the best months, the rules and how to choose a good operator.', q: 'snorkeling coral reef', art: 'cards' },
@@ -21,7 +21,7 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
   ];
   var SHORT = [
     { k: 'Why DipMapper', h: 'All things water.<br>One place.', p: 'One free map for swimming, boats, sea life, diving and fishing – with official water grades, real seasons and the source behind every fact.', q: 'turquoise sea beach aerial', art: 'wave', logo: 1 },
-    { k: 'Big and worldwide', h: (N.picks || 775) + ' experiences<br>in 102 countries', p: '22,000 graded bathing waters · ' + (N.towns || 185) + ' beach towns · whales, reefs and fishing waters.', q: 'tropical island aerial lagoon', art: 'count' },
+    { k: 'What we do', h: 'We know what’s around you – and what you need today', p: 'Water quality, weather, tides, sea temperature, seasons and places, read together for where you are. Built on 22,000 graded bathing waters, live sea and weather data and ' + (N.picks || 775) + ' curated experiences in more than 100 countries.', q: 'tropical island aerial lagoon', art: 'count' },
     { k: 'Easy', h: 'Type it. See it on the map. Go.', p: 'Tap a pin for photos, today’s water and the way there – with fish restaurants and beach bars nearby.', q: 'lake swimming Switzerland', art: 'live' }
   ];
   var DUR = 3400, FEAT = 'incategory:Featured_pictures_on_Wikimedia_Commons', QI = 'incategory:Quality_images';
