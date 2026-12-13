@@ -137,3 +137,16 @@ function pre(a){if(!ok(a)||n>8)return;var h=a.href.split('#')[0];if(pf[h])return
 ['pointerenter','touchstart','focusin'].forEach(function(t){D.addEventListener(t,function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)pre(a)},{passive:true,capture:true})});
 addEventListener('pageshow',function(){if(bar)bar.classList.remove('go');[].forEach.call(D.querySelectorAll('.dmGoing'),function(a){a.classList.remove('dmGoing')})});
 })();
+
+/* 24.9.13 map contrast: darker labels with white halos on the base map, white outlines on our pins – applied to every map on the site */
+(function(W){var done=false,t0=Date.now();
+function boost(map){if(map.__dmC)return;map.__dmC=1;try{(map.getStyle().layers||[]).forEach(function(l){if(/^dm/i.test(l.id))return;
+ if(l.type==='symbol'&&l.layout&&l.layout['text-field']){try{map.setPaintProperty(l.id,'text-halo-color','#ffffff');map.setPaintProperty(l.id,'text-halo-width',1.6);var c=l.paint&&l.paint['text-color'];if(typeof c!=='string'||!/#(1|2|3)|rgb\(\s*[0-6]?\d,/.test(c))map.setPaintProperty(l.id,'text-color',/water|ocean|sea|lake|river|marine/i.test(l.id)?'#1d4f91':'#2b3437')}catch(e){}}
+ if(l.type==='fill'&&/^water$|water$/i.test(l.id)){try{map.setPaintProperty(l.id,'fill-color','#8fbfe6')}catch(e){}}
+});}catch(e){}}
+function patch(){var M=W.maplibregl&&W.maplibregl.Map;if(!M||M.prototype.__dmP)return!!M;M.prototype.__dmP=1;var add=M.prototype.addLayer;
+ M.prototype.addLayer=function(l,b){try{if(l&&l.paint){if(l.type==='circle'){var w=l.paint['circle-stroke-width'];if(w==null||(typeof w==='number'&&w<1.6))l.paint['circle-stroke-width']=1.8;if(!l.paint['circle-stroke-color'])l.paint['circle-stroke-color']='#ffffff'}}
+ if(l&&l.type==='symbol'&&l.layout&&l.layout['text-field']){l.paint=l.paint||{};if(!l.paint['text-halo-width']||l.paint['text-halo-width']<1.6){l.paint['text-halo-width']=1.8;l.paint['text-halo-color']=l.paint['text-halo-color']||'#ffffff'}}}catch(e){}
+ var r=add.apply(this,arguments);var self=this;if(!self.__dmC){if(self.isStyleLoaded&&self.isStyleLoaded())boost(self);else self.once('load',function(){boost(self)})}return r};return true}
+var iv=setInterval(function(){if(patch()||Date.now()-t0>600000)clearInterval(iv)},250);patch();
+})(window);

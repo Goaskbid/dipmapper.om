@@ -6,7 +6,7 @@
 (function (W, D) {
   'use strict';
   var map, layer, btn, sheet, note, on = false, sig = '', loaded = {}, items = {}, IX = null, live = {}, liveT = 0, busy = 0;
-  var KIND = { fish: ['fish', 'Fish & seafood'], bars: ['sunrise', 'Beach & waterfront bar'], water: ['bowl', 'By the water'], food: ['bowl', 'Restaurant'] };
+  var KIND = { fish: ['fish', 'Fish & seafood'], bars: ['sunrise', 'Beach & waterfront bar'], water: ['bowl', 'By the water'], food: ['bowl', 'Restaurant'], camp: ['leaf', 'Campsite'] };
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ic(n) { return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + n + '"/></svg>'; }
   function S() { try { return state; } catch (e) { return null; } }           /* the swim map's own state (js/app.js) */
@@ -44,7 +44,7 @@
     if (!W.DMNear || v.z < 13) return Promise.resolve();
     var key = [v.s, v.wst, v.n, v.e].map(function (x) { return x.toFixed(2); }).join(',');
     if (live[key]) return live[key];
-    return (live[key] = Promise.all(['fish', 'bars', 'water'].map(function (k) {
+    return (live[key] = Promise.all(['fish', 'bars', 'water', 'camp'].map(function (k) {
       return DMNear.bbox(k, v.s, v.wst, v.n, v.e).then(function (a) { a.forEach(function (x) { add(k, x); }); }).catch(function () {});
     })));
   }
@@ -68,10 +68,10 @@
   function refresh() {
     var v = view(); if (!v) return;
     if (v.z < 11) { layer.innerHTML = ''; status('Zoom in to see restaurants and bars by the water'); return; }
-    var my = ++busy; status('Finding restaurants and bars by the water …', 1);
+    var my = ++busy; status('Finding restaurants, bars and campsites by the water …', 1);
     baked(v).then(function () { if (my === busy) draw(); return new Promise(function (ok) { needNear(ok); }); }).then(function () { return liveSearch(v); }).then(function () {
       if (my !== busy) return; var n = draw();
-      status(n ? n + ' places to eat and drink in view – tap one' : (v.z < 13 ? 'Zoom in further to search this area live' : 'No mapped restaurants or bars by the water in this view'));
+      status(n ? n + ' places to eat, drink or camp in view – tap one' : (v.z < 13 ? 'Zoom in further to search this area live' : 'No mapped restaurants, bars or campsites by the water in this view'));
       if (n) setTimeout(function () { if (my === busy) status(''); }, 3500);
     });
   }
@@ -96,7 +96,7 @@
     map = D.getElementById('map'); if (!map || !S()) return false;
     if (!btn || !map.contains(btn)) {
       var bar = D.createElement('div'); bar.className = 'eaBar';
-      bar.innerHTML = '<button type="button" class="eaBtn' + (on ? ' on' : '') + '" aria-pressed="' + on + '">' + ic('bowl') + '<span><b>Eat &amp; drink</b><small>by the water</small></span></button><p class="eaNote" aria-live="polite" hidden></p>';
+      bar.innerHTML = '<button type="button" class="eaBtn' + (on ? ' on' : '') + '" aria-pressed="' + on + '">' + ic('bowl') + '<span><b>Eat, drink &amp; camp</b><small>by the water</small></span></button><p class="eaNote" aria-live="polite" hidden></p>';
       map.appendChild(bar);
       btn = bar.querySelector('.eaBtn'); note = bar.querySelector('.eaNote'); btn.onclick = function (e) { e.preventDefault(); e.stopPropagation(); toggle(); };
     }

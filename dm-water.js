@@ -428,7 +428,7 @@
     var n = String(o.label || 'your last place').split(',')[0].slice(0, 40), ll = 'lat=' + o.lat.toFixed(5) + '&lon=' + o.lon.toFixed(5) + '&name=' + encodeURIComponent(n);
     var d = D.createElement('div'); d.id = 'hLast'; d.className = 'hLast';
     d.innerHTML = '<span>' + ic('pin') + ' Welcome back – <b>' + esc(n) + '</b></span><a href="/spots?' + ll + '">' + ic('swim') + ' Swim spots</a><a href="/nature-explorer">' + ic('leaf') + ' Nature nearby</a><a href="/plan">' + ic('calendar') + ' Plan</a>';
-    var f = hero.querySelector('form'); if (f && f.parentNode) f.parentNode.insertBefore(d, f.nextSibling); else hero.appendChild(d);
+    var q = hero.querySelector('.hQk'), f = hero.querySelector('form'); if (q && q.parentNode) q.parentNode.insertBefore(d, q); else if (f && f.parentNode) f.parentNode.insertBefore(d, f.nextSibling); else hero.appendChild(d);
   }
   /* ---------- 23.90 the tour: a 10-second film of everything DipMapper does ---------- */
   function playTour(o) { if (W.dmTour) return W.dmTour(o); W.__dmTourQ = o || {}; if (D.getElementById('dmTourJs')) return; var s = D.createElement('script'); s.id = 'dmTourJs'; s.src = '/dm-tour.js?v=' + (W.DM_TOUR_V || '0'); D.head.appendChild(s); }

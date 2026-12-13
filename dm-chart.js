@@ -5,7 +5,7 @@
 (function (W, D) {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ML = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
-  var C = { temp: '#d1622a', tempDot: '#fff', rain: '#8fbfe6', rainTxt: '#2f6a9c', grid: '#e3ebec', axis: '#5d6c70', now: '#0a8a84', nowBg: 'rgba(10,138,132,.07)' };
+  var C = { temp: '#d1622a', tempDot: '#fff', rain: '#8fbfe6', rainTxt: '#2f6a9c', grid: '#e3ebec', axis: '#4a575b', now: '#08746f', nowBg: 'rgba(10,138,132,.07)' };
   function num(v) { return typeof v === 'number' && isFinite(v); }
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function climate(el) {

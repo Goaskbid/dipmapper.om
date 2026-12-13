@@ -16,9 +16,10 @@
     bars: function (A) { return 'nwr' + A + '[amenity~"^(bar|cafe|restaurant|pub|biergarten)$"][name~"beach|plage|strand|playa|spiaggia|praia|lido|chiringuito|plaj|paralia|seebad|badi|strandbad|beach club",i];nwr' + A + '[leisure=beach_resort][name];'; },
     piers: function (A) { return 'nwr' + A + '[amenity=ferry_terminal];nwr' + A + '[man_made=pier][name];nwr' + A + '[leisure=marina][name];'; },
     fish: function (A) { return 'nwr' + A + '[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|oyster",i][name];'; },
+    camp: function (A) { return 'nwr' + A + '[tourism~"^(camp_site|caravan_site)$"][name];'; },
     water: function (A) { return 'nwr' + A + '[amenity~"^(restaurant|bar|cafe)$"][name~"lake|lac|lago|see|sea|mare|meer|port|porto|harbour|harbor|hafen|haven|marina|quai|quay|kai|ufer|shore|beach|plage|strand|playa|spiaggia|praia|bay|baia|bahia|pier|jetty|fisch|fish|poisson|pesce|pescado|peixe|ocean|island|isla|isola|lido",i];'; }
   };
-  var RAD = { bars: 6000, piers: 8000, fish: 8000, water: 2500 };
+  var RAD = { bars: 6000, piers: 8000, fish: 8000, water: 2500, camp: 6000 };
   function around(k, la, lo) { return '(around:' + RAD[k] + ',' + la + ',' + lo + ')'; }
   var Q = {
     bars: function (la, lo) { return '[out:json][timeout:20];(' + F.bars(around('bars', la, lo)) + ');out center 40;'; },
@@ -28,6 +29,8 @@
   };
 
   function label(t,k){
+    if(t.tourism==='camp_site')return t.tents==='no'?'Campsite (no tents)':'Campsite';
+    if(t.tourism==='caravan_site')return 'Caravan site';
     if(t.amenity==='ferry_terminal')return 'Ferry terminal';
     if(t.leisure==='marina')return 'Marina';
     if(t.man_made==='pier')return 'Pier';
@@ -50,7 +53,7 @@
       seen.add(id);out.push({n:t.name.trim().slice(0,300),t:label(t,k),la:p.lat,lo:p.lon,id:id,o:typeof t.opening_hours==='string'?t.opening_hours.slice(0,200):'',im:im.slice(0,400),ad:ad,wb:wb.slice(0,300),cu:cu.slice(0,80),ou:t.outdoor_seating==='yes'});
     });return out;
   }
-  function budget(){try{var k='dm_osm_budget',n=Date.now(),b=JSON.parse(localStorage.getItem(k)||'[]').filter(function(t){return typeof t==='number'&&n-t<36e5&&t<=n});if(b.length>=40)return false;b.push(n);localStorage.setItem(k,JSON.stringify(b));return true}catch(e){return true}}
+  function budget(){try{var k='dm_osm_budget',n=Date.now(),b=JSON.parse(localStorage.getItem(k)||'[]').filter(function(t){return typeof t==='number'&&n-t<36e5&&t<=n});if(b.length>=150)return false;b.push(n);localStorage.setItem(k,JSON.stringify(b));return true}catch(e){return true}}
   /* shared edge cache when the site runs on Cloudflare (/api/osm); on GitHub Pages the ping is a 404 and nothing changes */
   var PX=null;
   function timed(u,o,ms){var c=W.AbortController?new AbortController():null,t;return Promise.race([fetch(u,Object.assign({},o||{},{signal:c?c.signal:undefined})),new Promise(function(_,reject){t=setTimeout(function(){if(c)c.abort();reject(Error('Provider timeout'))},ms)})]).finally(function(){clearTimeout(t)})}

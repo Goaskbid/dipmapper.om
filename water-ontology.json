@@ -1,6 +1,6 @@
 {
  "name": "DipMapper water ontology",
- "version": "24.9.12",
+ "version": "24.9.13",
  "url": "https://dipmapper.com/water-ontology",
  "licence": "Schema description © DipMapper.com. Reuse of the structure with a link is welcome; content terms at https://dipmapper.com/terms#rights",
  "evidence_levels": [
@@ -128,6 +128,48 @@
    "source": "People on the water",
    "evidence": "community",
    "identifier": "Message, checked by us"
+  },
+  {
+   "name": "Curated place",
+   "covers": "1,000 hand-picked water experiences in 123 countries, each with its own guide text",
+   "source": "DipMapper editors",
+   "evidence": "curated",
+   "identifier": "DipMapper pick ID"
+  },
+  {
+   "name": "Waterfront venue",
+   "covers": "Beach bars, sunset bars and fish restaurants by the water, with signature food, best time and booking contact",
+   "source": "DipMapper editors, OpenStreetMap",
+   "evidence": "curated",
+   "identifier": "Venue ID / OSM ID"
+  },
+  {
+   "name": "Campsite by the water",
+   "covers": "Camp and caravan sites on shores, lakes and rivers",
+   "source": "OpenStreetMap",
+   "evidence": "community",
+   "identifier": "OSM ID"
+  },
+  {
+   "name": "Naturist (FKK) beach",
+   "covers": "Beaches where nude bathing is designated or customary",
+   "source": "OpenStreetMap (nudism tag)",
+   "evidence": "community",
+   "identifier": "OSM ID"
+  },
+  {
+   "name": "Ice model",
+   "covers": "Estimated ice thickness for ponds and small lakes from daily air temperatures – never a release",
+   "source": "Open-Meteo temperatures, Stefan’s law",
+   "evidence": "measured",
+   "identifier": "Place + date"
+  },
+  {
+   "name": "Beach rule",
+   "covers": "What to wear and where, country by country, incl. segregated and sharia regions",
+   "source": "Governments, tourism authorities, local press",
+   "evidence": "official",
+   "identifier": "Country / region code"
   }
  ],
  "relations": [
@@ -170,6 +212,31 @@
    "subject": "A correction",
    "predicate": "changes",
    "object": "any of the above, once checked"
+  },
+  {
+   "subject": "A curated place",
+   "predicate": "sits near",
+   "object": "towns, bathing waters, sea-life seasons and other curated places – every guide shows what lies within 100 km"
+  },
+  {
+   "subject": "A waterfront venue",
+   "predicate": "belongs to",
+   "object": "a town and a water body, and is mapped next to its swim spots"
+  },
+  {
+   "subject": "A campsite",
+   "predicate": "lies on",
+   "object": "a shore, lake or river, and is found by the same map search as swim spots"
+  },
+  {
+   "subject": "A beach rule",
+   "predicate": "applies to",
+   "object": "every swim spot, venue and curated place in its country or region"
+  },
+  {
+   "subject": "An ice model",
+   "predicate": "describes",
+   "object": "ponds and lakes near a place in winter; only an official release makes ice walkable"
   }
  ]
 }

@@ -1,5 +1,5 @@
 /*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
-:root{--ink:#06323a;--brand:#0a8a84;--brand2:#0fb3a6;--line:#e2eeec;--muted:#5d7b83;--bg:#f4faf9;--gold:#e6a700}
+:root{--ink:#06323a;--brand:#08746f;--brand2:#0fb3a6;--line:#e2eeec;--muted:#4b6268;--bg:#f4faf9;--gold:#e6a700}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--brand)}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
@@ -27,11 +27,11 @@ ol.cards{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
 .card h2{margin:4px 0 6px;font-size:20px;line-height:1.25;letter-spacing:-.015em}.why{margin:0 0 12px;color:#23474f}
 .months{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}.mstrip{display:grid;grid-template-columns:repeat(12,22px);gap:3px}
 .mstrip i{height:22px;border-radius:6px;background:#eef3f3;color:#9db1b5;font:700 10px/22px Manrope,system-ui,sans-serif;text-align:center;font-style:normal}
-.mstrip i.y{background:#16b3a5;color:#fff}.mstrip i.now{outline:2px solid var(--ink);outline-offset:1px}
+.mstrip i.y{background:#0f8a7f;color:#fff}.mstrip i.now{outline:2px solid var(--ink);outline-offset:1px}
 .mtxt{font-size:13px;color:var(--muted);font-weight:600}.mtxt.none{color:#9a6b00}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:12px;border:1px solid #cfe5e1;font-weight:700;font-size:13px;text-decoration:none;color:#0a6f69;background:#fff}
 .gt{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#f2f8ff;border:1px solid #d6e6f7;font-size:14px;color:#17384a;line-height:1.45}.gt small{display:block;color:#5b7480;font-size:12px;margin-top:2px}
-.acts a.main{background:linear-gradient(180deg,#14bdb0,#0a8a84);color:#fff;border:0}
+.acts a.main{background:linear-gradient(180deg,#14bdb0,#08746f);color:#fff;border:0}
 .notice{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6e5;border:1px solid #f3dca5;font-size:14px;color:#5a3d00}
 details.more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--brand);list-style:none}
 details.more summary::-webkit-details-marker{display:none}details.more summary:after{content:" ▾"}details.more[open] summary:after{content:" ▴"}
@@ -39,7 +39,7 @@ details.more summary::-webkit-details-marker{display:none}details.more summary:a
 .src a{margin-right:10px;font-size:13px}
 .sect{margin:40px 0 0;padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line)}.sect h2{margin:0 0 6px;font-size:24px;letter-spacing:-.015em}.sect h3{margin:18px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.chips a{display:inline-block;padding:7px 12px;border-radius:999px;background:#eef8f6;color:#0a5f5a;font-weight:700;font-size:13px;text-decoration:none}
-.chips a span{color:#6f9097;font-weight:600}.chips a:hover{background:#dff2ee}
+.chips a span{color:#4b6268;font-weight:600}.chips a:hover{background:#dff2ee}
 .how{font-size:14px;color:var(--muted)}footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}footer a{color:var(--muted)}
 .eds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 0}.ed{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(6,50,58,.06)}
 .ed .tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.ed h2{margin:4px 0 10px;font-size:20px}.ed h2 a{color:var(--ink);text-decoration:none}

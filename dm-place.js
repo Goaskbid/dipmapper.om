@@ -84,9 +84,9 @@
     // drawn at once and kept if the map tiles cannot load: every point on a simple world grid
     var W0 = 1000, H0 = 500, pts = j.pts, mm = [180, -180, 90, -90];
     pts.forEach(function (p) { mm[0] = Math.min(mm[0], p[2]); mm[1] = Math.max(mm[1], p[2]); mm[2] = Math.min(mm[2], p[1]); mm[3] = Math.max(mm[3], p[1]); });
-    var col = {}; (j.cats || []).forEach(function (c) { col[c[0]] = c[2]; }); col[''] = j.col || '#0a8f88';
+    var col = {}; (j.cats || []).forEach(function (c) { col[c[0]] = c[2]; }); col[''] = j.col || '#087a74';
     var MO1 = new Date().getMonth() + 1;
-    var dots = pts.map(function (p) { var x = (p[2] + 180) / 360 * W0, y = (90 - p[1]) / 180 * H0; return (Array.isArray(p[6]) && p[6].indexOf(MO1) >= 0 ? '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="rgba(22,163,74,.12)" stroke="#16a34a" stroke-width="2" pointer-events="none"/>' : '') + '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + (col[p[4]] || '#0a8f88') + '" stroke="#fff" stroke-width="1" style="cursor:pointer"><title>' + String(p[0]).replace(/</g, '&lt;') + '</title></circle>'; }).join('');
+    var dots = pts.map(function (p) { var x = (p[2] + 180) / 360 * W0, y = (90 - p[1]) / 180 * H0; return (Array.isArray(p[6]) && p[6].indexOf(MO1) >= 0 ? '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="rgba(22,163,74,.12)" stroke="#16a34a" stroke-width="2" pointer-events="none"/>' : '') + '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + (col[p[4]] || '#087a74') + '" stroke="#fff" stroke-width="1" style="cursor:pointer"><title>' + String(p[0]).replace(/</g, '&lt;') + '</title></circle>'; }).join('');
     var grid = ''; for (var g = -150; g <= 150; g += 30) grid += '<line x1="' + ((g + 180) / 360 * W0) + '" y1="0" x2="' + ((g + 180) / 360 * W0) + '" y2="' + H0 + '"/>'; for (var h = -60; h <= 60; h += 30) grid += '<line x1="0" y1="' + ((90 - h) / 180 * H0) + '" x2="' + W0 + '" y2="' + ((90 - h) / 180 * H0) + '"/>';
     return '<svg class="tmSvg" viewBox="0 0 ' + W0 + ' ' + H0 + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + pts.length + ' places on a world grid"><rect width="' + W0 + '" height="' + H0 + '" fill="#dceeed"/><g stroke="#c4dedc" stroke-width="1">' + grid + '</g>' + dots + '</svg>';
   }
@@ -138,9 +138,9 @@
           map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
           map.on('error', function () {});
           map.on('load', function () {
-            var expr = ['match', ['get', 'c']]; cats.forEach(function (c) { expr.push(c[0], c[2]); }); expr.push('#0a8f88');
+            var expr = ['match', ['get', 'c']]; cats.forEach(function (c) { expr.push(c[0], c[2]); }); expr.push('#087a74');
             map.addSource('tm', { type: 'geojson', data: gj() }); src = map.getSource('tm');
-            var defc = j.col || '#0a8f88', want = cats.length ? cats.map(function (c) { return ['tm-' + c[0], c[2], c[3] || j.ic || 'pin']; }) : [['tm-', defc, j.ic || 'pin']];
+            var defc = j.col || '#087a74', want = cats.length ? cats.map(function (c) { return ['tm-' + c[0], c[2], c[3] || j.ic || 'pin']; }) : [['tm-', defc, j.ic || 'pin']];
             map.addLayer({ id: 'tmIns', type: 'circle', source: 'tm', filter: ['==', ['get', 'ins'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 9, 6, 14, 10, 18], 'circle-color': 'rgba(22,163,74,.12)', 'circle-stroke-color': '#16a34a', 'circle-stroke-width': 2.4 } });
             mapIcons(map, want).then(function (ok) {
               if (ok) {
