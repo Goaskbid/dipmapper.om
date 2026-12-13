@@ -93,7 +93,7 @@
     });
   }
   /* curated places (near/ tiles, the same data as the site's guides) by kind of nature */
-  var CK = { islands: ['Island', 'Island boat trip'], waterfalls: ['Waterfall swim'], lakes: ['Lake and river swimming', 'Kayaking', 'Sauna & swim'], wetlands: ['Seabirds', 'Wildlife', 'Shore wildlife'], springs: ['Thermal bath', 'Sauna & swim'], reserves: ['Wildlife', 'Marine wildlife', 'Seabirds', 'Shore wildlife'], beaches: ['Beach', 'Ocean or tidal pool'], lighthouses: [] };
+  var CK = { islands: ['Island', 'Island boat trip'], waterfalls: ['Waterfall swim', 'Waterfall'], lakes: ['Lake and river swimming', 'Kayaking', 'Sauna & swim'], wetlands: ['Seabirds', 'Wildlife', 'Shore wildlife', 'Lagoon'], springs: ['Thermal bath', 'Sauna & swim', 'Hot spring'], reserves: ['Wildlife', 'Marine wildlife', 'Seabirds', 'Shore wildlife'], beaches: ['Beach', 'Ocean or tidal pool'], lighthouses: [] };
   var NT = {};
   function curated(k) {
     var kinds = CK[k] || []; if (!kinds.length) return Promise.resolve([]);

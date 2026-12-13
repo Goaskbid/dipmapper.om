@@ -1,18 +1,18 @@
 {
- "version": "24.9.6",
+ "version": "24.9.7",
  "generated": "2026-12-07",
  "note": "Every count on dipmapper.com is computed from these definitions at build time. Different numbers measure different things – they are not interchangeable.",
  "counts": {
   "experiences": {
-   "value": 775,
+   "value": 1000,
    "definition": "Water experiences in the catalogue (picks.json): hand-picked trips, beaches, wildlife trips, aquariums, baths and more, each with a map position."
   },
   "experience_countries": {
-   "value": 102,
+   "value": 123,
    "definition": "Countries and territories with at least one experience in the catalogue."
   },
   "experience_guides": {
-   "value": 283,
+   "value": 508,
    "definition": "Experiences with their own indexable guide page (/pick-…)."
   },
   "experience_records": {
@@ -20,7 +20,7 @@
    "definition": "Experiences with a map record page (/p/pick-…, not indexed – shown from the map)."
   },
   "experience_detail_pages": {
-   "value": 486,
+   "value": 711,
    "definition": "Guide pages plus map record pages."
   },
   "top_ranking": {

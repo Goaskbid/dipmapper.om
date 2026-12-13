@@ -5,9 +5,9 @@
 (function (W, D) {
   'use strict';
   var MON = 'January February March April May June July August September October November December'.split(' '), MS = MON.map(function (m) { return m.slice(0, 3); });
-  var G = { warm: ['Thermal bath', 'Sauna & swim'], indoor: ['Aquarium', 'Water park'], swim: ['Beach', 'Lake and river swimming', 'Ocean or tidal pool', 'Swimming', 'Waterfall swim', 'Snorkelling', 'Snorkelling trip', 'Kayaking', 'Rafting', 'Surf park', 'Wind sports'],
-    boat: ['Scenic cruise', 'Ferry', 'Boat trip', 'Island boat trip', 'Culinary cruise', 'Glass-bottom boat', 'Glow-worm boat', 'Bioluminescence', 'Boat rental'],
-    wild: ['Whale watching', 'Seal watching', 'Dolphin watching', 'Seabirds', 'Wildlife boat trip', 'Seal centre', 'Turtle watching', 'Marine wildlife', 'Shore wildlife'], dive: ['Diving', 'Wreck dive'] };
+  var G = { warm: ['Thermal bath', 'Sauna & swim', 'Hot spring'], indoor: ['Aquarium', 'Water park'], swim: ['Beach', 'Lake and river swimming', 'Ocean or tidal pool', 'Swimming', 'Waterfall swim', 'Snorkelling', 'Snorkelling trip', 'Kayaking', 'Rafting', 'Surf park', 'Wind sports'],
+    boat: ['Scenic cruise', 'Ferry', 'Boat trip', 'Island boat trip', 'Culinary cruise', 'Glass-bottom boat', 'Glow-worm boat', 'Bioluminescence', 'Boat rental', 'Fjord', 'Lagoon'],
+    wild: ['Whale watching', 'Seal watching', 'Dolphin watching', 'Seabirds', 'Wildlife boat trip', 'Seal centre', 'Turtle watching', 'Marine wildlife', 'Shore wildlife', 'Waterfall'], dive: ['Diving', 'Wreck dive'] };
   function grp(a) { for (var k in G) if (G[k].indexOf(a) >= 0) return k; return 'other'; }
   var TIP = { indoor: 'Weekday mornings are the quietest; tickets bought online are often cheaper and skip the queue.', warm: 'Bring a towel and flip-flops; weekday mornings and late evenings are usually the quietest.', swim: 'Check the flag or the local water notice when you arrive, and keep something warm for afterwards.',
     boat: 'Be at the pier ten minutes early and sit on the open deck on the way out – the views are best from there.', wild: 'Pick an operator that keeps its distance from the animals; mornings tend to be calmer on the water.',
