@@ -1642,3 +1642,16 @@ html body .hHelp{display:inline-flex;align-items:center;gap:6px;min-height:34px;
 html body .gNext{min-height:42px;padding:3px 16px 5px;border:0!important;border-radius:3px 16px 3px 16px!important;background-color:#06343c!important;color:#fff;font:800 14px Manrope,system-ui,sans-serif;cursor:pointer;background-image:var(--dmWave)!important;background-size:100% 5px!important;background-position:bottom!important;background-repeat:no-repeat!important}
 @media (max-width:640px){.hFind .hSearch input{font-size:16px;padding:12px;min-height:50px}html body .hFind .hSearch button.hGo{min-height:50px;padding:0 16px}.hEng{font-size:.82rem}}
 .dmGuide{box-sizing:border-box}.dmGuide.in::before{display:none}
+/* 24.9.1 first-time guide: a card in the page that ticks itself off – never over anything */
+.dmGuideC{position:relative;margin:14px 0 0;padding:12px 14px 12px;border-radius:4px 22px 4px 22px;background:rgba(255,255,255,.1);border:1.5px solid rgba(127,227,212,.45);color:#fff;transition:opacity .25s,transform .25s}
+.dmGuideC.bye{opacity:0;transform:translateY(-6px)}
+.dmGuideC .gH{display:flex;align-items:center;gap:8px;margin:0 60px 8px 0;font-size:.95rem}.dmGuideC .gH .ic{width:18px;height:18px;color:#7fe3d4}
+html body .dmGuideC .gSkip{position:absolute;top:8px;right:10px;border:0!important;background:none!important;color:rgba(255,255,255,.75);font:800 12.5px Manrope,system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 4px}
+.dmGuideC ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dmGuideC li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:3px 16px 3px 16px;background:rgba(255,255,255,.08);cursor:pointer;min-width:0;transition:background .2s,opacity .3s}
+.dmGuideC li:hover{background:rgba(255,255,255,.16)}
+.dmGuideC .gN{position:relative;flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#7fe3d4;color:#06343c;display:grid;place-items:center;font:800 13px Manrope,system-ui,sans-serif}
+.dmGuideC .gN .ic{display:none;width:15px;height:15px}
+.dmGuideC .gT{display:flex;flex-direction:column;min-width:0}.dmGuideC .gT b{font-size:.9rem}.dmGuideC .gT small{color:rgba(255,255,255,.75);font-size:.78rem;line-height:1.3}
+.dmGuideC li.ok{opacity:.55;cursor:default}.dmGuideC li.ok .gN{background:#2fc4b2;color:#fff}.dmGuideC li.ok .gN i{display:none}.dmGuideC li.ok .gN .ic{display:block}.dmGuideC li.ok .gT b{text-decoration:line-through;text-decoration-color:rgba(127,227,212,.8)}
+@media (max-width:760px){.dmGuideC ol{grid-template-columns:1fr;gap:5px}.dmGuideC li{padding:6px 8px}}
