@@ -1788,17 +1788,17 @@ html body .tlT button.on{background-color:#06343c!important;color:#fff;border-co
 .gxSrc{margin:14px 0 0;font-size:12px;color:#4b6268}
 @media (max-width:640px){.gxS{padding:16px 12px}.gxT b{font-size:24px}}
 /* 24.9.13 map search progress + fallback, FKK badge, ice colours */
-#map .dmMP{position:absolute;right:12px;bottom:34px;z-index:30;width:min(340px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;border-radius:4px 18px 4px 18px;background:rgba(255,255,255,.97);box-shadow:0 14px 30px -16px rgba(0,0,0,.55);font:500 13px Manrope,system-ui,sans-serif;color:#1f2d33}
-#map .dmMP[hidden]{display:none}
-#map .dmMP b{font-weight:800;color:#103f43}
-#map .dmMP .mpP{float:right;font-weight:800;color:#087a74}
-#map .dmMP .mpB{display:block;height:6px;margin:8px 0;border-radius:3px;background:#e3efed;overflow:hidden}
-#map .dmMP .mpB s{display:block;height:100%;background:#087a74;transition:width .4s}
-#map .dmMP small{display:block;color:#33474c;line-height:1.4}
-#map .dmMP .mpS{margin-top:4px;color:#4b6268;font-size:12px}
-#map .dmMP .mpL{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
-#map .dmMP .mpL a{display:flex;flex-direction:column;text-decoration:none;color:#103f43;padding:6px 8px;border-radius:3px 10px 3px 10px;background:#f2f9f8}
-#map .dmMP .mpR{min-height:36px;padding:0 14px;border:0;border-radius:3px 12px 3px 12px;background:#087a74;color:#fff;font:700 13px Manrope,system-ui,sans-serif;cursor:pointer}
+.dmMP{position:static;margin:10px 12px;width:auto;box-sizing:border-box;padding:12px 14px;border-radius:4px 18px 4px 18px;background:rgba(255,255,255,.97);box-shadow:0 14px 30px -16px rgba(0,0,0,.55);font:500 13px Manrope,system-ui,sans-serif;color:#1f2d33}
+.dmMP[hidden]{display:none}
+.dmMP b{font-weight:800;color:#103f43}
+.dmMP .mpP{float:right;font-weight:800;color:#087a74}
+.dmMP .mpB{display:block;height:6px;margin:8px 0;border-radius:3px;background:#e3efed;overflow:hidden}
+.dmMP .mpB s{display:block;height:100%;background:#087a74;transition:width .4s}
+.dmMP small{display:block;color:#33474c;line-height:1.4}
+.dmMP .mpS{margin-top:4px;color:#4b6268;font-size:12px}
+.dmMP .mpL{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.dmMP .mpL a{display:flex;flex-direction:column;text-decoration:none;color:#103f43;padding:6px 8px;border-radius:3px 10px 3px 10px;background:#f2f9f8}
+.dmMP .mpR{min-height:36px;padding:0 14px;border:0;border-radius:3px 12px 3px 12px;background:#087a74;color:#fff;font:700 13px Manrope,system-ui,sans-serif;cursor:pointer}
 .fkk,span.fkk,.chip.fkk{background:#c2255c!important;color:#fff!important;font-weight:800!important;border-color:#c2255c!important}
 .dmIceModel .iceOk{background:#dbeafe!important;border:2px solid #1d4ed8!important;border-radius:4px 14px 4px 14px}
 .dmIceModel .iceOk b{color:#1d4ed8!important}
@@ -1829,7 +1829,7 @@ html body .tlT button.on{background-color:#06343c!important;color:#fff;border-co
 .rbBb{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rbBb i{display:block;height:12px;width:var(--w);background:var(--c);border-radius:3px 8px 3px 8px}
 .rbBb em{font-style:normal;font-size:12px;font-weight:700;color:var(--c)}
-@media (max-width:640px){#map .dmMP{top:110px;bottom:auto;left:12px;right:12px;width:auto}}
+
 /* 24.9.13 no overlaps on the home map: search and quick buttons sit below the map, never on it */
 .hLive .hOver{position:static!important;width:auto!important;left:auto;top:auto;padding:12px 14px 4px;background:#fff}
 .hLive .hOver .hSearch{box-shadow:0 6px 18px -12px rgba(0,0,0,.35)!important;border:1px solid #d4e4e1}
@@ -1850,3 +1850,5 @@ html body .tlT button.on{background-color:#06343c!important;color:#fff;border-co
 html body .hHero.hX #hMapC{height:calc(100svh - 300px)!important;min-height:380px!important}
 @media (max-width:640px){html body .hHero.hX #hMapC{height:calc(100svh - 330px)!important;min-height:300px!important}}
 .maplibregl-ctrl-attrib,.maplibregl-ctrl-attrib a{font-size:9px!important;line-height:12px!important}.maplibregl-ctrl-attrib-inner{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw;display:inline-block;vertical-align:middle}
+
+@media(min-width:1100px){body:not(.dmListHidden) #map{margin-left:var(--dmPanelR,0px)!important;width:auto!important}body:not(.dmListHidden) .dmMP{margin-left:var(--dmPanelR,12px)!important}}
