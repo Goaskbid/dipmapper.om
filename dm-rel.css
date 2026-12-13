@@ -1615,3 +1615,6 @@ html body .pwTabs button.on{background-color:#06343c!important;border-color:#063
 @media (max-width:640px){.hGl .hGlI .ic{width:28px!important;height:28px!important;min-width:28px}}
 .ogPin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:2px solid #fff;border-radius:6px 6px 11px 11px;background:#2b5f9e;color:#fff;pointer-events:auto;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 8px -3px rgba(6,52,60,.6)}
 .ogPin .ic{width:12px;height:12px}
+/* 24.8.2 film: the new logo on a light plate, so it reads on any photo */
+.tLogo{display:block;height:auto;width:min(300px,62vw);margin:0 0 14px;padding:10px 16px;background:rgba(251,250,246,.94);border-radius:4px 22px 4px 22px;box-shadow:0 12px 30px -16px rgba(0,0,0,.6);animation:dmUp .7s ease both}
+.tEnd .tLogo{width:min(240px,56vw);margin-bottom:10px}

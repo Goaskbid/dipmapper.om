@@ -11,7 +11,7 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var N = W.DM_TOUR_N || {"picks": 572, "towns": 185, "waters": 195, "fish": 94, "species": 65, "guides": 15};
   var SC = [
-    { k: 'DipMapper', h: 'All things water.<br>One place.', p: 'Swim, paddle, dive, fish, watch whales – and know before you go.', q: 'turquoise sea beach aerial', art: 'wave' },
+    { k: 'Why DipMapper', h: 'All things water.<br>One place.', p: 'One free map for swimming, boats, sea life, diving and fishing – with official water grades, real seasons and the source behind every fact.', q: 'turquoise sea beach aerial', art: 'wave', logo: 1 },
     { k: 'A big catalogue', h: (N.picks || 775) + ' experiences<br>in 102 countries', p: (N.towns || 185) + ' beach towns · ' + (N.waters || 195) + ' fishing waters · 22,000 official bathing waters · every continent.', q: 'tropical island aerial lagoon', art: 'count' },
     { k: '1 · The live map', h: 'Every pin is a place<br>worth the trip', p: 'Tap a pin: photos, today’s water and weather, the swim score and directions. A green ring means in season right now.', q: 'lake swimming Switzerland', art: 'live' },
     { k: '2 · Eat & drink', h: 'Fish restaurants and<br>beach bars on the map', p: 'One tap on “Eat & drink” – opening hours, open now, parking and the way there.', q: 'seafood restaurant harbour', art: 'eat' },
@@ -102,23 +102,23 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
       if (n >= SC.length) return end();
       if (n < 0) n = 0; i = n; var s = SC[n];
       [].forEach.call(bars, function (b, k) { b.className = k < n ? 'done' : k === n ? 'now' : ''; });
-      stage.innerHTML = '<div class="tScene s' + n + '"><p class="tK">' + esc(s.k) + '</p><h2>' + s.h + '</h2><div class="tArt">' + ART[s.art] + '</div><p class="tP">' + esc(s.p) + '</p></div>';
+      stage.innerHTML = '<div class="tScene s' + n + '">' + (s.logo ? '<img class="tLogo" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper – Water intelligence" width="356" height="88">' : '') + '<p class="tK">' + esc(s.k) + '</p><h2>' + s.h + '</h2><div class="tArt">' + ART[s.art] + '</div><p class="tP">' + esc(s.p) + '</p></div>';
       setPhoto(n); if (n + 1 < SC.length) pics[n + 1].then(function (v) { if (v) { var im = new Image(); im.src = v.src; } });
       if (s.art === 'dial') { var t = stage.querySelector('.num'), k = 0; var iv = setInterval(function () { k += 4; if (k >= 86) { k = 86; clearInterval(iv); } if (t) t.textContent = k; }, 40); }
-      left = DUR; run();
+      left = s.logo ? 5600 : DUR; run();   /* the opening line is read, not skimmed */
     }
     function run() { clearTimeout(timer); if (paused || reduce) return; t0 = Date.now(); el.style.setProperty('--d', left + 'ms'); el.classList.remove('paused'); timer = setTimeout(function () { show(i + 1); }, left); }
     function pause() { if (paused) { paused = false; el.querySelector('.tPause').setAttribute('aria-label', 'Pause'); el.querySelector('.tPause').textContent = '❚❚'; run(); } else { paused = true; clearTimeout(timer); left = Math.max(300, left - (Date.now() - t0)); el.classList.add('paused'); el.querySelector('.tPause').setAttribute('aria-label', 'Play'); el.querySelector('.tPause').textContent = '▶'; } }
-    function close() { done = true; clearTimeout(timer); el.remove(); D.documentElement.classList.remove('dmTourOn'); D.removeEventListener('keydown', key); try { localStorage.setItem('dm_intro_248', '1'); localStorage.setItem('dm_tour_90', '1'); } catch (e) {} if (opts.onClose) opts.onClose(); }
+    function close() { done = true; clearTimeout(timer); el.remove(); D.documentElement.classList.remove('dmTourOn'); D.removeEventListener('keydown', key); try { localStorage.setItem('dm_intro_2482', '1'); localStorage.setItem('dm_tour_90', '1'); } catch (e) {} if (opts.onClose) opts.onClose(); }
     function end() {
       clearTimeout(timer); i = SC.length; [].forEach.call(bars, function (b) { b.className = 'done'; });
-      stage.innerHTML = '<div class="tScene tEnd"><p class="tK">How it works</p><h2>Where to?</h2><ol class="tHow"><li><b>Search</b> a town, lake or beach – or use your location</li><li><b>Pick</b> what you want: swim, things to do, sea life, diving, fishing</li><li><b>Open</b> a place for its score, season, map and tips</li></ol><form class="tF" action="/spots" method="get"><input name="q" type="search" placeholder="Town, island, lake or beach" aria-label="Where to"><button type="submit">' + IC('search') + ' Search</button></form>' +
+      stage.innerHTML = '<div class="tScene tEnd"><img class="tLogo" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper – Water intelligence" width="280" height="69"><p class="tK">How it works</p><h2>Where to?</h2><ol class="tHow"><li><b>Search</b> a town, lake or beach – or use your location</li><li><b>Pick</b> what you want: swim, things to do, sea life, diving, fishing</li><li><b>Open</b> a place for its score, season, map and tips</li></ol><form class="tF" action="/spots" method="get"><input name="q" type="search" placeholder="Town, island, lake or beach" aria-label="Where to"><button type="submit">' + IC('search') + ' Search</button></form>' +
         '<div class="tGo"><button type="button" class="tLoc">' + IC('locate') + ' Swim spots near me</button><a href="/browse">' + IC('book') + ' Everything A–Z</a><a href="/compare">' + IC('scale') + ' Compare towns</a><a href="/water-know-how">' + IC('lifebuoy') + ' Know-how</a></div>' +
         '<p><button type="button" class="tAgain">Watch again</button> · <button type="button" class="tClose">Start exploring</button></p></div>';
       stage.querySelector('.tLoc').onclick = function () { try { sessionStorage.setItem('dm_want_loc', '1'); } catch (e) {} close(); location.href = '/spots'; };
       stage.querySelector('.tAgain').onclick = function () { show(0); };
       stage.querySelector('.tClose').onclick = close;
-      stage.querySelector('form').addEventListener('submit', function () { try { localStorage.setItem('dm_intro_248', '1'); } catch (e) {} });
+      stage.querySelector('form').addEventListener('submit', function () { try { localStorage.setItem('dm_intro_2482', '1'); } catch (e) {} });
       if (!reduce) setTimeout(function () { var f = stage.querySelector('input'); if (f && W.innerWidth > 700) f.focus(); }, 60);
     }
     function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === ' ' && e.target === D.body) { e.preventDefault(); pause(); } }

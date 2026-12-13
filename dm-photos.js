@@ -47,7 +47,7 @@ function show(box,photos){
  go(0);
  if(verified&&box.dataset.hero){var hero=D.querySelector('.dmSpHero');if(hero)hero.hidden=true;}
 }
-function ph(box,state){var ic=box.dataset.q?'fish':'wave';box.hidden=false;box.classList.remove('on');box.classList.add('dmPh0');box.innerHTML='<div class="dmPhB"><span class="dmPhI"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+ic+'"/></svg></span><img class="dmPhL" src="/img/site-cbbbb39398.webp" alt="DipMapper" width="150" height="94"><span class="dmPhT">'+(state==='load'?'Loading photos…':'No free photo of '+(box.dataset.name?esc(box.dataset.name):'this place')+' yet')+'</span></div>';}
+function ph(box,state){var ic=box.dataset.q?'fish':'wave';box.hidden=false;box.classList.remove('on');box.classList.add('dmPh0');box.innerHTML='<div class="dmPhB"><span class="dmPhI"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+ic+'"/></svg></span><img class="dmPhL" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper" width="150" height="37"><span class="dmPhT">'+(state==='load'?'Loading photos…':'No free photo of '+(box.dataset.name?esc(box.dataset.name):'this place')+' yet')+'</span></div>';}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function path(){return location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/'}
 function load(box){

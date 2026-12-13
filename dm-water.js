@@ -191,12 +191,12 @@
     var el = D.createElement('div'); el.id = 'dmIntro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'dmIntroH');
     el.innerHTML = '<div class="diBox"><button type="button" class="diX" aria-label="Close">×</button><p class="diK">' + ic('drop') + ' DipMapper</p><h2 id="dmIntroH">All things water – in one place</h2><p class="diP">Swim spots and beaches, beach towns, sea life, diving, fishing, boat trips and thermal baths – worldwide, with the best time to go, live conditions and the rules that matter. Free, no account.</p><form class="diF" action="/spots"><input name="q" type="search" placeholder="Town, island, lake or beach" aria-label="Search a place"><button type="submit">Search</button></form><button type="button" class="diLoc">' + ic('locate') + ' Use my location</button><div class="diT">' + TILES.map(function (t) { return '<a href="' + t[0] + '">' + ic(t[1]) + '<b>' + t[2] + '</b><small>' + t[3] + '</small></a>'; }).join('') + '</div><button type="button" class="diGo">Start exploring</button></div>';
     D.body.appendChild(el); D.documentElement.classList.add('dmIntroOn');
-    var close = function () { el.remove(); D.documentElement.classList.remove('dmIntroOn'); try { LS.setItem('dm_intro_248', '1'); } catch (e) {} };
+    var close = function () { el.remove(); D.documentElement.classList.remove('dmIntroOn'); try { LS.setItem('dm_intro_2482', '1'); } catch (e) {} };
     el.querySelector('.diX').onclick = close; el.querySelector('.diGo').onclick = close;
     el.addEventListener('click', function (e) { if (e.target === el) close(); });
     D.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); D.removeEventListener('keydown', k); } });
-    el.querySelector('.diLoc').onclick = function () { try { sessionStorage.setItem('dm_want_loc', '1'); LS.setItem('dm_intro_248', '1'); } catch (e) {} location.href = '/spots'; };
-    el.querySelectorAll('a,form').forEach(function (a) { a.addEventListener(a.tagName === 'FORM' ? 'submit' : 'click', function () { try { LS.setItem('dm_intro_248', '1'); } catch (e) {} }); });
+    el.querySelector('.diLoc').onclick = function () { try { sessionStorage.setItem('dm_want_loc', '1'); LS.setItem('dm_intro_2482', '1'); } catch (e) {} location.href = '/spots'; };
+    el.querySelectorAll('a,form').forEach(function (a) { a.addEventListener(a.tagName === 'FORM' ? 'submit' : 'click', function () { try { LS.setItem('dm_intro_2482', '1'); } catch (e) {} }); });
     setTimeout(function () { var i = el.querySelector('input'); if (i && W.innerWidth > 700) i.focus(); }, 50);
   }
 
@@ -290,7 +290,7 @@
     miniTools(); cmdButton();
     var p = location.pathname.replace(/\.html$/, '');
     var force = /[?&]intro=1/.test(location.search);
-    if ((p === '/' || p === '/index') && (force || !(LS && LS.getItem('dm_intro_248')))) { if (!force && W.matchMedia && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) playTour(); else intro(force); }
+    if ((p === '/' || p === '/index') && (force || !(LS && LS.getItem('dm_intro_2482')))) { if (!force && W.matchMedia && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) playTour(); else intro(force); }
     if (/[?&]print=poster/.test(location.search)) setTimeout(poster, 900);
     if (p === '/spots') { try { if (sessionStorage.getItem('dm_want_loc')) { sessionStorage.removeItem('dm_want_loc'); var t = 0, iv = setInterval(function () { var b = D.getElementById('useLoc'); if (b && !b.disabled) { clearInterval(iv); b.click(); } if (++t > 40) clearInterval(iv); }, 250); } } catch (e) {} }
   }
