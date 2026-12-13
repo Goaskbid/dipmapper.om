@@ -1618,3 +1618,27 @@ html body .pwTabs button.on{background-color:#06343c!important;border-color:#063
 /* 24.8.2 film: the new logo on a light plate, so it reads on any photo */
 .tLogo{display:block;height:auto;width:min(300px,62vw);margin:0 0 14px;padding:10px 16px;background:rgba(251,250,246,.94);border-radius:4px 22px 4px 22px;box-shadow:0 12px 30px -16px rgba(0,0,0,.6);animation:dmUp .7s ease both}
 .tEnd .tLogo{width:min(240px,56vw);margin-bottom:10px}
+/* 24.9 home: as simple as a search engine – one big box, examples, the engine behind it; first-time guide */
+.hFind{margin:14px 0 6px;max-width:760px}
+.hFind .hSearch{max-width:760px!important;padding:8px;border-radius:4px 30px 4px 30px!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.6),0 0 0 4px rgba(127,227,212,.25)}
+.hFind .hSearch input{font-size:18px;padding:14px 16px;min-height:56px}
+html body .hFind .hSearch button.hGo{min-height:56px;padding:0 26px;font-size:17px;border-radius:3px 22px 3px 22px!important;background-color:#0a8f88!important;background-image:var(--dmWave)!important;background-size:100% 6px!important;background-position:bottom!important;background-repeat:no-repeat!important;color:#fff}
+.hTry{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 0}
+.hTry>span{color:rgba(255,255,255,.75);font-weight:800;font-size:.85rem;margin-right:2px}
+html body .hTry button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:3px 12px 5px;border-radius:3px 14px 3px 14px!important;border:1.5px solid rgba(255,255,255,.35)!important;background:rgba(255,255,255,.1);color:#fff;font:800 13.5px Manrope,system-ui,sans-serif;cursor:pointer;
+ background-image:linear-gradient(to top,rgba(127,227,212,.45) 0,rgba(127,227,212,.45) 2px,transparent 2px)!important;background-repeat:no-repeat!important}
+html body .hTry button:hover,html body .hTry button.on{background-color:rgba(255,255,255,.2);border-color:#7fe3d4!important}.hTry .ic{width:15px;height:15px}
+.hEng{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 0;color:rgba(255,255,255,.85);font-size:.9rem;line-height:1.45}
+.hEng>.ic{width:18px;height:18px;color:#7fe3d4;flex:0 0 auto}.hEng b{color:#fff}.hEng span{flex:1 1 300px}
+html body .hHelp{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:3px 12px 5px;border-radius:3px 14px 3px 14px!important;border:1.5px solid #7fe3d4!important;background:transparent;color:#7fe3d4;font:800 13px Manrope,system-ui,sans-serif;cursor:pointer}.hHelp .ic{width:15px;height:15px}
+.dmGuideRing{position:absolute;z-index:9998;border-radius:6px 26px 6px 26px;box-shadow:0 0 0 4px #7fe3d4,0 0 0 9999px rgba(3,25,30,.62);pointer-events:none;transition:all .25s ease}
+.dmGuide{position:absolute;z-index:9999;background:#fff;color:#06343c;border-radius:4px 24px 4px 24px;padding:16px 16px 12px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);animation:dmUp .3s ease both}
+.dmGuide::before{content:"";position:absolute;top:-8px;left:28px;width:16px;height:16px;background:#fff;transform:rotate(45deg)}.dmGuide.up::before{top:auto;bottom:-8px}
+.dmGuide .gK{margin:0;font:800 11px Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0a8f88}
+.dmGuide h3{margin:4px 0 6px;font:700 1.3rem Fraunces,Georgia,serif}.dmGuide p{margin:0;color:#33484d;line-height:1.5}
+.gA{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.gSkip{border:0;background:none;color:#5d6c70;font-weight:800;cursor:pointer;min-height:40px}
+.gDots{display:flex;gap:5px}.gDots i{width:8px;height:8px;border-radius:50%;background:#cfe3de}.gDots i.on{background:#0a8f88;width:20px;border-radius:4px}
+html body .gNext{min-height:42px;padding:3px 16px 5px;border:0!important;border-radius:3px 16px 3px 16px!important;background-color:#06343c!important;color:#fff;font:800 14px Manrope,system-ui,sans-serif;cursor:pointer;background-image:var(--dmWave)!important;background-size:100% 5px!important;background-position:bottom!important;background-repeat:no-repeat!important}
+@media (max-width:640px){.hFind .hSearch input{font-size:16px;padding:12px;min-height:50px}html body .hFind .hSearch button.hGo{min-height:50px;padding:0 16px}.hEng{font-size:.82rem}}
+.dmGuide{box-sizing:border-box}.dmGuide.in::before{display:none}
