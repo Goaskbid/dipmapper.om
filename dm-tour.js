@@ -3,7 +3,7 @@
 if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLowerCase();if(!n)return null;return n+'|'+(la==null?'-':(+la).toFixed(2))+'|'+(lo==null?'-':(+lo).toFixed(2))};W.dmPre=function(k){var p=k.split('|'),la=parseFloat(p[p.length-2]),lo=parseFloat(p[p.length-1]),f=isFinite(la)&&isFinite(lo)?Math.floor(la/10)*10+'_'+Math.floor(lo/10)*10:(function(h){for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return'nogeo-'+(h%128)})(0);if(!W.dmPreIx)W.dmPreIx=fetch('/water/index.json').then(function(r){return r.ok?r.json():{}}).then(function(j){return Array.isArray(j.photos)?j.photos:[]}).catch(function(){return[]});if(!PRE[f])PRE[f]=W.dmPreIx.then(function(ix){return ix.indexOf(f)<0?{}:fetch('/water/photos/'+f+'.json').then(function(r){return r.ok?r.json():{}})}).catch(function(){return{}});return PRE[f].then(function(d){var e=d&&d[k];if(e&&e.v===2&&Array.isArray(e.r)&&!e.r.length)return null;return e&&Array.isArray(e.r)?e.r:[]})}}
 })(window);
 /*! DipMapper (c) 2026 Torsten Sauter. All rights reserved. dipmapper.com/terms
- * 24.8 – the DipMapper film (24 seconds, plays in full; 23.90 was a short film): an animated film of what the site does, over large free photos from Wikimedia Commons
+ * 23.90 – the DipMapper tour: a 10-second animated film of what the site does, over large free photos from Wikimedia Commons
  * (featured and quality images, author and licence shown on screen). Pure HTML, CSS and SVG – no video file to download. */
 (function (W, D) {
   'use strict';
@@ -11,24 +11,14 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var N = W.DM_TOUR_N || {"picks": 775, "towns": 185, "waters": 195, "fish": 98, "species": 65, "guides": 15};   /* from counts.json */
   var SC = [
-    { k: 'Why DipMapper', h: 'All things water.<br>One place.', p: 'One free map for swimming, boats, sea life, diving and fishing – with official water grades, real seasons and the source behind every fact.', q: 'turquoise sea beach aerial', art: 'wave', logo: 1 },
-    { k: 'What we do', h: 'We know what’s around you – and what you need today', p: 'Water quality, weather, tides, sea temperature, seasons and places, read together for where you are. Built on 22,000 graded bathing waters, live sea and weather data and ' + (N.picks || 775) + ' curated experiences in more than 100 countries.', q: 'tropical island aerial lagoon', art: 'count' },
-    { k: '1 · The live map', h: 'Every pin is a place<br>worth the trip', p: 'Tap a pin: photos, today’s water and weather, the swim score and directions. A green ring means in season right now.', q: 'lake swimming Switzerland', art: 'live' },
-    { k: '2 · Eat & drink', h: 'Fish restaurants and<br>beach bars on the map', p: 'One tap on “Eat & drink” – opening hours, open now, parking and the way there.', q: 'seafood restaurant harbour', art: 'eat' },
-    { k: '3 · Things to do', h: 'Boats, reefs, whales,<br>thermal baths', p: 'With the best months, the rules and how to choose a good operator.', q: 'snorkeling coral reef', art: 'cards' },
-    { k: '4 · Under the surface', h: 'Diving, fishing, nature', p: (N.waters || 195) + ' fishing waters, ' + (N.fish || 98) + ' fish, islands, waterfalls, ferries – and rankings that explain the numbers.', q: 'scuba diver reef fish', art: 'fish' },
-    { k: '5 · Plan', h: 'Compare and plan', p: (N.towns || 185) + ' towns side by side, the best month, tides and water quality – free, no account.', q: 'mediterranean harbour town', art: 'plan' }
+    { k: 'DipMapper', logo: 1, h: 'All things water.<br>One place.', p: 'Swim, paddle, dive, fish, watch whales – and know before you go.', q: 'turquoise sea beach aerial', art: 'wave' },
+    { k: '1 · Find water', h: 'Swim spots near you', p: 'Beaches, lakes and baths on one map – with a 7-day swim score.', q: 'lake swimming Switzerland', art: 'pins' },
+    { k: '2 · Things to do', h: (N.picks || 775) + ' curated experiences', p: 'Boat trips, snorkelling, whales, thermal baths – with seasons.', q: 'snorkeling coral reef', art: 'cards' },
+    { k: '3 · Under the surface', h: 'Diving, fishing, nature', p: (N.waters || 166) + ' fishing waters, ' + (N.fish || 98) + ' fish, islands, waterfalls, ferries.', q: 'scuba diver reef fish', art: 'fish' },
+    { k: '4 · Plan', h: 'Compare and plan', p: (N.towns || 185) + ' towns side by side, the best month, ' + (N.guides || 15) + ' know-how guides.', q: 'mediterranean harbour town', art: 'plan' }
   ];
-  var SHORT = [
-    { k: 'Why DipMapper', h: 'All things water.<br>One place.', p: 'One free map for swimming, boats, sea life, diving and fishing – with official water grades, real seasons and the source behind every fact.', q: 'turquoise sea beach aerial', art: 'wave', logo: 1 },
-    { k: 'What we do', h: 'We know what’s around you – and what you need today', p: 'Water quality, weather, tides, sea temperature, seasons and places, read together for where you are. Built on 22,000 graded bathing waters, live sea and weather data and ' + (N.picks || 775) + ' curated experiences in more than 100 countries.', q: 'tropical island aerial lagoon', art: 'count' },
-    { k: 'Easy', h: 'Type it. See it on the map. Go.', p: 'Tap a pin for photos, today’s water and the way there – with fish restaurants and beach bars nearby.', q: 'lake swimming Switzerland', art: 'live' }
-  ];
-  var DUR = 3400, FEAT = 'incategory:Featured_pictures_on_Wikimedia_Commons', QI = 'incategory:Quality_images';
+  var DUR = 2000, FEAT = 'incategory:Featured_pictures_on_Wikimedia_Commons', QI = 'incategory:Quality_images';
   var ART = {
-    count: '<svg viewBox="0 0 240 120" class="tA tCount"><g class="gl"><circle cx="120" cy="60" r="46"/><path d="M74 60h92M120 14c-18 16-18 76 0 92M120 14c18 16 18 76 0 92M82 36h76M82 84h76"/></g><g class="dots"><circle cx="96" cy="44" r="3.5"/><circle cx="140" cy="38" r="3.5"/><circle cx="150" cy="70" r="3.5"/><circle cx="104" cy="78" r="3.5"/><circle cx="128" cy="92" r="3.5"/><circle cx="86" cy="60" r="3.5"/><circle cx="160" cy="52" r="3.5"/><circle cx="118" cy="56" r="3.5"/></g></svg>',
-    live: '<svg viewBox="0 0 240 120" class="tA tLive"><rect x="6" y="6" width="228" height="108" rx="14" class="mapbg"/><path d="M14 92 C60 60 90 104 130 72 S200 40 226 24" class="river"/><g class="ring"><circle cx="70" cy="58" r="13"/></g><g class="pin p1"><path d="M70 64c-8 0-13-6-13-13a13 13 0 0126 0c0 7-5 13-13 13z"/><circle cx="70" cy="51" r="4.5"/></g><g class="pin p2"><path d="M128 70c-7 0-12-5-12-12a12 12 0 0124 0c0 7-5 12-12 12z"/><circle cx="128" cy="58" r="4"/></g><g class="pin p3"><path d="M182 46c-7 0-12-5-12-12a12 12 0 0124 0c0 7-5 12-12 12z"/><circle cx="182" cy="34" r="4"/></g><g class="card"><rect x="138" y="70" width="88" height="38" rx="8"/><rect x="146" y="78" width="40" height="6" rx="3" class="ln"/><rect x="146" y="90" width="62" height="5" rx="2.5" class="ln2"/><text x="214" y="88" text-anchor="end" class="sc">86</text></g></svg>',
-    eat: '<svg viewBox="0 0 240 120" class="tA tEat"><path d="M0 94 Q60 82 120 94 T240 94" class="sea"/><g class="pin e1"><path d="M60 70c-8 0-13-6-13-13a13 13 0 0126 0c0 7-5 13-13 13z"/><path d="M56 50v8M60 50v8M64 50v8" class="fk"/></g><g class="pin e2"><path d="M120 60c-8 0-13-6-13-13a13 13 0 0126 0c0 7-5 13-13 13z"/><circle cx="120" cy="47" r="4"/></g><g class="pin e3"><path d="M180 72c-8 0-13-6-13-13a13 13 0 0126 0c0 7-5 13-13 13z"/><path d="M176 54h8l-4 7z" class="gl2"/></g><circle cx="204" cy="26" r="12" class="sun"/></svg>',
     wave: '<svg viewBox="0 0 240 120" class="tA tWave"><path d="M0 70 Q30 50 60 70 T120 70 T180 70 T240 70" /><path d="M0 88 Q30 68 60 88 T120 88 T180 88 T240 88" /><path d="M0 106 Q30 86 60 106 T120 106 T180 106 T240 106" /><circle cx="196" cy="30" r="16" class="sun"/></svg>',
     pins: '<svg viewBox="0 0 240 120" class="tA tPins"><rect x="8" y="10" width="224" height="104" rx="14" class="mapbg"/><path d="M20 80 C60 40 100 100 140 60 S210 50 228 30" class="river"/><g class="pin p1"><path d="M60 62c-9 0-15-7-15-15a15 15 0 0130 0c0 8-6 15-15 15z"/><circle cx="60" cy="47" r="5"/></g><g class="pin p2"><path d="M120 82c-9 0-15-7-15-15a15 15 0 0130 0c0 8-6 15-15 15z"/><circle cx="120" cy="67" r="5"/></g><g class="pin p3"><path d="M180 52c-9 0-15-7-15-15a15 15 0 0130 0c0 8-6 15-15 15z"/><circle cx="180" cy="37" r="5"/></g><circle cx="120" cy="64" r="44" class="ring"/></svg>',
     dial: '<svg viewBox="0 0 240 120" class="tA tDial"><path d="M40 104 A80 80 0 0 1 200 104" class="trk"/><path d="M40 104 A80 80 0 0 1 200 104" class="val"/><text x="120" y="96" text-anchor="middle" class="num">86</text><g class="bars"><rect x="18" y="20" width="10" height="30"/><rect x="32" y="12" width="10" height="38"/><rect x="198" y="18" width="10" height="32"/><rect x="212" y="26" width="10" height="24"/></g></svg>',
@@ -83,17 +73,16 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
   }
   function tour(opts) {
     opts = opts || {};
-    var SCX = opts.short ? SHORT : SC;   /* 24.9.2: the short story for first visits; the full film stays one tap away */
     if (D.getElementById('dmTour')) return;
     var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var el = D.createElement('div'); el.id = 'dmTour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'DipMapper – the film');
+    var el = D.createElement('div'); el.id = 'dmTour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'DipMapper in 10 seconds');
     el.innerHTML = '<div class="tBg"><div class="tPh"></div><div class="tPh"></div><div class="tShade"></div></div>' +
-      '<div class="tTop"><div class="tProg">' + SCX.map(function () { return '<i><b></b></i>'; }).join('') + '</div><div class="tBtns"><button type="button" class="tPause" aria-label="Pause">❚❚</button><button type="button" class="tSkip">Skip</button></div></div>' +
+      '<div class="tTop"><div class="tProg">' + SC.map(function () { return '<i><b></b></i>'; }).join('') + '</div><div class="tBtns"><button type="button" class="tPause" aria-label="Pause">❚❚</button><button type="button" class="tSkip">Skip</button></div></div>' +
       '<div class="tStage" aria-live="polite"></div><button type="button" class="tPrev" aria-label="Previous"></button><button type="button" class="tNext" aria-label="Next"></button><p class="tCred"></p>';
     D.body.appendChild(el); D.documentElement.classList.add('dmTourOn');
     var ph = el.querySelectorAll('.tPh'), stage = el.querySelector('.tStage'), bars = el.querySelectorAll('.tProg i'), cred = el.querySelector('.tCred');
     var i = -1, timer = 0, paused = false, front = 0, t0 = 0, left = DUR, done = false;
-    var pics = SCX.map(function (s) { return photo(s.q); });
+    var pics = SC.map(function (s) { return photo(s.q); });
     function setPhoto(n) {
       pics[n].then(function (v) {
         if (done || n !== i) return;
@@ -105,35 +94,34 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
     }
     function swap() { var nx = ph[1 - front], cur = ph[front]; nx.classList.add('on', 'kb'); cur.classList.remove('on'); front = 1 - front; }
     function show(n) {
-      if (n >= SCX.length) return end();
-      if (n < 0) n = 0; i = n; var s = SCX[n];
+      if (n >= SC.length) return end();
+      if (n < 0) n = 0; i = n; var s = SC[n];
       [].forEach.call(bars, function (b, k) { b.className = k < n ? 'done' : k === n ? 'now' : ''; });
       stage.innerHTML = '<div class="tScene s' + n + '">' + (s.logo ? '<img class="tLogo" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper – Water intelligence" width="356" height="88">' : '') + '<p class="tK">' + esc(s.k) + '</p><h2>' + s.h + '</h2><div class="tArt">' + ART[s.art] + '</div><p class="tP">' + esc(s.p) + '</p></div>';
-      setPhoto(n); if (n + 1 < SCX.length) pics[n + 1].then(function (v) { if (v) { var im = new Image(); im.src = v.src; } });
+      setPhoto(n); if (n + 1 < SC.length) pics[n + 1].then(function (v) { if (v) { var im = new Image(); im.src = v.src; } });
       if (s.art === 'dial') { var t = stage.querySelector('.num'), k = 0; var iv = setInterval(function () { k += 4; if (k >= 86) { k = 86; clearInterval(iv); } if (t) t.textContent = k; }, 40); }
-      left = s.logo ? 5600 : DUR; run();   /* the opening line is read, not skimmed */
+      left = DUR; run();
     }
     function run() { clearTimeout(timer); if (paused || reduce) return; t0 = Date.now(); el.style.setProperty('--d', left + 'ms'); el.classList.remove('paused'); timer = setTimeout(function () { show(i + 1); }, left); }
     function pause() { if (paused) { paused = false; el.querySelector('.tPause').setAttribute('aria-label', 'Pause'); el.querySelector('.tPause').textContent = '❚❚'; run(); } else { paused = true; clearTimeout(timer); left = Math.max(300, left - (Date.now() - t0)); el.classList.add('paused'); el.querySelector('.tPause').setAttribute('aria-label', 'Play'); el.querySelector('.tPause').textContent = '▶'; } }
     function close() { done = true; clearTimeout(timer); el.remove(); D.documentElement.classList.remove('dmTourOn'); D.removeEventListener('keydown', key); try { localStorage.setItem('dm_intro_2492', '1'); localStorage.setItem('dm_tour_90', '1'); } catch (e) {} if (opts.onClose) opts.onClose(); }
     function end() {
-      clearTimeout(timer); i = SCX.length; [].forEach.call(bars, function (b) { b.className = 'done'; });
+      clearTimeout(timer); i = SC.length; [].forEach.call(bars, function (b) { b.className = 'done'; });
       stage.innerHTML = '<div class="tScene tEnd"><img class="tLogo" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper – Water intelligence" width="280" height="69"><p class="tK">How it works</p><h2>Where to?</h2><ol class="tHow"><li><b>Search</b> a town, lake or beach – or use your location</li><li><b>Pick</b> what you want: swim, things to do, sea life, diving, fishing</li><li><b>Open</b> a place for its score, season, map and tips</li></ol><form class="tF" action="/spots" method="get"><input name="q" type="search" placeholder="Town, island, lake or beach" aria-label="Where to"><button type="submit">' + IC('search') + ' Search</button></form>' +
         '<div class="tGo"><button type="button" class="tLoc">' + IC('locate') + ' Swim spots near me</button><a href="/browse">' + IC('book') + ' Everything A–Z</a><a href="/compare">' + IC('scale') + ' Compare towns</a><a href="/water-know-how">' + IC('lifebuoy') + ' Know-how</a></div>' +
-        (opts.short ? '<p class="tFull"><button type="button" class="tLong">Watch the full film (30 s)</button></p>' : '') + '<p><button type="button" class="tAgain">Watch again</button> · <button type="button" class="tClose">Start exploring</button></p></div>';
+        '<p><button type="button" class="tAgain">Watch again</button> · <button type="button" class="tClose">Start exploring</button></p></div>';
       stage.querySelector('.tLoc').onclick = function () { try { sessionStorage.setItem('dm_want_loc', '1'); } catch (e) {} close(); location.href = '/spots'; };
       stage.querySelector('.tAgain').onclick = function () { show(0); };
-      var lg = stage.querySelector('.tLong'); if (lg) lg.onclick = function () { done = true; clearTimeout(timer); el.remove(); D.documentElement.classList.remove('dmTourOn'); D.removeEventListener('keydown', key); tour({}); };
       stage.querySelector('.tClose').onclick = close;
       stage.querySelector('form').addEventListener('submit', function () { try { localStorage.setItem('dm_intro_2492', '1'); } catch (e) {} });
       if (!reduce) setTimeout(function () { var f = stage.querySelector('input'); if (f && W.innerWidth > 700) f.focus(); }, 60);
     }
     function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === ' ' && e.target === D.body) { e.preventDefault(); pause(); } }
     D.addEventListener('keydown', key);
-    el.querySelector('.tSkip').onclick = function () { if (i >= SCX.length) close(); else end(); };
+    el.querySelector('.tSkip').onclick = function () { if (i >= SC.length) close(); else end(); };
     el.querySelector('.tPause').onclick = pause;
-    el.querySelector('.tNext').onclick = function () { if (i < SCX.length) show(i + 1); };
-    el.querySelector('.tPrev').onclick = function () { show(Math.min(i, SCX.length) - 1); };
+    el.querySelector('.tNext').onclick = function () { if (i < SC.length) show(i + 1); };
+    el.querySelector('.tPrev').onclick = function () { show(Math.min(i, SC.length) - 1); };
     if (reduce) end(); else show(0);
     if (reduce) setPhoto(0);
   }

@@ -290,7 +290,7 @@
     miniTools(); cmdButton();
     var p = location.pathname.replace(/\.html$/, '');
     var force = /[?&]intro=1/.test(location.search);
-    if ((p === '/' || p === '/index') && (force || !(LS && LS.getItem('dm_intro_2492')))) { if (!force && W.matchMedia && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) playTour({ short: 1 }); else intro(force); }
+    if ((p === '/' || p === '/index') && (force || !(LS && LS.getItem('dm_intro_2492')))) { if (!force && W.matchMedia && !W.matchMedia('(prefers-reduced-motion: reduce)').matches) playTour(); else intro(force); }
     if (/[?&]print=poster/.test(location.search)) setTimeout(poster, 900);
     if (p === '/spots') { try { if (sessionStorage.getItem('dm_want_loc')) { sessionStorage.removeItem('dm_want_loc'); var t = 0, iv = setInterval(function () { var b = D.getElementById('useLoc'); if (b && !b.disabled) { clearInterval(iv); b.click(); } if (++t > 40) clearInterval(iv); }, 250); } } catch (e) {} }
   }
