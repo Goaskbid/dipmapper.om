@@ -1,0 +1,76 @@
+"""DipMapper daily refresh (GitHub Actions, workflow "Daily refresh").
+First run (or after a long outage): the complete sweep of all towns, lakes and rivers plus the open place data (about an hour).
+Every other day, about 20 minutes: a rotating share of the data, so everything is re-checked many times a year without heavy runs.
+1. Waterfront venues for 14 areas a day (oldest first): restaurants, bars, cafés, ice rinks with hours and parking ->
+   water/osm/<lat>_<lon>.json, read live by the town pages and baked into their "Eat and drink" box. All 380 areas are refreshed about once a month.
+2. Source health: one tiny request to every data source the site depends on -> water/source-health.json (status, last good date).
+   A failing source never deletes data: the last good files stay online; after seven failures in a row the register marks the
+   source "needs replacement".
+Polite: identifying User-Agent, one request at a time per server, pauses, hard deadlines inside the job limit."""
+import json, os, sys, time, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import collect2 as C
+C.DEADLINE = time.time() + 18 * 60
+OUT = 'water/osm'; os.makedirs(OUT, exist_ok=True)
+targets = json.load(open('_tools/crawl-targets.json', encoding='utf8'))
+def path(t): return os.path.join(OUT, '%.2f_%.2f.json' % (t['la'], t['lo']))
+def age(t): p = path(t); return os.path.getmtime(p) if os.path.exists(p) else 0
+def el(v):
+    tg = {k: v[k] for k in C.KEEP if k in v}; tg['name'] = v['n']
+    if v.get('a') == 'ice_rink': tg['leisure'] = 'ice_rink'
+    else: tg['amenity'] = v.get('a', '')
+    if v.get('pk'): tg['dm:parking'] = '%s m%s' % (v['pk']['m'], (' · ' + v['pk']['n']) if v['pk'].get('n') else '') + (' · fee' if v['pk'].get('fee') == 'yes' else ' · free' if v['pk'].get('fee') == 'no' else '')
+    tg['dm:water'] = v.get('w', '')
+    return {'type': {'n': 'node', 'w': 'way', 'r': 'relation'}.get(v['o'][0], 'node'), 'id': int(v['o'][1:]), 'lat': v['la'], 'lon': v['lo'], 'tags': tg}
+FULL = len([f for f in os.listdir(OUT) if f.endswith('.json')]) < 100
+BY = {}
+if FULL:
+    import runpy, gzip, base64
+    runpy.run_path('_tools/collect2.py', run_name='__main__')
+    res = json.loads(gzip.decompress(base64.b64decode(json.load(open('data-collect2.json'))['gz'])))
+    BY = {a['id']: a for a in res.get('venues', [])}
+done = 0
+for t in (targets if FULL else sorted(targets, key=age)[:14]):
+    if not FULL and time.time() > C.DEADLINE: break
+    r = BY.get(t['id']) if FULL else C.venues(t)
+    if not r: print('venues: no answer for', t['id'], '- the last good file stays online'); continue
+    v = r['v']
+    if not v and os.path.exists(path(t)): print('venues: empty answer for', t['id'], '- keeping the last good file'); continue
+    food = [x for x in v if x.get('a') in ('restaurant', 'bar', 'cafe', 'pub', 'biergarten', 'ice_cream')]
+    out = {'at': time.strftime('%Y-%m-%d'), 'area': t['id'], 'licence': 'OpenStreetMap contributors, ODbL 1.0',
+           'bars': [el(x) for x in food if x.get('a') in ('bar', 'pub', 'biergarten') or x.get('w') == 'beach'][:80],
+           'food': [el(x) for x in food][:120], 'fish': [el(x) for x in food if x.get('fish')][:80],
+           'ice': [el(x) for x in v if x.get('a') == 'ice_rink'][:30]}
+    json.dump(out, open(path(t), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); done += 1
+print('venues refreshed:', done, 'areas;', C.DIAG[:5])
+try:
+    import eat_bake; eat_bake.main()  # venue lists into the town pages, readable at once and by search engines
+except Exception as e: print('venue lists not baked:', e)
+SRC = {
+ 'MET Norway forecast': 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=46.5&lon=6.6',
+ 'MET Norway ocean': 'https://api.met.no/weatherapi/oceanforecast/2.0/complete?lat=43.6&lon=7.3',
+ 'NOAA CoastWatch ERDDAP (sea temperature)': 'https://coastwatch.pfeg.noaa.gov/erddap/info/jplMURSST41/index.json',
+ 'PacIOOS ERDDAP (waves)': 'https://pae-paha.pacioos.hawaii.edu/erddap/info/index.json?itemsPerPage=1',
+ 'Environment Agency flood monitoring': 'https://environment.data.gov.uk/flood-monitoring/id/stations?_limit=1',
+ 'PEGELONLINE': 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?limit=1',
+ 'USGS water services': 'https://waterservices.usgs.gov/nwis/iv/?format=json&sites=12113390&parameterCd=00065',
+ 'OpenStreetMap Overpass': 'https://overpass-api.de/api/status',
+ 'Wikidata query service': 'https://query.wikidata.org/sparql?query=ASK%7B%7D&format=json',
+ 'Wikimedia Commons API': 'https://commons.wikimedia.org/w/api.php?action=query&meta=siteinfo&format=json',
+ 'NASA POWER climate': 'https://power.larc.nasa.gov/api/system/manager/parameters?community=RE&temporal=climatology',
+ 'OpenFreeMap tiles': 'https://tiles.openfreemap.org/styles/liberty',
+}
+reg_p = 'water/source-health.json'
+reg = json.load(open(reg_p)) if os.path.exists(reg_p) else {}
+for name, u in SRC.items():
+    ok, code = False, ''
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': C.UA}), timeout=30); code = r.status; ok = 200 <= r.status < 300
+    except Exception as e: code = str(e)[:80]
+    e = reg.get(name, {}); e['checked'] = time.strftime('%Y-%m-%d'); e['status'] = 'ok' if ok else 'failing'; e['detail'] = str(code)
+    if ok: e['last_ok'] = e['checked']; e['fails_in_a_row'] = 0
+    else: e['fails_in_a_row'] = e.get('fails_in_a_row', 0) + 1
+    e['needs_replacement'] = e['fails_in_a_row'] >= 7
+    reg[name] = e; time.sleep(1)
+json.dump(reg, open(reg_p, 'w'), indent=1)
+print('source health:', {k: v['status'] for k, v in reg.items()})

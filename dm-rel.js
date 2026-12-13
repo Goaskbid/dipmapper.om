@@ -127,3 +127,13 @@ document.addEventListener('keydown', function (e) {
   function go() { mark(); try { new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) mark(n.parentNode || n); }); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+/* 24.6 instant tap feedback and intent prefetch */
+(function(){if(window.__dmNav)return;window.__dmNav=1;var D=document,bar=null,pf={},n=0;
+function mk(){if(bar)return bar;bar=D.createElement('div');bar.className='dmNavBar';bar.setAttribute('aria-hidden','true');(D.body||D.documentElement).appendChild(bar);return bar}
+function ok(a,e){if(!a||a.target&&a.target!=='_self'||a.hasAttribute('download'))return false;var h=a.getAttribute('href')||'';if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):/i.test(h))return false;try{var u=new URL(a.href,location.href);if(u.origin!==location.origin)return false;if(u.pathname===location.pathname&&u.search===location.search&&u.hash)return false}catch(x){return false}if(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0))return false;return true}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!ok(a,e))return;setTimeout(function(){if(e.defaultPrevented)return;var b=mk();b.classList.remove('go');void b.offsetWidth;b.classList.add('go');a.classList.add('dmGoing')},0)},true);
+function pre(a){if(!ok(a)||n>8)return;var h=a.href.split('#')[0];if(pf[h])return;pf[h]=1;n++;var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;var l=D.createElement('link');l.rel='prefetch';l.href=h;D.head.appendChild(l);
+ if(/\/spots(\?|$)/.test(h)&&!pf.map){pf.map=1;var k=D.createElement('link');k.rel='prefetch';k.href='/vendor/maplibre-gl@4.7.1/maplibre-gl.js';D.head.appendChild(k)}}
+['pointerenter','touchstart','focusin'].forEach(function(t){D.addEventListener(t,function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)pre(a)},{passive:true,capture:true})});
+addEventListener('pageshow',function(){if(bar)bar.classList.remove('go');[].forEach.call(D.querySelectorAll('.dmGoing'),function(a){a.classList.remove('dmGoing')})});
+})();

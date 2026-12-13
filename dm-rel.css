@@ -1404,14 +1404,37 @@ button.dmSave,button.ppB,button.lgB{min-height:34px!important;height:auto!import
 /* 24.5 switched-off map layers look switched off, not crossed out */
 .hmL[aria-pressed=false],.dmTabMap .tmBar button[aria-pressed="false"]{text-decoration:none!important;opacity:.6;filter:grayscale(1)}
 
-/* 24.5 bigger, readable logo */
-.bar .logo{gap:8px!important}.bar .logo img{height:50px!important;width:auto}
-.bar .logo .lgW{display:inline!important;font:700 22px/1 Fraunces,Georgia,serif;letter-spacing:-.01em;color:#06343c;white-space:nowrap}
-@media (max-width:520px){.bar .logo img{height:42px!important}.bar .logo .lgW{font-size:19px}}
-@media (max-width:360px){.bar .logo .lgW{display:none!important}}
-
 /* 24.3 feedback */
 .dmFb{border:1px dashed #b9d2cd;border-radius:18px;padding:14px 16px;background:#f7fbfa}.dmFbB{display:flex;flex-wrap:wrap;gap:8px}.dmFbN{background:#fff!important;color:#0b3b43!important;border:1.5px solid #cfe0dc;box-shadow:none!important}.dmFbN .ic{color:#0b3b43!important}
 
 /* 24.3 gauges */
 .btGauge .btNote{font-size:var(--t-xs,12px);color:#4a5b5e;margin:6px 0 0;overflow-wrap:anywhere}
+
+/* 24.6 map first: search and chips locked under the map, then the tiles */
+.dmTabMap .tmCtl.tmUnder{border-bottom:0!important;border-top:1px solid #e6efed}
+.atBand.fbBand{display:flex!important;flex-wrap:wrap}.atBand.fbBand .fbBtn{flex:1 1 100%;justify-content:center}
+
+/* 24.6 instant tap feedback */
+.dmNavBar{position:fixed;top:0;left:0;height:3px;width:0;z-index:2147483000;background:linear-gradient(90deg,#0a8f88,#7fe0d6);box-shadow:0 0 8px rgba(10,143,136,.6);pointer-events:none;opacity:0}
+.dmNavBar.go{opacity:1;width:88%;transition:width 6s cubic-bezier(.08,.8,.12,1),opacity .15s}
+a.dmGoing{opacity:.65;transition:opacity .15s}
+@media (prefers-reduced-motion:reduce){.dmNavBar.go{transition:none;width:60%}}
+
+/* 24.6 fish at a glance */
+.fsB{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}.fsB>span{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#eef6f4;color:#0b3b43;font:700 11.5px Manrope,system-ui,sans-serif}
+.fsB .ic{width:13px;height:13px;color:#0a8f88}.fsBar{display:inline-flex;gap:2px;font-style:normal}.fsBar b{width:6px;height:10px;border-radius:2px;background:#cfe0dc}.fsBar b.on{background:#0a8f88}
+.fsTop{margin:10px 0 0}.fsTop>span{background:rgba(255,255,255,.14);color:#fff}.fsTop .ic{color:#7fe0d6}.fsTop .fsBar b{background:rgba(255,255,255,.3)}.fsTop .fsBar b.on{background:#7fe0d6}
+/* 24.6.1 waterfront tables baked into town pages */
+.dmEatB{margin:16px 0 0;padding:16px;border-radius:16px;background:#f3faf8;border:1px solid #d8ece7;min-width:0}
+.dmEatB h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:800 1.05rem Manrope,system-ui,sans-serif;color:#06343c}
+.dmEatB h3 .ic{width:20px;height:20px;color:#0a8f88}
+.dmEatS{margin:0 0 10px;color:#33484d;font-size:.95rem}
+.dmEatL{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.dmEatL li{background:#fff;border:1px solid #e1eeeb;border-radius:12px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+.dmEatL li b{display:block;color:#0b2a33}.dmEatO{color:#5d6c70;font-size:.85rem}
+.dmEatL li small{display:block;margin:2px 0 6px;color:#5d6c70;line-height:1.35}
+.dmEatL li a{display:inline-block;margin-right:10px;color:#0a8f88;font-weight:700;font-size:.85rem}
+.dmEatC{margin:10px 0 0;font-size:.8rem;color:#5d6c70}
+.tbox .dmEatB .dmEatL,.dmEatB ul.dmEatL{padding:0!important;margin:0!important;list-style:none!important}
+.dmEatB .dmEatL li{margin:0!important}.dmEatB .dmEatL li::before{content:none!important}
+@media (max-width:640px){.dmEatB{padding:12px}.dmEatL li{padding:8px 10px}.dmEatL li small{margin:1px 0 4px}}

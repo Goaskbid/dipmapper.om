@@ -32,38 +32,35 @@ def overpass(q, tag):
                     b = r.read()
                     if not b.strip().startswith(b'{'): raise ValueError('not JSON (server busy)')
                     j = json.loads(b)
-                    if j.get('remark') and not j.get('elements'):
-                        DIAG.append(tag + ': ' + j['remark'][:200]); raise ValueError('remark: ' + j['remark'][:80])
+                    if j.get('remark'):
+                        DIAG.append(tag + ': ' + j['remark'][:200])
+                        if 'error' in j['remark'].lower(): raise ValueError('remark: ' + j['remark'][:80])
                     time.sleep(1.0); BAD[h] = max(0, BAD[h] - 1); return j
                 except Exception as e:
                     BAD[h] += 1; print('overpass', tag, h.split('/')[2], str(e)[:70])
         time.sleep(min(60, 8 * (k + 1)))
     return None
 
-def q_town(la, lo):
-    c = '%.5f,%.5f' % (la, lo)
-    return ('[out:json][timeout:120];'
-            'nwr(around:6000,%s)[amenity~"^(%s)$"][name]->.cand;'
-            'way(around:6000,%s)[natural=coastline]->.cl;nwr(around:6000,%s)[natural=beach]->.be;'
-            '(way(around:6000,%s)[natural=water];rel(around:6000,%s)[natural=water];)->.wt;'
-            'nwr.cand(around.cl:180)->.s;nwr.cand(around.be:180)->.b;nwr.cand(around.wt:120)->.l;'
-            'nwr(around:9000,%s)[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|oyster|sushi",i][name]->.f;'
-            'nwr(around:6000,%s)[leisure=beach_resort][name]->.r;'
-            'nwr(around:15000,%s)[leisure=ice_rink]->.i;'
-            '.s out tags center qt 300;out count;.b out tags center qt 300;out count;.l out tags center qt 300;out count;.f out tags center qt 150;out count;.r out tags center qt 80;out count;.i out tags center qt 60;out count;'
-            '(.s;.b;.l;.f;.r;.i;)->.v;nwr(around.v:400)[amenity=parking]->.p;.p out tags center qt 600;') % (c, AM, c, c, c, c, c, c, c)
+def bbox(la, lo, r):
+    from math import cos, radians
+    d = r / 111.0; e = r / (111.0 * max(0.2, cos(radians(la))))
+    return '%.4f,%.4f,%.4f,%.4f' % (la - d, lo - e, la + d, lo + e)
 
-def q_water(la, lo):
-    c = '%.5f,%.5f' % (la, lo)
-    return ('[out:json][timeout:150];is_in(%s)->.a;(way(pivot.a)[natural=water];rel(pivot.a)[natural=water];)->.in;'
-            '(way(around:1500,%s)[natural=water];rel(around:1500,%s)[natural=water];)->.nr;'
-            'way(around:2500,%s)[waterway~"^(river|canal)$"]->.rv;'
-            'nwr(around.in:150)[amenity~"^(%s)$"][name]->.l;'
-            'nwr(around:15000,%s)[amenity~"^(%s)$"][name]->.cand;nwr.cand(around.nr:150)->.n;nwr.cand(around.rv:90)->.r;'
-            '(nwr(around.in:2500)[amenity=restaurant][cuisine~"fish|seafood",i][name];nwr(around:10000,%s)[amenity=restaurant][cuisine~"fish",i][name];)->.f;'
-            'nwr(around:15000,%s)[leisure=ice_rink]->.i;'
-            '.l out tags center qt 300;out count;.n out tags center qt 200;out count;.r out tags center qt 120;out count;.f out tags center qt 80;out count;.i out tags center qt 60;out count;'
-            '(.l;.n;.r;.f;.i;)->.v;nwr(around.v:400)[amenity=parking]->.p;.p out tags center qt 800;') % (c, c, c, c, AM, c, AM, c, c)
+def query(la, lo, r):
+    # one light question per area: water outlines clipped to a small box, named places to eat and drink, ice rinks, car parks;
+    # DipMapper measures the distance to the shore itself (the busy public servers give up on "near a 300-km coastline" questions)
+    return ('[out:json][timeout:120][bbox:%s];'
+            '(way[natural~"^(coastline|beach|water)$"];rel[natural=water];way[waterway~"^(river|canal)$"];)->.w;.w out geom qt;out count;'
+            'nwr[amenity~"^(%s)$"][name];out tags center qt 900;out count;'
+            'nwr[leisure=ice_rink];out tags center qt 40;out count;'
+            'nwr[amenity=parking];out tags center qt 2500;') % (bbox(la, lo, r), AM)
+
+def _pts(x):
+    if 'geometry' in x: return [(p['lat'], p['lon']) for p in x['geometry'] if p]
+    out = []
+    for m in x.get('members', []):
+        out += [(p['lat'], p['lon']) for p in m.get('geometry', []) if p]
+    return out
 
 def pos(x):
     if 'lat' in x: return x['lat'], x['lon']
@@ -72,41 +69,73 @@ def pos(x):
 
 def venues(t):
     if time.time() > DEADLINE: return None
+    from math import cos, radians, hypot
     la, lo = t['la'], t['lo']
-    j = overpass(q_town(la, lo) if t['k'] == 'town' else q_water(la, lo), t['id'])
+    j = overpass(query(la, lo, 5 if t['k'] == 'town' else 14), t['id'])
     if not j: return None
-    els = j.get('elements', [])
-    # the "out" statements come in a fixed order; a count element separates the first set from the rest - rebuild sets by order of appearance
     groups, cur = [], []
-    for x in els:
+    for x in j.get('elements', []):
         if x.get('type') == 'count': groups.append(cur); cur = []; continue
         cur.append(x)
     groups.append(cur)
-    flat = [x for g in groups for x in g]
-    names = ('sea', 'beach', 'lake', 'fish', 'beach', 'ice') if t['k'] == 'town' else ('lake', 'lake', 'river', 'fish', 'ice')
-    park = groups[len(names)] if len(groups) > len(names) else []
-    out, seen = [], set()
-    def add(x, w):
-        key = (x['type'], x['id'])
-        if key in seen: return
-        tg = x.get('tags', {}); la2, lo2 = pos(x)
-        if la2 is None or not tg.get('name') or tg.get('amenity') == 'parking': return
-        seen.add(key)
-        pk = None
-        for p in park:
-            pla, plo = pos(p)
-            if pla is None: continue
-            d = km(la2, lo2, pla, plo) * 1000
-            if d <= 400 and (pk is None or d < pk[0]): pk = (d, p.get('tags', {}))
-        cu = tg.get('cuisine', '').lower()
-        rec = {'o': x['type'][0] + str(x['id']), 'n': tg['name'][:90], 'a': tg.get('amenity') or tg.get('leisure', ''), 'la': round(la2, 5), 'lo': round(lo2, 5),
-               'w': w, 'd': round(km(la, lo, la2, lo2), 2), 'fish': any(s in cu for s in ('fish', 'seafood', 'oyster'))}
+    while len(groups) < 4: groups.append([])
+    water, food, ice, park = groups[0], groups[1], groups[2], groups[3]
+    kx = 111320 * cos(radians(la)); ky = 110540
+    G = {}
+    for w in water:
+        tg = w.get('tags', {}); kind = 'sea' if tg.get('natural') == 'coastline' else 'beach' if tg.get('natural') == 'beach' else 'river' if tg.get('waterway') else 'lake'
+        ps = _pts(w)
+        if len(ps) < 2: continue
+        if kind == 'lake':
+            xs = [p[1] for p in ps]; ys = [p[0] for p in ps]
+            if hypot((max(xs) - min(xs)) * kx, (max(ys) - min(ys)) * ky) < 120: continue  # ponds, pools and fountains
+        for p1, p2 in zip(ps, ps[1:]):
+            for c in {(int(p1[0] * 100), int(p1[1] * 100)), (int(p2[0] * 100), int(p2[1] * 100)), (int((p1[0] + p2[0]) * 50), int((p1[1] + p2[1]) * 50))}:
+                G.setdefault(c, []).append((p1, p2, kind))
+    def segd(a, b, p1, p2):
+        x, y = (b - lo) * kx, (a - la) * ky; x1, y1 = (p1[1] - lo) * kx, (p1[0] - la) * ky; x2, y2 = (p2[1] - lo) * kx, (p2[0] - la) * ky
+        dx, dy = x2 - x1, y2 - y1; L = dx * dx + dy * dy
+        u = 0 if L == 0 else max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / L))
+        return hypot(x - (x1 + u * dx), y - (y1 + u * dy))
+    def near_water(a, b):
+        best = None
+        for ddx in (-1, 0, 1):
+            for ddy in (-1, 0, 1):
+                for p1, p2, kind in G.get((int(a * 100) + ddx, int(b * 100) + ddy), ()):
+                    d = segd(a, b, p1, p2)
+                    if best is None or d < best[0]: best = (d, kind)
+        return best
+    PG = {}
+    for p in park:
+        a, b = pos(p)
+        if a is not None: PG.setdefault((int(a * 100), int(b * 100)), []).append((a, b, p.get('tags', {})))
+    def near_park(a, b):
+        best = None
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for p in PG.get((int(a * 100) + dx, int(b * 100) + dy), ()):
+                    d = km(a, b, p[0], p[1]) * 1000
+                    if d <= 400 and (best is None or d < best[0]): best = (d, p[2])
+        return best
+    out = []; lim = {'sea': 180, 'beach': 180, 'lake': 150, 'river': 90}
+    for x in food + ice:
+        tg = x.get('tags', {}); a, b = pos(x)
+        if a is None or not tg.get('name'): continue
+        cu = tg.get('cuisine', '').lower(); fish = any(s in cu for s in ('fish', 'seafood', 'oyster'))
+        nw = near_water(a, b); isice = tg.get('leisure') == 'ice_rink'
+        if isice: w = 'ice'
+        elif nw and nw[0] <= lim[nw[1]]: w = nw[1]
+        elif fish and km(la, lo, a, b) <= 10: w = 'fish'
+        else: continue
+        rec = {'o': x['type'][0] + str(x['id']), 'n': tg['name'][:90], 'a': 'ice_rink' if isice else tg.get('amenity', ''), 'la': round(a, 5), 'lo': round(b, 5), 'w': w,
+               'm': int(nw[0]) if nw else None, 'd': round(km(la, lo, a, b), 2), 'fish': fish}
         for k in KEEP:
             if tg.get(k): rec[k] = tg[k][:160]
+        pk = near_park(a, b)
         if pk: rec['pk'] = {'m': int(pk[0]), 'n': pk[1].get('name', '')[:60], 'fee': pk[1].get('fee', ''), 'cap': pk[1].get('capacity', ''), 'acc': pk[1].get('access', '')}
         out.append(rec)
-    for g, w in zip(groups, names):
-        for x in g: add(x, w)
+    out.sort(key=lambda r: (r['w'] in ('fish', 'ice'), r['m'] if r['m'] is not None else 9999))
+    if not out: DIAG.append('%s: %d water shapes, %d places, none by the water' % (t['id'], len(water), len(food)))
     return {'id': t['id'], 'k': t['k'], 'n': t['n'], 'la': la, 'lo': lo, 'at': time.strftime('%Y-%m-%d'), 'v': out[:400], 'parking_seen': len(park)}
 
 def wikidata():
