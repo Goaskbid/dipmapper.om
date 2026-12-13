@@ -1,0 +1,30 @@
+name: Daily refresh
+on:
+  push:
+    paths: ['.github/workflows/daily.yml']
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: daily-refresh, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Refresh a rotating share of the data and check every source
+        run: |
+          [ -f _tools/daily.py ] || { echo "daily.py not deployed yet"; exit 0; }
+          python3 _tools/daily.py
+      - name: Publish
+        if: always()
+        run: |
+          git config user.name "dipmapper-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add water/osm water/source-health.json data-collect2.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Daily refresh"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done
