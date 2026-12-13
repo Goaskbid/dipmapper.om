@@ -3707,7 +3707,7 @@
  "https://dipmapper.com/bathing-water-quality": {
   "file": "bathing-water-quality.html",
   "lastmod": "2026-12-13",
-  "sig": "7b789418e2b51a19afc7"
+  "sig": "6fcaa56f69f577f23ad6"
  },
  "https://dipmapper.com/bathing-waters/albania": {
   "file": "bathing-waters/albania.html",
@@ -4967,12 +4967,12 @@
  "https://dipmapper.com/best-public-aquariums": {
   "file": "best-public-aquariums.html",
   "lastmod": "2026-12-13",
-  "sig": "6c37d62337935a38e777"
+  "sig": "983bfa6cd885356c2626"
  },
  "https://dipmapper.com/best-water-experiences-by-month": {
   "file": "best-water-experiences-by-month.html",
   "lastmod": "2026-12-13",
-  "sig": "81ca9e323418d4149135"
+  "sig": "6e71df968e6666c68d11"
  },
  "https://dipmapper.com/blue-green-algae": {
   "file": "blue-green-algae.html",
@@ -5018,6 +5018,11 @@
   "file": "compare.html",
   "lastmod": "2026-12-13",
   "sig": "5dac95efedfa14c429c9"
+ },
+ "https://dipmapper.com/data-rankings": {
+  "file": "data-rankings.html",
+  "lastmod": "2026-12-13",
+  "sig": "02f1402040874d320ff7"
  },
  "https://dipmapper.com/diving": {
   "file": "diving.html",
@@ -7329,10 +7334,65 @@
   "lastmod": "2026-12-13",
   "sig": "a17e40edeaccb514ccbc"
  },
+ "https://dipmapper.com/ranking-aquarium-countries": {
+  "file": "ranking-aquarium-countries.html",
+  "lastmod": "2026-12-13",
+  "sig": "daf7affb5d63b7da2150"
+ },
+ "https://dipmapper.com/ranking-bathing-water-improvers": {
+  "file": "ranking-bathing-water-improvers.html",
+  "lastmod": "2026-12-13",
+  "sig": "0f658bfebe8116310b73"
+ },
+ "https://dipmapper.com/ranking-best-months-for-water-trips": {
+  "file": "ranking-best-months-for-water-trips.html",
+  "lastmod": "2026-12-13",
+  "sig": "445e06d9fc61ca569ca2"
+ },
+ "https://dipmapper.com/ranking-biggest-tides": {
+  "file": "ranking-biggest-tides.html",
+  "lastmod": "2026-12-13",
+  "sig": "2271167c103a485b8266"
+ },
+ "https://dipmapper.com/ranking-cleanest-bathing-water-countries": {
+  "file": "ranking-cleanest-bathing-water-countries.html",
+  "lastmod": "2026-12-13",
+  "sig": "2b6a9a3480e02ae21107"
+ },
+ "https://dipmapper.com/ranking-countries-most-water-experiences": {
+  "file": "ranking-countries-most-water-experiences.html",
+  "lastmod": "2026-12-13",
+  "sig": "d441020ff401f08b88b1"
+ },
+ "https://dipmapper.com/ranking-excellent-four-years-running": {
+  "file": "ranking-excellent-four-years-running.html",
+  "lastmod": "2026-12-13",
+  "sig": "1b6e85bdcd9e3844cd5e"
+ },
+ "https://dipmapper.com/ranking-lake-sea-river-bathing-water": {
+  "file": "ranking-lake-sea-river-bathing-water.html",
+  "lastmod": "2026-12-13",
+  "sig": "58a3b7aac388f21eee1a"
+ },
+ "https://dipmapper.com/ranking-thermal-bath-countries": {
+  "file": "ranking-thermal-bath-countries.html",
+  "lastmod": "2026-12-13",
+  "sig": "674d92058f671dd5b32e"
+ },
+ "https://dipmapper.com/ranking-water-experiences-by-continent": {
+  "file": "ranking-water-experiences-by-continent.html",
+  "lastmod": "2026-12-13",
+  "sig": "6d594d3b96e0416da25e"
+ },
+ "https://dipmapper.com/ranking-wildlife-trip-countries": {
+  "file": "ranking-wildlife-trip-countries.html",
+  "lastmod": "2026-12-13",
+  "sig": "da4d3b29f48004a48cda"
+ },
  "https://dipmapper.com/rankings": {
   "file": "rankings.html",
   "lastmod": "2026-12-13",
-  "sig": "665df4bbd54f297e842c"
+  "sig": "9fb49d7c4ca35aa90ba8"
  },
  "https://dipmapper.com/reading-the-forecast": {
   "file": "reading-the-forecast.html",
@@ -7462,7 +7522,7 @@
  "https://dipmapper.com/thermal-baths-and-hot-springs": {
   "file": "thermal-baths-and-hot-springs.html",
   "lastmod": "2026-12-13",
-  "sig": "b5d5397da902582af944"
+  "sig": "3ab6a97d67c20e742657"
  },
  "https://dipmapper.com/thunderstorms-on-the-water": {
   "file": "thunderstorms-on-the-water.html",
@@ -7472,7 +7532,7 @@
  "https://dipmapper.com/top-water-experiences": {
   "file": "top-water-experiences.html",
   "lastmod": "2026-12-13",
-  "sig": "04d759a3840f7076ac45"
+  "sig": "3af34c075de360fe6bfc"
  },
  "https://dipmapper.com/tour": {
   "file": "tour.html",
@@ -9712,7 +9772,7 @@
  "https://dipmapper.com/wildlife-calendar": {
   "file": "wildlife-calendar.html",
   "lastmod": "2026-12-13",
-  "sig": "17ebb01ac3a605408f48"
+  "sig": "89e67020d79fa068d41e"
  },
  "https://dipmapper.com/wildlife-id-guide": {
   "file": "wildlife-id-guide.html",
