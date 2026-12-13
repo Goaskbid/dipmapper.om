@@ -1438,3 +1438,13 @@ a.dmGoing{opacity:.65;transition:opacity .15s}
 .tbox .dmEatB .dmEatL,.dmEatB ul.dmEatL{padding:0!important;margin:0!important;list-style:none!important}
 .dmEatB .dmEatL li{margin:0!important}.dmEatB .dmEatL li::before{content:none!important}
 @media (max-width:640px){.dmEatB{padding:12px}.dmEatL li{padding:8px 10px}.dmEatL li small{margin:1px 0 4px}}
+/* 24.6.2 nature explorer: map first, search and kinds locked under it, list below */
+.nxTop{border-radius:24px;background:#fff;box-shadow:0 18px 40px -22px rgba(6,52,60,.32);overflow:hidden;margin:0 0 12px}
+.nxTop .nxMap{height:440px;border-radius:0!important;box-shadow:none!important}
+.nxTop .nxCtl{padding:10px 12px 4px}
+.nxTop .nxBar{margin:0 0 8px}.nxTop .nxC{margin:0 0 6px}
+.nxMapL{margin:0;padding:18px;color:#5d6c70;font-weight:700}
+.nxL2{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.nxS .nxRe{margin-left:8px;min-height:36px;border-radius:999px;border:1.5px solid #0a8f88;background:#fff;color:#0a8f88;font:800 13px Manrope,system-ui,sans-serif;padding:0 12px;cursor:pointer}
+@media (max-width:640px){.nxTop{border-radius:18px;margin-left:-4px;margin-right:-4px}.nxTop .nxMap{height:44vh;min-height:260px}.nxTop .nxCtl{padding:8px 8px 2px}
+ .nxTop .nxC button,.nxTop .nxR button{min-height:38px;padding:0 11px;font-size:13px}}

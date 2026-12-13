@@ -260,13 +260,17 @@ def photo_audit(out='water/photos', budget_min=26):
             if t not in seen: seen.add(t); out2.append(r)
         return out2
     files = {}
-    def bucket(la, lo): return 'nogeo' if la is None else '%d_%d' % (math.floor(la / 10) * 10, math.floor(lo / 10) * 10)
+    def bucket(la, lo, k=''):   # 24.6.2: places without coordinates go to 128 small files, as the page expects
+        if la is not None: return '%d_%d' % (math.floor(la / 10) * 10, math.floor(lo / 10) * 10)
+        h = 0; b = k.encode('utf-16-le')
+        for i in range(0, len(b), 2): h = (h * 31 + (b[i] | b[i + 1] << 8)) & 0xffffffff
+        return 'nogeo-%d' % (h % 128)
     def load(b):
         if b not in files:
             try: files[b] = json.load(open(os.path.join(out, b + '.json'), encoding='utf8'))
             except Exception: files[b] = {}
         return files[b]
-    todo = sorted(T, key=lambda kv: (load(bucket(kv[1][1], kv[1][2])).get(kv[0], {}).get('at', ''), kv[0]))
+    todo = sorted(T, key=lambda kv: (load(bucket(kv[1][1], kv[1][2], kv[0])).get(kv[0], {}).get('at', ''), kv[0]))
     done = 0; t0 = time.time()
     for k, (n, la, lo) in todo:
         if time.time() - _T0 > budget_min * 60 or time.time() - t0 > (budget_min - 2) * 60: print('photo audit: time budget reached, rest next week'); break
@@ -275,7 +279,7 @@ def photo_audit(out='water/photos', budget_min=26):
             if len(r) < 3 and la is not None:
                 time.sleep(0.6)
                 r += [x for x in check(api({'generator': 'geosearch', 'ggsnamespace': '6', 'ggslimit': '30', 'ggsradius': '2000', 'ggscoord': '%s|%s' % (la, lo)}), n, la, lo, False, 2.5) if x['s'] not in {y['s'] for y in r}]
-            load(bucket(la, lo))[k] = {'at': time.strftime('%Y-%m-%d'), 'r': r[:4]}; done += 1
+            load(bucket(la, lo, k))[k] = {'at': time.strftime('%Y-%m-%d'), 'r': r[:4]}; done += 1
         except Exception as e:
             print('photo audit', n, e); time.sleep(5)
         time.sleep(0.6)

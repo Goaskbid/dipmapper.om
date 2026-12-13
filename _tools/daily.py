@@ -1,4 +1,5 @@
 """DipMapper daily refresh (GitHub Actions, workflow "Daily refresh").
+Also each night, inside the same job: photos found in advance (_tools/photo_bake.py, 20 min) and the nature index (_tools/nature_index.py, 15 min).
 First run (or after a long outage): the complete sweep of all towns, lakes and rivers plus the open place data (about an hour).
 Every other day, about 20 minutes: a rotating share of the data, so everything is re-checked many times a year without heavy runs.
 1. Waterfront venues for 14 areas a day (oldest first): restaurants, bars, cafés, ice rinks with hours and parking ->
@@ -7,7 +8,8 @@ Every other day, about 20 minutes: a rotating share of the data, so everything i
    A failing source never deletes data: the last good files stay online; after seven failures in a row the register marks the
    source "needs replacement".
 Polite: identifying User-Agent, one request at a time per server, pauses, hard deadlines inside the job limit."""
-import json, os, sys, time, urllib.request
+import json, os, sys, time, subprocess, urllib.request
+T0 = time.time()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect2 as C
 C.DEADLINE = time.time() + 18 * 60
@@ -46,6 +48,16 @@ print('venues refreshed:', done, 'areas;', C.DIAG[:5])
 try:
     import eat_bake; eat_bake.main()  # venue lists into the town pages, readable at once and by search engines
 except Exception as e: print('venue lists not baked:', e)
+def left(cap):  # minutes this step may use, always inside the 90-minute job limit
+    return max(0, min(cap, (T0 + 78 * 60 - time.time()) / 60))
+try:
+    import photo_bake; m = left(20)
+    if m > 3: photo_bake.main(m)  # photos found in advance: hero and card pictures show at once
+except Exception as e: print('photos not checked:', e)
+try:
+    import nature_index; m = left(15)
+    if m > 3: nature_index.main(m)  # nature explorer answers at once from the index
+except Exception as e: print('nature index not built:', e)
 SRC = {
  'MET Norway forecast': 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=46.5&lon=6.6',
  'MET Norway ocean': 'https://api.met.no/weatherapi/oceanforecast/2.0/complete?lat=43.6&lon=7.3',
@@ -74,3 +86,5 @@ for name, u in SRC.items():
     reg[name] = e; time.sleep(1)
 json.dump(reg, open(reg_p, 'w'), indent=1)
 print('source health:', {k: v['status'] for k, v in reg.items()})
+if os.environ.get('GITHUB_ACTIONS'):
+    subprocess.run(['git', 'add', '--', 'water/photos', 'water/nx', 'water/index.json'])

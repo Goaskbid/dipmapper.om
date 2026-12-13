@@ -1,5 +1,5 @@
 /*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
-/*! DipMapper 23.90 – Nature explorer: islands, waterfalls, lakes, wetlands, hot springs, reserves, beaches, lighthouses (Wikidata, CC0) and ferry ports and lines (OpenStreetMap, ODbL) around any place. */
+/*! DipMapper 24.6.2 – Nature explorer (map first, places checked in advance answer at once): islands, waterfalls, lakes, wetlands, hot springs, reserves, beaches, lighthouses (Wikidata, CC0) and ferry ports and lines (OpenStreetMap, ODbL) around any place. */
 (function (W, D) {
   'use strict';
   var K = W.DMKG, root = D.getElementById('nxApp'); if (!K || !root) return;
@@ -8,10 +8,13 @@
   try { var lo = JSON.parse(localStorage.getItem('dm_last_origin') || 'null'); if (lo && isFinite(lo.lat)) { st.la = lo.lat; st.lo = lo.lon; st.name = lo.label || 'your last search'; } } catch (e) {}
   var q = new URLSearchParams(location.search); if (isFinite(parseFloat(q.get('lat'))) && isFinite(parseFloat(q.get('lon')))) { st.la = +q.get('lat'); st.lo = +q.get('lon'); st.name = q.get('name') || 'this place'; }
   if (q.get('cat') && CATS.some(function (c) { return c[0] === q.get('cat'); })) st.cat = q.get('cat');
-  root.innerHTML = '<div class="nxBar"><form class="nxF"><span class="dmClrW"><input id="nxQ" type="search" placeholder="Town, island or region" aria-label="Place to explore around"></span><button type="submit">Search</button><button type="button" class="nxLoc">' + K.ic('locate') + ' My location</button></form><div class="nxR" role="group" aria-label="Radius">' + [25, 50, 100].map(function (r) { return '<button type="button" data-r="' + r + '">' + r + ' km</button>'; }).join('') + '</div></div><div class="nxC" role="group" aria-label="What to find">' + CATS.map(function (c) { return '<button type="button" data-c="' + c[0] + '">' + K.ic(c[2]) + c[1] + '</button>'; }).join('') + '</div><p class="nxS" aria-live="polite"></p><div class="nxGrid"><div id="nxMap" class="nxMap" role="img" aria-label="Map of the results"></div><ul class="nxL"></ul></div><div class="nxLines"></div><p class="kgNote">Places and facts: Wikidata (CC0), edited by volunteers. Photos: Wikimedia Commons – author and licence on each file page. Ferry ports and lines: © OpenStreetMap contributors (ODbL). A place on this list says nothing about access, swimming permission or safety.</p>';
+  root.innerHTML = '<div class="nxTop"><div id="nxMap" class="nxMap" role="img" aria-label="Map of the results"><p class="nxMapL">Loading the map …</p></div><div class="nxCtl"><div class="nxBar"><form class="nxF"><span class="dmClrW"><input id="nxQ" type="search" placeholder="Town, island or region" aria-label="Place to explore around"></span><button type="submit">Search</button><button type="button" class="nxLoc">' + K.ic('locate') + ' My location</button></form><div class="nxR" role="group" aria-label="Radius">' + [25, 50, 100].map(function (r) { return '<button type="button" data-r="' + r + '">' + r + ' km</button>'; }).join('') + '</div></div><div class="nxC" role="group" aria-label="What to find">' + CATS.map(function (c) { return '<button type="button" data-c="' + c[0] + '">' + K.ic(c[2]) + c[1] + '</button>'; }).join('') + '</div></div></div><p class="nxS" aria-live="polite"></p><ul class="nxL nxL2"></ul><div class="nxLines"></div><p class="kgNote">Places and facts: Wikidata (CC0), edited by volunteers. Photos: Wikimedia Commons – author and licence on each file page. Ferry ports and lines: © OpenStreetMap contributors (ODbL). A place on this list says nothing about access, swimming permission or safety.</p>';
   var map = null, mks = [];
+  var mapQ = null;
   function ensureMap(cb) {
     if (map) return cb();
+    if (mapQ) return mapQ.push(cb);
+    mapQ = [cb]; cb = function () { var q = mapQ || []; mapQ = null; q.forEach(function (f) { f(); }); };
     var go = function () { try { map = new maplibregl.Map({ container: 'nxMap', style: 'https://tiles.openfreemap.org/styles/liberty', center: [st.lo, st.la], zoom: 8, cooperativeGestures: true, attributionControl: { compact: true } }); map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right'); } catch (e) { D.getElementById('nxMap').hidden = true; } cb(); };
     if (W.maplibregl) return go();
     var l = D.createElement('link'); l.rel = 'stylesheet'; l.href = '/vendor/maplibre-gl@4.7.1/maplibre-gl.css'; D.head.appendChild(l);
@@ -28,9 +31,24 @@
     if (!c && !NX[pkey()]) ul.innerHTML = '<li class="nxSk"></li><li class="nxSk"></li><li class="nxSk"></li>';
     var key = 'dm_nx_' + st.la.toFixed(2) + ',' + st.lo.toFixed(2) + ',' + st.cat + ',' + st.r, c = K.lsGet(key, 7 * 864e5);
     var lines = root.querySelector('.nxLines'); if (lines) lines.innerHTML = '';
-    (cat[0] === 'ferries' ? (c ? Promise.resolve(c) : ferryRows().then(function (r) { K.lsSet(key, r); return r; })) : allNature().then(function (all) { return all.filter(function (r) { return cat[3].indexOf(r.c) >= 0 && r.d <= st.r; }).slice(0, 80); })).then(function (rs) {
+    if (map) try { map.jumpTo({ center: [st.lo, st.la], zoom: st.r > 50 ? 7 : 8 }); } catch (e) {}
+    var my = ++RUN, t0 = Date.now(), shown = false;
+    var tick = setInterval(function () { if (my !== RUN || shown) return clearInterval(tick); var sec = Math.round((Date.now() - t0) / 1000); if (sec >= 2) s.textContent = 'Looking for ' + cat[1].toLowerCase() + ' within ' + st.r + ' km of ' + st.name + ' … ' + sec + ' s' + (sec >= 6 ? ' – Wikidata is busy, the answer is on its way' : ''); }, 1000);
+    function pick(all) { return all.filter(function (r) { return cat[3].indexOf(r.c) >= 0 && r.d <= st.r; }).slice(0, 80); }
+    if (cat[0] !== 'ferries') {
+      fromIndex().then(function (ix) {
+        if (my !== RUN || !ix) return; var rs0 = pick(ix);
+        if (rs0.length) { shown = true; draw(rs0, true); }
+        allNature().then(function (all) { if (my !== RUN) return; var m = {}, both = []; rs0.forEach(function (r) { m[r.id] = 1; both.push(r); }); pick(all).forEach(function (r) { if (!m[r.id]) both.push(r); }); both.sort(function (a, b) { return a.d - b.d; }); shown = true; clearInterval(tick); draw(both.slice(0, 80)); }, function () { if (my !== RUN) return; clearInterval(tick); if (rs0.length) draw(rs0); else fail(); });
+      });
+      return;
+    }
+    function fail() { s.innerHTML = 'Wikidata did not answer right now. <button type="button" class="nxRe">Try again</button>'; ul.innerHTML = ''; var b = s.querySelector('.nxRe'); if (b) b.onclick = load; }
+    (c ? Promise.resolve(c) : ferryRows().then(function (r) { K.lsSet(key, r); return r; })).then(function (rs) { shown = true; clearInterval(tick); draw(rs); }).catch(function () { clearInterval(tick); s.textContent = 'OpenStreetMap did not answer right now – try again in a minute.'; ul.innerHTML = ''; });
+    return;
+    function draw(rs, more) {
       if (cat[0] === 'ferries') { var ln = rs.filter(function (r) { return r.line; }); rs = rs.filter(function (r) { return !r.line; }); if (lines) lines.innerHTML = ln.length ? '<h3>' + K.ic('ship') + ' Ferry lines in the area</h3><ul>' + ln.slice(0, 30).map(function (r) { return '<li><b>' + K.esc(r.n) + '</b>' + (r.op ? '<small>' + K.esc(r.op) + '</small>' : '') + '</li>'; }).join('') + '</ul><p class="kgNote">Line names from OpenStreetMap – check the operator for timetables and fares.</p>' : ''; }
-      s.textContent = rs.length ? rs.length + ' ' + cat[1].toLowerCase() + ' within ' + st.r + ' km of ' + st.name + ', nearest first.' : 'No ' + cat[1].toLowerCase() + ' recorded within ' + st.r + ' km of ' + st.name + ' – try a larger radius or another place.';
+      s.textContent = rs.length ? rs.length + ' ' + cat[1].toLowerCase() + ' within ' + st.r + ' km of ' + st.name + ', nearest first.' + (more ? ' Checking Wikidata for more …' : '') : 'No ' + cat[1].toLowerCase() + ' recorded within ' + st.r + ' km of ' + st.name + ' – try a larger radius or another place.';
       ul.innerHTML = rs.map(function (r) {
         return '<li>' + (r.img ? '<a class="nxI" href="' + K.esc(K.page(r.img)) + '" target="_blank" rel="noopener" title="Photo, author and licence"><img src="' + K.esc(K.thumb(r.img, 240)) + '" alt="" loading="lazy"></a>' : '<span class="nxI nxI0">' + K.ic(cat[2]) + '</span>') + '<div><b>' + K.esc(r.n) + '</b><small>' + r.d.toFixed(1) + ' km away' + (r.area ? ' · ' + K.fmtN(r.area, 'km²') : '') + (r.pop ? ' · ' + Math.round(r.pop).toLocaleString('en') + ' people' : '') + '</small><span class="nxA">' + (r.la != null ? '<a href="/spots?lat=' + r.la.toFixed(5) + '&amp;lon=' + r.lo.toFixed(5) + '&amp;name=' + encodeURIComponent(r.n) + '">' + K.ic('swim') + ' Swim spots here</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + r.la.toFixed(5) + ',' + r.lo.toFixed(5) + '" target="_blank" rel="noopener">' + K.ic('compass') + ' Directions</a>' : '') + (r.osm ? '<a href="https://www.openstreetmap.org/' + r.osm + '" target="_blank" rel="noopener">' + K.ic('map') + ' OpenStreetMap</a>' : '<a href="https://www.wikidata.org/wiki/' + r.id + '" target="_blank" rel="noopener">' + K.ic('book') + ' Facts</a>') + (cat[0] === 'islands' && r.la != null ? '<button type="button" class="nxFer" data-la="' + r.la + '" data-lo="' + r.lo + '" data-n="' + K.esc(r.n) + '">' + K.ic('ship') + ' Ferries</button>' : '') + '</span></div></li>';
       }).join('');
@@ -41,7 +59,21 @@
         rs.forEach(function (r, ix) { if (r.la == null) return; var e = D.createElement('button'); e.type = 'button'; e.className = 'nxPin'; e.style.setProperty('--c', cat[4]); e.innerHTML = '<span>' + K.ic(cat[2]) + '</span>' + (ix < 8 ? '<small>' + K.esc(r.n.length > 22 ? r.n.slice(0, 21) + '…' : r.n) + '</small>' : ''); e.title = r.n; e.setAttribute('aria-label', r.n); e.onclick = function () { new maplibregl.Popup({ offset: 10 }).setLngLat([r.lo, r.la]).setHTML('<b>' + K.esc(r.n) + '</b><br><small>' + r.d.toFixed(1) + ' km</small>').addTo(map); }; mks.push(new maplibregl.Marker({ element: e }).setLngLat([r.lo, r.la]).addTo(map)); b.extend([r.lo, r.la]); });
         try { map.fitBounds(b, { padding: 40, maxZoom: 11, duration: 0 }); } catch (e) {}
       });
-    }).catch(function () { s.textContent = (cat[0] === 'ferries' ? 'OpenStreetMap' : 'Wikidata') + ' did not answer right now – try again in a minute.'; ul.innerHTML = ''; });
+    }
+  }
+  /* 24.6.2: places checked in advance by the nightly job (water/nx) answer at once; the live Wikidata question only adds to them */
+  var RUN = 0, IXP = null, TLS = {};
+  function fromIndex() {
+    if (!IXP) IXP = fetch('/water/nx/index.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return IXP.then(function (ix) {
+      if (!ix || !ix.tiles || !ix.tiles.length) return [];
+      var R = tier(), dla = R / 111, dlo = R / (111 * Math.max(0.1, Math.cos(st.la * Math.PI / 180))), ts = [];
+      for (var a = Math.floor((st.la - dla) / 5) * 5; a <= st.la + dla; a += 5) for (var o = Math.floor((st.lo - dlo) / 5) * 5; o <= st.lo + dlo; o += 5) { var k = a + '_' + o; if (ix.tiles.indexOf(k) >= 0) ts.push(k); }
+      return Promise.all(ts.map(function (t) { return TLS[t] || (TLS[t] = fetch('/water/nx/' + t + '.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })); })).then(function (ls) {
+        var out = []; ls.forEach(function (l) { l.forEach(function (r) { var d = hav(st.la, st.lo, r[2], r[3]); if (d <= R) out.push({ id: r[0], c: r[1], la: r[2], lo: r[3], n: r[4], img: r[5] || '', area: r[6] === '' ? null : r[6], d: d }); }); });
+        return out.sort(function (x, y) { return x.d - y.d; });
+      });
+    });
   }
 
   // 23.95: one Wikidata question per place for all eight kinds of nature – switching kind or radius is then instant
@@ -90,5 +122,6 @@
       });
     }).catch(function () { root.querySelector('.nxS').textContent = 'No place with map coordinates found for "' + v + '".'; });
   });
+  ensureMap(function () { var l = root.querySelector('.nxMapL'); if (l) l.remove(); });
   load();
 })(window, document);

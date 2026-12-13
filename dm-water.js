@@ -500,7 +500,7 @@
     }
     var go = function () { withTour(start); };
     var idle = function () { if (W.requestIdleCallback) W.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 800); };
-    if (D.readyState === 'complete') idle(); else W.addEventListener('load', idle);
+    go();   /* 24.6.2: the hero picture is the first thing people see – photos are found in advance now, so start at once */
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', heroPhotos); else heroPhotos();
 
