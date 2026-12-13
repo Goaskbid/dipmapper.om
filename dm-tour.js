@@ -9,7 +9,7 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
   'use strict';
   var IC = function (n) { return '<svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + n + '"/></svg>'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var N = W.DM_TOUR_N || {"picks": 572, "towns": 185, "waters": 195, "fish": 94, "species": 65, "guides": 15};
+  var N = W.DM_TOUR_N || {"picks": 775, "towns": 185, "waters": 195, "fish": 98, "species": 65, "guides": 15};   /* from counts.json */
   var SC = [
     { k: 'Why DipMapper', h: 'All things water.<br>One place.', p: 'One free map for swimming, boats, sea life, diving and fishing – with official water grades, real seasons and the source behind every fact.', q: 'turquoise sea beach aerial', art: 'wave', logo: 1 },
     { k: 'A big catalogue', h: (N.picks || 775) + ' experiences<br>in 102 countries', p: (N.towns || 185) + ' beach towns · ' + (N.waters || 195) + ' fishing waters · 22,000 official bathing waters · every continent.', q: 'tropical island aerial lagoon', art: 'count' },
@@ -18,6 +18,11 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
     { k: '3 · Things to do', h: 'Boats, reefs, whales,<br>thermal baths', p: 'With the best months, the rules and how to choose a good operator.', q: 'snorkeling coral reef', art: 'cards' },
     { k: '4 · Under the surface', h: 'Diving, fishing, nature', p: (N.waters || 195) + ' fishing waters, ' + (N.fish || 98) + ' fish, islands, waterfalls, ferries – and rankings that explain the numbers.', q: 'scuba diver reef fish', art: 'fish' },
     { k: '5 · Plan', h: 'Compare and plan', p: (N.towns || 185) + ' towns side by side, the best month, tides and water quality – free, no account.', q: 'mediterranean harbour town', art: 'plan' }
+  ];
+  var SHORT = [
+    { k: 'Why DipMapper', h: 'All things water.<br>One place.', p: 'One free map for swimming, boats, sea life, diving and fishing – with official water grades, real seasons and the source behind every fact.', q: 'turquoise sea beach aerial', art: 'wave', logo: 1 },
+    { k: 'Big and worldwide', h: (N.picks || 775) + ' experiences<br>in 102 countries', p: '22,000 graded bathing waters · ' + (N.towns || 185) + ' beach towns · whales, reefs and fishing waters.', q: 'tropical island aerial lagoon', art: 'count' },
+    { k: 'Easy', h: 'Type it. See it on the map. Go.', p: 'Tap a pin for photos, today’s water and the way there – with fish restaurants and beach bars nearby.', q: 'lake swimming Switzerland', art: 'live' }
   ];
   var DUR = 3400, FEAT = 'incategory:Featured_pictures_on_Wikimedia_Commons', QI = 'incategory:Quality_images';
   var ART = {
@@ -78,16 +83,17 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
   }
   function tour(opts) {
     opts = opts || {};
+    var SCX = opts.short ? SHORT : SC;   /* 24.9.2: the short story for first visits; the full film stays one tap away */
     if (D.getElementById('dmTour')) return;
     var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var el = D.createElement('div'); el.id = 'dmTour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'DipMapper – the film');
     el.innerHTML = '<div class="tBg"><div class="tPh"></div><div class="tPh"></div><div class="tShade"></div></div>' +
-      '<div class="tTop"><div class="tProg">' + SC.map(function () { return '<i><b></b></i>'; }).join('') + '</div><div class="tBtns"><button type="button" class="tPause" aria-label="Pause">❚❚</button><button type="button" class="tSkip">Skip</button></div></div>' +
+      '<div class="tTop"><div class="tProg">' + SCX.map(function () { return '<i><b></b></i>'; }).join('') + '</div><div class="tBtns"><button type="button" class="tPause" aria-label="Pause">❚❚</button><button type="button" class="tSkip">Skip</button></div></div>' +
       '<div class="tStage" aria-live="polite"></div><button type="button" class="tPrev" aria-label="Previous"></button><button type="button" class="tNext" aria-label="Next"></button><p class="tCred"></p>';
     D.body.appendChild(el); D.documentElement.classList.add('dmTourOn');
     var ph = el.querySelectorAll('.tPh'), stage = el.querySelector('.tStage'), bars = el.querySelectorAll('.tProg i'), cred = el.querySelector('.tCred');
     var i = -1, timer = 0, paused = false, front = 0, t0 = 0, left = DUR, done = false;
-    var pics = SC.map(function (s) { return photo(s.q); });
+    var pics = SCX.map(function (s) { return photo(s.q); });
     function setPhoto(n) {
       pics[n].then(function (v) {
         if (done || n !== i) return;
@@ -99,34 +105,35 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
     }
     function swap() { var nx = ph[1 - front], cur = ph[front]; nx.classList.add('on', 'kb'); cur.classList.remove('on'); front = 1 - front; }
     function show(n) {
-      if (n >= SC.length) return end();
-      if (n < 0) n = 0; i = n; var s = SC[n];
+      if (n >= SCX.length) return end();
+      if (n < 0) n = 0; i = n; var s = SCX[n];
       [].forEach.call(bars, function (b, k) { b.className = k < n ? 'done' : k === n ? 'now' : ''; });
       stage.innerHTML = '<div class="tScene s' + n + '">' + (s.logo ? '<img class="tLogo" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper – Water intelligence" width="356" height="88">' : '') + '<p class="tK">' + esc(s.k) + '</p><h2>' + s.h + '</h2><div class="tArt">' + ART[s.art] + '</div><p class="tP">' + esc(s.p) + '</p></div>';
-      setPhoto(n); if (n + 1 < SC.length) pics[n + 1].then(function (v) { if (v) { var im = new Image(); im.src = v.src; } });
+      setPhoto(n); if (n + 1 < SCX.length) pics[n + 1].then(function (v) { if (v) { var im = new Image(); im.src = v.src; } });
       if (s.art === 'dial') { var t = stage.querySelector('.num'), k = 0; var iv = setInterval(function () { k += 4; if (k >= 86) { k = 86; clearInterval(iv); } if (t) t.textContent = k; }, 40); }
       left = s.logo ? 5600 : DUR; run();   /* the opening line is read, not skimmed */
     }
     function run() { clearTimeout(timer); if (paused || reduce) return; t0 = Date.now(); el.style.setProperty('--d', left + 'ms'); el.classList.remove('paused'); timer = setTimeout(function () { show(i + 1); }, left); }
     function pause() { if (paused) { paused = false; el.querySelector('.tPause').setAttribute('aria-label', 'Pause'); el.querySelector('.tPause').textContent = '❚❚'; run(); } else { paused = true; clearTimeout(timer); left = Math.max(300, left - (Date.now() - t0)); el.classList.add('paused'); el.querySelector('.tPause').setAttribute('aria-label', 'Play'); el.querySelector('.tPause').textContent = '▶'; } }
-    function close() { done = true; clearTimeout(timer); el.remove(); D.documentElement.classList.remove('dmTourOn'); D.removeEventListener('keydown', key); try { localStorage.setItem('dm_intro_2482', '1'); localStorage.setItem('dm_tour_90', '1'); } catch (e) {} if (opts.onClose) opts.onClose(); }
+    function close() { done = true; clearTimeout(timer); el.remove(); D.documentElement.classList.remove('dmTourOn'); D.removeEventListener('keydown', key); try { localStorage.setItem('dm_intro_2492', '1'); localStorage.setItem('dm_tour_90', '1'); } catch (e) {} if (opts.onClose) opts.onClose(); }
     function end() {
-      clearTimeout(timer); i = SC.length; [].forEach.call(bars, function (b) { b.className = 'done'; });
+      clearTimeout(timer); i = SCX.length; [].forEach.call(bars, function (b) { b.className = 'done'; });
       stage.innerHTML = '<div class="tScene tEnd"><img class="tLogo" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper – Water intelligence" width="280" height="69"><p class="tK">How it works</p><h2>Where to?</h2><ol class="tHow"><li><b>Search</b> a town, lake or beach – or use your location</li><li><b>Pick</b> what you want: swim, things to do, sea life, diving, fishing</li><li><b>Open</b> a place for its score, season, map and tips</li></ol><form class="tF" action="/spots" method="get"><input name="q" type="search" placeholder="Town, island, lake or beach" aria-label="Where to"><button type="submit">' + IC('search') + ' Search</button></form>' +
         '<div class="tGo"><button type="button" class="tLoc">' + IC('locate') + ' Swim spots near me</button><a href="/browse">' + IC('book') + ' Everything A–Z</a><a href="/compare">' + IC('scale') + ' Compare towns</a><a href="/water-know-how">' + IC('lifebuoy') + ' Know-how</a></div>' +
-        '<p><button type="button" class="tAgain">Watch again</button> · <button type="button" class="tClose">Start exploring</button></p></div>';
+        (opts.short ? '<p class="tFull"><button type="button" class="tLong">Watch the full film (30 s)</button></p>' : '') + '<p><button type="button" class="tAgain">Watch again</button> · <button type="button" class="tClose">Start exploring</button></p></div>';
       stage.querySelector('.tLoc').onclick = function () { try { sessionStorage.setItem('dm_want_loc', '1'); } catch (e) {} close(); location.href = '/spots'; };
       stage.querySelector('.tAgain').onclick = function () { show(0); };
+      var lg = stage.querySelector('.tLong'); if (lg) lg.onclick = function () { done = true; clearTimeout(timer); el.remove(); D.documentElement.classList.remove('dmTourOn'); D.removeEventListener('keydown', key); tour({}); };
       stage.querySelector('.tClose').onclick = close;
-      stage.querySelector('form').addEventListener('submit', function () { try { localStorage.setItem('dm_intro_2482', '1'); } catch (e) {} });
+      stage.querySelector('form').addEventListener('submit', function () { try { localStorage.setItem('dm_intro_2492', '1'); } catch (e) {} });
       if (!reduce) setTimeout(function () { var f = stage.querySelector('input'); if (f && W.innerWidth > 700) f.focus(); }, 60);
     }
     function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === ' ' && e.target === D.body) { e.preventDefault(); pause(); } }
     D.addEventListener('keydown', key);
-    el.querySelector('.tSkip').onclick = function () { if (i >= SC.length) close(); else end(); };
+    el.querySelector('.tSkip').onclick = function () { if (i >= SCX.length) close(); else end(); };
     el.querySelector('.tPause').onclick = pause;
-    el.querySelector('.tNext').onclick = function () { if (i < SC.length) show(i + 1); };
-    el.querySelector('.tPrev').onclick = function () { show(Math.min(i, SC.length) - 1); };
+    el.querySelector('.tNext').onclick = function () { if (i < SCX.length) show(i + 1); };
+    el.querySelector('.tPrev').onclick = function () { show(Math.min(i, SCX.length) - 1); };
     if (reduce) end(); else show(0);
     if (reduce) setPhoto(0);
   }

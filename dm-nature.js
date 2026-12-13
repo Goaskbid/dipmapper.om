@@ -36,10 +36,15 @@
     var tick = setInterval(function () { if (my !== RUN || shown) return clearInterval(tick); var sec = Math.round((Date.now() - t0) / 1000); if (sec >= 2) s.textContent = 'Looking for ' + cat[1].toLowerCase() + ' within ' + st.r + ' km of ' + st.name + ' … ' + sec + ' s' + (sec >= 6 ? ' – Wikidata is busy, the answer is on its way' : ''); }, 1000);
     function pick(all) { return all.filter(function (r) { return cat[3].indexOf(r.c) >= 0 && r.d <= st.r; }).slice(0, 80); }
     if (cat[0] !== 'ferries') {
-      fromIndex().then(function (ix) {
-        if (my !== RUN || !ix) return; var rs0 = pick(ix);
-        if (rs0.length) { shown = true; draw(rs0, true); }
-        allNature().then(function (all) { if (my !== RUN) return; var m = {}, both = []; rs0.forEach(function (r) { m[r.id] = 1; both.push(r); }); pick(all).forEach(function (r) { if (!m[r.id]) both.push(r); }); both.sort(function (a, b) { return a.d - b.d; }); shown = true; clearInterval(tick); draw(both.slice(0, 80)); }, function () { if (my !== RUN) return; clearInterval(tick); if (rs0.length) draw(rs0); else fail(); });
+      /* 24.9.2: our own curated places answer at once – the map is never empty while the big databases are asked */
+      curated(cat[0]).then(function (cur) {
+        if (my !== RUN) return; var base = cur.slice();
+        if (base.length && !shown) { shown = true; clearInterval(tick); draw(base, true); }
+        fromIndex().then(function (ix) {
+          if (my !== RUN || !ix) return; var rs0 = merge(base, pick(ix));
+          if (rs0.length) { shown = true; draw(rs0, true); }
+          allNature().then(function (all) { if (my !== RUN) return; shown = true; clearInterval(tick); draw(merge(rs0, pick(all)).slice(0, 80)); }, function () { if (my !== RUN) return; clearInterval(tick); if (rs0.length) draw(rs0); else fail(); });
+        });
       });
       return;
     }
@@ -48,10 +53,12 @@
     return;
     function draw(rs, more) {
       if (cat[0] === 'ferries') { var ln = rs.filter(function (r) { return r.line; }); rs = rs.filter(function (r) { return !r.line; }); if (lines) lines.innerHTML = ln.length ? '<h3>' + K.ic('ship') + ' Ferry lines in the area</h3><ul>' + ln.slice(0, 30).map(function (r) { return '<li><b>' + K.esc(r.n) + '</b>' + (r.op ? '<small>' + K.esc(r.op) + '</small>' : '') + '</li>'; }).join('') + '</ul><p class="kgNote">Line names from OpenStreetMap – check the operator for timetables and fares.</p>' : ''; }
-      s.textContent = rs.length ? rs.length + ' ' + cat[1].toLowerCase() + ' within ' + st.r + ' km of ' + st.name + ', nearest first.' + (more ? ' Checking Wikidata for more …' : '') : 'No ' + cat[1].toLowerCase() + ' recorded within ' + st.r + ' km of ' + st.name + ' – try a larger radius or another place.';
+      var far = rs.length && rs.every(function (r) { return r.cur; }) && rs[0].d > st.r;
+      s.textContent = far ? 'The nearest ' + cat[1].toLowerCase() + ' in the DipMapper guide, from ' + Math.round(rs[0].d) + ' km.' + (more ? ' Searching the full nature database around ' + st.name + ' …' : '') : rs.length ? rs.length + ' ' + cat[1].toLowerCase() + ' within ' + st.r + ' km of ' + st.name + ', nearest first.' + (more ? ' Checking Wikidata for more …' : '') : 'No ' + cat[1].toLowerCase() + ' recorded within ' + st.r + ' km of ' + st.name + ' – try a larger radius or another place.';
       ul.innerHTML = rs.map(function (r) {
-        return '<li>' + (r.img ? '<a class="nxI" href="' + K.esc(K.page(r.img)) + '" target="_blank" rel="noopener" title="Photo, author and licence"><img src="' + K.esc(K.thumb(r.img, 240)) + '" alt="" loading="lazy"></a>' : '<span class="nxI nxI0">' + K.ic(cat[2]) + '</span>') + '<div><b>' + K.esc(r.n) + '</b><small>' + r.d.toFixed(1) + ' km away' + (r.area ? ' · ' + K.fmtN(r.area, 'km²') : '') + (r.pop ? ' · ' + Math.round(r.pop).toLocaleString('en') + ' people' : '') + '</small><span class="nxA">' + (r.la != null ? '<a href="/spots?lat=' + r.la.toFixed(5) + '&amp;lon=' + r.lo.toFixed(5) + '&amp;name=' + encodeURIComponent(r.n) + '">' + K.ic('swim') + ' Swim spots here</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + r.la.toFixed(5) + ',' + r.lo.toFixed(5) + '" target="_blank" rel="noopener">' + K.ic('compass') + ' Directions</a>' : '') + (r.osm ? '<a href="https://www.openstreetmap.org/' + r.osm + '" target="_blank" rel="noopener">' + K.ic('map') + ' OpenStreetMap</a>' : '<a href="https://www.wikidata.org/wiki/' + r.id + '" target="_blank" rel="noopener">' + K.ic('book') + ' Facts</a>') + (cat[0] === 'islands' && r.la != null ? '<button type="button" class="nxFer" data-la="' + r.la + '" data-lo="' + r.lo + '" data-n="' + K.esc(r.n) + '">' + K.ic('ship') + ' Ferries</button>' : '') + '</span></div></li>';
+        return '<li>' + (r.img ? '<a class="nxI" href="' + K.esc(K.page(r.img)) + '" target="_blank" rel="noopener" title="Photo, author and licence"><img src="' + K.esc(K.thumb(r.img, 240)) + '" alt="" loading="lazy"></a>' : '<span class="nxI nxI0" data-q="' + K.esc(r.n) + '" data-ll="' + (r.la != null ? r.la.toFixed(4) + '|' + r.lo.toFixed(4) : '') + '">' + K.ic(cat[2]) + '</span>') + '<div><b>' + K.esc(r.n) + (r.cur ? ' <span class="nxCur">DipMapper pick</span>' : '') + '</b><small>' + (r.d < 10 ? r.d.toFixed(1) : Math.round(r.d)) + ' km away' + (r.kind ? ' · ' + K.esc(r.kind) : '') + (r.area ? ' · ' + K.fmtN(r.area, 'km²') : '') + (r.pop ? ' · ' + Math.round(r.pop).toLocaleString('en') + ' people' : '') + '</small><span class="nxA">' + (r.la != null ? '<a href="/spots?lat=' + r.la.toFixed(5) + '&amp;lon=' + r.lo.toFixed(5) + '&amp;name=' + encodeURIComponent(r.n) + '">' + K.ic('swim') + ' Swim spots here</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + r.la.toFixed(5) + ',' + r.lo.toFixed(5) + '" target="_blank" rel="noopener">' + K.ic('compass') + ' Directions</a>' : '') + (r.cur ? '<a href="' + K.esc(r.u) + '">' + K.ic('book') + ' DipMapper guide</a>' : r.osm ? '<a href="https://www.openstreetmap.org/' + r.osm + '" target="_blank" rel="noopener">' + K.ic('map') + ' OpenStreetMap</a>' : '<a href="https://www.wikidata.org/wiki/' + r.id + '" target="_blank" rel="noopener">' + K.ic('book') + ' Facts</a>') + (cat[0] === 'islands' && r.la != null ? '<button type="button" class="nxFer" data-la="' + r.la + '" data-lo="' + r.lo + '" data-n="' + K.esc(r.n) + '">' + K.ic('ship') + ' Ferries</button>' : '') + '</span></div></li>';
       }).join('');
+      pics(ul);
       ensureMap(function () {
         if (!map) return; mks.forEach(function (m) { m.remove(); }); mks = [];
         var b = new maplibregl.LngLatBounds(); b.extend([st.lo, st.la]);
@@ -61,6 +68,44 @@
       });
     }
   }
+  /* 24.9.2: a photo for every place – places without one in Wikidata get a free Commons photo (checked in advance where possible) */
+  function photoLib(f) {
+    if (W.dmTourPhoto) return f();
+    var q = W.__dmNxQ || (W.__dmNxQ = []); q.push(f);
+    if (q.length > 1) return;
+    var prev = W.__dmTourCb; W.__dmTourCb = function () { var l = W.__dmNxQ || []; W.__dmNxQ = []; l.forEach(function (g) { try { g(); } catch (e) {} }); if (prev) try { prev(); } catch (e) {} };
+    if (!D.getElementById('dmTourJs')) { var sc = D.createElement('script'); sc.id = 'dmTourJs'; sc.src = '/dm-tour.js?v=' + (W.DM_TOUR_V || '0'); D.head.appendChild(sc); }
+  }
+  var PH = {};
+  function pics(ul) {
+    var els = [].slice.call(ul.querySelectorAll('.nxI0[data-q]'), 0, 24); if (!els.length) return;
+    photoLib(function () {
+      els.forEach(function (el, i) {
+        var k = el.getAttribute('data-q') + el.getAttribute('data-ll');
+        var p = PH[k] || (PH[k] = W.dmTourPhoto(el.getAttribute('data-q'), 800, el.getAttribute('data-ll') || null).catch(function () { return null; }));
+        p.then(function (v) {
+          if (!v || !el.isConnected) return;
+          var src = String(v.src).replace(/\/(\d+)px-/, '/330px-');
+          var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.onload = function () { el.innerHTML = ''; el.appendChild(im); el.classList.remove('nxI0'); el.title = 'Photo: ' + (v.by || 'Wikimedia Commons') + ' · ' + (v.lic || ''); };
+          im.src = src;
+        });
+      });
+    });
+  }
+  /* curated places (near/ tiles, the same data as the site's guides) by kind of nature */
+  var CK = { islands: ['Island', 'Island boat trip'], waterfalls: ['Waterfall swim'], lakes: ['Lake and river swimming', 'Kayaking', 'Sauna & swim'], wetlands: ['Seabirds', 'Wildlife', 'Shore wildlife'], springs: ['Thermal bath', 'Sauna & swim'], reserves: ['Wildlife', 'Marine wildlife', 'Seabirds', 'Shore wildlife'], beaches: ['Beach', 'Ocean or tidal pool'], lighthouses: [] };
+  var NT = {};
+  function curated(k) {
+    var kinds = CK[k] || []; if (!kinds.length) return Promise.resolve([]);
+    var keys = []; for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) { var A = Math.floor((st.la + a * 5) / 10) * 10, B = Math.floor((((st.lo + b * 5) + 540) % 360 - 180) / 10) * 10, kk = A + '_' + B; if (keys.indexOf(kk) < 0) keys.push(kk); }
+    return Promise.all(keys.map(function (kk) { return NT[kk] || (NT[kk] = fetch('/near/' + kk + '.json').then(function (r) { return r.ok ? r.json() : { p: [] }; }).catch(function () { return { p: [] }; })); })).then(function (ls) {
+      var all = [], seen = {}; ls.forEach(function (l) { (Array.isArray(l) ? l : (l && l.p) || []).forEach(function (x) { if (kinds.indexOf(x[4]) < 0 || seen[x[3]]) return; seen[x[3]] = 1; all.push({ id: 'cur:' + x[3], cur: 1, u: x[3], n: String(x[0]).replace(/&amp;/g, '&'), la: x[1], lo: x[2], kind: x[4], d: hav(st.la, st.lo, x[1], x[2]) }); }); });
+      all.sort(function (p, q) { return p.d - q.d; });
+      var inR = all.filter(function (x) { return x.d <= st.r; });
+      return inR.length ? inR.slice(0, 40) : all.filter(function (x) { return x.d <= 600; }).slice(0, 8);
+    });
+  }
+  function merge(a, b) { var m = {}, out = []; a.forEach(function (r) { m[(r.n || '').toLowerCase()] = 1; out.push(r); }); b.forEach(function (r) { if (!m[(r.n || '').toLowerCase()]) out.push(r); }); return out.sort(function (x, y) { return (x.d > st.r) - (y.d > st.r) || x.d - y.d; }); }
   /* 24.6.2: places checked in advance by the nightly job (water/nx) answer at once; the live Wikidata question only adds to them */
   var RUN = 0, IXP = null, TLS = {};
   function fromIndex() {
@@ -123,5 +168,9 @@
     }).catch(function () { root.querySelector('.nxS').textContent = 'No place with map coordinates found for "' + v + '".'; });
   });
   ensureMap(function () { var l = root.querySelector('.nxMapL'); if (l) l.remove(); });
-  load();
+  /* 24.9.2: open on the kind of nature this place is richest in (Zurich: lakes, not islands) – a strong first answer */
+  if (q.get('cat')) load();
+  else Promise.all(Object.keys(CK).map(function (k) { return curated(k).then(function (r) { return [k, r.filter(function (x) { return x.d <= st.r; }).length]; }); })).then(function (a) {
+    a.sort(function (x, y) { return y[1] - x[1]; }); if (a[0] && a[0][1] > 1) st.cat = a[0][0]; load();
+  }, load);
 })(window, document);

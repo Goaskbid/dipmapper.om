@@ -34,6 +34,14 @@ def targets():
             la, lo = (float(ll.group(1)), float(ll.group(2))) if ll else (None, None)
             k = key(q, la, lo)
             if k not in seen: seen.add(k); card.append((q, la, lo, 800))
+    for f in glob.glob(os.path.join(R, 'near/*.json')):   # every curated place on the maps gets its photo found in advance too
+        try: d = json.load(open(f, encoding='utf8'))
+        except Exception: continue
+        for x in (d.get('p', []) if isinstance(d, dict) else d):
+            try: q, la, lo = html.unescape(str(x[0])), float(x[1]), float(x[2])
+            except Exception: continue
+            k = key(q, la, lo)
+            if k not in seen: seen.add(k); card.append((q, la, lo, 800))
     tour = re.findall(r"q: '([^']+)'", open(os.path.join(R, 'dm-tour.js'), encoding='utf8').read())   # the film's photos come first
     for q in tour + ['coral reef snorkeling', 'humpback whale breaching', 'mountain lake']:
         if ('h', q) not in seen: seen.add(('h', q)); hero.insert(0, (q, None, None, 1920))
