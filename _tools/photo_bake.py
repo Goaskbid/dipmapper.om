@@ -34,7 +34,8 @@ def targets():
             la, lo = (float(ll.group(1)), float(ll.group(2))) if ll else (None, None)
             k = key(q, la, lo)
             if k not in seen: seen.add(k); card.append((q, la, lo, 800))
-    for q in ['turquoise sea beach aerial', 'lake swimming Switzerland', 'coral reef snorkeling', 'humpback whale breaching', 'mountain lake', 'mediterranean harbour town']:
+    tour = re.findall(r"q: '([^']+)'", open(os.path.join(R, 'dm-tour.js'), encoding='utf8').read())   # the film's photos come first
+    for q in tour + ['coral reef snorkeling', 'humpback whale breaching', 'mountain lake']:
         if ('h', q) not in seen: seen.add(('h', q)); hero.insert(0, (q, None, None, 1920))
     return hero, card
 def get(params):

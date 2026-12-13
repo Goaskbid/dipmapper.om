@@ -3,7 +3,7 @@ Also each night, inside the same job: photos found in advance (_tools/photo_bake
 First run (or after a long outage): the complete sweep of all towns, lakes and rivers plus the open place data (about an hour).
 Every other day, about 20 minutes: a rotating share of the data, so everything is re-checked many times a year without heavy runs.
 1. Waterfront venues for 24 areas a day (oldest first, all six continents): restaurants, bars, cafés, ice rinks with hours and parking ->
-   water/osm/<lat>_<lon>.json, read live by the town pages and baked into their "Eat and drink" box. All 576 areas are refreshed about once a month.
+   water/osm/<lat>_<lon>.json, shown on the swim map's "Eat & drink" layer (index: water/osm/index.json). All 576 areas are refreshed about once a month.
 2. Source health: one tiny request to every data source the site depends on -> water/source-health.json (status, last good date).
    A failing source never deletes data: the last good files stay online; after seven failures in a row the register marks the
    source "needs replacement".
@@ -45,9 +45,11 @@ for t in (targets if FULL else sorted(targets, key=age)[:24]):
            'ice': [el(x) for x in v if x.get('a') == 'ice_rink'][:30]}
     json.dump(out, open(path(t), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); done += 1
 print('venues refreshed:', done, 'areas;', C.DIAG[:5])
-try:
-    import eat_bake; eat_bake.main()  # venue lists into the town pages, readable at once and by search engines
-except Exception as e: print('venue lists not baked:', e)
+try:  # 24.8: restaurants and bars live on the swim map ("Eat & drink" layer), which reads this index of the venue files
+    ks = sorted(f[:-5] for f in os.listdir(OUT) if f.endswith('.json') and f[0] in '-0123456789')
+    json.dump({'at': time.strftime('%Y-%m-%d'), 'k': ks}, open(os.path.join(OUT, 'index.json'), 'w'), separators=(',', ':'))
+    print('venue index:', len(ks), 'areas')
+except Exception as e: print('venue index not written:', e)
 def left(cap):  # minutes this step may use, always inside the 90-minute job limit
     return max(0, min(cap, (T0 + 78 * 60 - time.time()) / 60))
 try:

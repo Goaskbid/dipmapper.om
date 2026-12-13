@@ -303,6 +303,9 @@ by_kind('ranking-wildlife-trip-countries', {'Whale watching', 'Seabirds', 'Seal 
 # ---------- write pages ----------
 T = open(os.path.join(R, 'fish-restaurants.html'), encoding='utf8').read()
 head = T[:T.find('<main id="main" class="wrap">')]; foot = T[T.find('</main>') + 7:]
+foot = re.sub(r'<script>(?:(?!</script>).)*?(?:eatMe|etCurrentPosition|eatOut)(?:(?!</script>).)*?</script>', '', foot, flags=re.S)
+foot = re.sub(r'<script src="/dm-(?:osm-near|chart)\.js[^"]*" defer></script>', '', foot)
+head = re.sub(r'<script>(?:(?!</script>).)*?(?:eatMe|etCurrentPosition|eatOut)(?:(?!</script>).)*?</script>', '', head, flags=re.S)
 head = re.sub(r'<body[^>]*>', '<body data-p="todo">', head, count=1)
 head = head.replace(' class="on" aria-current="page"', '')
 head = re.sub(r'<style>\.dmNowB.*?</style>', '', head, count=1, flags=re.S)
