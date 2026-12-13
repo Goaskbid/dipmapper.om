@@ -254,6 +254,17 @@ for f in indexable:
     if kb > 900: fail['HTML page heavier than 900 KB'].append('%s (%d KB)' % (f, kb))
     elif kb > 500: warn['HTML page heavier than 500 KB'].append('%s (%d KB)' % (f, kb))
 
+# 21 – GitHub limits: the web view lists at most 1,000 entries per folder, uploads max 25 MB per file
+for _d, _ds, _fs in os.walk(ROOT):
+    _ds[:] = [x for x in _ds if x != '.git']
+    _n = len([x for x in _ds + _fs if x not in ('_delete.txt',)])
+    if _n >= 1000: fail['folder over GitHub\'s 1,000-entry listing limit'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
+    elif _n >= 950: warn['folder close to GitHub\'s 1,000-entry listing limit'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
+    for _f in _fs:
+        try:
+            if os.path.getsize(os.path.join(_d, _f)) > 25 * 1024 * 1024: fail['file over 25 MB'].append(os.path.relpath(os.path.join(_d, _f), ROOT))
+        except OSError: pass
+
 nf = sum(len(v) for v in fail.values()); nw = sum(len(v) for v in warn.values())
 out = {'info': info, 'fail': {k: v for k, v in fail.items()}, 'warn': {k: v for k, v in warn.items()}}
 if '--json' in sys.argv: json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1, ensure_ascii=False)
