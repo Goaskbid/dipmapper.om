@@ -18,7 +18,7 @@ function badge(k) { var s = SRC[k] || SRC.unknown; return '<span class="dxSrc" s
 /* ---------- configuration per explorer ---------- */
 var BOAT = {
   sail: {
-    name: 'sailing', icon: 'i-boat', col: '#1864ab',
+    name: 'sailing', icon: 'i-boat', col: '#0b3d91',
     q: ['nwr["leisure"="marina"]', 'nwr["leisure"="slipway"]', 'nwr["club"="sailing"]', 'nwr["sport"~"sailing"]', 'nwr["rental"~"sail|boat"]', 'nwr["amenity"="boat_rental"]', 'node["seamark:type"="anchorage"]'],
     cats: [['m', 'Marinas & harbours', '#1864ab'], ['s', 'Slipways', '#0b6e7f'], ['c', 'Clubs & schools', '#6741d9'], ['r', 'Charter & rental', '#b45309'], ['a', 'Anchorages', '#087f5b'], ['p', 'Sailing waters', '#9c1a8a']],
     cat: function (g) { return g.leisure === 'marina' || g.harbour ? 'm' : g.leisure === 'slipway' ? 's' : g.club === 'sailing' || /school/.test(g.amenity || '') ? 'c' : g.rental || g.amenity === 'boat_rental' ? 'r' : g['seamark:type'] === 'anchorage' ? 'a' : 'p'; },
@@ -26,7 +26,7 @@ var BOAT = {
     jump: [['Lake Garda', 45.80, 10.84, 10], ['The Solent', 50.77, -1.30, 10], ['Kiel Fjord', 54.40, 10.20, 10], ['Lake Geneva', 46.45, 6.55, 10], ['Lake Balaton', 46.85, 17.75, 10], ['Split, Croatia', 43.50, 16.44, 10], ['Stockholm archipelago', 59.40, 18.70, 9], ['Palma Bay', 39.55, 2.62, 11], ['IJsselmeer', 52.75, 5.35, 9], ['Lake Constance', 47.60, 9.40, 10], ['Lake Zurich', 47.25, 8.70, 11], ['Saronic Gulf', 37.70, 23.50, 9]]
   },
   kite: {
-    name: 'kitesurfing', icon: 'i-wind', col: '#c2410c',
+    name: 'kitesurfing', icon: 'i-wind', col: '#ea580c',
     q: ['nwr["kitesurfing"]', 'nwr["sport"~"kite"]', 'nwr["rental"~"kite"]'],
     cats: [['p', 'Kite spots', '#c2410c'], ['c', 'Schools & clubs', '#6741d9'], ['r', 'Rental & shops', '#b45309'], ['x', 'Kiting not allowed', '#c92a2a']],
     cat: function (g) { return g.kitesurfing === 'no' ? 'x' : /school/.test(g.amenity || '') || g.club ? 'c' : g.rental || g.shop ? 'r' : 'p'; },
@@ -34,7 +34,7 @@ var BOAT = {
     jump: [['Tarifa', 36.03, -5.62, 11], ['Leucate', 42.91, 3.03, 11], ['Fehmarn', 54.45, 11.15, 10], ['Sankt Peter-Ording', 54.31, 8.60, 11], ['Dakhla', 23.80, -15.90, 10], ['Cabarete', 19.76, -70.41, 11], ['Prasonisi, Rhodes', 35.88, 27.76, 11], ['Lake Silvaplana', 46.45, 9.79, 12], ['Hel peninsula', 54.70, 18.60, 10], ['Cumbuco', -3.63, -38.72, 11], ['Essaouira', 31.51, -9.77, 11]]
   },
   wind: {
-    name: 'windsurfing', icon: 'i-wind', col: '#0b6e7f',
+    name: 'windsurfing', icon: 'i-wind', col: '#be185d',
     q: ['nwr["windsurfing"]', 'nwr["sport"~"windsurf"]', 'nwr["rental"~"windsurf|surf"]'],
     cats: [['p', 'Windsurf spots', '#0b6e7f'], ['c', 'Schools & clubs', '#6741d9'], ['r', 'Rental & shops', '#b45309'], ['x', 'Not allowed', '#c92a2a']],
     cat: function (g) { return g.windsurfing === 'no' ? 'x' : /school/.test(g.amenity || '') || g.club ? 'c' : g.rental || g.shop ? 'r' : 'p'; },
@@ -42,7 +42,7 @@ var BOAT = {
     jump: [['Torbole, Lake Garda', 45.87, 10.87, 12], ['Lake Silvaplana', 46.45, 9.79, 12], ['Tarifa', 36.03, -5.62, 11], ['Sotavento, Fuerteventura', 28.13, -14.23, 11], ['Pozo Izquierdo', 27.82, -15.42, 12], ["Ho'okipa, Maui", 20.94, -156.36, 12], ['Podersdorf, Lake Neusiedl', 47.85, 16.84, 11], ['Naxos', 37.05, 25.40, 11], ['Leucate', 42.91, 3.03, 11]]
   },
   surf: {
-    name: 'surfing', icon: 'i-surf', col: '#2b6cb0',
+    name: 'surfing', icon: 'i-surf', col: '#0891b2',
     q: ['nwr["surfing"]', 'nwr["sport"="surfing"]', 'nwr["shop"="surf"]', 'nwr["rental"~"surf"]'],
     cats: [['p', 'Surf breaks', '#2b6cb0'], ['c', 'Surf schools', '#6741d9'], ['r', 'Shops & rental', '#b45309'], ['x', 'Not allowed', '#c92a2a']],
     cat: function (g) { return g.surfing === 'no' ? 'x' : /school/.test(g.amenity || '') || g.club ? 'c' : g.rental || g.shop ? 'r' : 'p'; },
@@ -55,7 +55,7 @@ var BOAT = {
     jump: [['Camargue', 43.55, 4.55, 9], ['Danube Delta', 45.15, 29.20, 8], ['Doñana', 37.00, -6.45, 9], ['Wadden Sea', 53.55, 7.50, 8], ['Okavango Delta', -19.30, 22.90, 7], ['Pantanal', -17.50, -57.00, 6], ['Everglades', 25.60, -80.90, 8], ['Sundarbans', 21.90, 89.20, 8], ['Kakadu', -12.60, 132.60, 8], ['Lake Neusiedl', 47.75, 16.80, 10], ['Biebrza marshes', 53.50, 22.60, 9]]
   },
   dark: {
-    name: 'dark sky', icon: 'i-star', col: '#3b2f7a',
+    name: 'dark sky', icon: 'i-star', col: '#4338ca',
     cats: [['P', 'Parks', '#3b5bdb'], ['R', 'Reserves', '#6741d9'], ['S', 'Sanctuaries', '#0b6e7f'], ['C', 'Communities & urban places', '#b45309']],
     jump: [['Exmoor', 51.10, -3.65, 9], ['Galloway Forest', 55.08, -4.45, 9], ['Kerry, Ireland', 51.90, -10.20, 9], ['Pic du Midi', 42.94, 0.14, 9], ['Westhavelland', 52.70, 12.30, 9], ['Mont-Mégantic', 45.45, -71.15, 9], ['Natural Bridges, Utah', 37.60, -110.00, 9], ['Big Bend, Texas', 29.25, -103.25, 8], ['Aoraki Mackenzie', -43.95, 170.45, 8], ['NamibRand', -25.00, 16.00, 8], ['Atacama', -24.60, -70.40, 7]]
   }
@@ -177,10 +177,12 @@ var GUIDE = [];
 function loadGuide() {
   if (!/^(sail|kite|wind|surf)$/.test(KIND)) return;
   getJSON('/water/xs/guide-' + KIND + '.json', 15000).then(function (j) {
-    GUIDE = (j.p || []).map(function (r, i) { var g = {n: r[0], cc: r[1], la: r[2], lo: r[3], water: r[4], m: r[5], lv: r[6], wind: r[7], haz: r[8], about: r[9], links: r[10] || {}, i: i}; add('g' + i, {la: g.la, lo: g.lo, c: 'g', n: g.n, guide: g, from: 'guide'}); return g; });
+    GUIDE = (j.p || []).map(function (r, i) { var g = {n: r[0], cc: r[1], la: r[2], lo: r[3], water: r[4], m: r[5], lv: r[6], wind: r[7], haz: r[8], about: r[9], links: r[10] || {}, page: r[11] || '', i: i}; add('g' + i, {la: g.la, lo: g.lo, c: 'g', n: g.n, guide: g, from: 'guide'}); return g; });
     return getJSON('/water/xs/guide-enrich.json', 15000).then(function (e) { GUIDE.forEach(function (g) { g.en = (e.s || {})[KIND + ':' + g.la.toFixed(3) + ',' + g.lo.toFixed(3)] || null; }); }).catch(function () {});
   }).then(function () {
     draw(); renderGuide(); guideMarkers();
+    var q = new URLSearchParams(location.search), qa = parseFloat(q.get('lat')), qo = parseFloat(q.get('lon'));
+    if (isFinite(qa)) GUIDE.some(function (g) { if (km(qa, qo, g.la, g.lo) < 1) { setTimeout(function () { pick('g' + g.i); }, 400); return true; } });
   }).catch(function () {});
 }
 var GF = {now: false, lv: ''};
@@ -195,7 +197,7 @@ function renderGuide() {
     '<div class="dmFindC gxF" role="group" aria-label="Filter"><button type="button" data-gf="now" aria-pressed="' + GF.now + '" style="--gc:#087a74"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-calendar"/></svg> Good in ' + MON[cur - 1] + '</button>' + lvs.map(function (l) { return '<button type="button" data-gl="' + esc(l) + '" aria-pressed="' + (GF.lv === l) + '" style="--gc:' + C.col + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + C.icon + '"/></svg> ' + esc(l) + '</button>'; }).join('') + '</div>' +
     '<div class="wSpG gxG">' + a.map(function (g) {
       var inS = g.m.indexOf(cur) >= 0;
-      return '<a class="wSp wgC gxC" href="#dxMap" data-id="g' + g.i + '" data-la="' + g.la + '" data-lo="' + g.lo + '" style="--gc:' + C.col + '"><span class="gxImg"></span><span class="wgI"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + C.icon + '"/></svg></span><b>' + esc(g.n) + '</b><small><img class="fl" src="/flags/' + g.cc + '.png" width="16" height="12" alt="" loading="lazy"> ' + esc(g.lv) + ' · ' + (g.water === 'lake' ? 'lake' : 'sea') + (HOME ? ' · ' + Math.round(km(HOME.la, HOME.lo, g.la, g.lo)).toLocaleString('en') + ' km' : '') + '</small>' +
+      return '<a class="wSp wgC gxC" href="' + (g.page ? '/spot/' + g.page : '#dxMap') + '" data-id="g' + g.i + '" data-la="' + g.la + '" data-lo="' + g.lo + '" style="--gc:' + C.col + '"><span class="gxImg"></span><span class="wgI"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + C.icon + '"/></svg></span><b>' + esc(g.n) + '</b><small><img class="fl" src="/flags/' + g.cc + '.png" width="16" height="12" alt="" loading="lazy"> ' + esc(g.lv) + ' · ' + (g.water === 'lake' ? 'lake' : 'sea') + (HOME ? ' · ' + Math.round(km(HOME.la, HOME.lo, g.la, g.lo)).toLocaleString('en') + ' km' : '') + '</small>' +
         '<span class="fsB"><span title="' + (KIND === 'surf' ? 'Swell' : 'Wind') + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + (KIND === 'surf' ? 'i-wave' : 'i-wind') + '"/></svg> ' + esc(g.wind) + '</span></span>' +
         '<span class="dmMs wgM" aria-label="Best months">' + MON.map(function (m, k) { return '<i class="' + (g.m.indexOf(k + 1) >= 0 ? 'y' : '') + (k + 1 === cur ? ' now' : '') + '" title="' + m + '">' + m[0] + '</i>'; }).join('') + '</span>' +
         '<span class="wgCue"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-eye"/></svg> ' + esc(g.about) + '</span>' + (inS ? '' : '') + '</a>';
@@ -204,7 +206,7 @@ function renderGuide() {
 }
 D.addEventListener('click', function (e) {
   var f = e.target.closest('.gxF button'); if (f) { e.preventDefault(); if (f.getAttribute('data-gf')) GF.now = !GF.now; else GF.lv = GF.lv === f.getAttribute('data-gl') ? '' : f.getAttribute('data-gl'); renderGuide(); return; }
-  var c = e.target.closest('.gxC'); if (c) { e.preventDefault(); pick(c.getAttribute('data-id')); D.getElementById('dxMap').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  var c = e.target.closest('.gxC'); if (c && !/^\/spot\//.test(c.getAttribute('href') || '')) { e.preventDefault(); pick(c.getAttribute('data-id')); D.getElementById('dxMap').scrollIntoView({behavior: 'smooth', block: 'start'}); }
 });
 
 /* photo and context from the nearest Wikipedia article with a free photo (text CC BY-SA, photos free licences via Wikimedia Commons) */
@@ -430,7 +432,7 @@ function load() {
 
 /* ---------- detail panel ---------- */
 function pick(id) {
-  var p = PTS[id]; if (!p) return; sel = id; draw();
+  var p = PTS[id]; if (!p) return; if (W.DM_EXPLORE_TAB) W.DM_EXPLORE_TAB('Live map & scores'); sel = id; draw();
   if (map) map.easeTo({center: [p.lo, p.la], zoom: Math.max(map.getZoom(), KIND === 'wet' || KIND === 'dark' ? 9 : 12), duration: 600});
   if (KIND === 'wet') return wetPanel(p);
   if (KIND === 'dark') return pickPoint(p.la, p.lo, p.n, p);
@@ -735,6 +737,40 @@ D.addEventListener('click', function (e) {
   var l = e.target.closest('.dxLv button'); if (l) { LV = l.getAttribute('data-lv'); var p = PTS[sel]; if (p) sportPanel(p); return; }
   if (e.target.closest('.dxRetry')) { liveKey = ''; loadView(); }
 });
+
+/* section tabs – the same tab row, panels and "Show all sections" switch as the fishing and diving pages */
+(function tabs() {
+  var main = D.getElementById('main'), box = main && main.querySelector('article.gdArt');
+  if (!box || main.dataset.dmTabsReady) return;
+  var ORDER = ['Live map & scores', 'When & where', 'How it works', 'Sources'], TIC = {'Live map & scores': 'map', 'When & where': 'calendar', 'How it works': 'compass', 'Sources': 'book'};
+  var lead = [], groups = {}, cur = ORDER[0];
+  Array.from(box.children).forEach(function (el) {
+    if (el.matches('.dmTabMap')) { lead.push(el); return; }
+    var g = el.getAttribute('data-dm-section') || cur; cur = g; (groups[g] = groups[g] || []).push(el);
+  });
+  var order = ORDER.filter(function (g) { return groups[g]; }); if (order.length < 2) return;
+  main.dataset.dmTabsReady = '1';
+  var row = D.createElement('div'); row.className = 'dmTabRow';
+  var bar = D.createElement('div'); bar.className = 'dmTabs'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Page sections');
+  var ctl = D.createElement('div'); ctl.className = 'dmSectionControls'; var all = D.createElement('button'); all.type = 'button'; all.className = 'dmShowAll'; all.textContent = 'Show all sections'; all.setAttribute('aria-pressed', 'false'); ctl.appendChild(all);
+  var P = {}, B = {}, sel = order[0], ex = false;
+  order.forEach(function (g) {
+    var id = 'tab-' + g.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
+    var p = D.createElement('section'); p.id = id; p.className = 'dmTabP'; p.setAttribute('role', 'tabpanel'); p.tabIndex = 0;
+    var b = D.createElement('button'); b.type = 'button'; b.id = id + '-b'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', id); p.setAttribute('aria-labelledby', b.id);
+    b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + TIC[g] + '"/></svg><span>' + g.replace(/&/g, '&amp;') + '</span>';
+    groups[g].forEach(function (el) { p.appendChild(el); }); P[g] = p; B[g] = b; bar.appendChild(b);
+  });
+  row.appendChild(bar); row.appendChild(ctl);
+  box.insertBefore(row, lead.length ? lead[lead.length - 1].nextSibling : box.firstChild);
+  order.forEach(function (g) { box.appendChild(P[g]); });
+  function show(g, mv) { sel = g; order.forEach(function (x) { P[x].hidden = !ex && x !== g; B[x].setAttribute('aria-selected', String(x === g)); B[x].tabIndex = x === g ? 0 : -1; }); all.setAttribute('aria-pressed', String(ex)); all.textContent = ex ? 'Show one section' : 'Show all sections'; W.dispatchEvent(new Event('resize')); if (map) setTimeout(function () { map.resize(); }, 30); if (mv && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({block: 'start'}); }
+  order.forEach(function (g) { B[g].addEventListener('click', function () { ex = false; show(g, true); try { history.replaceState(null, '', '#' + P[g].id); } catch (e) {} }); });
+  all.addEventListener('click', function () { ex = !ex; show(sel, false); });
+  var h = location.hash.slice(1), start = order.filter(function (g) { return P[g].id === h || (h && P[g].querySelector('#' + CSS.escape(h))); })[0];
+  show(start || sel, false);
+  W.DM_EXPLORE_TAB = function (g) { if (P[g]) { ex = false; show(g, true); } };
+})();
 W.DM_EXPLORE = {kind: KIND, points: function () { return PTS; }, night: night, score: scoreBox, season: season, pick: pick};
 if ('IntersectionObserver' in W) { var io = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { io.disconnect(); load(); } }); io.observe(root); } else load();
 })(window, document);

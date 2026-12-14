@@ -1024,6 +1024,37 @@
      "Which board volume?"
     ]
    ]
+  },
+  {
+   "id": "explorer-tabs-spot-pages",
+   "name": "Explorers in the fishing/diving layout (lead tab map, section tabs, per-sport colour) and 114 crawlable spot pages",
+   "checks": [
+    [
+     "contains",
+     "sailing-explorer.html",
+     "class=\"dmTabMap\""
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "DM_EXPLORE_TAB"
+    ],
+    [
+     "regex_count",
+     "spot/*.html",
+     "TouristAttraction",
+     110
+    ],
+    [
+     "exists",
+     "spot/kite-tarifa.html"
+    ],
+    [
+     "contains",
+     "index.html",
+     "[data-p=\"xkite\"]{--pc:"
+    ]
+   ]
   }
  ]
 }
