@@ -868,6 +868,33 @@
      "map.addSource('dxj'"
     ]
    ]
+  },
+  {
+   "id": "header-sport-tabs",
+   "name": "Sail, Kite and Surf tabs in the header next to Diving and Fishing",
+   "checks": [
+    [
+     "contains",
+     "index.html",
+     "data-p=\"xsail\""
+    ],
+    [
+     "contains",
+     "index.html",
+     "data-p=\"xkite\""
+    ],
+    [
+     "contains",
+     "index.html",
+     "data-p=\"xsurf\""
+    ],
+    [
+     "regex_count",
+     "*.html",
+     "data-p=\"xsurf\"",
+     700
+    ]
+   ]
   }
  ]
 }
