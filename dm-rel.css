@@ -1902,3 +1902,21 @@ html body .hHero.hX #hMapC{height:calc(100svh - 300px)!important;min-height:380p
 .sdDot{width:14px;height:14px;border-radius:50%;background:var(--a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
 .chips .surf,span.surf{background:#f3ead9!important;color:#7c4a03!important;border-color:#e3cf9f!important;font-weight:700}
 .rbC.rcHi,.sdC.rcHi{outline:3px solid #087a74;outline-offset:2px}
+/* 24.9.18 hazards, live warnings and golden hour in the bar above the map */
+.dmMapBar .rkBox{order:4;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px}
+.rkChip{position:relative;display:flex;align-items:flex-start;gap:8px;max-width:100%;padding:8px 12px;border-radius:4px 16px 4px 16px;background:#fff;border-left:4px solid var(--k);box-shadow:0 8px 20px -16px rgba(0,0,0,.5);font-size:13px;color:#1f2d33}
+details.rkChip{display:block}
+.rkChip summary{display:flex;align-items:flex-start;gap:8px;cursor:pointer;list-style:none}.rkChip summary::-webkit-details-marker{display:none}
+.rkChip .ic{flex:0 0 18px;width:18px;height:18px;color:var(--k);margin-top:2px}
+.rkChip b{display:block;font-size:13px;color:#103f43}.rkChip small{display:block;font-size:12px;color:#4b6268}
+.rkChip p{margin:6px 0 0;font-size:13px;line-height:1.45;max-width:520px}.rkChip p a{color:#087a74;font-weight:700}
+details.rkChip[open]{flex:1 1 100%}
+.nrL{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.nrL li{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:10px;align-items:center}
+.nrC{font-size:14px;font-weight:700;color:#1f2d33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrB{display:flex;align-items:center;gap:8px;min-width:0}.nrB i{display:block;height:12px;border-radius:3px 8px 3px 8px;min-width:4px}.nrB b{font-size:13px;color:#103f43}
+.nrN{font-size:13px;color:#4b6268;margin:0}.nrDot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:1px}
+/* 24.9.18 fix: the bar sits directly above the map (it had fallen to the bottom of the panel in 24.9.17) */
+#mapPanel>#dmMapBar{order:1!important;flex:0 0 100%;width:100%;box-sizing:border-box}
+#mapPanel>#dmMP{order:2!important}
+@media(max-width:640px){.dmMapBar{gap:6px;padding:6px 0}.dmMapBar .rkBox{gap:6px}.rkChip{padding:6px 10px}.rkChip small{display:none}.rkChip[open] small{display:block}.dmMapBar .eaBar small{display:none}.dmMapBar .eaBar{margin-left:0!important}}

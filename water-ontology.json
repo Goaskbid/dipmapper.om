@@ -1,6 +1,6 @@
 {
  "name": "DipMapper water ontology",
- "version": "24.9.17",
+ "version": "24.9.18",
  "url": "https://dipmapper.com/water-ontology",
  "licence": "Schema description © DipMapper.com. Reuse of the structure with a link is welcome; content terms at https://dipmapper.com/terms#rights",
  "evidence_levels": [
@@ -177,6 +177,55 @@
    "source": "Wikidata, DipMapper picks",
    "evidence": "community",
    "identifier": "Wikidata QID / pick ID"
+  },
+  {
+   "name": "Hazard zone",
+   "covers": "Hurricane, typhoon and cyclone seasons, tsunami zones, shark-incident regions, algae blooms, sargassum and crocodile areas, with months and the official source",
+   "source": "NOAA, BoM, JMA, UNESCO IOC, ISAF, SYKE, FWC and other authorities",
+   "evidence": "official",
+   "identifier": "Zone name"
+  },
+  {
+   "name": "Live warning",
+   "covers": "Active tropical cyclones, earthquakes, tsunamis, floods and volcanoes near the searched place",
+   "source": "GDACS (UN / European Commission)",
+   "evidence": "measured",
+   "identifier": "GDACS event ID"
+  },
+  {
+   "name": "Golden hour",
+   "covers": "The low-sun window before sunset for any place, computed from the sun position",
+   "source": "DipMapper calculation",
+   "evidence": "measured",
+   "identifier": "Place + date"
+  },
+  {
+   "name": "Beach ground",
+   "covers": "Sandy, pebbles, shingle, rocky, lawn or deck, as mapped",
+   "source": "OpenStreetMap (surface tag)",
+   "evidence": "community",
+   "identifier": "OSM ID"
+  },
+  {
+   "name": "Unusual sand",
+   "covers": "Black, magnetic, pink, green, white, red and purple sand, sea glass and shell beaches",
+   "source": "DipMapper editors, Wikidata",
+   "evidence": "curated",
+   "identifier": "Beach name"
+  },
+  {
+   "name": "Wildlife place",
+   "covers": "Where and in which months an animal is watched, with the sign that identifies it",
+   "source": "National parks, fisheries and wildlife agencies",
+   "evidence": "official",
+   "identifier": "Encounter ID"
+  },
+  {
+   "name": "Preloaded place",
+   "covers": "Every beach, pool, rental, marina, dive centre and similar place the map asks for, prepared nightly and audited",
+   "source": "OpenStreetMap via Geofabrik extracts",
+   "evidence": "community",
+   "identifier": "OSM type + ID"
   }
  ],
  "relations": [
@@ -249,6 +298,31 @@
    "subject": "A known water place",
    "predicate": "seeds",
    "object": "the swim map wherever you search, before any live map data arrives"
+  },
+  {
+   "subject": "A hazard zone",
+   "predicate": "applies to",
+   "object": "every swim spot, beach and curated place inside it during its months – shown on the map and above it"
+  },
+  {
+   "subject": "A live warning",
+   "predicate": "overrides",
+   "object": "seasonal advice for the places within its reach until it ends"
+  },
+  {
+   "subject": "Golden hour",
+   "predicate": "is computed for",
+   "object": "every searched place, so the best swim light is known in advance"
+  },
+  {
+   "subject": "A wildlife place",
+   "predicate": "belongs to",
+   "object": "an animal and a country, and is shown with that animal's recognition signs"
+  },
+  {
+   "subject": "A preloaded place",
+   "predicate": "is answered before",
+   "object": "any live map server, which then only adds newer data"
   }
  ]
 }

@@ -13,12 +13,25 @@ UA = 'DipMapperOfficialBeaches/1.0 (https://dipmapper.com; info@dipmapper.com) p
 def get(url, data=None, timeout=60):
     r = urllib.request.Request(url, data=data, headers={'User-Agent': UA, 'Accept': 'application/json'})
     return json.load(urllib.request.urlopen(r, timeout=timeout))
+EPA_BASES = [  # 24.9.18: the old WATERS map service stopped listing its layers; EPA's hosted BEACON feature service comes first
+    'https://services.arcgis.com/cJ9YHowT8TU7DUyn/ArcGIS/rest/services/epa_beaches_program/FeatureServer',
+    'https://watersgeo.epa.gov/arcgis/rest/services/OWRAD_NP21/BEACH_NP21/MapServer']
 def epa():
-    base = 'https://watersgeo.epa.gov/arcgis/rest/services/OWRAD_NP21/BEACH_NP21/MapServer'
-    meta = get(base + '?f=json'); lay = None
+    meta = {}; base = None; errs = []
+    for b in EPA_BASES:
+        try:
+            m = get(b + '?f=json')
+            if m.get('layers'): meta, base = m, b; break
+            errs.append('%s: %s' % (b.split('/services/')[-1], str(m.get('error', {}).get('message', 'no layers'))[:60]))
+        except Exception as e: errs.append('%s: %s' % (b.split('/services/')[-1], str(e)[:60]))
+    if not base: raise RuntimeError('no EPA beach service answered with layers – ' + '; '.join(errs))
+    lay = None
+    # prefer the layer named like "Beaches" over monitoring stations, county or state boundaries
+    ordered = sorted(meta.get('layers', []), key=lambda l: (0 if 'beach' in l.get('name', '').lower() else 1, 'station' in l.get('name', '').lower()))
+    meta = dict(meta, layers=ordered)
     for l in meta.get('layers', []):   # pick the point layer of beaches
         lm = get('%s/%d?f=json' % (base, l['id'])); time.sleep(1)
-        if lm.get('geometryType') == 'esriGeometryPoint' and 'beach' in (l.get('name', '') + lm.get('name', '')).lower():
+        if lm.get('geometryType') in ('esriGeometryPoint', 'esriGeometryPolyline', 'esriGeometryPolygon') and 'beach' in (l.get('name', '') + lm.get('name', '')).lower() and 'station' not in l.get('name', '').lower():
             lay = lm; lay['id'] = l['id']; break
     if not lay:  # no point layer: use line or polygon layers and their first vertex
         l = meta['layers'][0]; lay = get('%s/%d?f=json' % (base, l['id'])); lay['id'] = l['id']

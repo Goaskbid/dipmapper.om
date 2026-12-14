@@ -12,6 +12,13 @@ import json, os, sys, time, subprocess, urllib.request
 T0 = time.time()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect2 as C
+try:  # 24.9.18: live disaster alerts (GDACS, UN/EC – tropical cyclones, quakes, tsunamis, floods, volcanoes) as the fallback the swim map reads when GDACS itself is unreachable
+    req = urllib.request.Request('https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventlist=TC;EQ;TS;FL;VO', headers={'User-Agent': 'DipMapper/1.0 (+https://dipmapper.com/about)'})
+    j = json.load(urllib.request.urlopen(req, timeout=60))
+    if isinstance(j, dict) and isinstance(j.get('features'), list):
+        json.dump({'type': 'FeatureCollection', 'at': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'features': j['features']}, open('water/alerts.json', 'w'), separators=(',', ':'))
+        if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/alerts.json'])
+except Exception as e: print('alerts: GDACS not reachable tonight -', str(e)[:100])
 try:  # 24.9.17: preload first (28 minutes at most) so the busy public map servers are never the only source
     import preload
     preload.main(28)
@@ -72,7 +79,7 @@ try:
 except Exception as e: print('nature index not built:', e)
 SRC = {
  'MET Norway forecast': 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=46.5&lon=6.6',
- 'MET Norway ocean': 'https://api.met.no/weatherapi/oceanforecast/2.0/complete?lat=43.6&lon=7.3',
+ 'MET Norway ocean': 'https://api.met.no/weatherapi/oceanforecast/2.0/complete?lat=60.10&lon=5.00',
  'NOAA CoastWatch ERDDAP (sea temperature)': 'https://coastwatch.pfeg.noaa.gov/erddap/info/jplMURSST41/index.json',
  'PacIOOS ERDDAP (waves)': 'https://pae-paha.pacioos.hawaii.edu/erddap/info/index.json?itemsPerPage=1',
  'Environment Agency flood monitoring': 'https://environment.data.gov.uk/flood-monitoring/id/stations?_limit=1',
