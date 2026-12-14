@@ -973,6 +973,57 @@
      "function facts"
     ]
    ]
+  },
+  {
+   "id": "explorer-ontology-links",
+   "name": "Spot guide linked to beach towns, experiences, wildlife, bathing waters and fishing rules; nightly own copy of climate and photos; site-wide card and map-marker design",
+   "checks": [
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function linksBlock"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function guideMarkers"
+    ],
+    [
+     "contains",
+     "_tools/explorer_enrich.py",
+     "def main"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "explorer_enrich"
+    ],
+    [
+     "contains",
+     "sailing-explorer.html",
+     "id=\"dxGuide\""
+    ],
+    [
+     "contains",
+     "water-ontology.json",
+     "Spot guide entry"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function gearBlock"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "Which kite size today?"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "Which board volume?"
+    ]
+   ]
   }
  ]
 }

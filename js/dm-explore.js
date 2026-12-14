@@ -11,7 +11,7 @@ function km(a, b, c, d) { var p = Math.PI / 180, x = Math.sin((c - a) * p / 2), 
 var KN = 1.943844, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 var SRC = {
   forecast: ['Forecast', '#1864ab'], historical: ['Long-term record', '#6741d9'], osm: ['Mapped (OpenStreetMap)', '#087f5b'],
-  official: ['Official designation', '#b45309'], computed: ['Computed', '#0b6e7f'], unknown: ['Unknown', '#868e96'], operator: ['Operator', '#9c1a8a'], modelled: ['Model', '#1864ab']
+  official: ['Official designation', '#b45309'], curated: ['DipMapper spot guide', '#e8593c'], computed: ['Computed', '#0b6e7f'], unknown: ['Unknown', '#868e96'], operator: ['Operator', '#9c1a8a'], modelled: ['Model', '#1864ab']
 };
 function badge(k) { var s = SRC[k] || SRC.unknown; return '<span class="dxSrc" style="--sc:' + s[1] + '">' + s[0] + '</span>'; }
 
@@ -177,8 +177,10 @@ var GUIDE = [];
 function loadGuide() {
   if (!/^(sail|kite|wind|surf)$/.test(KIND)) return;
   getJSON('/water/xs/guide-' + KIND + '.json', 15000).then(function (j) {
-    GUIDE = (j.p || []).map(function (r, i) { var g = {n: r[0], cc: r[1], la: r[2], lo: r[3], water: r[4], m: r[5], lv: r[6], wind: r[7], haz: r[8], about: r[9], i: i}; add('g' + i, {la: g.la, lo: g.lo, c: 'g', n: g.n, guide: g, from: 'guide'}); return g; });
-    draw(); renderGuide();
+    GUIDE = (j.p || []).map(function (r, i) { var g = {n: r[0], cc: r[1], la: r[2], lo: r[3], water: r[4], m: r[5], lv: r[6], wind: r[7], haz: r[8], about: r[9], links: r[10] || {}, i: i}; add('g' + i, {la: g.la, lo: g.lo, c: 'g', n: g.n, guide: g, from: 'guide'}); return g; });
+    return getJSON('/water/xs/guide-enrich.json', 15000).then(function (e) { GUIDE.forEach(function (g) { g.en = (e.s || {})[KIND + ':' + g.la.toFixed(3) + ',' + g.lo.toFixed(3)] || null; }); }).catch(function () {});
+  }).then(function () {
+    draw(); renderGuide(); guideMarkers();
   }).catch(function () {});
 }
 var GF = {now: false, lv: ''};
@@ -190,16 +192,19 @@ function renderGuide() {
   if (HOME) a.sort(function (x, y) { return km(HOME.la, HOME.lo, x.la, x.lo) - km(HOME.la, HOME.lo, y.la, y.lo); }); else a.sort(function (x, y) { return (y.m.indexOf(cur) >= 0) - (x.m.indexOf(cur) >= 0); });
   var lvs = GUIDE.map(function (g) { return g.lv; }).filter(function (v, i, s) { return s.indexOf(v) === i; });
   box.innerHTML = '<h2 class="dxH">Spot guide <small>' + GUIDE.length + ' great ' + C.name + ' spots worldwide · ' + (HOME ? 'nearest to ' + esc(HOME.src) + ' first' : 'in season first') + '</small></h2>' +
-    '<div class="gxF" role="group" aria-label="Filter"><button type="button" data-gf="now" aria-pressed="' + GF.now + '">Good in ' + MON[cur - 1] + '</button>' + lvs.map(function (l) { return '<button type="button" data-gl="' + esc(l) + '" aria-pressed="' + (GF.lv === l) + '">' + esc(l) + '</button>'; }).join('') + '</div>' +
-    '<div class="gxG">' + a.map(function (g) {
-      return '<button type="button" class="gxC" data-id="g' + g.i + '" data-la="' + g.la + '" data-lo="' + g.lo + '"><span class="gxImg"></span><span class="gxT"><img class="fl" src="/flags/' + g.cc + '.png" width="20" height="15" alt="" loading="lazy"><b>' + esc(g.n) + '</b>' + (HOME ? '<em>' + Math.round(km(HOME.la, HOME.lo, g.la, g.lo)).toLocaleString('en') + ' km</em>' : '') + '</span>' + mstrip(g.m) +
-        '<span class="gxL"><span class="gxLv">' + esc(g.lv) + '</span><span>' + (g.water === 'lake' ? 'Lake' : 'Sea') + '</span></span><span class="gxW"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + (KIND === 'surf' ? 'i-wave' : 'i-wind') + '"/></svg><span>' + esc(g.wind) + '</span></span><span class="gxA">' + esc(g.about) + '</span></button>';
+    '<div class="dmFindC gxF" role="group" aria-label="Filter"><button type="button" data-gf="now" aria-pressed="' + GF.now + '" style="--gc:#087a74"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-calendar"/></svg> Good in ' + MON[cur - 1] + '</button>' + lvs.map(function (l) { return '<button type="button" data-gl="' + esc(l) + '" aria-pressed="' + (GF.lv === l) + '" style="--gc:' + C.col + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + C.icon + '"/></svg> ' + esc(l) + '</button>'; }).join('') + '</div>' +
+    '<div class="wSpG gxG">' + a.map(function (g) {
+      var inS = g.m.indexOf(cur) >= 0;
+      return '<a class="wSp wgC gxC" href="#dxMap" data-id="g' + g.i + '" data-la="' + g.la + '" data-lo="' + g.lo + '" style="--gc:' + C.col + '"><span class="gxImg"></span><span class="wgI"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + C.icon + '"/></svg></span><b>' + esc(g.n) + '</b><small><img class="fl" src="/flags/' + g.cc + '.png" width="16" height="12" alt="" loading="lazy"> ' + esc(g.lv) + ' · ' + (g.water === 'lake' ? 'lake' : 'sea') + (HOME ? ' · ' + Math.round(km(HOME.la, HOME.lo, g.la, g.lo)).toLocaleString('en') + ' km' : '') + '</small>' +
+        '<span class="fsB"><span title="' + (KIND === 'surf' ? 'Swell' : 'Wind') + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + (KIND === 'surf' ? 'i-wave' : 'i-wind') + '"/></svg> ' + esc(g.wind) + '</span></span>' +
+        '<span class="dmMs wgM" aria-label="Best months">' + MON.map(function (m, k) { return '<i class="' + (g.m.indexOf(k + 1) >= 0 ? 'y' : '') + (k + 1 === cur ? ' now' : '') + '" title="' + m + '">' + m[0] + '</i>'; }).join('') + '</span>' +
+        '<span class="wgCue"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-eye"/></svg> ' + esc(g.about) + '</span>' + (inS ? '' : '') + '</a>';
     }).join('') + '</div>' + (a.length ? '' : '<p class="dxNote">No spot matches these filters.</p>');
-  if ('IntersectionObserver' in W) { var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io2.unobserve(e.target); var c = e.target; wikiNear(+c.getAttribute('data-la'), +c.getAttribute('data-lo'), 10000).then(function (w) { var im = c.querySelector('.gxImg'); if (w && im) im.innerHTML = '<img src="' + esc(w.img) + '" alt="' + esc(w.t) + '" loading="lazy"><small>' + esc(w.t) + ' · Wikipedia</small>'; else if (im) im.remove(); }); }); }, {rootMargin: '200px'}); box.querySelectorAll('.gxC').forEach(function (c) { io2.observe(c); }); }
+  if ('IntersectionObserver' in W) { var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io2.unobserve(e.target); var c = e.target; var gg = GUIDE[+c.getAttribute('data-id').slice(1)]; (gg && gg.en && gg.en.wiki ? Promise.resolve(gg.en.wiki) : wikiNear(+c.getAttribute('data-la'), +c.getAttribute('data-lo'), 10000)).then(function (w) { var im = c.querySelector('.gxImg'); if (w && im) im.innerHTML = '<img src="' + esc(w.img) + '" alt="' + esc(w.t) + '" loading="lazy"><small>' + esc(w.t) + ' · Wikipedia</small>'; else if (im) im.remove(); }); }); }, {rootMargin: '200px'}); box.querySelectorAll('.gxC').forEach(function (c) { io2.observe(c); }); }
 }
 D.addEventListener('click', function (e) {
-  var f = e.target.closest('.gxF button'); if (f) { if (f.getAttribute('data-gf')) GF.now = !GF.now; else GF.lv = GF.lv === f.getAttribute('data-gl') ? '' : f.getAttribute('data-gl'); renderGuide(); return; }
-  var c = e.target.closest('.gxC'); if (c) { pick(c.getAttribute('data-id')); D.getElementById('dxMap').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  var f = e.target.closest('.gxF button'); if (f) { e.preventDefault(); if (f.getAttribute('data-gf')) GF.now = !GF.now; else GF.lv = GF.lv === f.getAttribute('data-gl') ? '' : f.getAttribute('data-gl'); renderGuide(); return; }
+  var c = e.target.closest('.gxC'); if (c) { e.preventDefault(); pick(c.getAttribute('data-id')); D.getElementById('dxMap').scrollIntoView({behavior: 'smooth', block: 'start'}); }
 });
 
 /* photo and context from the nearest Wikipedia article with a free photo (text CC BY-SA, photos free licences via Wikimedia Commons) */
@@ -215,8 +220,37 @@ function wikiNear(la, lo, r) {
 function wikiBlock(w) {
   return '<section class="wkB"><img src="' + esc(w.img) + '" alt="' + esc(w.t) + '" loading="lazy"><div><h3>' + esc(w.t) + '</h3><p>' + esc(w.x) + '</p><small>Text and photo: <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(w.t.replace(/ /g, '_')) + '" rel="noopener">Wikipedia</a> (CC BY-SA)</small></div></section>';
 }
+function linksBlock(g) {
+  var L = g.links || {}, c = [];
+  (L.towns || []).forEach(function (t) { c.push(['/' + t[0], 'i-city', t[1], 'Beach-town guide · ' + t[2] + ' km', '#c2410c']); });
+  (L.exp || []).forEach(function (x) { c.push([x[4] ? '/' + x[4] + '#' + x[0] : '/explore#' + x[0], 'i-star', x[1], (x[2] ? x[2] + ' · ' : '') + x[3] + ' km', '#b45309']); });
+  (L.wild || []).forEach(function (w) { c.push([w[2] || '/wildlife-guide', 'i-binoculars', w[0], w[1] + ' · ' + w[3] + ' km · best ' + (w[4] || []).map(function (m) { return MON[m - 1]; }).slice(0, 4).join(' '), '#6741d9']); });
+  if (L.bw) c.push([L.bw[2] ? '/bathing-waters/' + L.bw[2] : '/official-bathing-waters', 'i-drop', L.bw[0] + ' official bathing waters within 25 km', Math.round(100 * L.bw[1] / L.bw[0]) + '% rated excellent (EEA)', '#1864ab']);
+  if (L.fish) c.push(['/fishing-' + L.fish, 'i-fish', 'Fishing rules in this country', 'Licences, seasons and species', '#087f5b']);
+  c.push(['/spots?lat=' + g.la + '&lon=' + g.lo + '&name=' + encodeURIComponent(g.n), 'i-swim', 'Swim, paddle and eat here', 'The live swim map at this spot', '#0b6e7f']);
+  return '<section class="onB"><h3>Connected on DipMapper</h3><div class="onG">' + c.map(function (x) { return '<a href="' + esc(x[0]) + '" style="--gc:' + x[4] + '"><span class="dxCi"><svg class="ic" aria-hidden="true"><use href="/icons.svg#' + x[1] + '"/></svg></span><b>' + esc(x[2]) + '</b><small>' + esc(x[3]) + '</small></a>'; }).join('') + '</div></section>';
+}
+function climBlock(g) {
+  var c = g.en && g.en.clim; if (!c || !c.wind_kn) return '';
+  var mx = Math.max.apply(null, c.wind_kn.filter(function (v) { return v != null; })) || 1, cur = new Date().getMonth();
+  return '<section class="dxClim"><h3>The year here <span class="dxSrc" style="--sc:#6741d9">NASA POWER · long-term averages</span></h3><div class="clG">' + MON.map(function (m, i) {
+    var w = c.wind_kn[i], t = c.air_c ? c.air_c[i] : null, cl = c.cloud_pct ? c.cloud_pct[i] : null;
+    return '<span class="' + (i === cur ? 'cur' : '') + (g.m.indexOf(i + 1) >= 0 ? ' best' : '') + '"><i style="height:' + (w == null ? 0 : Math.max(6, 100 * w / mx)) + '%"></i><em>' + (w == null ? '–' : Math.round(w)) + '</em><small>' + (t == null ? '' : Math.round(t) + '°') + '</small><small>' + (cl == null ? '' : Math.round(cl) + '%☁') + '</small><b>' + m[0] + '</b></span>';
+  }).join('') + '</div><p class="dxNote">Average wind (knots), air temperature and cloud per month; green bars are the spot\'s best months.</p></section>';
+}
+var GMK = [];
+function guideMarkers() {
+  if (!map || !W.maplibregl) return; GMK.forEach(function (m) { m.remove(); }); GMK = [];
+  var cur = new Date().getMonth() + 1;
+  GUIDE.forEach(function (g) {
+    var el = D.createElement('button'); el.type = 'button'; el.className = 'dMk gxMk' + (g.m.indexOf(cur) >= 0 ? ' in' : ''); el.style.background = C.col; el.setAttribute('aria-label', g.n);
+    var pop = new maplibregl.Popup({offset: 12}).setHTML('<b>' + esc(g.n) + '</b><br><small>' + esc(g.lv) + ' · best ' + g.m.map(function (m) { return MON[m - 1]; }).join(' ') + '</small><br><small>' + esc(g.wind) + '</small><br><a href="#" data-gid="g' + g.i + '">Conditions &amp; score</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + g.la + ',' + g.lo + '" target="_blank" rel="noopener">Route</a>');
+    GMK.push(new maplibregl.Marker({element: el}).setLngLat([g.lo, g.la]).setPopup(pop).addTo(map));
+  });
+}
+D.addEventListener('click', function (e) { var a = e.target.closest('a[data-gid]'); if (a) { e.preventDefault(); pick(a.getAttribute('data-gid')); } });
 function guideBlock(g) {
-  return '<section class="gxP"><p class="gxA">' + esc(g.about) + '</p><div class="gxPL"><span><b>Best months</b>' + mstrip(g.m) + '</span><span><b>Level</b>' + esc(g.lv) + '</span><span><b>' + (KIND === 'surf' ? 'Swell' : 'Wind') + '</b>' + esc(g.wind) + '</span><span><b>Water</b>' + (g.water === 'lake' ? 'Lake' : 'Sea') + '</span></div><p class="gxH"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-alert"/></svg> ' + esc(g.haz) + '</p><p class="dxNote">From the DipMapper spot guide (curated). The live numbers below come from the forecast and the long-term record for this exact point.</p></section>';
+  return linksBlock(g) + climBlock(g) + '<section class="gxP"><p class="gxA">' + esc(g.about) + '</p><div class="gxPL"><span><b>Best months</b>' + mstrip(g.m) + '</span><span><b>Level</b>' + esc(g.lv) + '</span><span><b>' + (KIND === 'surf' ? 'Swell' : 'Wind') + '</b>' + esc(g.wind) + '</span><span><b>Water</b>' + (g.water === 'lake' ? 'Lake' : 'Sea') + '</span></div><p class="gxH"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-alert"/></svg> ' + esc(g.haz) + '</p><p class="dxNote">From the DipMapper spot guide (curated). The live numbers below come from the forecast and the long-term record for this exact point.</p></section>';
 }
 function loadWorld() {
   if (KIND === 'wet' || KIND === 'dark') return Promise.resolve();
@@ -229,7 +263,7 @@ function loadWorld() {
 /* ---------- map ---------- */
 function geo() {
   var f = [];
-  Object.keys(PTS).forEach(function (id) { var p = PTS[id]; if (!ON[p.c]) return; f.push({type: 'Feature', id: f.length, geometry: {type: 'Point', coordinates: [p.lo, p.la]}, properties: {id: id, c: CATCOL[p.c] || C.col, s: sel === id ? 1 : 0, g: p.c === 'g' ? 1 : 0}}); });
+  Object.keys(PTS).forEach(function (id) { var p = PTS[id]; if (!ON[p.c] || p.c === 'g') return; f.push({type: 'Feature', id: f.length, geometry: {type: 'Point', coordinates: [p.lo, p.la]}, properties: {id: id, c: CATCOL[p.c] || C.col, s: sel === id ? 1 : 0, g: p.c === 'g' ? 1 : 0}}); });
   return {type: 'FeatureCollection', features: f};
 }
 function draw() {
@@ -299,8 +333,39 @@ function areaDash() {
     html += '</div>';
     if (H) html += '<div class="adStrip">' + H.slice(0, 48).filter(function (x, i) { return i % 2 === 0; }).map(function (h) { var b = C.levels[lv[0]]; var ok = KIND !== 'surf' && h.kn >= b[0] && h.kn <= C.levels[lv[lv.length - 1]][1]; return '<span class="' + (h.day ? '' : 'nt') + (ok ? ' ok' : '') + '" title="' + h.t.getHours() + ':00 · ' + Math.round(h.kn) + ' kn"><i style="height:' + Math.min(100, h.kn * 3) + '%"></i></span>'; }).join('') + '</div><p class="dxNote">Next 48 hours, every two hours: bar height = wind, green = sailable for at least one level, darker = night.</p>';
     if (days && KIND !== 'surf') html += '<h3 class="adH">Best months here <span class="dxSrc" style="--sc:#6741d9">10 years · NASA POWER</span></h3>' + monthBars(season(days, C.levels[lv[0]]), 'Usable wind days per month');
-    box.innerHTML = html;
+    box.innerHTML = html + gearBlock(now, r[2]);
+    wireGear();
   });
+}
+/* sport-specific tool: each explorer answers the question its riders ask first */
+var BF = [[0,1,'Calm'],[1,4,'Light air'],[4,7,'Light breeze'],[7,11,'Gentle breeze'],[11,17,'Moderate breeze'],[17,22,'Fresh breeze'],[22,28,'Strong breeze'],[28,34,'Near gale'],[34,41,'Gale'],[41,48,'Strong gale'],[48,56,'Storm'],[56,64,'Violent storm'],[64,999,'Hurricane']];
+var GEAR = {kn: null, sw: null};
+function gearBlock(now, ww) {
+  GEAR.kn = now ? now.kn : null; GEAR.sw = ww;
+  var kg = +(localStorage.getItem('dm_kg') || 75);
+  var slider = '<label class="geW">Your weight <input type="range" min="40" max="120" step="1" value="' + kg + '" data-kg> <b data-kgv>' + kg + ' kg</b></label>';
+  if (KIND === 'sail') {
+    var k = GEAR.kn, bf = k == null ? null : BF.reduce(function (a, b, i) { return k >= b[0] ? i : a; }, 0);
+    return '<section class="geB"><h3>Beaufort now – and what it means on the water</h3><div class="bfG">' + BF.slice(0, 10).map(function (b, i) { return '<span class="' + (i === bf ? 'cur' : '') + '" style="--h:' + (120 - i * 13) + '"><b>' + i + '</b><small>' + b[2] + '</small><em>' + b[0] + '–' + b[1] + ' kn</em></span>'; }).join('') + '</div><p class="dxNote">' + (bf == null ? 'No forecast right now.' : bf <= 2 ? 'Drifting weather – fine for a first sail, slow for everyone else.' : bf <= 4 ? 'Ideal sailing: full sail for most boats, comfortable for crews of all levels.' : bf === 5 ? 'Fresh: dinghies reef or stay in; keelboats sail fast with a reef ready.' : 'Strong wind: reefed sails, experienced crews only – small boats stay ashore.') + ' Beaufort ' + (bf == null ? '' : bf) + ' at the map centre, MET Norway forecast.</p></section>';
+  }
+  if (KIND === 'kite' || KIND === 'wind') return '<section class="geB"><h3>' + (KIND === 'kite' ? 'Which kite size today?' : 'Which sail size today?') + '</h3>' + slider + '<div class="geR" data-gear></div><p class="dxNote">Rule of thumb used by schools: ' + (KIND === 'kite' ? 'kite size (m²) ≈ weight (kg) × 2.2 ÷ wind (knots)' : 'sail size (m²) ≈ weight (kg) × 1.34 ÷ wind (knots)') + '. Board, skill and gusts change it – ask the local school.</p></section>';
+  if (KIND === 'surf') return '<section class="geB"><h3>Which board volume?</h3>' + slider + '<div class="geR" data-gear></div><p class="dxNote">Volume in litres = weight × a factor by level (beginners about 0.8–1.0, improvers about 0.55, advanced about 0.4). Bigger, softer boards catch more waves while you learn.</p></section>';
+  return '';
+}
+function gearOut() {
+  var el = D.querySelector('[data-gear]'); if (!el) return;
+  var kg = +(localStorage.getItem('dm_kg') || 75), k = GEAR.kn;
+  if (KIND === 'kite' || KIND === 'wind') {
+    var f = KIND === 'kite' ? 2.2 : 1.34, sizes = [12, 15, 18, 22, 26];
+    el.innerHTML = sizes.map(function (w) { var v = kg * f / w; return '<span class="' + (k != null && Math.abs(k - w) === Math.min.apply(null, sizes.map(function (x) { return Math.abs(k - x); })) ? 'cur' : '') + '"><em>' + w + ' kn</em><b>' + v.toFixed(1) + ' m²</b></span>'; }).join('') + (k != null ? '<p class="geNow">Right now: ' + Math.round(k) + ' kn → about <b>' + (k >= 8 ? (kg * f / k).toFixed(1) + ' m²' : 'too light to ride') + '</b></p>' : '');
+  } else {
+    el.innerHTML = [['Beginner', 0.9], ['Improver', 0.55], ['Advanced', 0.4]].map(function (x) { return '<span><em>' + x[0] + '</em><b>' + Math.round(kg * x[1]) + ' L</b></span>'; }).join('');
+  }
+}
+function wireGear() {
+  var r = D.querySelector('[data-kg]'); if (!r) return;
+  r.addEventListener('input', function () { localStorage.setItem('dm_kg', r.value); var v = D.querySelector('[data-kgv]'); if (v) v.textContent = r.value + ' kg'; gearOut(); });
+  gearOut();
 }
 /* one location for the whole site: the same place the swim map, fishing and sea life use */
 var HOME = (function () {
@@ -480,7 +545,7 @@ function sportPanel(p) {
     (p.guide ? guideBlock(p.guide) : '') + '<div id="dxWiki"></div><div id="dxBody"><p class="dxWait"><span class="dxSpin" aria-hidden="true"></span> Reading the forecast, the ten-year wind record and the map around this spot…</p></div>' + links(p);
   panel.hidden = false; panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
   if (!g || !Object.keys(g).length) { g = {}; }
-  wikiNear(p.la, p.lo, p.guide ? 10000 : 5000).then(function (w) { var el = D.getElementById('dxWiki'); if (el && w && sel === keyOf(p)) el.innerHTML = wikiBlock(w); });
+  (p.guide && p.guide.en && p.guide.en.wiki ? Promise.resolve(p.guide.en.wiki) : wikiNear(p.la, p.lo, p.guide ? 10000 : 5000)).then(function (w) { var el = D.getElementById('dxWiki'); if (el && w && sel === keyOf(p)) el.innerHTML = wikiBlock(w); });
   var surf = KIND === 'surf';
   Promise.all([met(p.la, p.lo).catch(function () { return null; }), power(p.la, p.lo).catch(function () { return null; }), surf ? ww3(p.la, p.lo).catch(function () { return null; }) : null, alertsNear(p.la, p.lo), surf || KIND === 'kite' ? shore(p.la, p.lo) : null]).then(function (r) {
     if (sel !== keyOf(p)) return;
@@ -498,7 +563,8 @@ function sportPanel(p) {
       comps.push({label: 'Infrastructure within 5 km', v: count() ? infv : null, w: 1, src: 'osm', note: inf.m + ' marinas · ' + inf.s + ' slipways · ' + inf.c + ' clubs/schools · ' + inf.r + ' rentals mapped'});
       var acc = g.access, tagK = KIND === 'kite' ? g.kitesurfing : KIND === 'wind' ? g.windsurfing : null;
       var accV = acc === 'no' || acc === 'private' || tagK === 'no' ? 0 : tagK === 'designated' ? 100 : acc === 'yes' || tagK === 'yes' ? 80 : null;
-      comps.push({label: KIND === 'kite' ? 'Launch & access' : 'Access', v: accV, w: KIND === 'kite' ? 2 : 1, src: accV == null ? 'unknown' : 'osm', note: accV == null ? 'not recorded – check locally' : tagK === 'designated' ? 'designated zone' : acc ? 'access=' + acc : 'mapped as allowed'});
+      var curated = accV == null && p.guide; if (curated) accV = 75;
+      comps.push({label: KIND === 'kite' ? 'Launch & access' : 'Access', v: accV, w: KIND === 'kite' ? 2 : 1, src: curated ? 'curated' : accV == null ? 'unknown' : 'osm', note: curated ? 'a well-known spot from the DipMapper spot guide – local zones still apply' : accV == null ? 'not recorded – check locally' : tagK === 'designated' ? 'designated zone' : acc ? 'access=' + acc : 'mapped as allowed'});
       if (KIND === 'kite') {
         if (accV === 0) { comps[comps.length - 1].cap = 20; warn.push('Kiting is mapped as not allowed or private here. The score is capped.'); }
         else if (accV == null) { comps[comps.length - 1].cap = 60; warn.push('No mapped launch information. Score capped at 60 until a launch area is confirmed.'); }
@@ -656,7 +722,7 @@ if (bar) {
     if (b.classList.contains('dxNear')) return nearMe(b);
     var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
     if (b.getAttribute('data-l')) { if (map && map.getLayer('bm')) map.setLayoutProperty('bm', 'visibility', on ? 'visible' : 'none'); return; }
-    ON[b.getAttribute('data-c')] = on; draw();
+    ON[b.getAttribute('data-c')] = on; draw(); if (b.getAttribute('data-c') === 'g') GMK.forEach(function (m) { m.getElement().style.display = on ? '' : 'none'; });
   });
 }
 var jumps = $('#dxJump'); if (jumps) { var jl = $('.dxJumpL'); if (jl) jl.remove(); jumps.remove(); jumps = null; }

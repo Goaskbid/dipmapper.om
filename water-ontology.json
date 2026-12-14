@@ -1,6 +1,6 @@
 {
  "name": "DipMapper water ontology",
- "version": "24.9.24",
+ "version": "24.9.25",
  "url": "https://dipmapper.com/water-ontology",
  "licence": "Schema description © DipMapper.com. Reuse of the structure with a link is welcome; content terms at https://dipmapper.com/terms#rights",
  "evidence_levels": [
@@ -326,6 +326,13 @@
    "identifier": "Source ID"
   },
   {
+   "name": "Spot guide entry",
+   "covers": "A curated sailing, kite, windsurf or surf spot with best months, level, wind or swell and hazards, linked to the nearest beach-town guide, experiences, wildlife places, official bathing waters and the country's fishing rules",
+   "source": "Curated by DipMapper, enriched nightly from NASA POWER and Wikipedia",
+   "evidence": "curated",
+   "identifier": "Sport + coordinates"
+  },
+  {
    "name": "Assessment",
    "covers": "A score split into its parts – forecast, long-term, infrastructure, access, rules – each part labelled with the kind of evidence behind it and shown as missing when unknown",
    "source": "Calculated by DipMapper",
@@ -428,6 +435,11 @@
    "subject": "A preloaded place",
    "predicate": "is answered before",
    "object": "any live map server, which then only adds newer data"
+  },
+  {
+   "subject": "A spot guide entry",
+   "predicate": "is linked to",
+   "object": "the nearest beach-town guide, experiences, wildlife places, official bathing waters and fishing rules"
   },
   {
    "subject": "A kite spot, sailing area, surf spot or wetland",

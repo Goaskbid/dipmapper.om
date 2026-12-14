@@ -17,6 +17,11 @@ try:  # 24.9.20: Ramsar sites and certified Dark Sky Places for the Wetlands and
     explorer_data.main()
     if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/ramsar.json', 'water/darksky.json', 'water/wetlands.json'], stderr=subprocess.DEVNULL)
 except Exception as e: print('explorer data: skipped tonight -', str(e)[:100])
+try:  # 24.9.25: photos, context and monthly climate for every curated explorer spot (our own copy)
+    import explorer_enrich
+    explorer_enrich.main(600)
+    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/xs/guide-enrich.json'], stderr=subprocess.DEVNULL)
+except Exception as e: print('explorer enrich: skipped tonight -', str(e)[:100])
 try:  # 24.9.20: country point files for the lead maps on country, fishing and bathing-water pages
     import country_points
     country_points.main('.')
