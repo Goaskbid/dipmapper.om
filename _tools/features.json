@@ -1055,6 +1055,27 @@
      "[data-p=\"xkite\"]{--pc:"
     ]
    ]
+  },
+  {
+   "id": "layout-harmonised-maps",
+   "name": "Explorer live maps in the diving map layout (h2, legend bar, fMap, button bar); hub map uses the shared tab-map component; swim map falls back to All when a remembered filter hides every result",
+   "checks": [
+    [
+     "contains",
+     "sailing-explorer.html",
+     "id=\"dxMap\" class=\"fMap\""
+    ],
+    [
+     "contains",
+     "water-sports-explorer.html",
+     "class=\"dmTabMap\""
+    ],
+    [
+     "contains",
+     "js/app.js",
+     "state._userFilter"
+    ]
+   ]
   }
  ]
 }

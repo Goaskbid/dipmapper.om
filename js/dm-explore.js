@@ -718,7 +718,7 @@ function pickPoint(la, lo, name, p) {
 /* ---------- controls ---------- */
 var bar = $('#dxChips');
 if (bar) {
-  bar.innerHTML = (navigator.geolocation ? '<button type="button" class="dxChip dxNear" style="--gc:#e8593c"><span><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-locate"/></svg> Near me</span><b>GPS</b></button>' : '') + C.cats.map(function (c) { return '<button type="button" class="dxChip" data-c="' + c[0] + '" aria-pressed="true" style="--gc:' + c[2] + '"><span>' + esc(c[1]) + '</span><b>0</b></button>'; }).join('') + (KIND === 'dark' ? '<button type="button" class="dxChip" data-l="bm" aria-pressed="true" style="--gc:#3b2f7a"><span>Night lights</span><b>NASA</b></button>' : '');
+  bar.innerHTML = (navigator.geolocation ? '<button type="button" class="dmIcs dxChip dxNear"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-locate"/></svg><span>Near me</span></button>' : '') + C.cats.map(function (c) { return '<button type="button" class="dmIcs dxChip" data-c="' + c[0] + '" aria-pressed="true"><i class="dDot" style="background:' + c[2] + '"></i><span>' + esc(c[1]) + '</span><b>0</b></button>'; }).join('') + (KIND === 'dark' ? '<button type="button" class="dmIcs dxChip" data-l="bm" aria-pressed="true"><i class="dDot" style="background:#3b2f7a"></i><span>Night lights</span><b>NASA</b></button>' : '');
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('dxNear')) return nearMe(b);
