@@ -20,7 +20,7 @@ except Exception as e: print('explorer data: skipped tonight -', str(e)[:100])
 try:  # 24.9.20: country point files for the lead maps on country, fishing and bathing-water pages
     import country_points
     country_points.main('.')
-    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/cc'], stderr=subprocess.DEVNULL)
+    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/cc', 'water/xs/wet.json'], stderr=subprocess.DEVNULL)
 except Exception as e: print('country points: skipped tonight -', str(e)[:100])
 try:  # 24.9.18: live disaster alerts (GDACS, UN/EC – tropical cyclones, quakes, tsunamis, floods, volcanoes) as the fallback the swim map reads when GDACS itself is unreachable
     req = urllib.request.Request('https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventlist=TC;EQ;TS;FL;VO', headers={'User-Agent': 'DipMapper/1.0 (+https://dipmapper.com/about)'})

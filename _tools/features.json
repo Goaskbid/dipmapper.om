@@ -515,6 +515,11 @@
      "contains",
      "_tools/explorer_data.py",
      "Ramsar site"
+    ],
+    [
+     "json_len",
+     "water/xs/wet.json",
+     2
     ]
    ]
   },
@@ -839,6 +844,28 @@
      "page_script",
      "for-water-sports.html",
      "/dm-compliance.js"
+    ]
+   ]
+  },
+  {
+   "id": "explorer-entry-points",
+   "name": "Explorers reachable from the menu, the home page and search; famous-area markers on every explorer map",
+   "checks": [
+    [
+     "contains",
+     "index.html",
+     "href=\"/water-sports-explorer\" data-p=\"xsport\""
+    ],
+    [
+     "regex_count",
+     "*.html",
+     "data-p=\"xsport\"",
+     700
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "map.addSource('dxj'"
     ]
    ]
   }

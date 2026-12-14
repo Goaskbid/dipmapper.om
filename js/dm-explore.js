@@ -113,13 +113,13 @@ function match(g) {
   if (KIND === 'surf') return g.surfing != null || g.sport === 'surfing' || g.shop === 'surf' || /surf/.test(g.rental || '');
   return false;
 }
-var liveKey = '';
+var liveKey = '', retries = 0;
 function loadView() {
   if (!map) return;
   var z = map.getZoom(), bb = map.getBounds(), b = {s: bb.getSouth(), w: bb.getWest(), n: bb.getNorth(), e: bb.getEast()};
   if (KIND === 'wet') return loadNx(b, z);
   if (KIND === 'dark') return;
-  if (z < 6) { say('Zoom in, pick a place below, or tap a dot. Live map data loads from zoom level 6.'); return; }
+  if (z < 6) { say(count() ? count().toLocaleString('en') + ' ' + C.name + ' places worldwide. Tap a big dot to fly to a well-known area, or zoom in.' : 'Tap a big dot to fly to a well-known ' + C.name + ' area – the live map fills in as you zoom.'); return; }
   say('Loading ' + C.name + ' places in this area…', true);
   preload(b).then(function (n) { if (n) draw(); }).catch(function () {});
   if (z < 8) { draw(); say('Showing ' + count() + ' places. Zoom in further for the live map data.'); return; }
@@ -128,11 +128,15 @@ function loadView() {
   var q = '[out:json][timeout:25];(' + C.q.map(function (s) { return s + '(' + key + ');'; }).join('') + ');out center tags 600;';
   overpass(q).then(function (j) {
     (j.elements || []).forEach(function (e) { var la = e.lat != null ? e.lat : e.center && e.center.lat, lo = e.lon != null ? e.lon : e.center && e.center.lon; if (la != null) fromTags(e.type, e.id, la, lo, e.tags || {}, 'live'); });
-    draw(); say(count() + ' ' + C.name + ' places on the map. Tap one for its conditions and score.');
-  }).catch(function () { draw(); say('The live map server is busy right now – showing the ' + count() + ' places DipMapper keeps in its own copy. <button type="button" class="dxRetry">Try again</button>'); liveKey = ''; });
+    retries = 0; draw(); say(count() + ' ' + C.name + ' places on the map. Tap one for its conditions and score.');
+  }).catch(function () {
+    draw(); liveKey = '';
+    if (retries < 2) { retries++; say('The live map server is busy – trying again in a few seconds…', true); setTimeout(loadView, 6000); return; }
+    retries = 0; say('The live map server is busy right now – showing the ' + count() + ' places DipMapper keeps in its own copy. <button type="button" class="dxRetry">Try again</button>');
+  });
 }
 function count() { return Object.keys(PTS).length; }
-var nxIx = null, nxT = {}, ramsar = null, wetT = null;
+var nxIx = null, nxT = {}, ramsar = null, wetT = null, wetW = null;
 function loadNx(b, z) {
   if (!ramsar) ramsar = getJSON('/water/ramsar.json', 15000).catch(function () { return null; });
   if (!wetT) wetT = getJSON('/water/wetlands.json', 20000).catch(function () { return null; });
@@ -140,7 +144,10 @@ function loadNx(b, z) {
   Promise.all([ramsar, wetT]).then(function (r) {
     (r[0] && r[0].p || []).forEach(function (p) { add('q' + p[0], {la: p[2], lo: p[3], c: 'R', n: p[1], qid: p[0], img: p[6], wp: p[8], site: p[7], area: p[9], des: 'Ramsar site', cc: p[4]}); });
     (r[1] && r[1].p || []).forEach(function (p) { if (!PTS['q' + p[0]]) add('q' + p[0], {la: p[2], lo: p[3], c: 't', n: p[1], qid: p[0], img: p[6], wp: p[8], site: p[7], area: p[9], des: p[5], cc: p[4]}); else PTS['q' + p[0]].des2 = p[5]; });
-    if (z < 5) { draw(); say(count() ? count() + ' Ramsar sites and typed wetlands worldwide. Zoom in for every wetland and lagoon.' : 'Zoom in to see wetlands and lagoons.'); return; }
+    if (z < 5) {
+      if (!wetW) wetW = getJSON('/water/xs/wet.json', 20000).then(function (x) { (x.p || []).forEach(function (r) { if (!PTS['q' + r[0]]) add('q' + r[0], {la: r[1], lo: r[2], c: r[3], n: r[4], qid: r[0], img: r[5], area: r[6]}); }); }).catch(function () {});
+      return wetW.then(function () { draw(); say(count().toLocaleString('en') + ' wetlands, lagoons and Ramsar sites worldwide. Tap one for its birds, status and access – or zoom in.'); });
+    }
     if (!nxIx) nxIx = getJSON('/water/nx/index.json', 10000).catch(function () { return null; });
     return nxIx.then(function (ix) {
       if (!ix) { draw(); return; }
@@ -214,6 +221,10 @@ function startMap() {
     }
     map.addSource('dx', {type: 'geojson', data: geo()});
     map.addLayer({id: 'dx', type: 'circle', source: 'dx', paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 2.6, 6, 4.5, 11, 8], 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': ['case', ['==', ['get', 's'], 1], 3, 1], 'circle-opacity': .9}});
+    map.addSource('dxj', {type: 'geojson', data: {type: 'FeatureCollection', features: C.jump.map(function (j, i) { return {type: 'Feature', geometry: {type: 'Point', coordinates: [j[2], j[1]]}, properties: {i: i}}; })}});
+    map.addLayer({id: 'dxj', type: 'circle', source: 'dxj', maxzoom: 7.5, paint: {'circle-radius': 9, 'circle-color': C.col, 'circle-opacity': .85, 'circle-stroke-color': '#fff', 'circle-stroke-width': 3}});
+    map.on('click', 'dxj', function (e) { var f = e.features && e.features[0]; if (!f) return; e.originalEvent.dxHit = 1; var j = C.jump[f.properties.i]; say('Flying to ' + esc(j[0]) + '…', true); map.flyTo({center: [j[2], j[1]], zoom: j[3], duration: 1200}); });
+    map.on('mouseenter', 'dxj', function () { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', 'dxj', function () { map.getCanvas().style.cursor = ''; });
     map.on('click', 'dx', function (e) { var f = e.features && e.features[0]; if (f) { e.originalEvent.dxHit = 1; pick(f.properties.id); } });
     map.on('click', function (e) { if (e.originalEvent.dxHit) return; if (KIND === 'dark') pickPoint(e.lngLat.lat, e.lngLat.lng, 'This point on the map'); });
     map.on('mouseenter', 'dx', function () { map.getCanvas().style.cursor = 'pointer'; });

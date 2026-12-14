@@ -23,4 +23,18 @@ def main(R='.'):
     json.dump({'cc': 'x', 'p': xs}, open(os.path.join(R, 'water/cc/x.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     json.dump({'cc': 'eu', 'p': sorted(eu)}, open(os.path.join(R, 'water/cc/eu.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print('country points: %d countries, %d EU bathing waters' % (len(P), len(eu)))
+    wetland_points(R)
+
+def wetland_points(R='.'):
+    """Every wetland and lagoon in the nature index (Wikidata, CC0) as one small file, so the Wetlands explorer opens on a full world map."""
+    out = []
+    for f in glob.glob(os.path.join(R, 'water/nx/*/*.json')):
+        try: rows = json.load(open(f, encoding='utf8'))
+        except Exception: continue
+        for r in rows:
+            if r[1] in ('Q170321', 'Q187223'): out.append([r[0], round(r[2], 4), round(r[3], 4), 'w' if r[1] == 'Q170321' else 'l', r[4][:60], r[5] or '', r[6] if r[6] != '' else None])
+    if len(out) < 1000: print('wetland points: too few (%d) - kept the previous file' % len(out)); return
+    os.makedirs(os.path.join(R, 'water/xs'), exist_ok=True)
+    json.dump({'source': 'Wikidata (CC0)', 'fields': ['qid', 'lat', 'lon', 'kind', 'name', 'image', 'area_km2'], 'p': sorted(out)}, open(os.path.join(R, 'water/xs/wet.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    print('wetland points: %d' % len(out))
 if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else '.')
