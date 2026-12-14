@@ -895,6 +895,84 @@
      700
     ]
    ]
+  },
+  {
+   "id": "explorer-shared-location",
+   "name": "Explorers open where the visitor is (shared site location), Near me button, nearest-first list; map tabs on the swim map header",
+   "checks": [
+    [
+     "contains",
+     "js/dm-explore.js",
+     "localStorage.getItem('dm_loc')"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function nearMe"
+    ],
+    [
+     "contains",
+     "spots.html",
+     "data-p=\"xsail\""
+    ],
+    [
+     "contains",
+     "spots.html",
+     "dmGateD"
+    ]
+   ]
+  },
+  {
+   "id": "explorer-spot-guide",
+   "name": "Curated spot guides (114 spots: sailing, kite, windsurf, surf) with best months, level, wind/swell, hazards; filters; nearest first",
+   "checks": [
+    [
+     "json_len",
+     "water/xs/guide-sail.json",
+     2
+    ],
+    [
+     "json_len",
+     "water/xs/guide-kite.json",
+     2
+    ],
+    [
+     "json_len",
+     "water/xs/guide-wind.json",
+     2
+    ],
+    [
+     "json_len",
+     "water/xs/guide-surf.json",
+     2
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function renderGuide"
+    ]
+   ]
+  },
+  {
+   "id": "explorer-area-dashboard",
+   "name": "Explorer: live conditions dashboard for the map area, best-equipped place cards with facts, Wikipedia photo and context per spot",
+   "checks": [
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function areaDash"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function wikiNear"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function facts"
+    ]
+   ]
   }
  ]
 }
