@@ -5842,7 +5842,7 @@
  "https://dipmapper.com/kitesurfing-explorer": {
   "file": "kitesurfing-explorer.html",
   "lastmod": "2026-12-14",
-  "sig": "c807cc3e24e648628f26"
+  "sig": "948b129b294fae804559"
  },
  "https://dipmapper.com/kitesurfing-switzerland": {
   "file": "kitesurfing-switzerland.html",
@@ -8567,7 +8567,7 @@
  "https://dipmapper.com/sailing-explorer": {
   "file": "sailing-explorer.html",
   "lastmod": "2026-12-14",
-  "sig": "df228238de86205413c8"
+  "sig": "d4ea5a9dc6ece6740efa"
  },
  "https://dipmapper.com/sailing-lake-zurich": {
   "file": "sailing-lake-zurich.html",
@@ -8624,6 +8624,576 @@
   "lastmod": "2026-12-14",
   "sig": "d870678fe5e9d64a284b"
  },
+ "https://dipmapper.com/spot/kite-bloubergstrand-cape-town": {
+  "file": "spot/kite-bloubergstrand-cape-town.html",
+  "lastmod": "2026-12-14",
+  "sig": "d99d94d630f3aa97af66"
+ },
+ "https://dipmapper.com/spot/kite-brouwersdam": {
+  "file": "spot/kite-brouwersdam.html",
+  "lastmod": "2026-12-14",
+  "sig": "0b04d813b282b2e504ed"
+ },
+ "https://dipmapper.com/spot/kite-bulabog-beach-boracay": {
+  "file": "spot/kite-bulabog-beach-boracay.html",
+  "lastmod": "2026-12-14",
+  "sig": "fa81d9cc60154ff63ec2"
+ },
+ "https://dipmapper.com/spot/kite-cabarete": {
+  "file": "spot/kite-cabarete.html",
+  "lastmod": "2026-12-14",
+  "sig": "999fd1df829e506fff72"
+ },
+ "https://dipmapper.com/spot/kite-campione-lake-garda": {
+  "file": "spot/kite-campione-lake-garda.html",
+  "lastmod": "2026-12-14",
+  "sig": "2d1bbc66828fcee47ad0"
+ },
+ "https://dipmapper.com/spot/kite-cumbuco": {
+  "file": "spot/kite-cumbuco.html",
+  "lastmod": "2026-12-14",
+  "sig": "0196618b8e232a0833f3"
+ },
+ "https://dipmapper.com/spot/kite-dakhla": {
+  "file": "spot/kite-dakhla.html",
+  "lastmod": "2026-12-14",
+  "sig": "902efd58fb5779db0e5e"
+ },
+ "https://dipmapper.com/spot/kite-el-gouna": {
+  "file": "spot/kite-el-gouna.html",
+  "lastmod": "2026-12-14",
+  "sig": "85d72c85284f6627fd66"
+ },
+ "https://dipmapper.com/spot/kite-el-medano-tenerife": {
+  "file": "spot/kite-el-medano-tenerife.html",
+  "lastmod": "2026-12-14",
+  "sig": "5a8f70f69fd7df06322e"
+ },
+ "https://dipmapper.com/spot/kite-essaouira": {
+  "file": "spot/kite-essaouira.html",
+  "lastmod": "2026-12-14",
+  "sig": "520070bc9278d7a8f3e9"
+ },
+ "https://dipmapper.com/spot/kite-fehmarn": {
+  "file": "spot/kite-fehmarn.html",
+  "lastmod": "2026-12-14",
+  "sig": "ec420968dced5d6be004"
+ },
+ "https://dipmapper.com/spot/kite-hel-peninsula": {
+  "file": "spot/kite-hel-peninsula.html",
+  "lastmod": "2026-12-14",
+  "sig": "aec368e4320063a3fa4a"
+ },
+ "https://dipmapper.com/spot/kite-hood-river-columbia-gorge": {
+  "file": "spot/kite-hood-river-columbia-gorge.html",
+  "lastmod": "2026-12-14",
+  "sig": "002df16b627161bc9294"
+ },
+ "https://dipmapper.com/spot/kite-hvide-sande": {
+  "file": "spot/kite-hvide-sande.html",
+  "lastmod": "2026-12-14",
+  "sig": "41f2c74901e00b485791"
+ },
+ "https://dipmapper.com/spot/kite-jericoacoara": {
+  "file": "spot/kite-jericoacoara.html",
+  "lastmod": "2026-12-14",
+  "sig": "5f8e5d02eda552000768"
+ },
+ "https://dipmapper.com/spot/kite-kalpitiya": {
+  "file": "spot/kite-kalpitiya.html",
+  "lastmod": "2026-12-14",
+  "sig": "75f64099704777b307d9"
+ },
+ "https://dipmapper.com/spot/kite-kanaha-maui": {
+  "file": "spot/kite-kanaha-maui.html",
+  "lastmod": "2026-12-14",
+  "sig": "7e30de9ad5ce2c2a068e"
+ },
+ "https://dipmapper.com/spot/kite-kite-beach-sal": {
+  "file": "spot/kite-kite-beach-sal.html",
+  "lastmod": "2026-12-14",
+  "sig": "c6446eafe2e6249a4ea2"
+ },
+ "https://dipmapper.com/spot/kite-langebaan": {
+  "file": "spot/kite-langebaan.html",
+  "lastmod": "2026-12-14",
+  "sig": "3de19f667c33ec7a06e6"
+ },
+ "https://dipmapper.com/spot/kite-le-morne-mauritius": {
+  "file": "spot/kite-le-morne-mauritius.html",
+  "lastmod": "2026-12-14",
+  "sig": "b08336480e147c308dc4"
+ },
+ "https://dipmapper.com/spot/kite-leucate-and-la-franqui": {
+  "file": "spot/kite-leucate-and-la-franqui.html",
+  "lastmod": "2026-12-14",
+  "sig": "aec1834210b33f7edb36"
+ },
+ "https://dipmapper.com/spot/kite-lo-stagnone-sicily": {
+  "file": "spot/kite-lo-stagnone-sicily.html",
+  "lastmod": "2026-12-14",
+  "sig": "7598a97f2daa6bd78d9d"
+ },
+ "https://dipmapper.com/spot/kite-mui-ne": {
+  "file": "spot/kite-mui-ne.html",
+  "lastmod": "2026-12-14",
+  "sig": "90fa19f7bb155a743a25"
+ },
+ "https://dipmapper.com/spot/kite-paje-zanzibar": {
+  "file": "spot/kite-paje-zanzibar.html",
+  "lastmod": "2026-12-14",
+  "sig": "538a322bc2daa75d3717"
+ },
+ "https://dipmapper.com/spot/kite-podersdorf-lake-neusiedl": {
+  "file": "spot/kite-podersdorf-lake-neusiedl.html",
+  "lastmod": "2026-12-14",
+  "sig": "506986cf2e46501b5872"
+ },
+ "https://dipmapper.com/spot/kite-prasonisi-rhodes": {
+  "file": "spot/kite-prasonisi-rhodes.html",
+  "lastmod": "2026-12-14",
+  "sig": "577a25845ed899191a0d"
+ },
+ "https://dipmapper.com/spot/kite-sankt-peter-ording": {
+  "file": "spot/kite-sankt-peter-ording.html",
+  "lastmod": "2026-12-14",
+  "sig": "9a219798b5c39f9347fe"
+ },
+ "https://dipmapper.com/spot/kite-soma-bay": {
+  "file": "spot/kite-soma-bay.html",
+  "lastmod": "2026-12-14",
+  "sig": "dbbc84972f3be786458b"
+ },
+ "https://dipmapper.com/spot/kite-sotavento-fuerteventura": {
+  "file": "spot/kite-sotavento-fuerteventura.html",
+  "lastmod": "2026-12-14",
+  "sig": "d143e2ae207bb61aa9ae"
+ },
+ "https://dipmapper.com/spot/kite-tarifa": {
+  "file": "spot/kite-tarifa.html",
+  "lastmod": "2026-12-14",
+  "sig": "dc8968a52e4a2982e007"
+ },
+ "https://dipmapper.com/spot/sail-annapolis-chesapeake-bay": {
+  "file": "spot/sail-annapolis-chesapeake-bay.html",
+  "lastmod": "2026-12-14",
+  "sig": "769fb5628000f18e7534"
+ },
+ "https://dipmapper.com/spot/sail-antigua": {
+  "file": "spot/sail-antigua.html",
+  "lastmod": "2026-12-14",
+  "sig": "4dd8641d342766dc1172"
+ },
+ "https://dipmapper.com/spot/sail-bay-of-islands": {
+  "file": "spot/sail-bay-of-islands.html",
+  "lastmod": "2026-12-14",
+  "sig": "5251384b61e19a759f59"
+ },
+ "https://dipmapper.com/spot/sail-bay-of-palma": {
+  "file": "spot/sail-bay-of-palma.html",
+  "lastmod": "2026-12-14",
+  "sig": "ac232ab603014b366aab"
+ },
+ "https://dipmapper.com/spot/sail-bay-of-quiberon": {
+  "file": "spot/sail-bay-of-quiberon.html",
+  "lastmod": "2026-12-14",
+  "sig": "1d757ab5fe5b83a9ff74"
+ },
+ "https://dipmapper.com/spot/sail-british-virgin-islands": {
+  "file": "spot/sail-british-virgin-islands.html",
+  "lastmod": "2026-12-14",
+  "sig": "ba2b800c779ecfe746bc"
+ },
+ "https://dipmapper.com/spot/sail-cyclades": {
+  "file": "spot/sail-cyclades.html",
+  "lastmod": "2026-12-14",
+  "sig": "f82dc63302f39e3e78c0"
+ },
+ "https://dipmapper.com/spot/sail-falmouth": {
+  "file": "spot/sail-falmouth.html",
+  "lastmod": "2026-12-14",
+  "sig": "b010b57b6ac66faed6f6"
+ },
+ "https://dipmapper.com/spot/sail-hauraki-gulf-auckland": {
+  "file": "spot/sail-hauraki-gulf-auckland.html",
+  "lastmod": "2026-12-14",
+  "sig": "9841256cf244b9d6e0f2"
+ },
+ "https://dipmapper.com/spot/sail-hy-res-and-porquerolles": {
+  "file": "spot/sail-hy-res-and-porquerolles.html",
+  "lastmod": "2026-12-14",
+  "sig": "c02e2fe6b9d6beb10c05"
+ },
+ "https://dipmapper.com/spot/sail-ijsselmeer": {
+  "file": "spot/sail-ijsselmeer.html",
+  "lastmod": "2026-12-14",
+  "sig": "1edf91aa1ecf7aa93458"
+ },
+ "https://dipmapper.com/spot/sail-kiel-fjord": {
+  "file": "spot/sail-kiel-fjord.html",
+  "lastmod": "2026-12-14",
+  "sig": "55d0661e14cca43dc5be"
+ },
+ "https://dipmapper.com/spot/sail-la-maddalena-sardinia": {
+  "file": "spot/sail-la-maddalena-sardinia.html",
+  "lastmod": "2026-12-14",
+  "sig": "6c7dd49ee86c1defb5d6"
+ },
+ "https://dipmapper.com/spot/sail-lake-balaton": {
+  "file": "spot/sail-lake-balaton.html",
+  "lastmod": "2026-12-14",
+  "sig": "4f1e994e6279b630e43e"
+ },
+ "https://dipmapper.com/spot/sail-lake-como-upper-lake": {
+  "file": "spot/sail-lake-como-upper-lake.html",
+  "lastmod": "2026-12-14",
+  "sig": "9c799a2ee8055dfeca71"
+ },
+ "https://dipmapper.com/spot/sail-lake-constance": {
+  "file": "spot/sail-lake-constance.html",
+  "lastmod": "2026-12-14",
+  "sig": "48746ee4a5a26eddb39e"
+ },
+ "https://dipmapper.com/spot/sail-lake-geneva": {
+  "file": "spot/sail-lake-geneva.html",
+  "lastmod": "2026-12-14",
+  "sig": "083664971c2b7f472717"
+ },
+ "https://dipmapper.com/spot/sail-lake-silvaplana": {
+  "file": "spot/sail-lake-silvaplana.html",
+  "lastmod": "2026-12-14",
+  "sig": "afcd77f708ba5866a904"
+ },
+ "https://dipmapper.com/spot/sail-lake-zurich": {
+  "file": "spot/sail-lake-zurich.html",
+  "lastmod": "2026-12-14",
+  "sig": "a01df669c9e2eb2bc198"
+ },
+ "https://dipmapper.com/spot/sail-newport-rhode-island": {
+  "file": "spot/sail-newport-rhode-island.html",
+  "lastmod": "2026-12-14",
+  "sig": "a4446429bde51779d9fe"
+ },
+ "https://dipmapper.com/spot/sail-oresund-copenhagen": {
+  "file": "spot/sail-oresund-copenhagen.html",
+  "lastmod": "2026-12-14",
+  "sig": "282826eccf3110de27cf"
+ },
+ "https://dipmapper.com/spot/sail-phang-nga-bay-phuket": {
+  "file": "spot/sail-phang-nga-bay-phuket.html",
+  "lastmod": "2026-12-14",
+  "sig": "cfcc9a652c92c8bcecbc"
+ },
+ "https://dipmapper.com/spot/sail-riva-torbole-lake-garda": {
+  "file": "spot/sail-riva-torbole-lake-garda.html",
+  "lastmod": "2026-12-14",
+  "sig": "6e6338335dee6149721a"
+ },
+ "https://dipmapper.com/spot/sail-san-francisco-bay": {
+  "file": "spot/sail-san-francisco-bay.html",
+  "lastmod": "2026-12-14",
+  "sig": "52bcccd071d9b4dd1a61"
+ },
+ "https://dipmapper.com/spot/sail-saronic-gulf": {
+  "file": "spot/sail-saronic-gulf.html",
+  "lastmod": "2026-12-14",
+  "sig": "74015b1f23b80bdda047"
+ },
+ "https://dipmapper.com/spot/sail-split-and-the-dalmatian-islands": {
+  "file": "spot/sail-split-and-the-dalmatian-islands.html",
+  "lastmod": "2026-12-14",
+  "sig": "57795fcf4b68b9400e55"
+ },
+ "https://dipmapper.com/spot/sail-stockholm-archipelago": {
+  "file": "spot/sail-stockholm-archipelago.html",
+  "lastmod": "2026-12-14",
+  "sig": "47089b290b3465daf2fc"
+ },
+ "https://dipmapper.com/spot/sail-sydney-harbour": {
+  "file": "spot/sail-sydney-harbour.html",
+  "lastmod": "2026-12-14",
+  "sig": "7f6373d93255793f0e68"
+ },
+ "https://dipmapper.com/spot/sail-the-grenadines": {
+  "file": "spot/sail-the-grenadines.html",
+  "lastmod": "2026-12-14",
+  "sig": "57d8dce653a964c2c545"
+ },
+ "https://dipmapper.com/spot/sail-the-solent": {
+  "file": "spot/sail-the-solent.html",
+  "lastmod": "2026-12-14",
+  "sig": "9db3b4a30e46c4b44d08"
+ },
+ "https://dipmapper.com/spot/sail-whitsunday-islands": {
+  "file": "spot/sail-whitsunday-islands.html",
+  "lastmod": "2026-12-14",
+  "sig": "47a09a3d0ae3e5803412"
+ },
+ "https://dipmapper.com/spot/surf-arugam-bay": {
+  "file": "spot/surf-arugam-bay.html",
+  "lastmod": "2026-12-14",
+  "sig": "43c93aa1885037808e49"
+ },
+ "https://dipmapper.com/spot/surf-bells-beach": {
+  "file": "spot/surf-bells-beach.html",
+  "lastmod": "2026-12-14",
+  "sig": "df19ba7b49a76798aab5"
+ },
+ "https://dipmapper.com/spot/surf-biarritz": {
+  "file": "spot/surf-biarritz.html",
+  "lastmod": "2026-12-14",
+  "sig": "3debb60ebe947a31e030"
+ },
+ "https://dipmapper.com/spot/surf-bundoran": {
+  "file": "spot/surf-bundoran.html",
+  "lastmod": "2026-12-14",
+  "sig": "3ee4a0d507c539482cd0"
+ },
+ "https://dipmapper.com/spot/surf-byron-bay": {
+  "file": "spot/surf-byron-bay.html",
+  "lastmod": "2026-12-14",
+  "sig": "34087723e87aa71b64c1"
+ },
+ "https://dipmapper.com/spot/surf-canggu-bali": {
+  "file": "spot/surf-canggu-bali.html",
+  "lastmod": "2026-12-14",
+  "sig": "bb1d338dc84c2cac858e"
+ },
+ "https://dipmapper.com/spot/surf-cloud-9-siargao": {
+  "file": "spot/surf-cloud-9-siargao.html",
+  "lastmod": "2026-12-14",
+  "sig": "19b3dd94452da632be90"
+ },
+ "https://dipmapper.com/spot/surf-corralejo-fuerteventura": {
+  "file": "spot/surf-corralejo-fuerteventura.html",
+  "lastmod": "2026-12-14",
+  "sig": "d2aa9489d904bf9641ad"
+ },
+ "https://dipmapper.com/spot/surf-ericeira": {
+  "file": "spot/surf-ericeira.html",
+  "lastmod": "2026-12-14",
+  "sig": "9bbed16ee09bac59d6ef"
+ },
+ "https://dipmapper.com/spot/surf-fistral-newquay": {
+  "file": "spot/surf-fistral-newquay.html",
+  "lastmod": "2026-12-14",
+  "sig": "253c7c3891550f1deac6"
+ },
+ "https://dipmapper.com/spot/surf-hossegor": {
+  "file": "spot/surf-hossegor.html",
+  "lastmod": "2026-12-14",
+  "sig": "6dcadbec31d02f284052"
+ },
+ "https://dipmapper.com/spot/surf-huntington-beach": {
+  "file": "spot/surf-huntington-beach.html",
+  "lastmod": "2026-12-14",
+  "sig": "d8b831bf00e0f3a033a6"
+ },
+ "https://dipmapper.com/spot/surf-jeffreys-bay": {
+  "file": "spot/surf-jeffreys-bay.html",
+  "lastmod": "2026-12-14",
+  "sig": "4ca97a493f8fdaba2d3e"
+ },
+ "https://dipmapper.com/spot/surf-mundaka": {
+  "file": "spot/surf-mundaka.html",
+  "lastmod": "2026-12-14",
+  "sig": "6c7db1f5a03e97599a9b"
+ },
+ "https://dipmapper.com/spot/surf-nazare": {
+  "file": "spot/surf-nazare.html",
+  "lastmod": "2026-12-14",
+  "sig": "02fa65fe9e69ffc8a934"
+ },
+ "https://dipmapper.com/spot/surf-north-shore-oahu": {
+  "file": "spot/surf-north-shore-oahu.html",
+  "lastmod": "2026-12-14",
+  "sig": "5908e32f58087492d391"
+ },
+ "https://dipmapper.com/spot/surf-peniche-supertubos": {
+  "file": "spot/surf-peniche-supertubos.html",
+  "lastmod": "2026-12-14",
+  "sig": "8575cb3972c03e522725"
+ },
+ "https://dipmapper.com/spot/surf-puerto-escondido": {
+  "file": "spot/surf-puerto-escondido.html",
+  "lastmod": "2026-12-14",
+  "sig": "72a8e6d75a25c62f8dca"
+ },
+ "https://dipmapper.com/spot/surf-raglan": {
+  "file": "spot/surf-raglan.html",
+  "lastmod": "2026-12-14",
+  "sig": "6cfa8461557ff7f9e1b1"
+ },
+ "https://dipmapper.com/spot/surf-santa-cruz": {
+  "file": "spot/surf-santa-cruz.html",
+  "lastmod": "2026-12-14",
+  "sig": "019216cae3398688a405"
+ },
+ "https://dipmapper.com/spot/surf-santa-teresa": {
+  "file": "spot/surf-santa-teresa.html",
+  "lastmod": "2026-12-14",
+  "sig": "65bb82d3c88e8ccfa38a"
+ },
+ "https://dipmapper.com/spot/surf-sayulita": {
+  "file": "spot/surf-sayulita.html",
+  "lastmod": "2026-12-14",
+  "sig": "03acb8ccef06452e161e"
+ },
+ "https://dipmapper.com/spot/surf-snapper-rocks-gold-coast": {
+  "file": "spot/surf-snapper-rocks-gold-coast.html",
+  "lastmod": "2026-12-14",
+  "sig": "ed2fb704f60f0a9e95ab"
+ },
+ "https://dipmapper.com/spot/surf-taghazout": {
+  "file": "spot/surf-taghazout.html",
+  "lastmod": "2026-12-14",
+  "sig": "ce1f4d6ef7723b61038b"
+ },
+ "https://dipmapper.com/spot/surf-tamarindo": {
+  "file": "spot/surf-tamarindo.html",
+  "lastmod": "2026-12-14",
+  "sig": "d06e8143a0d5e38d6a36"
+ },
+ "https://dipmapper.com/spot/surf-uluwatu-bali": {
+  "file": "spot/surf-uluwatu-bali.html",
+  "lastmod": "2026-12-14",
+  "sig": "0856ceb6b0a428e2516d"
+ },
+ "https://dipmapper.com/spot/surf-unstad-lofoten": {
+  "file": "spot/surf-unstad-lofoten.html",
+  "lastmod": "2026-12-14",
+  "sig": "4a5a93239a58c4a80b61"
+ },
+ "https://dipmapper.com/spot/surf-waikiki": {
+  "file": "spot/surf-waikiki.html",
+  "lastmod": "2026-12-14",
+  "sig": "9079ba7a2e8972ed44a1"
+ },
+ "https://dipmapper.com/spot/surf-weligama": {
+  "file": "spot/surf-weligama.html",
+  "lastmod": "2026-12-14",
+  "sig": "1801c9c687049dafcaf8"
+ },
+ "https://dipmapper.com/spot/surf-zurriola-san-sebasti-n": {
+  "file": "spot/surf-zurriola-san-sebasti-n.html",
+  "lastmod": "2026-12-14",
+  "sig": "af8775dc36d56714b0c6"
+ },
+ "https://dipmapper.com/spot/wind-ala-at": {
+  "file": "spot/wind-ala-at.html",
+  "lastmod": "2026-12-14",
+  "sig": "b66dbeb7b22047007642"
+ },
+ "https://dipmapper.com/spot/wind-brouwersdam": {
+  "file": "spot/wind-brouwersdam.html",
+  "lastmod": "2026-12-14",
+  "sig": "336cc4b8bc02c00857ce"
+ },
+ "https://dipmapper.com/spot/wind-cabarete": {
+  "file": "spot/wind-cabarete.html",
+  "lastmod": "2026-12-14",
+  "sig": "575b1c3f3554f3d43598"
+ },
+ "https://dipmapper.com/spot/wind-dahab": {
+  "file": "spot/wind-dahab.html",
+  "lastmod": "2026-12-14",
+  "sig": "744ce953fa4907feb9cc"
+ },
+ "https://dipmapper.com/spot/wind-el-gouna": {
+  "file": "spot/wind-el-gouna.html",
+  "lastmod": "2026-12-14",
+  "sig": "678d6bc64e492140e37b"
+ },
+ "https://dipmapper.com/spot/wind-el-medano-tenerife": {
+  "file": "spot/wind-el-medano-tenerife.html",
+  "lastmod": "2026-12-14",
+  "sig": "b389311c12042ba07802"
+ },
+ "https://dipmapper.com/spot/wind-fehmarn": {
+  "file": "spot/wind-fehmarn.html",
+  "lastmod": "2026-12-14",
+  "sig": "738d1b6df49008ddcd4b"
+ },
+ "https://dipmapper.com/spot/wind-fishermans-huts-aruba": {
+  "file": "spot/wind-fishermans-huts-aruba.html",
+  "lastmod": "2026-12-14",
+  "sig": "2e5733ee9e9e58419e19"
+ },
+ "https://dipmapper.com/spot/wind-golden-beach-paros": {
+  "file": "spot/wind-golden-beach-paros.html",
+  "lastmod": "2026-12-14",
+  "sig": "5039fad752cdc537c747"
+ },
+ "https://dipmapper.com/spot/wind-hood-river": {
+  "file": "spot/wind-hood-river.html",
+  "lastmod": "2026-12-14",
+  "sig": "3afa022eff243a4cd616"
+ },
+ "https://dipmapper.com/spot/wind-hookipa-maui": {
+  "file": "spot/wind-hookipa-maui.html",
+  "lastmod": "2026-12-14",
+  "sig": "6728578ce2f68573b4fc"
+ },
+ "https://dipmapper.com/spot/wind-jericoacoara": {
+  "file": "spot/wind-jericoacoara.html",
+  "lastmod": "2026-12-14",
+  "sig": "43743f562e604f27fc02"
+ },
+ "https://dipmapper.com/spot/wind-lac-bay-bonaire": {
+  "file": "spot/wind-lac-bay-bonaire.html",
+  "lastmod": "2026-12-14",
+  "sig": "8f8a6917fd12f101cc1c"
+ },
+ "https://dipmapper.com/spot/wind-lake-silvaplana": {
+  "file": "spot/wind-lake-silvaplana.html",
+  "lastmod": "2026-12-14",
+  "sig": "a25b8d463b01792c8eef"
+ },
+ "https://dipmapper.com/spot/wind-leucate": {
+  "file": "spot/wind-leucate.html",
+  "lastmod": "2026-12-14",
+  "sig": "8c2ca7996cfc37cd5470"
+ },
+ "https://dipmapper.com/spot/wind-mikri-vigla-naxos": {
+  "file": "spot/wind-mikri-vigla-naxos.html",
+  "lastmod": "2026-12-14",
+  "sig": "49c5cec910cbcc8f2903"
+ },
+ "https://dipmapper.com/spot/wind-moulay-bouzerktoun": {
+  "file": "spot/wind-moulay-bouzerktoun.html",
+  "lastmod": "2026-12-14",
+  "sig": "fc4aa304b2b7c534bfb9"
+ },
+ "https://dipmapper.com/spot/wind-podersdorf-lake-neusiedl": {
+  "file": "spot/wind-podersdorf-lake-neusiedl.html",
+  "lastmod": "2026-12-14",
+  "sig": "73067ff00bf85ae981a3"
+ },
+ "https://dipmapper.com/spot/wind-pozo-izquierdo-gran-canaria": {
+  "file": "spot/wind-pozo-izquierdo-gran-canaria.html",
+  "lastmod": "2026-12-14",
+  "sig": "723c6a95ba7ad47e533b"
+ },
+ "https://dipmapper.com/spot/wind-sotavento-fuerteventura": {
+  "file": "spot/wind-sotavento-fuerteventura.html",
+  "lastmod": "2026-12-14",
+  "sig": "e9212b1a13ec73c60e94"
+ },
+ "https://dipmapper.com/spot/wind-tarifa": {
+  "file": "spot/wind-tarifa.html",
+  "lastmod": "2026-12-14",
+  "sig": "dda91080de4e6774408e"
+ },
+ "https://dipmapper.com/spot/wind-torbole-lake-garda": {
+  "file": "spot/wind-torbole-lake-garda.html",
+  "lastmod": "2026-12-14",
+  "sig": "ed96d1e591aa1ba0b64c"
+ },
+ "https://dipmapper.com/spot/wind-vassiliki-lefkada": {
+  "file": "spot/wind-vassiliki-lefkada.html",
+  "lastmod": "2026-12-14",
+  "sig": "cb68867fa80ba8bf3f62"
+ },
  "https://dipmapper.com/spots": {
   "file": "spots.html",
   "lastmod": "2026-12-14",
@@ -8647,7 +9217,7 @@
  "https://dipmapper.com/surfing-explorer": {
   "file": "surfing-explorer.html",
   "lastmod": "2026-12-14",
-  "sig": "b4f7f94e777261727412"
+  "sig": "aabec7c0e8afedddc747"
  },
  "https://dipmapper.com/surfing-switzerland": {
   "file": "surfing-switzerland.html",
@@ -11307,7 +11877,7 @@
  "https://dipmapper.com/windsurfing-explorer": {
   "file": "windsurfing-explorer.html",
   "lastmod": "2026-12-14",
-  "sig": "5320b802b96c1afd34a6"
+  "sig": "8c6b79886d683d7d92ef"
  },
  "https://dipmapper.com/zurich": {
   "file": "zurich.html",
