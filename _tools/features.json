@@ -1,27 +1,846 @@
-{"note": "DipMapper feature register. Every feature that has ever shipped is listed here with a check that proves it is still in the files. The site gate runs these checks on every deploy and FAILS the deploy check if one is missing. A feature may only leave this list with the owner's written agreement.",
+{
+ "note": "DipMapper feature register. Every feature that has ever shipped is listed here with a check that proves it is still in the files. The site gate runs these checks on every deploy and FAILS the deploy check if one is missing. A feature may only leave this list with the owner's written agreement.",
  "features": [
-  {"id": "swim-map-engine", "name": "Swim and activity map (Swim, Kayak & SUP, Dive, Water sports, Boats, Rafting, Specials, Ice)", "checks": [["page_script", "spots.html", "/js/app.js"], ["page_script", "spots.html", "/js/act-dir.js"], ["page_script", "spots.html", "/js/app-boot.js"], ["contains", "js/act-dir.js", "dmSetActivity"], ["contains", "js/act-dir.js", "DM_ICE_"]]},
-  {"id": "ice-depth-colours", "name": "Ice model rows blue when thick enough, red when too thin", "checks": [["contains", "js/act-dir.js", "iceOk"], ["contains", "dm-rel.css", ".dmIceModel .iceOk"]]},
-  {"id": "golden-hour", "name": "Golden-hour swimming card above the map", "checks": [["page_script", "spots.html", "/dm-risk.js"], ["contains", "dm-risk.js", "Golden hour now"], ["contains", "dm-risk.js", "goldenChip"]]},
-  {"id": "weather-strip", "name": "Weather / coastal conditions strip above the map", "checks": [["page_script", "spots.html", "/coastal.js"], ["contains", "coastal.js", "dmCoast"], ["contains", "js/app.js", "'.dmCoast','.eaBar'"], ["contains", "dm-rel.css", "#mapPanel>#dmMapBar{order:1"]]},
-  {"id": "tides-moon", "name": "Tides and moon", "checks": [["page_script", "spots.html", "/dm-tide.js"], ["page_script", "index.html", "/dm-tide.js"], ["exists", "tide-points.json"]]},
-  {"id": "eat-drink-camp", "name": "Eat, drink & camp by the water (bars, fish restaurants, campsites)", "checks": [["page_script", "spots.html", "/dm-eat-map.js"], ["page_script", "spots.html", "/dm-osm-near.js"], ["contains", "dm-eat-map.js", "Eat, drink &amp; camp"], ["contains", "dm-osm-near.js", "camp_site"]]},
-  {"id": "fkk", "name": "FKK / naturist beach badge", "checks": [["contains", "js/app.js", "FKK · naturist beach"]]},
-  {"id": "beach-ground", "name": "Beach ground: sandy, pebbles, rocky, lawn", "checks": [["contains", "js/app.js", "surfaceTag"]]},
-  {"id": "search-progress", "name": "Search progress and busy-server fallback under the map", "checks": [["contains", "js/app.js", "dmMapProg"], ["contains", "js/app.js", "The live map search is slow right now"]]},
-  {"id": "hedged-mirrors", "name": "Parallel map servers (next one after 2.5 s)", "checks": [["contains", "js/app.js", "hedged mirrors"]]},
-  {"id": "world-base", "name": "World base and EU bathing waters seed every search", "checks": [["contains", "js/app.js", "/water/wb/"], ["contains", "js/app.js", "/water/w_"], ["exists", "water/wb/index.json"]]},
-  {"id": "preload", "name": "Preloaded, audited OpenStreetMap places answer before live servers", "checks": [["contains", "js/app.js", "DMPRE"], ["exists", "_tools/preload.py"], ["contains", "_tools/daily.py", "import preload"]]},
-  {"id": "hazards", "name": "Hazards on the map: storms, tsunami, sharks, algae, crocodiles, live GDACS alerts", "checks": [["contains", "dm-risk.js", "gdacs"], ["contains", "dm-risk.js", "Tsunami zone"], ["contains", "dm-risk.js", "Shark-incident region"], ["contains", "dm-risk.js", "dmRiskF"], ["contains", "_tools/daily.py", "water/alerts.json"]]},
-  {"id": "intro-film", "name": "Original 10-second intro film with the new logo", "checks": [["exists", "dm-tour.js"], ["contains", "dm-tour.js", "dm_intro_2497"]]},
-  {"id": "back-to-top", "name": "Back-to-top button", "checks": [["contains", "dm-ui.js", "Back to top"]]},
-  {"id": "curated-1000", "name": "1,000 curated places", "checks": [["json_len", "picks.json", 1000]]},
-  {"id": "around-infographics", "name": "What is around: infographic block on the guides", "checks": [["regex_count", "pick/*.html", "class=\"gxS\"", 200]]},
-  {"id": "waterfront-bars", "name": "Curated waterfront bars and restaurants", "checks": [["exists", "waterfront-bars-restaurants.html"], ["page_script", "waterfront-bars-restaurants.html", "/dm-eatdrink.js"]]},
-  {"id": "fish-guide", "name": "Fish guide", "checks": [["exists", "fish/index.html"]]},
-  {"id": "wildlife-guide", "name": "Wildlife guide with map, and recognition signs next to the places", "checks": [["contains", "wildlife-guide.html", "id=\"wgMap\""], ["regex_count", "wildlife-species-*.html", "class=\"dmRec\"", 40]]},
-  {"id": "map-first-pages", "name": "Map-first pages", "checks": [["contains", "marine-rescue-centres.html", "id=\"rcMap\""], ["contains", "unusual-sand-beaches.html", "id=\"sdMap\""], ["contains", "beach-rules-muslim-countries.html", "id=\"brMap\""], ["contains", "sea-risk-calendar.html", "id=\"srMap\""], ["contains", "ranking-water-nature-by-country.html", "id=\"nrMap\""]]},
-  {"id": "nature-explorer", "name": "Nature explorer reads the latitude-folder index", "checks": [["contains", "dm-nature.js", "ix.sub"]]},
-  {"id": "ontology", "name": "Water ontology with machine-readable vocabulary", "checks": [["contains", "water-ontology.html", "DefinedTermSet"], ["contains", "water-ontology.json", "Hazard zone"]]},
-  {"id": "adsense", "name": "AdSense publisher line unchanged", "checks": [["contains", "ads.txt", "pub-2870312071451207"]]}
- ]}
+  {
+   "id": "swim-map-engine",
+   "name": "Swim and activity map (Swim, Kayak & SUP, Dive, Water sports, Boats, Rafting, Specials, Ice)",
+   "checks": [
+    [
+     "page_script",
+     "spots.html",
+     "/js/app.js"
+    ],
+    [
+     "page_script",
+     "spots.html",
+     "/js/act-dir.js"
+    ],
+    [
+     "page_script",
+     "spots.html",
+     "/js/app-boot.js"
+    ],
+    [
+     "contains",
+     "js/act-dir.js",
+     "dmSetActivity"
+    ],
+    [
+     "contains",
+     "js/act-dir.js",
+     "DM_ICE_"
+    ]
+   ]
+  },
+  {
+   "id": "ice-depth-colours",
+   "name": "Ice model rows blue when thick enough, red when too thin",
+   "checks": [
+    [
+     "contains",
+     "js/act-dir.js",
+     "iceOk"
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     ".dmIceModel .iceOk"
+    ]
+   ]
+  },
+  {
+   "id": "golden-hour",
+   "name": "Golden-hour swimming card above the map",
+   "checks": [
+    [
+     "page_script",
+     "spots.html",
+     "/dm-risk.js"
+    ],
+    [
+     "contains",
+     "dm-risk.js",
+     "Golden hour now"
+    ],
+    [
+     "contains",
+     "dm-risk.js",
+     "goldenChip"
+    ]
+   ]
+  },
+  {
+   "id": "weather-strip",
+   "name": "Weather / coastal conditions strip above the map",
+   "checks": [
+    [
+     "page_script",
+     "spots.html",
+     "/coastal.js"
+    ],
+    [
+     "contains",
+     "coastal.js",
+     "dmCoast"
+    ],
+    [
+     "contains",
+     "js/app.js",
+     "'.dmCoast','.eaBar'"
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     "#mapPanel>#dmMapBar{order:1"
+    ]
+   ]
+  },
+  {
+   "id": "tides-moon",
+   "name": "Tides and moon",
+   "checks": [
+    [
+     "page_script",
+     "spots.html",
+     "/dm-tide.js"
+    ],
+    [
+     "page_script",
+     "index.html",
+     "/dm-tide.js"
+    ],
+    [
+     "exists",
+     "tide-points.json"
+    ]
+   ]
+  },
+  {
+   "id": "eat-drink-camp",
+   "name": "Eat, drink & camp by the water (bars, fish restaurants, campsites)",
+   "checks": [
+    [
+     "page_script",
+     "spots.html",
+     "/dm-eat-map.js"
+    ],
+    [
+     "page_script",
+     "spots.html",
+     "/dm-osm-near.js"
+    ],
+    [
+     "contains",
+     "dm-eat-map.js",
+     "Eat, drink &amp; camp"
+    ],
+    [
+     "contains",
+     "dm-osm-near.js",
+     "camp_site"
+    ]
+   ]
+  },
+  {
+   "id": "fkk",
+   "name": "FKK / naturist beach badge",
+   "checks": [
+    [
+     "contains",
+     "js/app.js",
+     "FKK · naturist beach"
+    ]
+   ]
+  },
+  {
+   "id": "beach-ground",
+   "name": "Beach ground: sandy, pebbles, rocky, lawn",
+   "checks": [
+    [
+     "contains",
+     "js/app.js",
+     "surfaceTag"
+    ]
+   ]
+  },
+  {
+   "id": "search-progress",
+   "name": "Search progress and busy-server fallback under the map",
+   "checks": [
+    [
+     "contains",
+     "js/app.js",
+     "dmMapProg"
+    ],
+    [
+     "contains",
+     "js/app.js",
+     "The live map search is slow right now"
+    ]
+   ]
+  },
+  {
+   "id": "hedged-mirrors",
+   "name": "Parallel map servers (next one after 2.5 s)",
+   "checks": [
+    [
+     "contains",
+     "js/app.js",
+     "hedged mirrors"
+    ]
+   ]
+  },
+  {
+   "id": "world-base",
+   "name": "World base and EU bathing waters seed every search",
+   "checks": [
+    [
+     "contains",
+     "js/app.js",
+     "/water/wb/"
+    ],
+    [
+     "contains",
+     "js/app.js",
+     "/water/w_"
+    ],
+    [
+     "exists",
+     "water/wb/index.json"
+    ]
+   ]
+  },
+  {
+   "id": "preload",
+   "name": "Preloaded, audited OpenStreetMap places answer before live servers",
+   "checks": [
+    [
+     "contains",
+     "js/app.js",
+     "DMPRE"
+    ],
+    [
+     "exists",
+     "_tools/preload.py"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "import preload"
+    ]
+   ]
+  },
+  {
+   "id": "hazards",
+   "name": "Hazards on the map: storms, tsunami, sharks, algae, crocodiles, live GDACS alerts",
+   "checks": [
+    [
+     "contains",
+     "dm-risk.js",
+     "gdacs"
+    ],
+    [
+     "contains",
+     "dm-risk.js",
+     "Tsunami zone"
+    ],
+    [
+     "contains",
+     "dm-risk.js",
+     "Shark-incident region"
+    ],
+    [
+     "contains",
+     "dm-risk.js",
+     "dmRiskF"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "water/alerts.json"
+    ]
+   ]
+  },
+  {
+   "id": "intro-film",
+   "name": "Original 10-second intro film with the new logo",
+   "checks": [
+    [
+     "exists",
+     "dm-tour.js"
+    ],
+    [
+     "contains",
+     "dm-tour.js",
+     "dm_intro_2497"
+    ]
+   ]
+  },
+  {
+   "id": "back-to-top",
+   "name": "Back-to-top button",
+   "checks": [
+    [
+     "contains",
+     "dm-ui.js",
+     "Back to top"
+    ]
+   ]
+  },
+  {
+   "id": "curated-1000",
+   "name": "1,000 curated places",
+   "checks": [
+    [
+     "json_len",
+     "picks.json",
+     1000
+    ]
+   ]
+  },
+  {
+   "id": "around-infographics",
+   "name": "What is around: infographic block on the guides",
+   "checks": [
+    [
+     "regex_count",
+     "pick/*.html",
+     "class=\"gxS\"",
+     200
+    ]
+   ]
+  },
+  {
+   "id": "waterfront-bars",
+   "name": "Curated waterfront bars and restaurants",
+   "checks": [
+    [
+     "exists",
+     "waterfront-bars-restaurants.html"
+    ],
+    [
+     "page_script",
+     "waterfront-bars-restaurants.html",
+     "/dm-eatdrink.js"
+    ]
+   ]
+  },
+  {
+   "id": "fish-guide",
+   "name": "Fish guide",
+   "checks": [
+    [
+     "exists",
+     "fish/index.html"
+    ]
+   ]
+  },
+  {
+   "id": "wildlife-guide",
+   "name": "Wildlife guide with map, and recognition signs next to the places",
+   "checks": [
+    [
+     "contains",
+     "wildlife-guide.html",
+     "id=\"wgMap\""
+    ],
+    [
+     "regex_count",
+     "wildlife-species-*.html",
+     "class=\"dmRec\"",
+     40
+    ]
+   ]
+  },
+  {
+   "id": "map-first-pages",
+   "name": "Map-first pages",
+   "checks": [
+    [
+     "contains",
+     "marine-rescue-centres.html",
+     "id=\"rcMap\""
+    ],
+    [
+     "contains",
+     "unusual-sand-beaches.html",
+     "id=\"sdMap\""
+    ],
+    [
+     "contains",
+     "beach-rules-muslim-countries.html",
+     "id=\"brMap\""
+    ],
+    [
+     "contains",
+     "sea-risk-calendar.html",
+     "id=\"srMap\""
+    ],
+    [
+     "contains",
+     "ranking-water-nature-by-country.html",
+     "id=\"nrMap\""
+    ]
+   ]
+  },
+  {
+   "id": "nature-explorer",
+   "name": "Nature explorer reads the latitude-folder index",
+   "checks": [
+    [
+     "contains",
+     "dm-nature.js",
+     "ix.sub"
+    ]
+   ]
+  },
+  {
+   "id": "ontology",
+   "name": "Water ontology with machine-readable vocabulary",
+   "checks": [
+    [
+     "contains",
+     "water-ontology.html",
+     "DefinedTermSet"
+    ],
+    [
+     "contains",
+     "water-ontology.json",
+     "Hazard zone"
+    ]
+   ]
+  },
+  {
+   "id": "adsense",
+   "name": "AdSense publisher line unchanged",
+   "checks": [
+    [
+     "contains",
+     "ads.txt",
+     "pub-2870312071451207"
+    ]
+   ]
+  },
+  {
+   "id": "explorers-water-sports",
+   "name": "Sailing, Kitesurfing, Windsurfing and Surfing explorers (map, layers, forecast, 10-year wind, scores per level, evidence)",
+   "checks": [
+    [
+     "page_script",
+     "sailing-explorer.html",
+     "/js/dm-explore.js"
+    ],
+    [
+     "page_script",
+     "kitesurfing-explorer.html",
+     "/js/dm-explore.js"
+    ],
+    [
+     "page_script",
+     "windsurfing-explorer.html",
+     "/js/dm-explore.js"
+    ],
+    [
+     "page_script",
+     "surfing-explorer.html",
+     "/js/dm-explore.js"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "fcScore"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function season"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function rose"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "erddap/griddap/ww3_global"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "power.larc.nasa.gov/api/temporal/daily"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "locationforecast/2.0/complete"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "cap = 20"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "cap = 60"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function evidenceList"
+    ]
+   ]
+  },
+  {
+   "id": "explorer-wetlands",
+   "name": "Wetlands explorer (Ramsar, typed wetlands, lagoons, GBIF birds and months)",
+   "checks": [
+    [
+     "page_script",
+     "wetlands-explorer.html",
+     "/js/dm-explore.js"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function wetPanel"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "api.gbif.org/v1/occurrence/search"
+    ],
+    [
+     "contains",
+     "_tools/explorer_data.py",
+     "Ramsar site"
+    ]
+   ]
+  },
+  {
+   "id": "explorer-dark-sky",
+   "name": "Dark sky explorer (certified places, Black Marble night lights, moon, darkness, Milky Way, clouds; tonight vs long-term)",
+   "checks": [
+    [
+     "page_script",
+     "dark-sky-explorer.html",
+     "/js/dm-explore.js"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "VIIRS_Black_Marble"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function night"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "Long-term darkness"
+    ],
+    [
+     "contains",
+     "_tools/explorer_data.py",
+     "International Dark Sky Park"
+    ]
+   ]
+  },
+  {
+   "id": "explorer-hub-evidence",
+   "name": "Water sports explorer hub, Evidence Lab and source register",
+   "checks": [
+    [
+     "exists",
+     "water-sports-explorer.html"
+    ],
+    [
+     "exists",
+     "evidence-lab.html"
+    ],
+    [
+     "json_len",
+     "water/sources-register.json",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "search-intent",
+   "name": "Search understands activity questions and offers the explorer",
+   "checks": [
+    [
+     "page_script",
+     "index.html",
+     "/js/dm-intent.js"
+    ],
+    [
+     "page_script",
+     "spots.html",
+     "/js/dm-intent.js"
+    ]
+   ]
+  },
+  {
+   "id": "explorer-nightly",
+   "name": "Nightly explorer data (Ramsar, Dark Sky Places, wetlands; world point lists from the preload; country maps)",
+   "checks": [
+    [
+     "contains",
+     "_tools/daily.py",
+     "explorer_data"
+    ],
+    [
+     "contains",
+     "_tools/preload.py",
+     "def explorer_points"
+    ]
+   ]
+  },
+  {
+   "id": "lead-maps",
+   "name": "Lead maps on fishing, bathing-water, town and risk-guide pages (official bathing waters by class, known places, experiences)",
+   "checks": [
+    [
+     "page_script",
+     "fishing-germany.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "bathing-waters/germany.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "zurich.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "blue-green-algae.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "regex_count",
+     "fishing-*.html",
+     "class=\"dmLead\"",
+     30
+    ],
+    [
+     "json_len",
+     "water/cc/eu.json",
+     2
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "country_points"
+    ]
+   ]
+  },
+  {
+   "id": "sea-risk-heatmap",
+   "name": "Sea risk calendar as one risk-by-month heatmap with tap-open details",
+   "checks": [
+    [
+     "contains",
+     "sea-risk-calendar.html",
+     "class=\"srHm\""
+    ],
+    [
+     "contains",
+     "sea-risk-calendar.html",
+     "class=\"srR\""
+    ]
+   ]
+  },
+  {
+   "id": "guide-scenes",
+   "name": "Know-how guides open with an animated scene whose numbers jump to each part",
+   "checks": [
+    [
+     "contains",
+     "rip-currents.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "cold-water-swimming.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "jellyfish-and-stings.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "lake-swimming-safety.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "open-water-swimming.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "snorkelling-for-beginners.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "swimmers-itch.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "swimming-with-kids.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "clean-drain-dry.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "reading-the-forecast.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "sup-safety.html",
+     "class=\"scWrap\""
+    ],
+    [
+     "contains",
+     "wetsuit-guide.html",
+     "class=\"scWrap\""
+    ]
+   ]
+  },
+  {
+   "id": "hub-lead-maps",
+   "name": "Hub and info pages open with the world map of experiences",
+   "checks": [
+    [
+     "page_script",
+     "activities.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "unique-water-experiences.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "water-experience-guides.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "guides/index.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "capabilities.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "facts.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "press.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "swim.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "page_script",
+     "water-know-how.html",
+     "/js/dm-lead.js"
+    ],
+    [
+     "json_len",
+     "water/cc/x.json",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "explorer-shore-tide",
+   "name": "Surf and kite: computed wind angle to the coastline, tide curve, nearest wave-model cell",
+   "checks": [
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function shore"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "dmTideLive"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global"
+    ]
+   ]
+  },
+  {
+   "id": "licence-compliance-all",
+   "name": "Open-Meteo calls replaced by MET Norway / NASA POWER / PacIOOS on every page that loads the weather modules",
+   "checks": [
+    [
+     "page_script",
+     "facts.html",
+     "/dm-compliance.js"
+    ],
+    [
+     "page_script",
+     "press.html",
+     "/dm-compliance.js"
+    ],
+    [
+     "page_script",
+     "for-business.html",
+     "/dm-compliance.js"
+    ],
+    [
+     "page_script",
+     "for-hotels.html",
+     "/dm-compliance.js"
+    ],
+    [
+     "page_script",
+     "for-dive-centres.html",
+     "/dm-compliance.js"
+    ],
+    [
+     "page_script",
+     "for-tourism-offices.html",
+     "/dm-compliance.js"
+    ],
+    [
+     "page_script",
+     "for-water-sports.html",
+     "/dm-compliance.js"
+    ]
+   ]
+  }
+ ]
+}

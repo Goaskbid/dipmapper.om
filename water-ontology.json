@@ -1,6 +1,6 @@
 {
  "name": "DipMapper water ontology",
- "version": "24.9.19",
+ "version": "24.9.21",
  "url": "https://dipmapper.com/water-ontology",
  "licence": "Schema description © DipMapper.com. Reuse of the structure with a link is welcome; content terms at https://dipmapper.com/terms#rights",
  "evidence_levels": [
@@ -226,6 +226,111 @@
    "source": "OpenStreetMap via Geofabrik extracts",
    "evidence": "community",
    "identifier": "OSM type + ID"
+  },
+  {
+   "name": "Activity spot",
+   "covers": "One place where an activity happens – a launch, a break, a mooring – always attached to a shared place, so one lake can be a sailing water, a kite spot and a swim spot at once",
+   "source": "OpenStreetMap, Wikidata",
+   "evidence": "community",
+   "identifier": "OSM type + ID / Wikidata ID"
+  },
+  {
+   "name": "Sailing area and marina",
+   "covers": "Sailing waters, marinas, harbours, slipways, anchorages, clubs, schools and charter bases",
+   "source": "OpenStreetMap",
+   "evidence": "community",
+   "identifier": "OSM type + ID"
+  },
+  {
+   "name": "Kite spot",
+   "covers": "Kite launch areas, official kite zones, places where kiting is not allowed, schools and rentals",
+   "source": "OpenStreetMap",
+   "evidence": "community",
+   "identifier": "OSM type + ID"
+  },
+  {
+   "name": "Windsurf spot",
+   "covers": "Windsurf spots, schools and board rental",
+   "source": "OpenStreetMap",
+   "evidence": "community",
+   "identifier": "OSM type + ID"
+  },
+  {
+   "name": "Surf spot",
+   "covers": "Surf breaks, surf schools and board shops",
+   "source": "OpenStreetMap",
+   "evidence": "community",
+   "identifier": "OSM type + ID"
+  },
+  {
+   "name": "Wetland",
+   "covers": "Marsh, swamp, bog, fen, mangrove, salt marsh, lagoon, estuary, delta, floodplain, peatland and tidal flat, typed only where the source states the type",
+   "source": "Wikidata",
+   "evidence": "community",
+   "identifier": "Wikidata ID"
+  },
+  {
+   "name": "Ramsar site",
+   "covers": "A wetland listed under the Ramsar Convention as being of international importance",
+   "source": "Wikidata (heritage designation)",
+   "evidence": "official",
+   "identifier": "Wikidata ID"
+  },
+  {
+   "name": "Dark sky place",
+   "covers": "Certified dark-sky parks, reserves, sanctuaries, communities and urban night-sky places",
+   "source": "Wikidata, as recorded from DarkSky International",
+   "evidence": "official",
+   "identifier": "Wikidata ID"
+  },
+  {
+   "name": "Weather forecast",
+   "covers": "Hourly wind, gusts, direction, temperature, cloud, fog and rain for the next 48 hours",
+   "source": "MET Norway Locationforecast",
+   "evidence": "measured",
+   "identifier": "Coordinates + issue time"
+  },
+  {
+   "name": "Marine forecast",
+   "covers": "Wave height, period and direction from the global wave model",
+   "source": "NOAA WaveWatch III (ERDDAP)",
+   "evidence": "measured",
+   "identifier": "Grid cell + model run"
+  },
+  {
+   "name": "Seasonal climate profile",
+   "covers": "Ten years of daily wind speed, gust and direction per 0.5° grid cell: usable days per month, wind rose",
+   "source": "NASA POWER (MERRA-2)",
+   "evidence": "measured",
+   "identifier": "Grid cell + years"
+  },
+  {
+   "name": "Night conditions",
+   "covers": "Astronomical darkness, moon phase, moonrise and moonset, Milky Way core altitude for the next 24 hours",
+   "source": "Computed on the device",
+   "evidence": "calculated",
+   "identifier": "Coordinates + time"
+  },
+  {
+   "name": "Bird record summary",
+   "covers": "Number of bird records within about 5 km since 2015, the ten most recorded species and records per month",
+   "source": "GBIF occurrence search",
+   "evidence": "community",
+   "identifier": "GBIF species key"
+  },
+  {
+   "name": "Source",
+   "covers": "Every data source with its licence, licence status, use, refresh rhythm and what it may not be used for",
+   "source": "Evidence Lab register",
+   "evidence": "curated",
+   "identifier": "Source ID"
+  },
+  {
+   "name": "Assessment",
+   "covers": "A score split into its parts – forecast, long-term, infrastructure, access, rules – each part labelled with the kind of evidence behind it and shown as missing when unknown",
+   "source": "Calculated by DipMapper",
+   "evidence": "calculated",
+   "identifier": "Explorer + place + time"
   }
  ],
  "relations": [
@@ -323,6 +428,26 @@
    "subject": "A preloaded place",
    "predicate": "is answered before",
    "object": "any live map server, which then only adds newer data"
+  },
+  {
+   "subject": "A kite spot, sailing area, surf spot or wetland",
+   "predicate": "belongs to",
+   "object": "one shared place, which can carry many activities"
+  },
+  {
+   "subject": "An assessment",
+   "predicate": "is built from",
+   "object": "forecasts, seasonal profiles, mapped infrastructure and designations, each named as a source"
+  },
+  {
+   "subject": "A dark sky place",
+   "predicate": "is judged apart from",
+   "object": "tonight's night conditions, so clouds never change its long-term rating"
+  },
+  {
+   "subject": "A wetland",
+   "predicate": "may hold",
+   "object": "a Ramsar listing and bird records, and links to wildlife, paddling and fishing rules"
   }
  ]
 }

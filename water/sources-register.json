@@ -1,0 +1,195 @@
+{
+ "at": "2026-12-14",
+ "fields": [
+  "id",
+  "name",
+  "url",
+  "kind",
+  "licence",
+  "status",
+  "use",
+  "limits"
+ ],
+ "sources": [
+  {
+   "id": "osm",
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/copyright",
+   "kind": "community",
+   "licence": "ODbL 1.0",
+   "status": "ok",
+   "use": "Places for all explorers and the main map; live and in the 28-day copy",
+   "limits": "attribution and share-alike for the database"
+  },
+  {
+   "id": "wikidata",
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+   "kind": "community",
+   "licence": "CC0 1.0",
+   "status": "ok",
+   "use": "Wetlands, lagoons, Ramsar listing, dark-sky certification, nature index",
+   "limits": "none"
+  },
+  {
+   "id": "commons",
+   "name": "Wikimedia Commons photos",
+   "url": "https://commons.wikimedia.org/",
+   "kind": "community",
+   "licence": "per photo (CC BY / CC BY-SA / PD)",
+   "status": "ok",
+   "use": "Place photos, credited",
+   "limits": "credit per photo"
+  },
+  {
+   "id": "met",
+   "name": "MET Norway Locationforecast",
+   "url": "https://api.met.no/doc/License",
+   "kind": "modelled",
+   "licence": "CC BY 4.0 (NLOD)",
+   "status": "ok",
+   "use": "Wind, gusts, direction, temperature, cloud, fog, rain – 48 h",
+   "limits": "attribution; fair use of the API"
+  },
+  {
+   "id": "power",
+   "name": "NASA POWER",
+   "url": "https://power.larc.nasa.gov/",
+   "kind": "historical",
+   "licence": "public, NASA open data",
+   "status": "ok",
+   "use": "Ten-year daily wind, wind rose, climate charts",
+   "limits": "credit NASA POWER"
+  },
+  {
+   "id": "ww3",
+   "name": "WaveWatch III global wave model (PacIOOS ERDDAP)",
+   "url": "https://pae-paha.pacioos.hawaii.edu/erddap/info/ww3_global/index.html",
+   "kind": "modelled",
+   "licence": "free use and redistribution (dataset licence)",
+   "status": "ok",
+   "use": "Wave height, period, direction for the surf explorer and sea-state cards",
+   "limits": "not intended for legal use; credit PacIOOS"
+  },
+  {
+   "id": "eot20",
+   "name": "EOT20 tide model (DGFI-TUM)",
+   "url": "https://www.dgfi.tum.de/",
+   "kind": "modelled",
+   "licence": "CC BY 4.0",
+   "status": "ok",
+   "use": "Tide curves on town pages and the surf explorer",
+   "limits": "credit DGFI-TUM"
+  },
+  {
+   "id": "gibs",
+   "name": "NASA Black Marble via GIBS",
+   "url": "https://www.earthdata.nasa.gov/data/projects/black-marble",
+   "kind": "official",
+   "licence": "NASA open data",
+   "status": "ok",
+   "use": "Night-lights layer on the dark-sky explorer",
+   "limits": "not a calibrated sky-brightness value – no Bortle class derived"
+  },
+  {
+   "id": "gbif",
+   "name": "GBIF occurrence records",
+   "url": "https://www.gbif.org/terms",
+   "kind": "community",
+   "licence": "CC0 and CC BY 4.0 records only (NC records filtered out)",
+   "status": "ok",
+   "use": "Bird counts, top species, records per month for wetlands",
+   "limits": "credit GBIF.org; only names and counts shown"
+  },
+  {
+   "id": "gdacs",
+   "name": "GDACS disaster alerts",
+   "url": "https://www.gdacs.org/",
+   "kind": "official",
+   "licence": "free use with credit",
+   "status": "ok",
+   "use": "Active alerts near a spot",
+   "limits": "credit GDACS"
+  },
+  {
+   "id": "eea",
+   "name": "European Environment Agency bathing water",
+   "url": "https://www.eea.europa.eu/",
+   "kind": "official",
+   "licence": "EEA reuse policy (CC BY 4.0)",
+   "status": "ok",
+   "use": "Bathing-water classes",
+   "limits": "attribution"
+  },
+  {
+   "id": "openmeteo",
+   "name": "Open-Meteo forecast and marine API",
+   "url": "https://open-meteo.com/en/terms",
+   "kind": "modelled",
+   "licence": "free API non-commercial only",
+   "status": "off",
+   "use": "Not used: every old call is answered by MET Norway, NASA POWER and the PacIOOS wave model instead, on every page",
+   "limits": "—"
+  },
+  {
+   "id": "noaa",
+   "name": "NOAA tides and weather",
+   "url": "https://www.noaa.gov/",
+   "kind": "official",
+   "licence": "US government work",
+   "status": "ok",
+   "use": "Research lead only so far",
+   "limits": "—"
+  },
+  {
+   "id": "ecmwf",
+   "name": "ECMWF open data",
+   "url": "https://www.ecmwf.int/",
+   "kind": "modelled",
+   "licence": "CC BY 4.0 (open subset)",
+   "status": "lead",
+   "use": "Research lead – not integrated",
+   "limits": "raw GRIB needs a server-side step"
+  },
+  {
+   "id": "copernicus",
+   "name": "Copernicus Marine / Climate",
+   "url": "https://marine.copernicus.eu/",
+   "kind": "modelled",
+   "licence": "Copernicus licence (free, attribution)",
+   "status": "lead",
+   "use": "Research lead for sea temperature and currents",
+   "limits": "account and server-side step needed"
+  },
+  {
+   "id": "rsis",
+   "name": "Ramsar Sites Information Service",
+   "url": "https://rsis.ramsar.org/",
+   "kind": "official",
+   "licence": "terms not confirmed for reuse",
+   "status": "lead",
+   "use": "Research lead – Wikidata used instead",
+   "limits": "reuse of site texts and boundaries not cleared"
+  },
+  {
+   "id": "wdpa",
+   "name": "World Database on Protected Areas",
+   "url": "https://www.protectedplanet.net/",
+   "kind": "official",
+   "licence": "non-commercial without licence",
+   "status": "licence",
+   "use": "Not used",
+   "limits": "commercial use needs a licence from UNEP-WCMC"
+  },
+  {
+   "id": "darksky",
+   "name": "DarkSky International",
+   "url": "https://darksky.org/what-we-do/international-dark-sky-places/",
+   "kind": "official",
+   "licence": "website content, not open data",
+   "status": "lead",
+   "use": "Research lead – certification taken from Wikidata",
+   "limits": "do not copy texts or lists from the website"
+  }
+ ]
+}

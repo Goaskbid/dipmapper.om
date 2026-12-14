@@ -219,6 +219,39 @@ def main(minutes=30):
         json.dump(st, open(STATE, 'w'), separators=(',', ':'), sort_keys=True)
         time.sleep(2)
     print('preload: %d extracts processed, %d of %d regions due, %.0f min' % (n, max(0, len(due) - n), len(L), (time.time() - T0) / 60))
+    try: explorer_points()
+    except Exception as e: print('explorer points: skipped -', str(e)[:80])
+
+XS = {  # 24.9.20: world-level point lists for the Sailing, Kitesurfing, Windsurfing and Surfing explorers (OSM, ODbL)
+    'sail': lambda g: g.get('leisure') in ('marina', 'slipway') or g.get('club') == 'sailing' or 'sailing' in g.get('sport', '') or 'sail' in g.get('rental', ''),
+    'kite': lambda g: g.get('kitesurfing') in ('yes', 'designated') or 'kite' in g.get('sport', '') or 'kite' in g.get('rental', ''),
+    'wind': lambda g: g.get('windsurfing') in ('yes', 'designated') or 'windsurf' in g.get('sport', '') or 'windsurf' in g.get('rental', ''),
+    'surf': lambda g: g.get('surfing') in ('yes', 'designated', 'wave') or g.get('sport', '') == 'surfing' or ';surfing' in g.get('sport', ''),
+}
+def explorer_points():
+    """One small file per explorer: [lat, lon, category letter, name] for every matching preloaded place, so the explorers open on a world map."""
+    out = {k: {} for k in XS}
+    for dp, dn, fn in os.walk(OUT):
+        for f in fn:
+            if not re.match(r'^-?\d+_-?\d+\.json$', f): continue
+            try: es = json.load(open(os.path.join(dp, f), encoding='utf8')).get('e', [])
+            except Exception: continue
+            for e in es:
+                g = e[4]
+                for k, fn_ in XS.items():
+                    if fn_(g):
+                        c = 'm' if g.get('leisure') == 'marina' else 's' if g.get('leisure') == 'slipway' else 'c' if g.get('club') or g.get('amenity') == 'school' else 'r' if g.get('rental') or g.get('shop') else 'p'
+                        out[k][(round(e[2], 3), round(e[3], 3))] = [round(e[2], 4), round(e[3], 4), c, (g.get('name') or '')[:60], e[0][0] + str(e[1])]
+    os.makedirs('water/xs', exist_ok=True)
+    for k, d in out.items():
+        rows = sorted(d.values())
+        path = 'water/xs/%s.json' % k
+        try: old = len(json.load(open(path, encoding='utf8')).get('p', []))
+        except Exception: old = 0
+        if not rows or len(rows) < old / 2: print('explorer points: %s kept (%d new vs %d)' % (k, len(rows), old)); continue
+        body = json.dumps({'licence': 'OpenStreetMap contributors, ODbL', 'at': time.strftime('%Y-%m-%d'), 'p': rows}, ensure_ascii=False, separators=(',', ':'))
+        if len(body) > 4_000_000: rows = [r for r in rows if r[3] or r[2] != 'p']; body = json.dumps({'licence': 'OpenStreetMap contributors, ODbL', 'at': time.strftime('%Y-%m-%d'), 'p': rows}, ensure_ascii=False, separators=(',', ':'))
+        open(path, 'w', encoding='utf8').write(body); print('explorer points: %s %d' % (k, len(rows)))
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--file':

@@ -12,6 +12,16 @@ import json, os, sys, time, subprocess, urllib.request
 T0 = time.time()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect2 as C
+try:  # 24.9.20: Ramsar sites and certified Dark Sky Places for the Wetlands and Dark Sky explorers (Wikidata, CC0)
+    import explorer_data
+    explorer_data.main()
+    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/ramsar.json', 'water/darksky.json', 'water/wetlands.json'], stderr=subprocess.DEVNULL)
+except Exception as e: print('explorer data: skipped tonight -', str(e)[:100])
+try:  # 24.9.20: country point files for the lead maps on country, fishing and bathing-water pages
+    import country_points
+    country_points.main('.')
+    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/cc'], stderr=subprocess.DEVNULL)
+except Exception as e: print('country points: skipped tonight -', str(e)[:100])
 try:  # 24.9.18: live disaster alerts (GDACS, UN/EC – tropical cyclones, quakes, tsunamis, floods, volcanoes) as the fallback the swim map reads when GDACS itself is unreachable
     req = urllib.request.Request('https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventlist=TC;EQ;TS;FL;VO', headers={'User-Agent': 'DipMapper/1.0 (+https://dipmapper.com/about)'})
     j = json.load(urllib.request.urlopen(req, timeout=60))
@@ -22,7 +32,7 @@ except Exception as e: print('alerts: GDACS not reachable tonight -', str(e)[:10
 try:  # 24.9.17: preload first (28 minutes at most) so the busy public map servers are never the only source
     import preload
     preload.main(28)
-    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/pre'])
+    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/pre', 'water/xs'])
 except Exception as e: print('preload: skipped tonight -', str(e)[:120])
 T0 = time.time()
 C.DEADLINE = time.time() + 18 * 60
