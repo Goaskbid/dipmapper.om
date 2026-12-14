@@ -15,7 +15,9 @@ EXT = {'.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg', '.webp', '.gif'
        '.webmanifest', '.bin', '.woff', '.woff2', '.ttf', '.mp3', '.mp4'}
 TXT_OK = {'robots.txt', 'llms.txt', 'version.txt', 'ads.txt', 'LICENSE.txt', 'humans.txt'}
 SKIP_DIRS = {'.git', '.github', '_tools', 'node_modules', 'public', '.wrangler', 'tests', 'docs', 'build'}
-SKIP_FILES = {'wrangler.jsonc', 'wrangler.toml', 'package.json', 'package-lock.json', 'CNAME', '.nojekyll', '_delete.txt', 'README.md'}
+SKIP_FILES = {'wrangler.jsonc', 'wrangler.toml', 'package.json', 'package-lock.json', 'CNAME', '.nojekyll', '_delete.txt', 'README.md',
+              # 24.9.16 exposure audit: build and operations files that no page reads (checked against every page and script)
+              'data-collect2.json', 'linkcheck.json', 'water-status.json', 'tides-status.json', 'tide-points.json', '_delete_paths.txt'}
 FORBID = re.compile(r'(\.map$|\.env|\.py$|\.sh$|\.zip$|\.ya?ml$|\.md$|id_rsa|\.pem$|\.key$)', re.I)
 MAX_FILES, WARN_FILES = 100_000, 80_000
 MAX_BYTES, WARN_BYTES = 25 * 1024 * 1024, 20 * 1024 * 1024

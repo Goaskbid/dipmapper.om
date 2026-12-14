@@ -4,8 +4,22 @@ waiting for a live Wikidata query. Built a share at a time by the daily refresh 
 Polite: one query at a time, identifying User-Agent, pauses, a query that times out is split into smaller strips and retried.
 Keeps places with at least one Wikipedia article or a photo; the page still asks Wikidata live in the background for the rest.
 Usage: python3 _tools/nature_index.py [minutes]"""
-import json, os, sys, time, math, urllib.request, urllib.parse
+import json, os, re, sys, time, math, urllib.request, urllib.parse
 OUT = 'water/nx'; STATE = os.path.join(OUT, 'state.json')
+def tile_path(t): return os.path.join(OUT, t.split('_')[0], t + '.json')
+def list_tiles():
+    out = set()
+    for dp, dn, fn in os.walk(OUT):
+        for f in fn:
+            if f.endswith('.json') and f not in ('state.json', 'index.json') and re.match(r'^-?\d+_-?\d+\.json$', f): out.add(f[:-5])
+    return sorted(out)
+def migrate():
+    # move every flat tile into its latitude folder (run once by the release; harmless afterwards)
+    n = 0
+    for f in os.listdir(OUT):
+        if re.match(r'^-?\d+_-?\d+\.json$', f):
+            t = f[:-5]; p = tile_path(t); os.makedirs(os.path.dirname(p), exist_ok=True); os.replace(os.path.join(OUT, f), p); n += 1
+    return n
 UA = 'DipMapperNatureIndex/1.0 (https://dipmapper.com; info@dipmapper.com) python-urllib'
 CLS = ['Q23442', 'Q34038', 'Q23397', 'Q131681', 'Q170321', 'Q187223', 'Q177380', 'Q179049', 'Q46169', 'Q40080', 'Q39715']
 EP = 'https://query.wikidata.org/sparql'
@@ -63,16 +77,25 @@ def main(minutes=15):
         time.sleep(3)
     # merge into the tiles: a new round replaces each class's places in the strips it has finished
     for t, rs in buf.items():
-        p = os.path.join(OUT, t + '.json')
-        old = json.load(open(p, encoding='utf8')) if os.path.exists(p) else []
+        # 24.9.16: one sub-folder per 5-degree latitude band (water/nx/<lat>/<lat>_<lon>.json) keeps every folder far below
+        # GitHub's 1,000-entry listing limit; an old flat tile is read once and then removed
+        p = tile_path(t); flat = os.path.join(OUT, t + '.json')
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        src = p if os.path.exists(p) else flat if os.path.exists(flat) else None
+        old = json.load(open(src, encoding='utf8')) if src else []
+        if os.path.exists(flat) and flat != p: os.remove(flat)
         have = {r[0] for r in rs}
         merged = [r for r in old if r[0] not in have] + rs
         json.dump(merged, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     st['todo'] = todo
     if not todo: st['complete'] = True; st['finished'] = time.time()
     json.dump(st, open(STATE, 'w'), separators=(',', ':'))
-    tiles = sorted(f[:-5] for f in os.listdir(OUT) if f.endswith('.json') and f not in ('state.json', 'index.json'))
-    json.dump({'at': time.strftime('%Y-%m-%d'), 'deg': 5, 'tiles': tiles, 'complete': bool(st.get('complete')), 'licence': 'Wikidata CC0'},
+    tiles = list_tiles()
+    json.dump({'at': time.strftime('%Y-%m-%d'), 'deg': 5, 'sub': 'lat', 'tiles': tiles, 'complete': bool(st.get('complete')), 'licence': 'Wikidata CC0'},
               open(os.path.join(OUT, 'index.json'), 'w'), separators=(',', ':'))
     print('nature index: %d tiles, %d strips left' % (len(tiles), len(todo)))
-if __name__ == '__main__': main(float(sys.argv[1]) if len(sys.argv) > 1 else 15)
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == '--migrate':
+        n = migrate(); ix = os.path.join(OUT, 'index.json'); j = json.load(open(ix)) if os.path.exists(ix) else {}
+        j.update({'sub': 'lat', 'tiles': list_tiles()}); json.dump(j, open(ix, 'w'), separators=(',', ':')); print('nature index: moved', n, 'tiles into latitude folders')
+    else: main(float(sys.argv[1]) if len(sys.argv) > 1 else 15)

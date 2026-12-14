@@ -114,7 +114,7 @@
       if (!ix || !ix.tiles || !ix.tiles.length) return [];
       var R = tier(), dla = R / 111, dlo = R / (111 * Math.max(0.1, Math.cos(st.la * Math.PI / 180))), ts = [];
       for (var a = Math.floor((st.la - dla) / 5) * 5; a <= st.la + dla; a += 5) for (var o = Math.floor((st.lo - dlo) / 5) * 5; o <= st.lo + dlo; o += 5) { var k = a + '_' + o; if (ix.tiles.indexOf(k) >= 0) ts.push(k); }
-      return Promise.all(ts.map(function (t) { return TLS[t] || (TLS[t] = fetch('/water/nx/' + t + '.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })); })).then(function (ls) {
+      return Promise.all(ts.map(function (t) { return TLS[t] || (TLS[t] = fetch('/water/nx/' + (ix.sub ? t.split('_')[0] + '/' : '') + t + '.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })); })).then(function (ls) {
         var out = []; ls.forEach(function (l) { l.forEach(function (r) { var d = hav(st.la, st.lo, r[2], r[3]); if (d <= R) out.push({ id: r[0], c: r[1], la: r[2], lo: r[3], n: r[4], img: r[5] || '', area: r[6] === '' ? null : r[6], d: d }); }); });
         return out.sort(function (x, y) { return x.d - y.d; });
       });
