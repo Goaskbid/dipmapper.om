@@ -265,6 +265,25 @@ for _d, _ds, _fs in os.walk(ROOT):
             if os.path.getsize(os.path.join(_d, _f)) > 25 * 1024 * 1024: fail['file over 25 MB'].append(os.path.relpath(os.path.join(_d, _f), ROOT))
         except OSError: pass
 
+# 22 – feature register: every shipped feature must still be in the files (no silent regressions)
+try:
+    import glob as _g, re as _re
+    _F = json.load(open(os.path.join(ROOT, '_tools', 'features.json'), encoding='utf8'))
+    def _chk(c):
+        t = c[0]
+        if t == 'exists': return os.path.exists(os.path.join(ROOT, c[1]))
+        if t == 'contains': return os.path.exists(os.path.join(ROOT, c[1])) and c[2] in rd(c[1])
+        if t == 'page_script': return os.path.exists(os.path.join(ROOT, c[1])) and _re.search(r'<script[^>]*src="' + _re.escape(c[2]) + r'(\?[^"]*)?"', rd(c[1])) is not None
+        if t == 'json_len': return len(json.load(open(os.path.join(ROOT, c[1]), encoding='utf8'))) >= c[2]
+        if t == 'regex_count': return sum(1 for f in _g.glob(os.path.join(ROOT, c[1])) if _re.search(c[2], open(f, encoding='utf8', errors='ignore').read())) >= c[3]
+        return False
+    for _ft in _F['features']:
+        for _c in _ft['checks']:
+            try: ok = _chk(_c)
+            except Exception: ok = False
+            if not ok: fail['feature missing (see _tools/features.json)'].append('%s: %s' % (_ft['id'], ' '.join(map(str, _c[1:]))))
+    info['features_checked'] = len(_F['features'])
+except FileNotFoundError: warn['feature register missing'].append('_tools/features.json')
 nf = sum(len(v) for v in fail.values()); nw = sum(len(v) for v in warn.values())
 out = {'info': info, 'fail': {k: v for k, v in fail.items()}, 'warn': {k: v for k, v in warn.items()}}
 if '--json' in sys.argv: json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1, ensure_ascii=False)
