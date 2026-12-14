@@ -94,7 +94,7 @@
   }
   function mount() {
     map = D.getElementById('map'); if (!map || !S()) return false;
-    if (!btn || !map.contains(btn)) {
+    if (!btn || !D.body.contains(btn)) {
       var bar = D.createElement('div'); bar.className = 'eaBar';
       bar.innerHTML = '<button type="button" class="eaBtn' + (on ? ' on' : '') + '" aria-pressed="' + on + '">' + ic('bowl') + '<span><b>Eat, drink &amp; camp</b><small>by the water</small></span></button><p class="eaNote" aria-live="polite" hidden></p>';
       map.appendChild(bar);

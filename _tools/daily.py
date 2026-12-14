@@ -12,6 +12,12 @@ import json, os, sys, time, subprocess, urllib.request
 T0 = time.time()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect2 as C
+try:  # 24.9.17: preload first (28 minutes at most) so the busy public map servers are never the only source
+    import preload
+    preload.main(28)
+    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/pre'])
+except Exception as e: print('preload: skipped tonight -', str(e)[:120])
+T0 = time.time()
 C.DEADLINE = time.time() + 18 * 60
 OUT = 'water/osm'; os.makedirs(OUT, exist_ok=True)
 targets = json.load(open('_tools/crawl-targets.json', encoding='utf8'))
