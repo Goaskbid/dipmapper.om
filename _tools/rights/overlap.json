@@ -1,0 +1,225 @@
+{
+ "pages": {
+  "town-piraeus.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Piraeus"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-st-maarten.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Sint_Maarten"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-falmouth.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Falmouth_(Jamaica)"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-ipanema.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Rio_de_Janeiro/Ipanema"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-genoa.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Genoa"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-ko-phangan.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ko_Pha-ngan"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-dubai.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Dubai"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-jomtien.html": {
+   "at": "2026-12-19",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-nazare.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Nazaré"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-newquay.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Newquay"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-seminyak.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Seminyak"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-unawatuna.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Unawatuna"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-biarritz.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Biarritz"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-westerland.html": {
+   "at": "2026-12-19",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-prerow.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Prerow"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-tropea.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Tropea"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-alghero.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Alghero"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-knokke.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Knokke-Heist"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-singapore.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Singapore"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-lagos.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Lagos_(Portugal)"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-byron-bay.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Byron_Bay"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-jesolo.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Jesolo"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-zingst.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Zingst"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-lloret.html": {
+   "at": "2026-12-19",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Lloret_de_Mar"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-heiligendamm.html": {
+   "at": "2026-12-19",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  }
+ },
+ "checked_pages": 25,
+ "flagged": []
+}
