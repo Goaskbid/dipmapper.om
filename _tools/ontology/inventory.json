@@ -1,0 +1,611 @@
+{
+ "built": "2026-12-19",
+ "datasets": [
+  {
+   "records": 185,
+   "fields": {
+    "id": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "n": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "la": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lo": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "w": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "b": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "o": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "t": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "bc": {
+     "filled": 0.978,
+     "used_in_front_end": true
+    },
+    "se": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "eat": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "e": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "f": {
+     "filled": 0.476,
+     "used_in_front_end": true
+    },
+    "r": {
+     "filled": 0.308,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Town",
+   "file": "plan-index.json#towns",
+   "note": ""
+  },
+  {
+   "records": 673,
+   "fields": {
+    "id": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "n": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "a": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "la": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lo": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "m": {
+     "filled": 0.958,
+     "used_in_front_end": true
+    },
+    "u": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Experience",
+   "file": "plan-index.json#picks",
+   "note": ""
+  },
+  {
+   "records": 52,
+   "fields": {
+    "id": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "n": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "la": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lo": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "fish": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "m": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Fishing water",
+   "file": "plan-index.json#fish",
+   "note": ""
+  },
+  {
+   "records": 40,
+   "fields": {
+    "k": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "n": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "w": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "la": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lo": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Sunset / beach-life spot",
+   "file": "plan-index.json#beach",
+   "note": ""
+  },
+  {
+   "records": 114,
+   "fields": {
+    "k": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "n": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "la": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lo": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "m": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lv": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "u": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Spot guide entry (planner)",
+   "file": "plan-index.json#sports",
+   "note": ""
+  },
+  {
+   "records": 31,
+   "fields": {
+    "name": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lat": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lon": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "water": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "months": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "level": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "wind": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "hazards": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "about": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "links": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "page": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Spot guide entry (sail)",
+   "file": "water/xs/guide-sail.json",
+   "note": "rows are read by position in dm-explore.js (all fields shown in the spot panel and on /spot pages)"
+  },
+  {
+   "entity": "Activity spot (sail, preloaded OSM)",
+   "file": "water/xs/sail.json",
+   "records": 1742,
+   "note": "positional rows [lat, lon, category, name, …]; refreshed nightly from the preload"
+  },
+  {
+   "records": 30,
+   "fields": {
+    "name": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lat": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lon": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "water": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "months": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "level": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "wind": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "hazards": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "about": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "links": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "page": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Spot guide entry (kite)",
+   "file": "water/xs/guide-kite.json",
+   "note": "rows are read by position in dm-explore.js (all fields shown in the spot panel and on /spot pages)"
+  },
+  {
+   "entity": "Activity spot (kite, preloaded OSM)",
+   "file": "water/xs/kite.json",
+   "records": 50,
+   "note": "positional rows [lat, lon, category, name, …]; refreshed nightly from the preload"
+  },
+  {
+   "records": 23,
+   "fields": {
+    "name": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lat": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lon": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "water": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "months": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "level": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "wind": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "hazards": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "about": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "links": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "page": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Spot guide entry (wind)",
+   "file": "water/xs/guide-wind.json",
+   "note": "rows are read by position in dm-explore.js (all fields shown in the spot panel and on /spot pages)"
+  },
+  {
+   "entity": "Activity spot (wind, preloaded OSM)",
+   "file": "water/xs/wind.json",
+   "records": 50,
+   "note": "positional rows [lat, lon, category, name, …]; refreshed nightly from the preload"
+  },
+  {
+   "records": 30,
+   "fields": {
+    "name": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lat": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lon": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "water": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "months": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "level": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "wind": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "hazards": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "about": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "links": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "page": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Spot guide entry (surf)",
+   "file": "water/xs/guide-surf.json",
+   "note": "rows are read by position in dm-explore.js (all fields shown in the spot panel and on /spot pages)"
+  },
+  {
+   "entity": "Activity spot (surf, preloaded OSM)",
+   "file": "water/xs/surf.json",
+   "records": 173,
+   "note": "positional rows [lat, lon, category, name, …]; refreshed nightly from the preload"
+  },
+  {
+   "records": 114,
+   "fields": {
+    "clim": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "wiki": {
+     "filled": 0.974,
+     "used_in_front_end": true
+    },
+    "at": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    }
+   },
+   "entity": "Seasonal climate profile + Wikipedia context",
+   "file": "water/xs/guide-enrich.json",
+   "note": ""
+  },
+  {
+   "records": 1419,
+   "fields": {
+    "qid": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "name": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lat": {
+     "filled": 0.999,
+     "used_in_front_end": true
+    },
+    "lon": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 0.981,
+     "used_in_front_end": true
+    },
+    "designation": {
+     "filled": 1.0,
+     "used_in_front_end": false
+    },
+    "image": {
+     "filled": 0.73,
+     "used_in_front_end": true
+    },
+    "website": {
+     "filled": 0.122,
+     "used_in_front_end": true
+    },
+    "wikipedia": {
+     "filled": 0.694,
+     "used_in_front_end": true
+    },
+    "area_km2": {
+     "filled": 0.672,
+     "used_in_front_end": false
+    }
+   },
+   "entity": "Ramsar site",
+   "file": "water/ramsar.json",
+   "note": ""
+  },
+  {
+   "records": 132,
+   "fields": {
+    "qid": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "name": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lat": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "lon": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "cc": {
+     "filled": 0.985,
+     "used_in_front_end": true
+    },
+    "designation": {
+     "filled": 1.0,
+     "used_in_front_end": false
+    },
+    "image": {
+     "filled": 0.902,
+     "used_in_front_end": true
+    },
+    "website": {
+     "filled": 0.811,
+     "used_in_front_end": true
+    },
+    "wikipedia": {
+     "filled": 0.917,
+     "used_in_front_end": true
+    },
+    "area_km2": {
+     "filled": 0.712,
+     "used_in_front_end": false
+    }
+   },
+   "entity": "Dark sky place",
+   "file": "water/darksky.json",
+   "note": ""
+  },
+  {
+   "entity": "Wildlife place",
+   "file": "water/nature-points.json",
+   "records": 19959,
+   "note": "positional rows"
+  },
+  {
+   "entity": "Preloaded place (OSM)",
+   "file": "water/pre/*",
+   "records": 18451,
+   "tiles": 34
+  }
+ ],
+ "filled_but_unused_fields": [
+  [
+   "Ramsar site",
+   "designation"
+  ],
+  [
+   "Ramsar site",
+   "area_km2"
+  ],
+  [
+   "Dark sky place",
+   "designation"
+  ],
+  [
+   "Dark sky place",
+   "area_km2"
+  ]
+ ]
+}

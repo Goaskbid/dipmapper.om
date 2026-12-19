@@ -35,6 +35,36 @@ def wiki(la, lo):
             c = credit(p['pageimage'])
             if c: w.update({'t': p['title'], 'x': p['extract'][:600], 'img': p['thumbnail']['source']}); w.update(c); break
     return w
+FAC_Q = ('[out:json][timeout:25];(nwr(around:3000,{la},{lo})[leisure~"^(slipway|marina)$"];nwr(around:3000,{la},{lo})[amenity=boat_rental];'
+         'nwr(around:3000,{la},{lo})[shop~"^(water_sports|surf|kite|boat)$"];nwr(around:3000,{la},{lo})[sport~"kitesurfing|windsurfing|surfing|sailing|wakeboarding"];'
+         'nwr(around:2000,{la},{lo})[amenity~"^(parking|toilets|shower)$"];nwr(around:3000,{la},{lo})[emergency~"^lifeguard"];);out tags center 300;')
+def facilities(la, lo):
+    """What is mapped around a spot in OpenStreetMap (ODbL): launch, rental, schools/clubs, parking, toilets, showers, lifeguards."""
+    import math
+    body = urllib.parse.urlencode({'data': FAC_Q.format(la=la, lo=lo)}).encode()
+    for url in ('https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter'):
+        try:
+            j = json.load(urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'User-Agent': UA}), timeout=60))
+            if j.get('remark'): continue
+            break
+        except Exception: j = None
+    if not j: return None
+    c, near = {}, []
+    for e in j.get('elements', []):
+        t = e.get('tags', {}); y = e.get('lat') or (e.get('center') or {}).get('lat'); x = e.get('lon') or (e.get('center') or {}).get('lon')
+        if t.get('leisure') == 'slipway': k = 'slipway'
+        elif t.get('leisure') == 'marina': k = 'marina'
+        elif t.get('amenity') == 'boat_rental' or t.get('shop') in ('water_sports', 'surf', 'kite', 'boat'): k = 'rental'
+        elif t.get('sport'): k = 'school'
+        elif t.get('amenity') in ('parking', 'toilets', 'shower'): k = t['amenity']
+        elif str(t.get('emergency', '')).startswith('lifeguard'): k = 'lifeguard'
+        else: continue
+        c[k] = c.get(k, 0) + 1
+        if k in ('school', 'rental', 'marina') and t.get('name') and y and x:
+            d = 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(y - la) / 2) ** 2 + math.cos(math.radians(la)) * math.cos(math.radians(y)) * math.sin(math.radians(x - lo) / 2) ** 2))
+            near.append([t['name'][:60], k, round(d, 1)])
+    near.sort(key=lambda z: z[2])
+    return {'c': c, 'n': near[:4], 'at': time.strftime('%Y-%m-%d'), 'src': 'OpenStreetMap (ODbL)'}
 def main(budget_s=600):
     T0 = time.time()
     try: old = json.load(open(OUT, encoding='utf8'))
@@ -45,7 +75,7 @@ def main(budget_s=600):
         except Exception: continue
         for i, r in enumerate(rows):
             key = '%s:%.3f,%.3f' % (kind, r[2], r[3]); cur = S.get(key, {})
-            stale = 'wiki' in cur and cur['wiki'].get('v') != 2  # 24.9.29: photos without author/licence are fetched again first
+            stale = ('wiki' in cur and cur['wiki'].get('v') != 2) or 'fac' not in cur  # 24.9.29: photos without author/licence are fetched again first
             if (not stale and time.time() - cur.get('at', 0) < 30 * 86400) or time.time() - T0 > budget_s: continue
             try: cur['clim'] = power(r[2], r[3])
             except Exception as e: print('enrich: POWER failed for', r[0], str(e)[:60])
@@ -53,7 +83,11 @@ def main(budget_s=600):
                 w = wiki(r[2], r[3])
                 if w: cur['wiki'] = w
             except Exception as e: print('enrich: Wikipedia failed for', r[0], str(e)[:60])
+            try:
+                f = facilities(r[2], r[3])
+                if f is not None: cur['fac'] = f
+            except Exception as e: print('enrich: facilities failed for', r[0], str(e)[:60])
             cur['at'] = time.time(); S[key] = cur; n += 1; time.sleep(1)
-    json.dump({'source': 'NASA POWER (public domain); Wikipedia text (CC BY-SA 4.0); photos from Wikimedia Commons, each with its author and licence', 'at': time.strftime('%Y-%m-%d'), 's': S}, open(OUT, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'source': 'NASA POWER (public domain); facilities from OpenStreetMap (ODbL); Wikipedia text (CC BY-SA 4.0); photos from Wikimedia Commons, each with its author and licence', 'at': time.strftime('%Y-%m-%d'), 's': S}, open(OUT, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print('explorer enrich: %d spots refreshed, %d stored' % (n, len(S)))
 if __name__ == '__main__': main()

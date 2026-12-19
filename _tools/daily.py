@@ -51,6 +51,21 @@ try:  # 24.9.18: live disaster alerts (GDACS, UN/EC – tropical cyclones, quake
         add('water/alerts.json'); stage('alerts', True, '%d alerts' % len(j['features']))
     else: stage('alerts', False, 'no usable answer: ' + (err or str(j)[:120]))
 except Exception as e: stage('alerts', False, e)
+try:  # 24.9.30: weekly worldwide kite / windsurf / surf points from OpenStreetMap
+    import sport_points
+    sp = sport_points.run()
+    add('water/xs/kite.json', 'water/xs/wind.json', 'water/xs/surf.json', '_tools/sport-points-state.json'); stage('sport-points', True, str(sp.get('res', 'not due')))
+except Exception as e: stage('sport-points', False, e)
+try:  # 24.9.30: author and licence for every Commons photo on static pages (water/credits + credits written into the pages)
+    import commons_credits
+    cc = commons_credits.run(300)
+    add('water/credits', *cc['pages']); stage('photo-credits', True, '%d known, %d to go, %d pages credited' % (cc['known'], cc['left'], len(cc['pages'])))
+except Exception as e: stage('photo-credits', False, e)
+try:  # 24.9.30: copied-wording check of town guides against the Wikivoyage/Wikipedia articles they cite
+    import text_overlap
+    ov = text_overlap.run(25, 150)
+    add('_tools/rights/overlap.json'); stage('rights-overlap', True, '%d checked, %d flagged' % (ov['checked_pages'], len(ov['flagged'])))
+except Exception as e: stage('rights-overlap', False, e)
 try:  # 24.9.29: press monitor – DipMapper's own configuration and archive (_tools/press/dipmapper.json -> water/press/dipmapper.json)
     import press
     pm = press.run('dipmapper', 240)

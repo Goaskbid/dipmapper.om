@@ -285,6 +285,12 @@ try:
             if not ok: fail['feature missing (see _tools/features.json)'].append('%s: %s' % (_ft['id'], ' '.join(map(str, _c[1:]))))
     info['features_checked'] = len(_F['features'])
 except FileNotFoundError: warn['feature register missing'].append('_tools/features.json')
+try:  # 24.9.30 rights gate: every data host the code calls must be approved in _tools/rights/register.json
+    import subprocess as _sp
+    _r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rights_check.py'), ROOT, '--no-render'], capture_output=True, text=True)
+    if _r.returncode: fail['rights gate (_tools/rights/register.json)'] += [l.strip() for l in _r.stdout.splitlines() if l.startswith('  ') and ('PROHIBITED' in l or 'register' in l or 'dm-compliance' in l) and ' – ' in l] or ['rights_check failed']
+    info['rights_gate'] = 'passed' if not _r.returncode else 'failed'
+except Exception as _e: warn['rights gate not run'].append(str(_e))
 nf = sum(len(v) for v in fail.values()); nw = sum(len(v) for v in warn.values())
 out = {'info': info, 'fail': {k: v for k, v in fail.items()}, 'warn': {k: v for k, v in warn.items()}}
 if '--json' in sys.argv: json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1, ensure_ascii=False)

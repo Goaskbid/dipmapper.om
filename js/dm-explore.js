@@ -266,8 +266,18 @@ function guideMarkers() {
   });
 }
 D.addEventListener('click', function (e) { var a = e.target.closest('a[data-gid]'); if (a) { e.preventDefault(); pick(a.getAttribute('data-gid')); } });
+function facBlock(f) {
+  /* 24.9.30: what OpenStreetMap shows around the spot – launch, rental, schools, parking, toilets, showers, lifeguards */
+  if (!f || !f.c) return '';
+  var L = [['slipway', 'boat', 'slipway', 'slipways'], ['marina', 'ship', 'marina', 'marinas'], ['school', 'flag', 'school or club', 'schools and clubs'], ['rental', 'kayak', 'rental or shop', 'rentals and shops'], ['parking', 'pin', 'car park', 'car parks'], ['toilets', 'drop', 'toilet', 'toilets'], ['shower', 'swim', 'shower', 'showers'], ['lifeguard', 'lifebuoy', 'lifeguard post', 'lifeguard posts']];
+  var it = L.filter(function (x) { return f.c[x[0]]; }).map(function (x) { var n = f.c[x[0]]; return '<span><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + x[1] + '"/></svg><b>' + n + '</b> ' + (n === 1 ? x[2] : x[3]) + '</span>'; });
+  var miss = L.filter(function (x) { return !f.c[x[0]]; }).map(function (x) { return x[3]; });
+  return '<section class="gxFac"><h3>Mapped around the spot</h3>' + (it.length ? '<div class="gxFacL">' + it.join('') + '</div>' : '<p>Nothing mapped yet within 3 km.</p>') +
+    (f.n && f.n.length ? '<p class="gxFacN">' + f.n.map(function (z) { return esc(z[0]) + ' <small>(' + z[2] + ' km)</small>'; }).join(' · ') + '</p>' : '') +
+    '<small>Launch, rental and schools within 3 km, services within 2 km, from OpenStreetMap (ODbL), checked ' + esc(f.at) + '. ' + (miss.length ? 'Not mapped: ' + miss.join(', ') + ' – that does not prove they are missing.' : '') + '</small></section>';
+}
 function guideBlock(g) {
-  return linksBlock(g) + climBlock(g) + '<section class="gxP"><p class="gxA">' + esc(g.about) + '</p><div class="gxPL"><span><b>Best months</b>' + mstrip(g.m) + '</span><span><b>Level</b>' + esc(g.lv) + '</span><span><b>' + (KIND === 'surf' ? 'Swell' : 'Wind') + '</b>' + esc(g.wind) + '</span><span><b>Water</b>' + (g.water === 'lake' ? 'Lake' : 'Sea') + '</span></div><p class="gxH"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-alert"/></svg> ' + esc(g.haz) + '</p><p class="dxNote">From the DipMapper spot guide (curated). The live numbers below come from the forecast and the long-term record for this exact point.</p></section>';
+  return linksBlock(g) + climBlock(g) + facBlock(g.en && g.en.fac) + '<section class="gxP"><p class="gxA">' + esc(g.about) + '</p><div class="gxPL"><span><b>Best months</b>' + mstrip(g.m) + '</span><span><b>Level</b>' + esc(g.lv) + '</span><span><b>' + (KIND === 'surf' ? 'Swell' : 'Wind') + '</b>' + esc(g.wind) + '</span><span><b>Water</b>' + (g.water === 'lake' ? 'Lake' : 'Sea') + '</span></div><p class="gxH"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-alert"/></svg> ' + esc(g.haz) + '</p><p class="dxNote">From the DipMapper spot guide (curated). The live numbers below come from the forecast and the long-term record for this exact point.</p></section>';
 }
 function loadWorld() {
   if (KIND === 'wet' || KIND === 'dark') return Promise.resolve();
@@ -454,7 +464,7 @@ function pick(id) {
   sportPanel(p);
 }
 function head(p, sub) {
-  var img = p.img ? '<img class="dxImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(p.img) + '?width=640" alt="" loading="lazy" width="640" height="400"><small class="dxCred">Photo: Wikimedia Commons</small>' : '';
+  var img = p.img ? '<img class="dxImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(p.img) + '?width=640" alt="" loading="lazy" width="640" height="400">' : '';
   return '<div class="dxHead">' + img + '<h2>' + esc(p.n || 'Unnamed place') + '</h2><p class="dxSub">' + sub + '</p></div>';
 }
 function links(p) {

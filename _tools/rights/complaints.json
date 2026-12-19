@@ -1,0 +1,5 @@
+{
+ "note": "Rights-holder complaints and correction requests (terms#takedown). One entry per complaint: received, claimant, contact (kept here only if the claimant agrees; otherwise 'on file at info@'), url, material, alleged_right, register_source_id, containment (what was hidden and when), result, correction, resolved. A disputed item stays hidden until a documented rights basis exists.",
+ "fields": ["received", "claimant", "contact", "url", "material", "alleged_right", "register_source_id", "containment", "result", "correction", "resolved"],
+ "complaints": []
+}

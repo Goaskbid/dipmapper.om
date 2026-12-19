@@ -1,6 +1,6 @@
 {
  "name": "DipMapper water ontology",
- "version": "24.9.29",
+ "version": "24.9.30",
  "url": "https://dipmapper.com/water-ontology",
  "licence": "Schema description © DipMapper.com. Reuse of the structure with a link is welcome; content terms at https://dipmapper.com/terms#rights",
  "evidence_levels": [
@@ -338,6 +338,34 @@
    "source": "Calculated by DipMapper",
    "evidence": "calculated",
    "identifier": "Explorer + place + time"
+  },
+  {
+   "name": "Visitor context",
+   "covers": "Where the visitor is or plans to go, the month, the level chosen (beginner to expert) and optional body weight for gear sizing",
+   "source": "The visitor's own browser – nothing is sent to us or stored on a server, no account",
+   "evidence": "calculated",
+   "identifier": "none (anonymous, kept in the browser)"
+  },
+  {
+   "name": "Activity",
+   "covers": "Swimming, beach day, snorkelling, diving, paddling (SUP, kayak, canoe), sailing, kitesurfing, windsurfing, surfing, fishing, wildlife watching, ice skating",
+   "source": "DipMapper activity taxonomy",
+   "evidence": "curated",
+   "identifier": "activity key (swim, dive, sail, kite, wind, surf, fish …)"
+  },
+  {
+   "name": "Activity opportunity",
+   "covers": "One activity at one place: the months it works, the level it suits, what it needs (wind, waves, tide, access) and the evidence behind each part",
+   "source": "Spot guides, curated experiences, fishing waters, dive spots and seasons, joined with live and climate conditions",
+   "evidence": "curated",
+   "identifier": "activity key + place ID"
+  },
+  {
+   "name": "Rights record",
+   "covers": "Licence, rights holder, conditions and approval status of every source the site uses",
+   "source": "DipMapper rights register (/sources#rights-register)",
+   "evidence": "official",
+   "identifier": "source ID"
   }
  ],
  "relations": [
@@ -460,6 +488,36 @@
    "subject": "A wetland",
    "predicate": "may hold",
    "object": "a Ramsar listing and bird records, and links to wildlife, paddling and fishing rules"
+  },
+  {
+   "subject": "An activity opportunity",
+   "predicate": "joins",
+   "object": "an activity, a place, the months it works, the level it suits and the evidence behind it – the core question: what can I do here, now or in my travel month"
+  },
+  {
+   "subject": "The month planner",
+   "predicate": "gathers for a town and month",
+   "object": "the experiences in season, sail, kite, windsurf and surf spots, fishing waters, festivals, sunset spots and seasonal risks within reach"
+  },
+  {
+   "subject": "A spot guide entry",
+   "predicate": "is in reach of",
+   "object": "beach towns within 250 km, so a town plan lists the water-sport spots that work that month and for which level"
+  },
+  {
+   "subject": "Conditions",
+   "predicate": "change the suitability of",
+   "object": "an activity opportunity – wind and shore angle for kiting, waves and tide for surfing, water quality for swimming – never one score for everything"
+  },
+  {
+   "subject": "Every source",
+   "predicate": "has",
+   "object": "a rights record; a release is refused if the code calls a source without an approved record"
+  },
+  {
+   "subject": "A data file derived from OpenStreetMap",
+   "predicate": "is offered under",
+   "object": "the Open Database License 1.0, while DipMapper's own texts, rankings and curated records stay its own"
   }
  ]
 }

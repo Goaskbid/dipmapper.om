@@ -244,10 +244,13 @@ def explorer_points():
                         out[k][(round(e[2], 3), round(e[3], 3))] = [round(e[2], 4), round(e[3], 4), c, (g.get('name') or '')[:60], e[0][0] + str(e[1])]
     os.makedirs('water/xs', exist_ok=True)
     for k, d in out.items():
-        rows = sorted(d.values())
         path = 'water/xs/%s.json' % k
-        try: old = len(json.load(open(path, encoding='utf8')).get('p', []))
-        except Exception: old = 0
+        try: prev = json.load(open(path, encoding='utf8')).get('p', [])
+        except Exception: prev = []
+        old = len(prev)
+        keep = {(r[4] if len(r) > 4 else '%s,%s' % (r[0], r[1])): r for r in prev}  # 24.9.30: merge – keeps the weekly worldwide sport points
+        for r in d.values(): keep[r[4]] = r
+        rows = sorted(keep.values())
         if not rows or len(rows) < old / 2: print('explorer points: %s kept (%d new vs %d)' % (k, len(rows), old)); continue
         body = json.dumps({'licence': 'OpenStreetMap contributors, ODbL', 'at': time.strftime('%Y-%m-%d'), 'p': rows}, ensure_ascii=False, separators=(',', ':'))
         if len(body) > 4_000_000: rows = [r for r in rows if r[3] or r[2] != 'p']; body = json.dumps({'licence': 'OpenStreetMap contributors, ODbL', 'at': time.strftime('%Y-%m-%d'), 'p': rows}, ensure_ascii=False, separators=(',', ':'))

@@ -1177,6 +1177,156 @@
      "data-p','xsport'"
     ]
    ]
+  },
+  {
+   "id": "rights-register-gate",
+   "name": "Machine-readable rights register; release refused when code calls an unapproved source; register shown on /sources; ODbL offer for OSM-derived files",
+   "checks": [
+    [
+     "exists",
+     "_tools/rights/register.json"
+    ],
+    [
+     "exists",
+     "_tools/rights_check.py"
+    ],
+    [
+     "contains",
+     "_tools/site_gate.py",
+     "rights_check.py"
+    ],
+    [
+     "contains",
+     "sources.html",
+     "rights-register"
+    ],
+    [
+     "contains",
+     "LICENSE.txt",
+     "Open Database License 1.0"
+    ],
+    [
+     "exists",
+     "_tools/rights/complaints.json"
+    ]
+   ]
+  },
+  {
+   "id": "photo-credit-guard",
+   "name": "Commons photos only with author and licence: runtime guard, nightly credit store and static credits on pages; NC/ND and author-less photos removed",
+   "checks": [
+    [
+     "contains",
+     "dm-compliance.js",
+     "photo-credit guard"
+    ],
+    [
+     "exists",
+     "_tools/commons_credits.py"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "commons_credits.run"
+    ],
+    [
+     "contains",
+     "dm-ui.js",
+     "non-?commercial|no ?deriv"
+    ]
+   ]
+  },
+  {
+   "id": "copy-check",
+   "name": "Nightly copied-wording check of town guides against cited Wikivoyage/Wikipedia articles",
+   "checks": [
+    [
+     "exists",
+     "_tools/text_overlap.py"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "text_overlap.run"
+    ]
+   ]
+  },
+  {
+   "id": "ontology-activity-opportunity",
+   "name": "Activity opportunity in the ontology; month planner lists sail/kite/windsurf/surf spots in reach with season and level; data-utilisation inventory",
+   "checks": [
+    [
+     "contains",
+     "water-ontology.json",
+     "Activity opportunity"
+    ],
+    [
+     "contains",
+     "plan.html",
+     "Sail, kite, windsurf and surf within 250 km"
+    ],
+    [
+     "contains",
+     "plan-index.json",
+     "\"sports\""
+    ],
+    [
+     "exists",
+     "_tools/onto_inventory.py"
+    ]
+   ]
+  },
+  {
+   "id": "spot-facilities",
+   "name": "Facilities mapped around each spot guide (slipways, schools, rentals, parking, toilets, showers, lifeguards) and weekly worldwide kite/windsurf/surf points",
+   "checks": [
+    [
+     "contains",
+     "_tools/explorer_enrich.py",
+     "def facilities"
+    ],
+    [
+     "contains",
+     "js/dm-spot.js",
+     "facBlock"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "function facBlock"
+    ],
+    [
+     "exists",
+     "_tools/sport_points.py"
+    ]
+   ]
+  },
+  {
+   "id": "honest-radius-and-match",
+   "name": "Swim list marks places outside the chosen radius; 'Match x/5 – our score, not reviews' without a 3.0 floor",
+   "checks": [
+    [
+     "contains",
+     "js/app.js",
+     "outside radius"
+    ],
+    [
+     "contains",
+     "js/app.js",
+     "our score, not reviews"
+    ]
+   ]
+  },
+  {
+   "id": "press-alert-fallback",
+   "name": "Press alerts reach the owner as an issue or, without issue permission, as a commit comment",
+   "checks": [
+    [
+     "contains",
+     "_tools/press.py",
+     "commit comment"
+    ]
+   ]
   }
  ]
 }

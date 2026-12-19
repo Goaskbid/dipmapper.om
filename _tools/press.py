@@ -147,10 +147,17 @@ def run(product, budget=240):
     alerts = [a for a in reg['items'].values() if a['sentiment'] == 'negative' and a['tier'] <= cfg.get('alert_tier', 2) and not a.get('alerted')]
     if alerts and os.environ.get('GITHUB_TOKEN') and os.environ.get('GITHUB_REPOSITORY'):
         body = '\n\n'.join('**%s** – %s (%s, %s)\n%s\nType: %s · Tier %d · Sentiment: negative\nWhy it matters: tier %d publication; criticism near the product name.' % (a['publication'], a['headline'], a['date'], a['country'] or 'country unknown', a['url'], a['type'], a['tier'], a['tier']) for a in alerts)
-        try:
-            urllib.request.urlopen(urllib.request.Request('https://api.github.com/repos/%s/issues' % os.environ['GITHUB_REPOSITORY'], data=json.dumps({'title': '[press alert] %s: %d significant critical article(s)' % (cfg['name'], len(alerts)), 'body': body}).encode(), headers={'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json', 'User-Agent': UA}), timeout=30)
-            for a in alerts: a['alerted'] = time.strftime('%Y-%m-%d')
-        except Exception as e: print('alert issue not created', e)
+        hdr = {'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json', 'User-Agent': UA}
+        title = '[press alert] %s: %d significant critical article(s)' % (cfg['name'], len(alerts))
+        def post(url, payload): urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(payload).encode(), headers=hdr), timeout=30)
+        try:  # an issue e-mails the repository owner; needs 'issues: write' in the workflow
+            post('https://api.github.com/repos/%s/issues' % os.environ['GITHUB_REPOSITORY'], {'title': title, 'body': body}); how = 'issue'
+        except Exception as e:
+            try:  # fallback that works with 'contents: write' only: a comment on the current commit notifies the repository's watchers (the owner by default)
+                post('https://api.github.com/repos/%s/commits/%s/comments' % (os.environ['GITHUB_REPOSITORY'], os.environ.get('GITHUB_SHA', '')), {'body': '## ' + title + '\n\n' + body}); how = 'commit comment'
+            except Exception as e2: how = None; print('press alert not delivered', e, e2)
+        if how:
+            for a in alerts: a['alerted'] = time.strftime('%Y-%m-%d') + ' via ' + how
     pub = [{k: v for k, v in a.items() if k not in ('sentiment', 'note', 'alerted', 'status', 'hits')} for a in reg['items'].values() if a['status'] == 'published' and not a.get('dead')]
     pub.sort(key=lambda a: a['date'] or '', reverse=True); pub.sort(key=lambda a: a['tier'])  # tier 1 first, newest first inside each tier
     items = list(reg['items'].values())

@@ -3,3 +3,6 @@
 No licence is granted. The content, selection and arrangement of data, rankings, texts, design and software of DipMapper.com may not be copied, scraped, republished, used to train AI models or reused without written permission.
 Third-party material keeps its own licence (see https://dipmapper.com/sources).
 Full terms: https://dipmapper.com/terms#rights
+
+Exception – data derived from OpenStreetMap:
+The data files that DipMapper derives from OpenStreetMap (water/pre/, water/osm/, water/nx/, the point files in water/xs/ and water/w_*.json) are made available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). © OpenStreetMap contributors. Other third-party material keeps its own licence; see the rights register at https://dipmapper.com/sources#rights-register.
