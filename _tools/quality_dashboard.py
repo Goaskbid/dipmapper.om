@@ -75,6 +75,20 @@ q = J('_tools/rights/quarantine.json'); metric('Curated records', 'held back in 
 # 5. photos and credits
 cr = glob.glob(os.path.join(R, 'water/credits/*.json')); nc = sum(len(J(os.path.relpath(f, R))) for f in cr) if cr else 0
 metric('Photos', 'Commons files with stored author + licence', nc, '-', 'entries in water/credits/*.json (filled nightly)')
+# 5b. photo audit over every page: images, third-party images, and whether a credit sits next to them
+PI = collections.Counter(); pages_ph = 0
+for f in glob.glob(os.path.join(R, '**', '*.html'), recursive=True):
+    if '/_tools/' in f or '/.git/' in f: continue
+    h = open(f, encoding='utf8', errors='ignore').read()
+    imgs = re.findall(r'<img[^>]+src="([^"]+)"', h)
+    ext = [u for u in imgs if 'wikimedia' in u or 'unsplash' in u or 'Special:FilePath' in u]
+    if ext: pages_ph += 1
+    PI['third-party images'] += len(ext); PI['credit elements'] += len(re.findall(r'(?i)(class="dmCred|Photo: |<figcaption)', h))
+metric('Photos', 'pages with third-party photos', pages_ph, '-', 'HTML pages with a Commons or Unsplash image in the static page')
+metric('Photos', 'third-party images / credit elements in static pages', '%d / %d' % (PI['third-party images'], PI['credit elements']), '%d images' % PI['third-party images'], 'static count only; the browser guard credits each Commons photo from its file record or removes it, and the nightly bake writes credits into the pages', 'filling nightly')
+try:
+    cs = json.load(open(os.path.join(R, '_tools/curated/summary.json'))); metric('Curated from OpenStreetMap', 'places', cs['places'], '%d countries' % cs['countries'], 'named places with enough mapped facts (website, phone, hours, operator, fee, access …)', 'ok')
+except Exception: pass
 # 6. sources
 sh = J('water/source-health.json'); bad = [k for k, v in sh.items() if v.get('status') != 'ok']
 metric('Live sources', 'healthy', '%d of %d' % (len(sh) - len(bad), len(sh)), '%d monitored sources' % len(sh), 'last nightly check returned OK', 'ok' if not bad else 'see ' + ', '.join(bad[:3]))

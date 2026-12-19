@@ -66,7 +66,7 @@ if os.path.exists(src) and '--no-render' not in sys.argv:
         for s in reg['sources'])
     block = ('<!--RIGHTS-->\n<section id="rights-register"><h2>Rights register: every source, its licence and how we comply</h2>'
              '<p>Checked %s, next review %s. A release is refused automatically when the code calls a source that is not approved here. '
-             'Data files that DipMapper derives from OpenStreetMap (water/pre, water/osm, water/nx, water/xs/sail.json, kite.json, wind.json, surf.json and wet.json, and water/w_*.json) are made available under the '
+             'Data files that DipMapper derives from OpenStreetMap (water/pre, water/osm, water/nx, water/xs/sail.json, kite.json, wind.json, surf.json and wet.json, water/w_*.json and the curated/m/*.json map files) are made available under the '
              '<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener license">Open Database License 1.0</a>; © OpenStreetMap contributors. '
              'Found something of yours used wrongly? Write to <a href="mailto:info@dipmapper.com">info@dipmapper.com</a> – see <a href="/terms#takedown">removal requests</a>.</p>'
              '<div class="tblWrap"><table><thead><tr><th>Source</th><th>Rights holder</th><th>Licence or terms</th><th>Status and conditions</th></tr></thead><tbody>%s</tbody></table></div></section>\n<!--/RIGHTS-->') % (reg['checked'], reg['next_review'], rows)

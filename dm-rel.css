@@ -1969,3 +1969,5 @@ ul.dmTiles li a:active,ol.dmTiles li a:active{transform:scale(.98);background:#e
 .dmTiI{flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:var(--c);display:grid;place-items:center}
 .dmTiI .ic{width:18px;height:18px;color:#fff;fill:#fff}
 .dmAuto{margin:16px 0}
+.atX{margin:4px 0 8px;font:500 14px/1.5 Manrope,system-ui,sans-serif;color:#3d5d63}
+.atX a{color:#0b6e7f;font-weight:700}

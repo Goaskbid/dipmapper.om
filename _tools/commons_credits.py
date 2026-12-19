@@ -11,7 +11,10 @@ def fname(u):
     m = re.search(r'Special:FilePath/([^?#]+)|commons/(?:thumb/)?[0-9a-f]/[0-9a-f]{2}/([^/?#]+)', u)
     return urllib.parse.unquote(m.group(1) or m.group(2)).replace('_', ' ') if m else None
 def shard(n): return sum(n.encode('utf-8')) % 16
-def clean(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h or ''))).strip()
+def clean(h):
+    t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h or ''))).strip()
+    t = re.sub(r'\s+([,.;:])', r'\1', t); t = re.sub(r'\b(from|in|at|by)\s*,\s*', r'\1 ', t); t = re.sub(r'(,\s*){2,}', ', ', t)  # 24.9.34: no "from , USA" after links are stripped
+    return t.strip(' ,;:')
 def fetch(names):
     q = urllib.parse.urlencode({'action': 'query', 'prop': 'imageinfo', 'iiprop': 'extmetadata', 'format': 'json', 'titles': '|'.join('File:' + n for n in names)})
     j = json.load(urllib.request.urlopen(urllib.request.Request('https://commons.wikimedia.org/w/api.php?' + q, headers={'User-Agent': UA}), timeout=40))

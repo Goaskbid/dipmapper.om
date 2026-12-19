@@ -61,6 +61,13 @@ try:  # 24.9.30: author and licence for every Commons photo on static pages (wat
     cc = commons_credits.run(300)
     add('water/credits', *cc['pages']); stage('photo-credits', True, '%d known, %d to go, %d pages credited' % (cc['known'], cc['left'], len(cc['pages'])))
 except Exception as e: stage('photo-credits', False, e)
+try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with the preload every night
+    import curate_osm
+    cu = curate_osm.run()
+    import atlas_context
+    ac = atlas_context.run(); add('atlas')
+    add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%d places on %d pages' % (cu['places'], len(cu['pages'])))
+except Exception as e: stage('curated-places', False, e)
 try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)
     import quality_dashboard
     qd = quality_dashboard.run()
@@ -72,7 +79,7 @@ except Exception as e: stage('data-quality', False, e)
 try:  # 24.9.31: Red List categories from Wikidata (CC0) instead of IUCN's own site
     import status_check
     sc = status_check.run()
-    add('fish', '_tools/rights/conservation-status.json', *[p for p in sc['pages_changed'] if not p.startswith('fish/')]); stage('conservation-status', True, '%d species, %d with category' % (sc['species'], sc['with_status']))
+    add('fish', '_tools/rights/conservation-status.json', *[p for p in sc['pages_changed'] if not p.startswith('fish/')]); stage('conservation-status', True, sc.get('skipped') or '%d species, %d with category' % (sc['species'], sc['with_status']))
 except Exception as e: stage('conservation-status', False, e)
 try:  # 24.9.30: copied-wording check of town guides against the Wikivoyage/Wikipedia articles they cite
     import text_overlap

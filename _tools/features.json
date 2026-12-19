@@ -1525,6 +1525,55 @@
      "bus_stop"
     ]
    ]
+  },
+  {
+   "id": "curated-osm-directory",
+   "name": "Curated water places from OpenStreetMap: country and category pages with map, descriptions from facts, context and ODbL notice; rebuilt nightly",
+   "checks": [
+    [
+     "exists",
+     "_tools/curate_osm.py"
+    ],
+    [
+     "exists",
+     "curated/index.html"
+    ],
+    [
+     "contains",
+     "curated/index.html",
+     "dmTabMap"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "curate_osm"
+    ],
+    [
+     "contains",
+     "LICENSE.txt",
+     "curated/m/"
+    ]
+   ]
+  },
+  {
+   "id": "atlas-context",
+   "name": "Atlas cards carry an 'around it' paragraph from connected data (town guide, curated places, EEA water, Ramsar, wildlife)",
+   "checks": [
+    [
+     "exists",
+     "_tools/atlas_context.py"
+    ],
+    [
+     "contains",
+     "atlas/beach-spain.html",
+     "class=\"atX\""
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     ".atX"
+    ]
+   ]
   }
  ]
 }

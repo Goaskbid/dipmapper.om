@@ -76,6 +76,8 @@ def audit(t, tags):
     if tags.get('leisure') == 'swimming_pool' and (not tags.get('name') or acc == 'customers'): return None
     if tags.get('leisure') == 'slipway' and not tags.get('name') and tags.get('boat') != 'yes': return None
     out = {k: v for k, v in tags.items() if k in KEEP and v}
+    for k in ('email', 'contact:email'):  # 24.9.34: private-looking mailboxes (iCloud) are not republished – site rule: no private e-mail addresses
+        if '@icloud.com' in out.get(k, '').lower(): out.pop(k)
     img = out.get('image', '')
     if img and not re.search(r'^(https?://(upload|commons)\.wikimedia\.org/|File:)', img): out.pop('image')
     if out.get('wikimedia_commons') and not out['wikimedia_commons'].startswith(('File:', 'Category:')): out.pop('wikimedia_commons')

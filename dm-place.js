@@ -428,7 +428,7 @@
   function actOf(t) { for (var i = 0; i < ACT.length; i++) if (ACT[i][0].test(t)) return ACT[i]; return [null, 'pin', '#0b6e7f']; }
   var DTI = { 'season': 'calendar', 'opening': 'calendar', 'address': 'pin', 'where': 'pin', 'getting there': 'compass', 'public transport': 'compass', 'parking': 'locate', 'access': 'shield', 'entry': 'tag', 'price': 'tag', 'operator': 'flag', 'setting': 'leaf', 'phone': 'phone', 'e-mail': 'mail', 'requirements': 'check', 'plan around': 'alert', 'sources': 'book' };
   function vizCards() {
-    var main = D.querySelector('main') || D.body; if (!main || seen(main, 'viz')) return;
+    var main = D.querySelector('main') || D.body; if (!main) return;  /* runs again later: a card whose photo the credit guard removed gets a strip then */
     var cards = [].slice.call(main.querySelectorAll('article')).filter(function (c) { return !c.closest('.prG,#prG,#prG1,.dmTabMap,.gxP,nav,footer') && cardLL(c); });
     if (!cards.length) return;
     var P = cards.map(function (c) { var ll = cardLL(c), h = c.querySelector('h2,h3'), n = h ? (h.childNodes[h.childNodes.length > 1 && h.firstChild.nodeName === 'SPAN' ? 1 : 0].textContent || h.textContent).trim() : ''; return { c: c, la: ll[0], lo: ll[1], n: n.replace(/\s*Verified$/, '') }; });
@@ -453,7 +453,7 @@
     }
     /* b) a picture strip on every card that has no picture */
     P.forEach(function (p) {
-      var c = p.c; if (c.querySelector('img,picture,canvas,.dmCv,svg:not(.ic)')) return;
+      var c = p.c; if (c.querySelector('.dmCv') || [].some.call(c.querySelectorAll('img,picture,canvas'), function (x) { return x.isConnected && !x.hidden && x.style.display !== 'none'; }) || c.querySelector('svg:not(.ic):not(.dmCvLoc)')) return;
       var kind = ((c.querySelector('.kind') || {}).textContent || ''), a = actOf(p.n + ' ' + kind + ' ' + D.title), t = c.textContent, pt = xy(p);
       var dots = P.length > 1 ? P.map(function (q) { var z = xy(q); return q === p ? '' : '<circle cx="' + z[0].toFixed(1) + '" cy="' + z[1].toFixed(1) + '" r="2.2" fill="#9fb8bd"/>'; }).join('') : '<path d="M32 14v36M14 32h36" stroke="#c9dadd" stroke-width="1.5"/>';
       var loc = '<svg class="dmCvLoc" viewBox="0 0 64 64" role="img" aria-label="Position among the places on this page"><rect x="1" y="1" width="62" height="62" rx="14" fill="#eef6f5" stroke="#d6e8e4"/>' + dots + '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="8" fill="' + a[2] + '" opacity=".18"/><circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="4.2" fill="' + a[2] + '" stroke="#fff" stroke-width="1.6"/><path d="M56 8l-3 7h6z" fill="#7a9ca2"/></svg>';
@@ -493,6 +493,7 @@
     });
   }
   function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { vizCards(); vizTables(); vizLists(); } catch (e) {} }
+  W.addEventListener('load', function () { setTimeout(function () { try { vizCards(); } catch (e) {} }, 6000); });
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
   W.addEventListener('load', run);
   if (D.getElementById('dmActBar') || D.getElementById('resultsPanel')) { setInterval(function () { selRow(); destBox(); }, 700); W.addEventListener('resize', function () { setTimeout(selRow, 50); }); }

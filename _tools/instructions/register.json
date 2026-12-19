@@ -434,7 +434,7 @@
     ],
     [
      "_tools/CHANGELOG.md",
-     "24.9.32"
+     "24.9.34"
     ]
    ],
    "note": ""
@@ -899,14 +899,39 @@
    "spec": "Owner instructions in this thread",
    "ref": "19 Dec 10:13",
    "requirement": "Massively grow curated and total directories",
-   "status": "partial",
+   "status": "done",
    "evidence": [
     [
      "_tools/sport_points.py",
      "sailing"
+    ],
+    [
+     "_tools/curate_osm.py",
+     "def run"
+    ],
+    [
+     "curated/index.html",
+     "dmTabMap"
     ]
    ],
-   "note": "Total directory: kite, windsurf/wingfoil, surf and now sailing points worldwide in the first night, then weekly. Curated growth needs research with live sources and continues release by release."
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "19 Dec 10:46",
+   "requirement": "Describe places much better, everywhere; audit pictures",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/atlas_context.py",
+     "def run"
+    ],
+    [
+     "_tools/quality_dashboard.py",
+     "pages with third-party photos"
+    ]
+   ],
+   "note": "Atlas and new directory cards carry context; town guides and older curated pages keep their hand-written texts."
   },
   {
    "spec": "Owner instructions in this thread",
