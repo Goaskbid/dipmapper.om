@@ -1076,6 +1076,107 @@
      "state._userFilter"
     ]
    ]
+  },
+  {
+   "id": "nightly-self-report",
+   "name": "Nightly run publishes each folder separately and writes its own status log (water/nightly-status.json); GDACS via the documented SEARCH endpoint",
+   "checks": [
+    [
+     "contains",
+     "_tools/daily.py",
+     "nightly-status.json"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "def add(*paths)"
+    ],
+    [
+     "contains",
+     "dm-risk.js",
+     "geteventlist/SEARCH"
+    ]
+   ]
+  },
+  {
+   "id": "licence-shield-2429",
+   "name": "Licence shield: no OSRM demo/FOSSGIS bulk routing, no OSM raster tiles as photos, Commons photos only with author and licence, takedown and trademark terms",
+   "checks": [
+    [
+     "contains",
+     "dm-compliance.js",
+     "not used: router terms"
+    ],
+    [
+     "not_contains",
+     "js/act-dir.js",
+     "tile.openstreetmap.org"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "LicenseShortName"
+    ],
+    [
+     "contains",
+     "_tools/explorer_enrich.py",
+     "LicenseShortName"
+    ],
+    [
+     "contains",
+     "terms.html",
+     "id=\"takedown\""
+    ],
+    [
+     "contains",
+     "sources.html",
+     "GDACS"
+    ]
+   ]
+  },
+  {
+   "id": "press-monitor",
+   "name": "DipMapper press monitor with its own configuration, register and coverage archive (search, filters, major media first)",
+   "checks": [
+    [
+     "exists",
+     "_tools/press.py"
+    ],
+    [
+     "exists",
+     "_tools/press/dipmapper.json"
+    ],
+    [
+     "exists",
+     "press-coverage.html"
+    ],
+    [
+     "contains",
+     "press-coverage.html",
+     "prBar"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "press.run('dipmapper'"
+    ]
+   ]
+  },
+  {
+   "id": "readable-tab-row",
+   "name": "One readable tab row (icon beside label) and Sports in the bottom quick bar",
+   "checks": [
+    [
+     "contains",
+     "dm-rel.css",
+     "24.9.29 one tab row"
+    ],
+    [
+     "contains",
+     "dm-journey.js",
+     "data-p','xsport'"
+    ]
+   ]
   }
  ]
 }

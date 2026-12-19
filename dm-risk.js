@@ -82,8 +82,9 @@
   var LIVE = null, LIVEP = null;
   function liveLoad() {
     if (LIVEP) return LIVEP;
-    var url = 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventlist=TC;EQ;TS;FL;VO';
-    LIVEP = fetch(url, {cache: 'no-store'}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    var d = new Date(), f = new Date(d.valueOf() - 10 * 864e5), ymd = function (x) { return x.toISOString().slice(0, 10); };
+    var url = 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC;EQ;TS;FL;VO&fromdate=' + ymd(f) + '&todate=' + ymd(d) + '&alertlevel=green;orange;red';
+    LIVEP = fetch(url, {cache: 'no-store'}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (!j || !j.features) throw 0; return j; })
       .catch(function () { return fetch('/water/alerts.json', {cache: 'no-store'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })
       .then(function (j) {
         var fs = (j && j.features) || [];

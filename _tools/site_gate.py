@@ -273,6 +273,7 @@ try:
         t = c[0]
         if t == 'exists': return os.path.exists(os.path.join(ROOT, c[1]))
         if t == 'contains': return os.path.exists(os.path.join(ROOT, c[1])) and c[2] in rd(c[1])
+        if t == 'not_contains': return os.path.exists(os.path.join(ROOT, c[1])) and c[2] not in rd(c[1])
         if t == 'page_script': return os.path.exists(os.path.join(ROOT, c[1])) and _re.search(r'<script[^>]*src="' + _re.escape(c[2]) + r'(\?[^"]*)?"', rd(c[1])) is not None
         if t == 'json_len': return len(json.load(open(os.path.join(ROOT, c[1]), encoding='utf8'))) >= c[2]
         if t == 'regex_count': return sum(1 for f in _g.glob(os.path.join(ROOT, c[1])) if _re.search(c[2], open(f, encoding='utf8', errors='ignore').read())) >= c[3]

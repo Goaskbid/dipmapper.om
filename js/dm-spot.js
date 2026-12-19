@@ -8,7 +8,7 @@
   fetch('/water/xs/guide-enrich.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     var e = j && j.s && j.s[k + ':' + la.toFixed(3) + ',' + lo.toFixed(3)]; if (!e) return;
     var h = '';
-    if (e.wiki) h += '<section class="wkB"><img src="' + esc(e.wiki.img) + '" alt="' + esc(e.wiki.t) + '" loading="lazy"><div><h3>' + esc(e.wiki.t) + '</h3><p>' + esc(e.wiki.x) + '</p><small>Text and photo: <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(e.wiki.t.replace(/ /g, '_')) + '" rel="noopener">Wikipedia</a> (CC BY-SA)</small></div></section>';
+    if (e.wiki) { var w = e.wiki, ok = w.img && w.lic; h += '<section class="wkB">' + (ok ? '<img src="' + esc(w.img) + '" alt="' + esc(w.t) + '" loading="lazy">' : '') + '<div><h3>' + esc(w.t) + '</h3><p>' + esc(w.x) + '</p><small>Text: <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(w.t.replace(/ /g, '_')) + '" rel="noopener">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>)' + (ok ? ' · Photo: ' + esc(w.by) + ' · ' + (w.lu ? '<a href="' + esc(w.lu) + '" rel="noopener license">' + esc(w.lic) + '</a>' : esc(w.lic)) + ' · <a href="' + esc(w.file) + '" rel="noopener">Wikimedia Commons</a>' : '') + '</small></div></section>'; }
     var c = e.clim;
     if (c && c.wind_kn) {
       var mx = Math.max.apply(null, c.wind_kn.filter(function (v) { return v != null; })) || 1, cur = new Date().getMonth();

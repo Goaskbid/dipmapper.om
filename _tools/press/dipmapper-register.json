@@ -1,0 +1,27 @@
+{
+ "product": "dipmapper",
+ "items": {},
+ "rejected": {},
+ "log": [
+  {
+   "at": "2026-12-19T00:13Z",
+   "candidates": 0,
+   "new": 0,
+   "metrics": {
+    "verified": 0,
+    "published": 0,
+    "publications": 0,
+    "countries": 0,
+    "tier1": 0,
+    "tier2": 0,
+    "tier3": 0,
+    "reviews": 0,
+    "data_citations": 0,
+    "methodology": 0,
+    "backlinks": 0,
+    "negative_on_record": 0,
+    "referral_traffic": "not measured (no analytics on the site)"
+   }
+  }
+ ]
+}

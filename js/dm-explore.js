@@ -202,7 +202,7 @@ function renderGuide() {
         '<span class="dmMs wgM" aria-label="Best months">' + MON.map(function (m, k) { return '<i class="' + (g.m.indexOf(k + 1) >= 0 ? 'y' : '') + (k + 1 === cur ? ' now' : '') + '" title="' + m + '">' + m[0] + '</i>'; }).join('') + '</span>' +
         '<span class="wgCue"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-eye"/></svg> ' + esc(g.about) + '</span>' + (inS ? '' : '') + '</a>';
     }).join('') + '</div>' + (a.length ? '' : '<p class="dxNote">No spot matches these filters.</p>');
-  if ('IntersectionObserver' in W) { var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io2.unobserve(e.target); var c = e.target; var gg = GUIDE[+c.getAttribute('data-id').slice(1)]; (gg && gg.en && gg.en.wiki ? Promise.resolve(gg.en.wiki) : wikiNear(+c.getAttribute('data-la'), +c.getAttribute('data-lo'), 10000)).then(function (w) { var im = c.querySelector('.gxImg'); if (w && im) im.innerHTML = '<img src="' + esc(w.img) + '" alt="' + esc(w.t) + '" loading="lazy"><small>' + esc(w.t) + ' · Wikipedia</small>'; else if (im) im.remove(); }); }); }, {rootMargin: '200px'}); box.querySelectorAll('.gxC').forEach(function (c) { io2.observe(c); }); }
+  if ('IntersectionObserver' in W) { var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io2.unobserve(e.target); var c = e.target; var gg = GUIDE[+c.getAttribute('data-id').slice(1)]; (gg && gg.en && gg.en.wiki ? Promise.resolve(gg.en.wiki) : wikiNear(+c.getAttribute('data-la'), +c.getAttribute('data-lo'), 10000)).then(function (w) { var im = c.querySelector('.gxImg'); if (w && w.img && w.lic && im) im.innerHTML = '<img src="' + esc(w.img) + '" alt="' + esc(w.t) + '" loading="lazy"><small>' + photoCredit(w) + '</small>'; else if (im) im.remove(); }); }); }, {rootMargin: '200px'}); box.querySelectorAll('.gxC').forEach(function (c) { io2.observe(c); }); }
 }
 D.addEventListener('click', function (e) {
   var f = e.target.closest('.gxF button'); if (f) { e.preventDefault(); if (f.getAttribute('data-gf')) GF.now = !GF.now; else GF.lv = GF.lv === f.getAttribute('data-gl') ? '' : f.getAttribute('data-gl'); renderGuide(); return; }
@@ -212,15 +212,30 @@ D.addEventListener('click', function (e) {
 /* photo and context from the nearest Wikipedia article with a free photo (text CC BY-SA, photos free licences via Wikimedia Commons) */
 function wikiNear(la, lo, r) {
   return once('wk' + la.toFixed(3) + lo.toFixed(3) + (r || 10000), function () {
-    return getJSON('https://en.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=' + la.toFixed(4) + '%7C' + lo.toFixed(4) + '&ggsradius=' + (r || 10000) + '&ggslimit=8&prop=pageimages%7Cextracts%7Ccoordinates&exintro=1&explaintext=1&exsentences=3&exlimit=8&piprop=thumbnail&pithumbsize=640&pilicense=free&format=json&origin=*', 12000).then(function (j) {
+    return getJSON('https://en.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=' + la.toFixed(4) + '%7C' + lo.toFixed(4) + '&ggsradius=' + (r || 10000) + '&ggslimit=8&prop=pageimages%7Cextracts%7Ccoordinates&exintro=1&explaintext=1&exsentences=3&exlimit=8&piprop=thumbnail%7Cname&pithumbsize=640&pilicense=free&format=json&origin=*', 12000).then(function (j) {
       var ps = j && j.query && j.query.pages ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }) : [];
-      ps = ps.filter(function (x) { return x.thumbnail && x.extract && x.extract.length > 60; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
-      return ps[0] ? {t: ps[0].title, img: ps[0].thumbnail.source, x: ps[0].extract} : null;
+      ps = ps.filter(function (x) { return x.extract && x.extract.length > 60; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
+      if (!ps[0]) return null;
+      var p = ps.filter(function (x) { return x.thumbnail && x.pageimage; })[0], w = {t: ps[0].title, x: ps[0].extract, v: 2};
+      if (!p) return w;
+      /* 24.9.29: a photo is shown only with its author and licence from Wikimedia Commons (and never under NC/ND) */
+      return getJSON('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata&format=json&origin=*&titles=File:' + encodeURIComponent(p.pageimage), 9000).then(function (c) {
+        var pg = c && c.query && c.query.pages ? c.query.pages[Object.keys(c.query.pages)[0]] : null, md = pg && pg.imageinfo && pg.imageinfo[0] && pg.imageinfo[0].extmetadata || {};
+        var v = function (k) { var d = D.createElement('div'); d.innerHTML = md[k] && md[k].value || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+        var lic = v('LicenseShortName'), by = v('Artist').slice(0, 90);
+        if (!lic || /\b(NC|ND)\b|non-?commercial|no ?deriv/i.test(lic) || (!by && !/public domain|PD|CC0/i.test(lic))) return w;
+        return {t: p.title, x: p.extract || w.x, v: 2, img: p.thumbnail.source, by: by || 'public domain', lic: lic, lu: v('LicenseUrl'), file: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.pageimage.replace(/ /g, '_'))};
+      }).catch(function () { return w; });
     });
   }).catch(function () { return null; });
 }
+function photoCredit(w) {
+  return w && w.img && w.lic ? 'Photo: ' + esc(w.by) + ' · ' + (w.lu ? '<a href="' + esc(w.lu) + '" rel="noopener license">' + esc(w.lic) + '</a>' : esc(w.lic)) + ' · <a href="' + esc(w.file) + '" rel="noopener">Wikimedia Commons</a>' : '';
+}
 function wikiBlock(w) {
-  return '<section class="wkB"><img src="' + esc(w.img) + '" alt="' + esc(w.t) + '" loading="lazy"><div><h3>' + esc(w.t) + '</h3><p>' + esc(w.x) + '</p><small>Text and photo: <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(w.t.replace(/ /g, '_')) + '" rel="noopener">Wikipedia</a> (CC BY-SA)</small></div></section>';
+  if (!w) return '';
+  var img = w.img && w.lic ? '<img src="' + esc(w.img) + '" alt="' + esc(w.t) + '" loading="lazy">' : '';
+  return '<section class="wkB">' + img + '<div><h3>' + esc(w.t) + '</h3><p>' + esc(w.x) + '</p><small>Text: <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(w.t.replace(/ /g, '_')) + '" rel="noopener">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>)' + (img ? ' · ' + photoCredit(w) : '') + '</small></div></section>';
 }
 function linksBlock(g) {
   var L = g.links || {}, c = [];

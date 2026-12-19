@@ -10,35 +10,58 @@ Every other day, about 20 minutes: a rotating share of the data, so everything i
 Polite: identifying User-Agent, one request at a time per server, pauses, hard deadlines inside the job limit."""
 import json, os, sys, time, subprocess, urllib.request
 T0 = time.time()
+STATUS = {'started': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'stages': {}}
+def stage(name, ok, note=''):
+    """24.9.28: every night leaves its own log in the repository (water/nightly-status.json), so failures are visible without Actions access."""
+    STATUS['stages'][name] = {'ok': bool(ok), 'note': str(note)[:300], 'min': round((time.time() - T0) / 60, 1)}
+    print('[%s] %s %s' % (name, 'ok' if ok else 'FAILED', str(note)[:200]))
+def add(*paths):
+    """git add only the paths that exist – one missing folder must never stop the others from being published."""
+    if not os.environ.get('GITHUB_ACTIONS'): return
+    for p in paths:
+        if os.path.exists(p): subprocess.run(['git', 'add', '--', p], stderr=subprocess.DEVNULL)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect2 as C
 try:  # 24.9.20: Ramsar sites and certified Dark Sky Places for the Wetlands and Dark Sky explorers (Wikidata, CC0)
     import explorer_data
     explorer_data.main()
-    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/ramsar.json', 'water/darksky.json', 'water/wetlands.json'], stderr=subprocess.DEVNULL)
-except Exception as e: print('explorer data: skipped tonight -', str(e)[:100])
+    add('water/ramsar.json', 'water/darksky.json', 'water/wetlands.json'); stage('explorer_data', True)
+except Exception as e: stage('explorer_data', False, e)
 try:  # 24.9.25: photos, context and monthly climate for every curated explorer spot (our own copy)
     import explorer_enrich
     explorer_enrich.main(600)
-    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/xs/guide-enrich.json'], stderr=subprocess.DEVNULL)
-except Exception as e: print('explorer enrich: skipped tonight -', str(e)[:100])
+    add('water/xs/guide-enrich.json'); stage('explorer_enrich', os.path.exists('water/xs/guide-enrich.json'))
+except Exception as e: stage('explorer_enrich', False, e)
 try:  # 24.9.20: country point files for the lead maps on country, fishing and bathing-water pages
     import country_points
     country_points.main('.')
-    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/cc', 'water/xs/wet.json'], stderr=subprocess.DEVNULL)
-except Exception as e: print('country points: skipped tonight -', str(e)[:100])
+    add('water/cc', 'water/xs/wet.json'); stage('country_points', True)
+except Exception as e: stage('country_points', False, e)
 try:  # 24.9.18: live disaster alerts (GDACS, UN/EC – tropical cyclones, quakes, tsunamis, floods, volcanoes) as the fallback the swim map reads when GDACS itself is unreachable
-    req = urllib.request.Request('https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventlist=TC;EQ;TS;FL;VO', headers={'User-Agent': 'DipMapper/1.0 (+https://dipmapper.com/about)'})
-    j = json.load(urllib.request.urlopen(req, timeout=60))
+    j, err = None, ''
+    _to, _fr = time.strftime('%Y-%m-%d', time.gmtime()), time.strftime('%Y-%m-%d', time.gmtime(time.time() - 10 * 86400))
+    for _u in ['https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC;EQ;TS;FL;VO&fromdate=%s&todate=%s&alertlevel=green;orange;red' % (_fr, _to),
+               'https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventlist=TC;EQ;TS;FL;VO']:
+        try:
+            j = json.load(urllib.request.urlopen(urllib.request.Request(_u, headers={'User-Agent': 'DipMapper/1.0 (+https://dipmapper.com/about)', 'Accept': 'application/json'}), timeout=60))
+            if isinstance(j, dict) and isinstance(j.get('features'), list): break
+        except Exception as _e: err = str(_e)[:120]; j = None
     if isinstance(j, dict) and isinstance(j.get('features'), list):
         json.dump({'type': 'FeatureCollection', 'at': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'features': j['features']}, open('water/alerts.json', 'w'), separators=(',', ':'))
-        if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/alerts.json'])
-except Exception as e: print('alerts: GDACS not reachable tonight -', str(e)[:100])
+        add('water/alerts.json'); stage('alerts', True, '%d alerts' % len(j['features']))
+    else: stage('alerts', False, 'no usable answer: ' + (err or str(j)[:120]))
+except Exception as e: stage('alerts', False, e)
+try:  # 24.9.29: press monitor – DipMapper's own configuration and archive (_tools/press/dipmapper.json -> water/press/dipmapper.json)
+    import press
+    pm = press.run('dipmapper', 240)
+    add('water/press', '_tools/press/dipmapper-register.json', 'press-coverage.html'); stage('press', True, '%d published, %d verified' % (pm['published'], pm['verified']))
+except Exception as e: stage('press', False, e)
 try:  # 24.9.17: preload first (28 minutes at most) so the busy public map servers are never the only source
     import preload
     preload.main(28)
-    if os.environ.get('GITHUB_ACTIONS'): subprocess.run(['git', 'add', '--', 'water/pre', 'water/xs'])
-except Exception as e: print('preload: skipped tonight -', str(e)[:120])
+    add('water/pre', 'water/xs/sail.json', 'water/xs/kite.json', 'water/xs/wind.json', 'water/xs/surf.json', '_tools/preload-state.json')
+    stage('preload', os.path.isdir('water/pre'), '%d tile files' % sum(len(f) for _, _, f in os.walk('water/pre')) if os.path.isdir('water/pre') else 'no tiles written')
+except Exception as e: stage('preload', False, e)
 T0 = time.time()
 C.DEADLINE = time.time() + 18 * 60
 OUT = 'water/osm'; os.makedirs(OUT, exist_ok=True)
@@ -124,4 +147,8 @@ try:  # 24.9.15: the world base (water/wb) follows the latest Wikidata collectio
     subprocess.run([sys.executable, '_tools/world_base.py', '.'], timeout=300)
 except Exception as e: print('world base not rebuilt:', e)
 if os.environ.get('GITHUB_ACTIONS'):
-    subprocess.run(['git', 'add', '--', 'water/wb', 'water/photos', 'water/nx', 'water/og', 'water/index.json'])
+    add('water/wb', 'water/photos', 'water/nx', 'water/og', 'water/index.json')
+try:
+    STATUS['finished'] = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()); STATUS['minutes'] = round((time.time() - T0) / 60, 1)
+    json.dump(STATUS, open('water/nightly-status.json', 'w'), indent=1); add('water/nightly-status.json')
+except Exception as e: print('status file not written -', e)

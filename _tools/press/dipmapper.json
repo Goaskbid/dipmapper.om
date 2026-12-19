@@ -1,0 +1,21 @@
+{
+ "id": "dipmapper", "name": "DipMapper", "domain": "dipmapper.com",
+ "terms": ["DipMapper", "dipmapper.com", "Dip Mapper"],
+ "exclude": ["IDbConnection", "NuGet", "grantcolley", "object mapper", "sqlSessionFactory", "Diplomacy"],
+ "blocked_hosts": ["dipmapper.com", "github.com", "facebook.com", "instagram.com", "x.com", "twitter.com", "reddit.com", "tiktok.com", "youtube.com", "linkedin.com", "pinterest.com", "libraries.io", "nuget.org", "builtwith.com", "similarweb.com"],
+ "subjects": ["swimming spots", "beaches", "bathing water quality", "diving", "snorkelling", "paddling", "sailing", "kitesurfing", "surfing", "wildlife watching", "fishing", "tides", "waterfront towns"],
+ "category_default": "Specialist media",
+ "alert_tier": 2,
+ "gdelt_span": "3months",
+ "tiers": {
+  "1": ["nytimes.com", "ft.com", "reuters.com", "bbc.co.uk", "bbc.com", "theguardian.com", "faz.net", "lefigaro.fr", "nzz.ch", "lemonde.fr", "spiegel.de", "zeit.de", "sueddeutsche.de", "elpais.com", "corriere.it", "washingtonpost.com", "wsj.com", "apnews.com", "cnn.com", "srf.ch", "rts.ch", "ard.de", "zdf.de", "tagesanzeiger.ch"],
+  "2": ["lonelyplanet.com", "nationalgeographic.com", "cntraveler.com", "travelandleisure.com", "timeout.com", "outdoorswimmingsociety.com", "outdoorswimmer.com", "divemagazine.co.uk", "scubadiving.com", "padi.com", "surfer.com", "surfertoday.com", "kiteworldmag.com", "yachtingmonthly.com", "ybw.com", "theverge.com", "wired.com", "techcrunch.com", "watson.ch", "20min.ch", "blick.ch", "heise.de", "t3n.de"],
+  "3": []
+ },
+ "feeds": [
+  "https://www.surfertoday.com/rss",
+  "https://www.outdoorswimmer.com/feed",
+  "https://www.divemagazine.co.uk/feed",
+  "https://www.kiteworldmag.com/feed/"
+ ]
+}

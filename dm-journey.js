@@ -75,3 +75,7 @@ if (/^\/fish-restaurants(?:\.html)?$/.test(location.pathname)) {
 window.DMJ={normal:normal,safeRoute:route,reveal:reveal,version:'23.85-audit-1'};
 })();
 (function(){var f=document.getElementById('hForm'),s=document.getElementById('hSug');if(f&&s)f.addEventListener('submit',function(){s.hidden=true;s.innerHTML=''})})();
+
+/* 24.9.29 water sports in the bottom quick bar (sail, kite, wind, surf hub) */
+(function(D){function go(){var n=D.querySelector('nav.dmTab');if(!n||n.querySelector('[data-p="xsport"]'))return;var a=D.createElement('a');a.href='/water-sports-explorer';a.setAttribute('data-p','xsport');a.innerHTML='<span class="i" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-surf"/></svg></span>Sports';var f=n.querySelector('[data-p="fish"]');n.insertBefore(a,f||null);n.classList.add('dmTab7');if(/^\/(water-sports-explorer|sailing-explorer|kitesurfing-explorer|windsurfing-explorer|surfing-explorer|spot\/)/.test(location.pathname.replace(/\.html$/,''))){Array.prototype.forEach.call(n.querySelectorAll('a.on,a[aria-current]'),function(x){x.classList.remove('on');x.removeAttribute('aria-current')});a.classList.add('on');a.setAttribute('aria-current','page')}}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(document);

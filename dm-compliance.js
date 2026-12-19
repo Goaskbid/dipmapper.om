@@ -23,3 +23,10 @@ function scan(r){chk(r);if(r.querySelectorAll)[].forEach.call(r.querySelectorAll
 try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')chk(m.target);else[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1)scan(n)})})}).observe(D.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']})}catch(e){}
 if(D.readyState!=='loading')scan(D.documentElement);else D.addEventListener('DOMContentLoaded',function(){scan(D.documentElement)});
 })(window,document);
+
+/*! 24.9.29 licence shield: the OSRM demo server is for non-commercial use only and the FOSSGIS router
+   allows at most one request per second for all users together, so bulk driving-time tables are not
+   requested; lists use the straight-line distance with a road factor instead. */
+(function(W){var f=W.fetch;if(!f||f.__dmRoute)return;var g=function(e,n){var u="string"==typeof e?e:e&&e.url||"";
+if(/^https:\/\/(router\.project-osrm\.org|routing\.openstreetmap\.de)\//.test(u))return Promise.resolve(new Response('{"code":"NotUsed","reason":"not used: router terms"}',{status:503,headers:{"Content-Type":"application/json"}}));
+return f.apply(this,arguments)};g.__dmRoute=1;W.fetch=g})(window);
