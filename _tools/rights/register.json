@@ -523,11 +523,12 @@
    "holder": "FishBase Consortium",
    "hosts": [],
    "type": "database",
-   "licence": "CC BY-NC 4.0 – text, numbers and maps for non-commercial use only",
+   "licence": "Website content CC BY-NC 4.0 – NOT used; only plain hyperlinks to FishBase/SeaLifeBase pages (\"further reading\")",
    "licence_url": "https://www.fishbase.se/search.php",
-   "commercial": false,
-   "status": "PROHIBITED",
-   "note": "Not used. Fish figures are DipMapper's own rounded ranges from general field-guide knowledge; the former 'further reading' links were removed in 24.9.31. The rights gate refuses any FishBase link on species pages."
+   "commercial": true,
+   "status": "APPROVED_WITH_CONDITIONS",
+   "note": "A link is not a use of the licensed content, so the non-commercial clause does not apply to it.",
+   "conditions": "Hyperlinks only. No FishBase text, numbers, maps or photos are copied; fish figures are DipMapper's own from standard field guides."
   },
   {
    "id": "iucn-redlist",

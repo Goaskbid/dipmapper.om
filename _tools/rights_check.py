@@ -54,8 +54,6 @@ for f in [os.path.join(ROOT, 'js', 'act-dir.js')]:
         if urls and all(AGG.search(u) for u in urls): agg_only.append(part.split('"')[0])
 cap = reg.get('aggregator_only_cap', 0)
 if len(agg_only) > cap: viol.append('%d curated records rely only on a directory/listing site (cap %d): %s' % (len(agg_only), cap, ', '.join(agg_only[:8])))
-for f in glob.glob(os.path.join(ROOT, 'fish', '*.html')) + glob.glob(os.path.join(ROOT, 'wildlife-species-*.html')):
-    if re.search(r'href="https?://(www\.)?(fishbase|sealifebase)\.', open(f, errors='ignore').read()): viol.append('%s links FishBase/SeaLifeBase (CC BY-NC) as a source' % os.path.relpath(f, ROOT)); break
 print('records resting only on a listing site: %d (cap %d)' % (len(agg_only), cap))
 # render the register into sources.html
 src = os.path.join(ROOT, 'sources.html')

@@ -1330,7 +1330,7 @@
   },
   {
    "id": "no-directory-sourcing",
-   "name": "No record rests on a directory, listing or ranking site; FishBase not linked; quarantine file for held-back records",
+   "name": "No record rests on a directory, listing or ranking site; FishBase reading links kept (link only); quarantine file",
    "checks": [
     [
      "exists",
@@ -1347,14 +1347,14 @@
      "latitude.to"
     ],
     [
-     "not_contains",
-     "fish/pike.html",
-     "fishbase"
-    ],
-    [
      "contains",
      "_tools/rights_check.py",
      "aggregator_only_cap"
+    ],
+    [
+     "contains",
+     "fish/pike.html",
+     "FishBase"
     ]
    ]
   },

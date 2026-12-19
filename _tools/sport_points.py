@@ -5,7 +5,8 @@ Bounded: three requests a week; answers carrying a 'remark' (incomplete) are ign
 import json, os, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'DipMapper/1.0 (+https://dipmapper.com/about; info@dipmapper.com)'
-Q = {'kite': 'nwr[sport~"kitesurfing|kiteboarding|kite"]', 'wind': 'nwr[sport~"windsurfing"]', 'surf': 'nwr[sport~"(^|;)surfing"]'}
+Q = {'kite': 'nwr[sport~"kitesurfing|kiteboarding|kite"]', 'wind': 'nwr[sport~"windsurfing|wingfoil"]', 'surf': 'nwr[sport~"(^|;)surfing"]',
+     'sail': 'nwr[sport~"sailing"]'}  # 24.9.31: sailing clubs/schools worldwide too (the preload only grows region by region)
 def ask(stmt):
     body = urllib.parse.urlencode({'data': '[out:json][timeout:180];%s;out center tags 20000;' % stmt}).encode()
     for url in ('https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter'):
@@ -20,7 +21,8 @@ def run(force=False):
     due = [k for k in Q if force or time.time() - s.get(k, 0) > 6.5 * 86400]
     if not due: print('sport points: weekly, not due'); return {'due': False}
     res = {}
-    for k in due[:1] if not force else due:  # one sport per night keeps the nightly job short
+    first = [k for k in due if k not in s]  # 24.9.31: sports never fetched are all caught up in the first night, then one per night
+    for k in (first or due[:1]) if not force else due:
         stmt = Q[k]
         es = ask(stmt)
         if es is None: res[k] = 'failed'; continue

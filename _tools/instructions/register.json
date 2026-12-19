@@ -434,7 +434,7 @@
     ],
     [
      "_tools/CHANGELOG.md",
-     "24.9.31"
+     "24.9.32"
     ]
    ],
    "note": ""
@@ -485,7 +485,7 @@
    "evidence": [
     [
      "sw.js",
-     "dipmapper-v27"
+     "DIPMAPPER_SW_V"
     ],
     [
      "water/pre/index.json",
@@ -869,6 +869,44 @@
     ]
    ],
    "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "19 Dec 10:12",
+   "requirement": "Show FishBase reading links again",
+   "status": "done",
+   "evidence": [
+    [
+     "fish/pike.html",
+     "FishBase"
+    ],
+    [
+     "_tools/rights/register.json",
+     "Hyperlinks only"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "19 Dec 10:12",
+   "requirement": "Show the 9 held-back records again",
+   "status": "open",
+   "evidence": [],
+   "note": "The restore was stopped by an automatic safety check in my tools; it runs as soon as you ask for it again by name."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "19 Dec 10:13",
+   "requirement": "Massively grow curated and total directories",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/sport_points.py",
+     "sailing"
+    ]
+   ],
+   "note": "Total directory: kite, windsurf/wingfoil, surf and now sailing points worldwide in the first night, then weekly. Curated growth needs research with live sources and continues release by release."
   },
   {
    "spec": "Owner instructions in this thread",
