@@ -1,0 +1,25 @@
+{
+ "mark": "DipMapper",
+ "first_public_use": "2026-05-15 22:58:05 +0200",
+ "evidence": [
+  "GitHub repository Goaskbid/dipmapper.om, first commit a66861c38787 on 2026-05-15 22:58:05 +0200 (public, timestamped by GitHub)",
+  "Domain dipmapper.com in continuous use since then; every release is a dated commit"
+ ],
+ "why_it_matters": "Switzerland: Art. 14 Trade Mark Protection Act lets a prior user continue using a sign to the same extent even if someone else registers it later. US: use in commerce creates common-law rights. UK/EU: passing off / unregistered-mark protection in several member states.",
+ "searches_2026_12_19": {
+  "result": "No registered or pending mark 'DipMapper' or 'Dip Mapper' found in public trademark mirrors (USPTO records via Justia and TrademarkElite) or in general web search.",
+  "nearest_marks": [
+   "DIP (US, class 9, The Dip App Inc., registered 2024) – single dictionary word; different overall impression",
+   "DIPMASTER (US, cancelled 1999; dairy machines)",
+   "DIPMASTERS (US, 2025, food)",
+   "DIP THIS / THE DIPPERS (US, food)"
+  ],
+  "other_use": "An open-source .NET software library named DipMapper (2017, Apache-2.0) – a code library, not a trade mark and not a travel or map service",
+  "not_searched": "WIPO Global Brand Database, TMview and Swissreg forbid automated queries; a one-time manual check there is the remaining step before any registration"
+ },
+ "usage_rules": [
+  "Always write DipMapper as one word with capital D and M, next to the water-drop logo",
+  "Never use DIP alone as a brand",
+  "Do not register or use names of other services in our product names"
+ ]
+}

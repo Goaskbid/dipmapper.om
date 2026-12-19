@@ -81,18 +81,31 @@
     }).then(function () { return true; }, function () { return false; });
   }
   function tmSvg(box, j) {
-    // drawn at once and kept if the map tiles cannot load: every point on a simple world grid
-    var W0 = 1000, H0 = 500, pts = j.pts, mm = [180, -180, 90, -90];
+    // drawn at once and kept if the map tiles cannot load. 24.9.31: fitted to the points (not the whole world), with labels for short lists
+    var bw = (box.querySelector('.tmMap') || box).clientWidth || 700, bh = (box.querySelector('.tmMap') || box).clientHeight || 350, W0 = 1000, H0 = Math.max(400, Math.min(2000, Math.round(1000 * bh / bw))), U = W0 / bw, pts = j.pts, mm = [180, -180, 90, -90];
     pts.forEach(function (p) { mm[0] = Math.min(mm[0], p[2]); mm[1] = Math.max(mm[1], p[2]); mm[2] = Math.min(mm[2], p[1]); mm[3] = Math.max(mm[3], p[1]); });
+    var world = !pts.length || mm[1] - mm[0] > 120, cla = (mm[2] + mm[3]) / 2, k = Math.cos(cla * Math.PI / 180) || 1;
+    var sx = Math.max((mm[1] - mm[0]) * k, 0.01), sy = Math.max(mm[3] - mm[2], 0.01), sc = Math.min(W0 * 0.62 / sx, H0 * 0.78 / sy), cx = (mm[0] + mm[1]) / 2;
+    if (!world && sc > 1e6) sc = 1e6;
+    function P(lo, la) { return world ? [(lo + 180) / 360 * W0, (90 - la) / 180 * H0] : [W0 / 2 + (lo - cx) * k * sc, H0 / 2 - (la - cla) * sc]; }
     var col = {}; (j.cats || []).forEach(function (c) { col[c[0]] = c[2]; }); col[''] = j.col || '#087a74';
-    var MO1 = new Date().getMonth() + 1;
-    var dots = pts.map(function (p) { var x = (p[2] + 180) / 360 * W0, y = (90 - p[1]) / 180 * H0; return (Array.isArray(p[6]) && p[6].indexOf(MO1) >= 0 ? '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="rgba(22,163,74,.12)" stroke="#16a34a" stroke-width="2" pointer-events="none"/>' : '') + '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + (col[p[4]] || '#087a74') + '" stroke="#fff" stroke-width="1" style="cursor:pointer"><title>' + String(p[0]).replace(/</g, '&lt;') + '</title></circle>'; }).join('');
-    var grid = ''; for (var g = -150; g <= 150; g += 30) grid += '<line x1="' + ((g + 180) / 360 * W0) + '" y1="0" x2="' + ((g + 180) / 360 * W0) + '" y2="' + H0 + '"/>'; for (var h = -60; h <= 60; h += 30) grid += '<line x1="0" y1="' + ((90 - h) / 180 * H0) + '" x2="' + W0 + '" y2="' + ((90 - h) / 180 * H0) + '"/>';
-    return '<svg class="tmSvg" viewBox="0 0 ' + W0 + ' ' + H0 + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + pts.length + ' places on a world grid"><rect width="' + W0 + '" height="' + H0 + '" fill="#dceeed"/><g stroke="#c4dedc" stroke-width="1">' + grid + '</g>' + dots + '</svg>';
+    var MO1 = new Date().getMonth() + 1, lab = pts.length <= 12;
+    var placed = [], fs = 13 * U, rr = (world ? 4 : 7) * U;
+    function free(b) { return placed.every(function (o) { return b[0] > o[2] || b[2] < o[0] || b[1] > o[3] || b[3] < o[1]; }); }
+    var XY = pts.map(function (p) { var q = P(p[2], p[1]); placed.push([q[0] - rr, q[1] - rr, q[0] + rr, q[1] + rr]); return q; });
+    var dots = pts.map(function (p, i) { var x = XY[i][0], y = XY[i][1], t = '';
+      if (lab && !world) { var nm = String(p[0]).replace(/</g, '&lt;').slice(0, 24), w = nm.length * fs * 0.56, opts = [[x + rr + 4 * U, y + fs * 0.35, 'start'], [x - rr - 4 * U, y + fs * 0.35, 'end'], [x, y - rr - 4 * U, 'middle'], [x, y + rr + fs, 'middle']];
+        for (var o = 0; o < opts.length; o++) { var q = opts[o], x0 = q[2] === 'start' ? q[0] : q[2] === 'end' ? q[0] - w : q[0] - w / 2, b = [x0, q[1] - fs, x0 + w, q[1] + 2 * U]; if (x0 >= 0 && x0 + w <= W0 && b[1] >= 0 && b[3] <= H0 && free(b)) { placed.push(b); t = '<text x="' + q[0].toFixed(1) + '" y="' + q[1].toFixed(1) + '" text-anchor="' + q[2] + '" font-size="' + fs.toFixed(1) + '" font-weight="700" fill="#06343c" stroke="#fff" stroke-width="' + (3 * U).toFixed(1) + '" paint-order="stroke" font-family="Manrope,system-ui,sans-serif">' + nm + '</text>'; break; } } }
+      return (Array.isArray(p[6]) && p[6].indexOf(MO1) >= 0 ? '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (rr * 1.7).toFixed(1) + '" fill="rgba(22,163,74,.12)" stroke="#16a34a" stroke-width="2" pointer-events="none"/>' : '') + '<circle data-u="' + p[3] + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + (col[p[4]] || '#087a74') + '" stroke="#fff" stroke-width="' + (2 * U).toFixed(1) + '" style="cursor:pointer"><title>' + String(p[0]).replace(/</g, '&lt;') + '</title></circle>' + t; }).join('');
+    var grid = '';
+    if (world) { for (var g = -150; g <= 150; g += 30) grid += '<line x1="' + ((g + 180) / 360 * W0) + '" y1="0" x2="' + ((g + 180) / 360 * W0) + '" y2="' + H0 + '"/>'; for (var h = -60; h <= 60; h += 30) grid += '<line x1="0" y1="' + ((90 - h) / 180 * H0) + '" x2="' + W0 + '" y2="' + ((90 - h) / 180 * H0) + '"/>'; }
+    else { for (var gx = 0; gx <= W0; gx += 100) grid += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H0 + '"/>'; for (var gy = 0; gy <= H0; gy += 100) grid += '<line x1="0" y1="' + gy + '" x2="' + W0 + '" y2="' + gy + '"/>'; }
+    var km = world ? 0 : 200 / sc * 111.32, kmR = km >= 1 ? Math.round(km) + ' km' : Math.round(km * 1000) + ' m';
+    return '<svg class="tmSvg" viewBox="0 0 ' + W0 + ' ' + H0 + '" preserveAspectRatio="xMidYMid ' + (world ? 'slice' : 'meet') + '" role="img" aria-label="' + pts.length + ' places"><rect width="' + W0 + '" height="' + H0 + '" fill="#dceeed"/><g stroke="#c4dedc" stroke-width="1">' + grid + '</g>' + dots + (world ? '' : '<g font-size="' + (12 * U).toFixed(1) + '" fill="#3d5d63" font-family="Manrope,system-ui,sans-serif"><path d="M' + 12 * U + ' ' + (H0 - 12 * U) + 'h200" stroke="#3d5d63" stroke-width="' + 2 * U + '"/><text x="' + 12 * U + '" y="' + (H0 - 18 * U) + '">' + kmR + '</text><path d="M' + (W0 - 16 * U) + ' ' + 10 * U + 'l-' + 6 * U + ' ' + 14 * U + 'h' + 12 * U + 'z" fill="#3d5d63"/></g>') + '</svg>';
   }
   function tabMap(box) {
     var el = box.querySelector('.tmMap'), bar = box.querySelector('.tmBar'); if (!el) return;
-    fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    (box._j ? Promise.resolve(box._j) : fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); })).then(function (j) {
       var MO = new Date().getMonth() + 1, MNS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       function inS(p) { return Array.isArray(p[6]) && p[6].indexOf(MO) >= 0; }   /* 23.99 ring = in season this month */
       var pts = j.pts || [], on = {}, cats = (j.cats || []).filter(function (c) { return pts.some(function (p) { return p[4] === c[0]; }); });
@@ -388,7 +401,98 @@
     b.querySelector('.fwxB').innerHTML = '<p class="fwxNote">Loading the forecast…</p>'; fishWx(b);
   });
 
-  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); }
+
+  /* 24.9.31 – no page may read like a link list: every card list gets a map, and every card without a photo gets its own
+     picture strip (locator, activity icon and a mini chart from the card's own facts). Built from what the page already
+     says – nothing is invented, nothing is fetched from third parties. */
+  var MRX = [['jan', 0], ['feb', 1], ['mar', 2], ['apr', 3], ['may', 4], ['jun', 5], ['jul', 6], ['aug', 7], ['sep', 8], ['oct', 9], ['nov', 10], ['dec', 11]];
+  function monIdx(w) { w = w.toLowerCase().slice(0, 3); for (var i = 0; i < 12; i++) if (MRX[i][0] === w) return i; return -1; }
+  function seasonMonths(t) {
+    if (!t) return null; t = t.toLowerCase();
+    if (/year[- ]round|all months|all year|ganzjährig|every month/.test(t)) return [0,1,2,3,4,5,6,7,8,9,10,11];
+    var on = {}, any = false, re = /(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s*(?:\d{1,2}\s*)?(?:–|-|to|until|bis)\s*(?:\d{1,2}\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)?/g, m;
+    while ((m = re.exec(t))) { var a = monIdx(m[1]), b = m[2] ? monIdx(m[2]) : a; if (a < 0 || b < 0) continue; any = true; for (var k = 0, i = a; k < 12; k++, i = (i + 1) % 12) { on[i] = 1; if (i === b) break; } }
+    return any ? Object.keys(on).map(Number) : null;
+  }
+  function cardLL(c) {
+    var a = c.querySelector('a[href*="lat="][href*="lon="]'), m;
+    if (a && (m = /[?&]lat=(-?[\d.]+)&(?:amp;)?lon=(-?[\d.]+)/.exec(a.getAttribute('href')))) return [+m[1], +m[2]];
+    a = c.querySelector('a[href*="destination="]');
+    if (a && (m = /destination=(-?[\d.]+),(-?[\d.]+)/.exec(a.getAttribute('href')))) return [+m[1], +m[2]];
+    if (c.dataset.la && c.dataset.lo) return [+c.dataset.la, +c.dataset.lo];
+    return null;
+  }
+  var ACT = [[/kite/i, 'surf', '#c2410c'], [/wing|windsurf/i, 'wind', '#7c3aed'], [/surf/i, 'surf', '#0369a1'], [/sail|yacht|regatta/i, 'boat', '#1d4ed8'], [/sup\b|paddle|stand.?up/i, 'kayak', '#0f766e'], [/kayak|canoe|rowing/i, 'kayak', '#0f766e'],
+    [/dive|diving|scuba|freediv|snorkel/i, 'coral', '#be185d'], [/boat|pedal|motorboat|ferry|cruise/i, 'ship', '#1e40af'], [/fish|angl/i, 'fish', '#047857'], [/ice|skat|frozen/i, 'snow', '#0e7490'],
+    [/waterfall/i, 'river', '#0369a1'], [/hot spring|thermal|spa|sauna/i, 'spa', '#b45309'], [/spring/i, 'drop', '#0891b2'], [/lagoon|cove|bay|beach/i, 'beach', '#d97706'], [/reservoir|lake/i, 'wave', '#0b6e7f'], [/river/i, 'river', '#0369a1'], [/swim|bath|pool|badi/i, 'swim', '#0b6e7f']];
+  function actOf(t) { for (var i = 0; i < ACT.length; i++) if (ACT[i][0].test(t)) return ACT[i]; return [null, 'pin', '#0b6e7f']; }
+  var DTI = { 'season': 'calendar', 'opening': 'calendar', 'address': 'pin', 'where': 'pin', 'getting there': 'compass', 'public transport': 'compass', 'parking': 'locate', 'access': 'shield', 'entry': 'tag', 'price': 'tag', 'operator': 'flag', 'setting': 'leaf', 'phone': 'phone', 'e-mail': 'mail', 'requirements': 'check', 'plan around': 'alert', 'sources': 'book' };
+  function vizCards() {
+    var main = D.querySelector('main') || D.body; if (!main || seen(main, 'viz')) return;
+    var cards = [].slice.call(main.querySelectorAll('article')).filter(function (c) { return !c.closest('.prG,#prG,#prG1,.dmTabMap,.gxP,nav,footer') && cardLL(c); });
+    if (!cards.length) return;
+    var P = cards.map(function (c) { var ll = cardLL(c), h = c.querySelector('h2,h3'), n = h ? (h.childNodes[h.childNodes.length > 1 && h.firstChild.nodeName === 'SPAN' ? 1 : 0].textContent || h.textContent).trim() : ''; return { c: c, la: ll[0], lo: ll[1], n: n.replace(/\s*Verified$/, '') }; });
+    var la0 = Math.min.apply(null, P.map(function (p) { return p.la; })), la1 = Math.max.apply(null, P.map(function (p) { return p.la; })), lo0 = Math.min.apply(null, P.map(function (p) { return p.lo; })), lo1 = Math.max.apply(null, P.map(function (p) { return p.lo; }));
+    var sp = Math.max(la1 - la0, (lo1 - lo0) * Math.cos((la0 + la1) / 2 * Math.PI / 180), 0.02), cla = (la0 + la1) / 2, clo = (lo0 + lo1) / 2, kx = Math.cos(cla * Math.PI / 180);
+    function xy(p) { return [32 + 26 * ((p.lo - clo) * kx) / (sp / 2 || 1), 32 - 26 * (p.la - cla) / (sp / 2 || 1)]; }
+    /* a) one map above the list when the page has none */
+    var hasMap = main.querySelector('.dmTabMap,.dmLeadMap,.dmOsm,.dmMini,.maplibregl-map,#map,.tmMap');
+    if (!hasMap && P.length >= 2) {
+      var cats = {}, pts = P.map(function (p, i) {
+        if (!p.c.id) p.c.id = 'dmc' + i;
+        var k = ((p.c.querySelector('.kind') || {}).textContent || '').split('·')[0].trim().toLowerCase() || 'place', a = actOf(p.n + ' ' + ((p.c.querySelector('.kind') || {}).textContent || '') + ' ' + D.title);
+        if (!cats[k]) cats[k] = [k, k.charAt(0).toUpperCase() + k.slice(1), a[2], a[1]];
+        return [p.n, p.la, p.lo, '#' + p.c.id, k, ((p.c.querySelector('.kind') || {}).textContent || '').trim()];
+      });
+      var first = P[0].c.closest('section') || P[0].c, box = D.createElement('section');
+      box.className = 'dmTabMap dmAuto'; box.setAttribute('aria-label', 'Map of the places on this page');
+      box.innerHTML = '<div class="tmHd"><h2><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-map"/></svg> On the map</h2><p>Every place on this page – tap a dot to jump to it.</p></div><div class="tmMap" role="region" aria-label="Map of the places on this page"><p class="tmLoad">Loading the map …</p></div><div class="tmBar"></div>';
+      box._j = { pts: pts, cats: Object.keys(cats).map(function (k) { return cats[k]; }), ic: actOf(D.title)[1], col: actOf(D.title)[2] };
+      first.parentNode.insertBefore(box, first);
+      if (!seen(box, 'tm')) tabMap(box);
+    }
+    /* b) a picture strip on every card that has no picture */
+    P.forEach(function (p) {
+      var c = p.c; if (c.querySelector('img,picture,canvas,.dmCv,svg:not(.ic)')) return;
+      var kind = ((c.querySelector('.kind') || {}).textContent || ''), a = actOf(p.n + ' ' + kind + ' ' + D.title), t = c.textContent, pt = xy(p);
+      var dots = P.length > 1 ? P.map(function (q) { var z = xy(q); return q === p ? '' : '<circle cx="' + z[0].toFixed(1) + '" cy="' + z[1].toFixed(1) + '" r="2.2" fill="#9fb8bd"/>'; }).join('') : '<path d="M32 14v36M14 32h36" stroke="#c9dadd" stroke-width="1.5"/>';
+      var loc = '<svg class="dmCvLoc" viewBox="0 0 64 64" role="img" aria-label="Position among the places on this page"><rect x="1" y="1" width="62" height="62" rx="14" fill="#eef6f5" stroke="#d6e8e4"/>' + dots + '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="8" fill="' + a[2] + '" opacity=".18"/><circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="4.2" fill="' + a[2] + '" stroke="#fff" stroke-width="1.6"/><path d="M56 8l-3 7h6z" fill="#7a9ca2"/></svg>';
+      var dd = '', ms = null;
+      [].forEach.call(c.querySelectorAll('dt'), function (x) { if (/season|opening|best|when/i.test(x.textContent) && !ms) { var v = x.nextElementSibling; ms = seasonMonths(v ? v.textContent : ''); } });
+      var chart = '';
+      if (ms && ms.length) {
+        chart = '<span class="dmCvM" role="img" aria-label="Open or in season: ' + ms.map(function (i) { return MN[i]; }).join(', ') + '">' + MN.map(function (m, i) { return '<i class="' + (ms.indexOf(i) >= 0 ? 'on' : '') + (i === M ? ' now' : '') + '" style="--c:' + a[2] + '"><b>' + m.charAt(0) + '</b></i>'; }).join('') + '</span><small>' + (ms.indexOf(M) >= 0 ? 'In season now' : 'Not in season now') + '</small>';
+      } else {
+        var lg = /in (\d+) languages|(\d+) language editions/.exec(t), n1 = /one language|1 languages/.test(t) ? 1 : lg ? +(lg[1] || lg[2]) : 0;
+        if (n1) { var lv = Math.min(5, Math.max(1, Math.round(Math.log(n1 + 1) / Math.log(60) * 5))); chart = '<span class="dmCvK" role="img" aria-label="Known in ' + n1 + ' Wikipedia language editions">' + [1, 2, 3, 4, 5].map(function (i) { return '<i class="' + (i <= lv ? 'on' : '') + '" style="--c:' + a[2] + '"></i>'; }).join('') + '</span><small>Known in ' + n1 + ' language' + (n1 > 1 ? 's' : '') + '</small>'; }
+        else { var dk = 0; if (P.length > 1) { var R = Math.PI / 180, dx = (p.lo - clo) * R * kx, dy = (p.la - cla) * R; dk = Math.round(6371 * Math.sqrt(dx * dx + dy * dy)); } chart = '<small>' + (P.length > 1 ? (dk < 1 ? 'At the centre of this list' : dk + ' km from the centre of this list') : 'Exact position on the live map') + '</small>'; }
+      }
+      var strip = D.createElement('div'); strip.className = 'dmCv'; strip.style.setProperty('--c', a[2]);
+      strip.innerHTML = loc + '<span class="dmCvI" aria-hidden="true"><svg class="ic"><use href="/icons.svg#i-' + a[1] + '"/></svg></span><span class="dmCvT">' + chart + '</span>';
+      c.insertBefore(strip, c.firstChild);
+    });
+    /* c) icons for the fact labels */
+    each('dt', function (x) { if (x.querySelector('svg')) return; var k = x.textContent.trim().toLowerCase(), ic = DTI[k]; if (ic) x.insertAdjacentHTML('afterbegin', '<svg class="ic dmDtI" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + ic + '"/></svg>'); }, main);
+  }
+  /* d) table columns with percentages get an inline bar (bathing-water tables and similar) */
+  function vizTables() {
+    each('main table', function (tb) {
+      if (seen(tb, 'tb')) return;
+      [].forEach.call(tb.querySelectorAll('tbody td'), function (td) { var m = /^\s*(\d{1,3})%\s*$/.exec(td.textContent); if (m && +m[1] <= 100) td.innerHTML = '<span class="dmTdB"><i style="width:' + m[1] + '%"></i></span>' + m[1] + '%'; });
+    });
+  }
+  /* e) plain link-only lists become icon tiles */
+  function vizLists() {
+    each('main ul, main ol', function (u) {
+      if (seen(u, 'ul') || u.className || u.closest('nav,footer,.dmFind,.prBar')) return;
+      var li = [].slice.call(u.children); if (li.length < 4) return;
+      if (D.getElementById('map') || D.querySelector('.gate,#resultsPanel')) return;
+      var only = li.every(function (l) { var a = l.children.length === 1 && l.children[0].tagName === 'A' ? l.children[0] : null; return a && !a.children.length && a.textContent.trim() && l.textContent.trim().length - a.textContent.trim().length < 40; }); if (!only) return;
+      u.classList.add('dmTiles');
+      li.forEach(function (l) { var a = l.querySelector('a'), x = actOf(a.textContent + ' ' + a.getAttribute('href')); if (!a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', '<span class="dmTiI" style="--c:' + x[2] + '"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + x[1] + '"/></svg></span>'); });
+    });
+  }
+  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { vizCards(); vizTables(); vizLists(); } catch (e) {} }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
   W.addEventListener('load', run);
   if (D.getElementById('dmActBar') || D.getElementById('resultsPanel')) { setInterval(function () { selRow(); destBox(); }, 700); W.addEventListener('resize', function () { setTimeout(selRow, 50); }); }

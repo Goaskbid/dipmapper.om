@@ -37,7 +37,8 @@ def wiki(la, lo):
     return w
 FAC_Q = ('[out:json][timeout:25];(nwr(around:3000,{la},{lo})[leisure~"^(slipway|marina)$"];nwr(around:3000,{la},{lo})[amenity=boat_rental];'
          'nwr(around:3000,{la},{lo})[shop~"^(water_sports|surf|kite|boat)$"];nwr(around:3000,{la},{lo})[sport~"kitesurfing|windsurfing|surfing|sailing|wakeboarding"];'
-         'nwr(around:2000,{la},{lo})[amenity~"^(parking|toilets|shower)$"];nwr(around:3000,{la},{lo})[emergency~"^lifeguard"];);out tags center 300;')
+         'nwr(around:2000,{la},{lo})[amenity~"^(parking|toilets|shower)$"];nwr(around:3000,{la},{lo})[emergency~"^lifeguard"];'
+         'node(around:1200,{la},{lo})[highway=bus_stop];nwr(around:1200,{la},{lo})[railway~"^(station|halt|tram_stop)$"];nwr(around:1200,{la},{lo})[amenity=ferry_terminal];);out tags center 300;')
 def facilities(la, lo):
     """What is mapped around a spot in OpenStreetMap (ODbL): launch, rental, schools/clubs, parking, toilets, showers, lifeguards."""
     import math
@@ -49,7 +50,7 @@ def facilities(la, lo):
             break
         except Exception: j = None
     if not j: return None
-    c, near = {}, []
+    c, near, tr = {}, [], []
     for e in j.get('elements', []):
         t = e.get('tags', {}); y = e.get('lat') or (e.get('center') or {}).get('lat'); x = e.get('lon') or (e.get('center') or {}).get('lon')
         if t.get('leisure') == 'slipway': k = 'slipway'
@@ -58,13 +59,19 @@ def facilities(la, lo):
         elif t.get('sport'): k = 'school'
         elif t.get('amenity') in ('parking', 'toilets', 'shower'): k = t['amenity']
         elif str(t.get('emergency', '')).startswith('lifeguard'): k = 'lifeguard'
+        elif t.get('highway') == 'bus_stop' or t.get('railway') in ('station', 'halt', 'tram_stop') or t.get('amenity') == 'ferry_terminal':
+            k = 'transit'  # 24.9.31 ontology: place is accessible through transport (or not)
+            if y and x:
+                d = 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(y - la) / 2) ** 2 + math.cos(math.radians(la)) * math.cos(math.radians(y)) * math.sin(math.radians(x - lo) / 2) ** 2))
+                mode = 'train' if t.get('railway') in ('station', 'halt') else 'tram' if t.get('railway') == 'tram_stop' else 'ferry' if t.get('amenity') == 'ferry_terminal' else 'bus'
+                if not tr or d < tr[2]: tr[:] = [t.get('name', '')[:60], mode, round(d, 2)]
         else: continue
         c[k] = c.get(k, 0) + 1
         if k in ('school', 'rental', 'marina') and t.get('name') and y and x:
             d = 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(y - la) / 2) ** 2 + math.cos(math.radians(la)) * math.cos(math.radians(y)) * math.sin(math.radians(x - lo) / 2) ** 2))
             near.append([t['name'][:60], k, round(d, 1)])
     near.sort(key=lambda z: z[2])
-    return {'c': c, 'n': near[:4], 'at': time.strftime('%Y-%m-%d'), 'src': 'OpenStreetMap (ODbL)'}
+    return {'c': c, 'n': near[:4], 'pt': tr or None, 'v': 2, 'at': time.strftime('%Y-%m-%d'), 'src': 'OpenStreetMap (ODbL)'}
 def main(budget_s=600):
     T0 = time.time()
     try: old = json.load(open(OUT, encoding='utf8'))
@@ -75,7 +82,7 @@ def main(budget_s=600):
         except Exception: continue
         for i, r in enumerate(rows):
             key = '%s:%.3f,%.3f' % (kind, r[2], r[3]); cur = S.get(key, {})
-            stale = ('wiki' in cur and cur['wiki'].get('v') != 2) or 'fac' not in cur  # 24.9.29: photos without author/licence are fetched again first
+            stale = ('wiki' in cur and cur['wiki'].get('v') != 2) or 'fac' not in cur or (cur.get('fac') or {}).get('v') != 2  # 24.9.29: photos without author/licence are fetched again first
             if (not stale and time.time() - cur.get('at', 0) < 30 * 86400) or time.time() - T0 > budget_s: continue
             try: cur['clim'] = power(r[2], r[3])
             except Exception as e: print('enrich: POWER failed for', r[0], str(e)[:60])

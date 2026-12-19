@@ -17,6 +17,14 @@ import json, os, re, sys, time, hashlib, html, urllib.request, urllib.parse, url
 LANG = {'en': 'English', 'de': 'German', 'fr': 'French', 'it': 'Italian', 'es': 'Spanish', 'pt': 'Portuguese', 'nl': 'Dutch', 'pl': 'Polish', 'sv': 'Swedish', 'da': 'Danish', 'no': 'Norwegian', 'fi': 'Finnish', 'cs': 'Czech', 'hr': 'Croatian', 'el': 'Greek', 'tr': 'Turkish', 'ja': 'Japanese', 'zh': 'Chinese', 'ko': 'Korean', 'th': 'Thai'}
 UA = 'DipMapperPressMonitor/1.0 (+https://dipmapper.com/press)'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def category(cfg, host, h):
+    """Editorial category from the tier list and the page itself (no guessing beyond that)."""
+    t = tier(cfg, host)
+    if t == 1: return 'Major media'
+    if re.search(r'(?i)(wordpress|blogger|substack|ghost\.io|medium\.com|/blog/|"@type"\s*:\s*"BlogPosting")', h + host): return 'Specialist blog'
+    if t == 2: return 'National and specialist media'
+    return cfg.get('category_default', 'Specialist media')
+
 def get(u, t=30, accept='*/*'):
     r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': accept}), timeout=t)
     return r.geturl(), r.read(2_000_000).decode('utf-8', 'replace')
@@ -113,7 +121,7 @@ def verify(cfg, cand):
     a = {'id': hashlib.sha1(canon(final).encode()).hexdigest()[:12], 'product': cfg['id'], 'url': final, 'publication': meta(h, 'og:site_name') or host.removeprefix('www.'),
          'headline': html.unescape(title)[:220], 'headline_en': html.unescape(title)[:220] if lang in ('en', '') else '', 'language': lang or 'und',
          'date': date, 'discovered': time.strftime('%Y-%m-%d'), 'country': cand.get('country', ''), 'tier': tier(cfg, host),
-         'category': cfg.get('category_default', 'Specialist media'), 'type': kind, 'sentiment': sent, 'backlink': backlink,
+         'category': category(cfg, host, h), 'subjects': [x for x in cfg.get('subjects', []) if x.split()[0].lower().rstrip('s') in low][:4], 'type': kind, 'sentiment': sent, 'backlink': backlink,
          'access': 'paywall' if re.search(r'(?i)(isAccessibleForFree["\']?\s*:\s*["\']?false|paywall)', h) else 'open',
          'thumb': 'monogram', 'thumb_status': 'own monogram – no third-party image used', 'verified': 'verified', 'checked': time.strftime('%Y-%m-%d')}
     a['hits'] = sum(low.count(t.lower()) for t in cfg['terms'][:1])

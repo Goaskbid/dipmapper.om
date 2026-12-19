@@ -17,18 +17,21 @@
     piers: function (A) { return 'nwr' + A + '[amenity=ferry_terminal];nwr' + A + '[man_made=pier][name];nwr' + A + '[leisure=marina][name];'; },
     fish: function (A) { return 'nwr' + A + '[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|oyster",i][name];'; },
     camp: function (A) { return 'nwr' + A + '[tourism~"^(camp_site|caravan_site)$"][name];'; },
+    dive: function (A) { return 'nwr' + A + '[sport~"scuba_diving|free_diving|diving"][name];nwr' + A + '[shop=scuba_diving][name];nwr' + A + '[amenity=dive_centre][name];'; },
     water: function (A) { return 'nwr' + A + '[amenity~"^(restaurant|bar|cafe)$"][name~"lake|lac|lago|see|sea|mare|meer|port|porto|harbour|harbor|hafen|haven|marina|quai|quay|kai|ufer|shore|beach|plage|strand|playa|spiaggia|praia|bay|baia|bahia|pier|jetty|fisch|fish|poisson|pesce|pescado|peixe|ocean|island|isla|isola|lido",i];'; }
   };
-  var RAD = { bars: 6000, piers: 8000, fish: 8000, water: 2500, camp: 6000 };
+  var RAD = { dive: 25000, bars: 6000, piers: 8000, fish: 8000, water: 2500, camp: 6000 };
   function around(k, la, lo) { return '(around:' + RAD[k] + ',' + la + ',' + lo + ')'; }
   var Q = {
     bars: function (la, lo) { return '[out:json][timeout:20];(' + F.bars(around('bars', la, lo)) + ');out center 40;'; },
     fish: function (la, lo) { return '[out:json][timeout:25];(' + F.fish(around('fish', la, lo)) + ')->.a;(' + F.fish('(around:25000,' + la + ',' + lo + ')') + ')->.b;.a out center 40;.b out center 25;'; },
     piers: function (la, lo) { return '[out:json][timeout:20];(' + F.piers(around('piers', la, lo)) + ');out center 40;'; },
+    dive: function (la, lo) { return '[out:json][timeout:25];(' + F.dive(around('dive', la, lo)) + ');out center 60;'; },
     food: function (la, lo) { return '[out:json][timeout:25];(' + F.fish(around('fish', la, lo)) + F.water(around('water', la, lo)) + ');out center 60;'; }
   };
 
   function label(t,k){
+    if(k==='dive')return t.shop==='scuba_diving'?'Dive shop':t.amenity==='dive_centre'?'Dive centre':/free_diving/.test(t.sport||'')?'Freediving spot':'Dive site';
     if(t.tourism==='camp_site')return t.tents==='no'?'Campsite (no tents)':'Campsite';
     if(t.tourism==='caravan_site')return 'Caravan site';
     if(t.amenity==='ferry_terminal')return 'Ferry terminal';

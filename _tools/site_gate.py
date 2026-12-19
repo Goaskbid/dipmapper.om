@@ -285,6 +285,12 @@ try:
             if not ok: fail['feature missing (see _tools/features.json)'].append('%s: %s' % (_ft['id'], ' '.join(map(str, _c[1:]))))
     info['features_checked'] = len(_F['features'])
 except FileNotFoundError: warn['feature register missing'].append('_tools/features.json')
+try:  # 24.9.31 instruction gate: every owner instruction is done (with evidence that still exists) or on the open list
+    import subprocess as _sp
+    _r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'instruction_check.py'), ROOT], capture_output=True, text=True)
+    if _r.returncode: fail['instruction gate (_tools/instructions/register.json)'] += [l.strip() for l in _r.stdout.splitlines() if 'FAIL' in l] or ['instruction_check failed']
+    info['instruction_gate'] = _r.stdout.splitlines()[0] if _r.stdout else 'failed'
+except Exception as _e: warn['instruction gate could not run'].append(str(_e)[:80])
 try:  # 24.9.30 rights gate: every data host the code calls must be approved in _tools/rights/register.json
     import subprocess as _sp
     _r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rights_check.py'), ROOT, '--no-render'], capture_output=True, text=True)

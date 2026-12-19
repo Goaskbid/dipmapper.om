@@ -1,9 +1,9 @@
-/* DIPMAPPER_SW_V26 (24.9.30: new cache names for the new credit guard and styles) DIPMAPPER_SW_V25 (24.9.29: new cache names so every visitor fetches the new site-wide styles and scripts once)  DIPMAPPER_SW_V24 (23.46 images instant; supersedes DIPMAPPER_SW_V23 and V22) — always the latest site, offline copy of what you opened or saved.
+/* DIPMAPPER_SW_V27 (24.9.31: rebuilt flags and sources) DIPMAPPER_SW_V26 (24.9.30: new cache names for the new credit guard and styles) DIPMAPPER_SW_V25 (24.9.29: new cache names so every visitor fetches the new site-wide styles and scripts once)  DIPMAPPER_SW_V24 (23.46 images instant; supersedes DIPMAPPER_SW_V23 and V22) — always the latest site, offline copy of what you opened or saved.
    Pages and data: always asked fresh from the server (no 10-minute browser cache); the saved copy is used only when offline.
    Versioned scripts and styles (?v=…): served from cache – a new release changes the version, so they can never be stale.
    Never touches other websites: map tiles, photos, weather and ads always go straight to the network. */
-const SHELL_CACHE = 'dipmapper-v26-shell';
-const ASSET_CACHE = 'dipmapper-v26-assets';
+const SHELL_CACHE = 'dipmapper-v27-shell';
+const ASSET_CACHE = 'dipmapper-v27-assets';
 const PAGE_CACHE = 'dipmapper-pages'; // also filled by the Save button (saved places work offline)
 const KEEP = [SHELL_CACHE, ASSET_CACHE, PAGE_CACHE];
 const SHELL = ['/', '/spots', '/saved.html', '/offline.html', '/ds2.css', '/fonts.css', '/icons.svg', '/icon-192.png'];

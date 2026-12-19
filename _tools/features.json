@@ -1327,6 +1327,204 @@
      "commit comment"
     ]
    ]
+  },
+  {
+   "id": "no-directory-sourcing",
+   "name": "No record rests on a directory, listing or ranking site; FishBase not linked; quarantine file for held-back records",
+   "checks": [
+    [
+     "exists",
+     "_tools/rights/quarantine.json"
+    ],
+    [
+     "not_contains",
+     "js/act-dir.js",
+     "taucher.net"
+    ],
+    [
+     "not_contains",
+     "js/act-dir.js",
+     "latitude.to"
+    ],
+    [
+     "not_contains",
+     "fish/pike.html",
+     "fishbase"
+    ],
+    [
+     "contains",
+     "_tools/rights_check.py",
+     "aggregator_only_cap"
+    ]
+   ]
+  },
+  {
+   "id": "odbl-collective-terms",
+   "name": "Terms split open material (ODbL, CC BY-SA, facts) from DipMapper's own work",
+   "checks": [
+    [
+     "contains",
+     "terms.html",
+     "id=\"open\""
+    ],
+    [
+     "contains",
+     "terms.html",
+     "Collective Database"
+    ],
+    [
+     "contains",
+     "LICENSE.txt",
+     "Open material"
+    ]
+   ]
+  },
+  {
+   "id": "open-status-and-dive-data",
+   "name": "Red List categories from Wikidata (CC0) nightly; Lake Zurich dive sites from OpenStreetMap live",
+   "checks": [
+    [
+     "exists",
+     "_tools/status_check.py"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "status_check.run"
+    ],
+    [
+     "contains",
+     "dm-osm-near.js",
+     "scuba_diving"
+    ],
+    [
+     "contains",
+     "diving-lake-zurich.html",
+     "osmdive"
+    ]
+   ]
+  },
+  {
+   "id": "trademark-evidence",
+   "name": "Dated first-use evidence and search record for the DipMapper name; flags rebuilt from MIT-licensed public-domain SVGs",
+   "checks": [
+    [
+     "exists",
+     "_tools/rights/trademark-evidence.json"
+    ],
+    [
+     "exists",
+     "flags/LICENSE-flag-icons.txt"
+    ]
+   ]
+  },
+  {
+   "id": "no-link-lists-visuals",
+   "name": "List pages get a map, picture strips (locator, icon, season or fame mini chart), table bars and icon tiles",
+   "checks": [
+    [
+     "contains",
+     "dm-place.js",
+     "vizCards"
+    ],
+    [
+     "contains",
+     "dm-place.js",
+     "vizTables"
+    ],
+    [
+     "contains",
+     "dm-place.js",
+     "vizLists"
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     ".dmCvM"
+    ]
+   ]
+  },
+  {
+   "id": "live-search-copy-notice",
+   "name": "Live search tells the user when the nightly copy answered instead of live OSM",
+   "checks": [
+    [
+     "contains",
+     "js/app.js",
+     "_copy: 1"
+    ],
+    [
+     "contains",
+     "js/app.js",
+     "nightly copy of the map data"
+    ]
+   ]
+  },
+  {
+   "id": "press-filters-full",
+   "name": "Press archive filters: publication, category, subject, country, type, importance, both date orders",
+   "checks": [
+    [
+     "contains",
+     "press-coverage.html",
+     "id=\"prP\""
+    ],
+    [
+     "contains",
+     "press-coverage.html",
+     "id=\"prK\""
+    ],
+    [
+     "contains",
+     "press-coverage.html",
+     "id=\"prJ\""
+    ],
+    [
+     "contains",
+     "_tools/press.py",
+     "def category"
+    ]
+   ]
+  },
+  {
+   "id": "quality-and-instruction-gates",
+   "name": "Data-quality dashboard with denominators and the instruction traceability gate",
+   "checks": [
+    [
+     "exists",
+     "_tools/quality_dashboard.py"
+    ],
+    [
+     "exists",
+     "_tools/instruction_check.py"
+    ],
+    [
+     "contains",
+     "_tools/site_gate.py",
+     "instruction gate"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "data-quality"
+    ]
+   ]
+  },
+  {
+   "id": "transport-access",
+   "name": "Spot guides say whether the place works without a car (nearest mapped stop)",
+   "checks": [
+    [
+     "contains",
+     "js/dm-explore.js",
+     "Without a car"
+    ],
+    [
+     "contains",
+     "_tools/explorer_enrich.py",
+     "bus_stop"
+    ]
+   ]
   }
  ]
 }

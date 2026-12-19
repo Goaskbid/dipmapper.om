@@ -174,3 +174,6 @@
 .gxFacL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
 .gxFacL span{display:flex;align-items:center;gap:6px;font-size:14px;min-width:0}.gxFacL .ic{width:18px;height:18px;flex:0 0 18px;color:var(--xc,#087a74)}
 .gxFacN{font-size:14px;margin:8px 0 4px}.gxFac small{display:block;font-size:12px;color:#4a575b;margin-top:6px}
+.gxCar{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#eaf6f2;font:600 14px/1.4 Manrope,system-ui,sans-serif;color:#06343c}
+.gxCar.no{background:#fff5e6}
+.gxCar .ic{width:18px;height:18px;flex:0 0 18px}

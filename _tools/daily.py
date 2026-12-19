@@ -61,6 +61,19 @@ try:  # 24.9.30: author and licence for every Commons photo on static pages (wat
     cc = commons_credits.run(300)
     add('water/credits', *cc['pages']); stage('photo-credits', True, '%d known, %d to go, %d pages credited' % (cc['known'], cc['left'], len(cc['pages'])))
 except Exception as e: stage('photo-credits', False, e)
+try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)
+    import quality_dashboard
+    qd = quality_dashboard.run()
+    if time.strftime('%d') == '01' or not os.path.exists('_tools/ontology/inventory.json'):
+        import runpy; runpy.run_path('_tools/onto_inventory.py', run_name='__main__'); add('_tools/ontology/inventory.json')
+    add('_tools/quality/dashboard.json', '_tools/quality/history.json')
+    stage('data-quality', not qd['drop'], '%d metrics, %d weak%s' % (qd['metrics'], len(qd['weak']), ', place count fell >10%' if qd['drop'] else ''))
+except Exception as e: stage('data-quality', False, e)
+try:  # 24.9.31: Red List categories from Wikidata (CC0) instead of IUCN's own site
+    import status_check
+    sc = status_check.run()
+    add('fish', '_tools/rights/conservation-status.json', *[p for p in sc['pages_changed'] if not p.startswith('fish/')]); stage('conservation-status', True, '%d species, %d with category' % (sc['species'], sc['with_status']))
+except Exception as e: stage('conservation-status', False, e)
 try:  # 24.9.30: copied-wording check of town guides against the Wikivoyage/Wikipedia articles they cite
     import text_overlap
     ov = text_overlap.run(25, 150)

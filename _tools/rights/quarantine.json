@@ -1,0 +1,88 @@
+{
+ "note": "Records held back until re-sourced from a primary (operator/official) or open-licence source. Restore by putting the record back into js/act-dir.js with the new source.",
+ "records": [
+  {
+   "id": "dive-wzt-tiefenbrunnen",
+   "name": "Dive site Wassersportzentrum Tiefenbrunnen (WZT)",
+   "record": "{id:\"dive-wzt-tiefenbrunnen\",n:\"Dive site Wassersportzentrum Tiefenbrunnen (WZT)\",lat:47.3512,lon:8.5588,geo:\"est\",type:\"spot\",acts:[\"dive\"],addr:\"Tiefenbrunnen, Zürich\",prices:[],offers:\"Lake dive site described by divers as suitable for beginners and night dives.\",notes:\"Depth, entry and local rules are not verified — ask a dive centre.\",src:[\"taucher.net\",\"https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736\"],checked:\"2026-10-10\"}",
+   "reason": "only source was a directory/listing site: https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736",
+   "extra": [
+    "\"dive-wzt-tiefenbrunnen\":{max:30,profile:\"Entry to about 3 m, then a gentle slope to around 25 m\",level:\"All levels — a popular training and night-dive site\",note:\"Objects along the slope (pipes, sunken boats, a diving bell, statues) help with navigation.\"}",
+    "\"dive-wzt-tiefenbrunnen\":{about:\"Tiefenbrunnen's water sports centre, on Zurich's eastern shore, has a wide staircase with a handrail, or a jetty, to take you into the lake. The bottom drops to about 3 m beyond the edge, then slopes gently down to around 25 m, with the listed maximum at 30 m. Divers have placed a series of objects along the slope, including pipes, sunken boats, a diving bell, statues and signs, which give you something to navigate by. The gentle gradient makes it a popular training and buoyancy site, and reviewers recommend it for night dives. Poseidon on Zollikerstrasse is the nearest listed fill station.\",tip:\"Parking is close to the entry; Poseidon in Seefeld is the nearest listed air fill.\",best:[\"beginners\",\"city\",\"lessons\",\"year-round\"],near:\"Parking near the entry\",xsrc:[\"https://taucher.net/tauchplatz-wassersportzentrum_tiefenbrunnen__wzt___zuerichsee-haz18273\"]}"
+   ]
+  },
+  {
+   "id": "dive-herrliberg",
+   "name": "Dive site Herrliberg (large car park)",
+   "record": "{id:\"dive-herrliberg\",n:\"Dive site Herrliberg (large car park)\",lat:47.2895,lon:8.6108,geo:\"est\",type:\"spot\",acts:[\"dive\"],addr:\"Seestrasse, Herrliberg\",prices:[],offers:\"Lake dive site used for training with instructors.\",notes:\"Depth, entry and local rules are not verified — ask a dive centre.\",src:[\"taucher.net\",\"https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736\"],checked:\"2026-10-10\"}",
+   "reason": "only source was a directory/listing site: https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736",
+   "extra": [
+    "\"dive-herrliberg\":{max:30,profile:\"Stepped rock wall from about 5 m down to 30 m\",level:\"Good for first open-water dives with an instructor\",life:\"Seagrass meadows and plenty of fish in the shallows\",note:\"There can be some current; in summer you share the entry with swimmers.\"}",
+    "\"dive-herrliberg\":{about:\"Herrliberg's large car park on Seestrasse, on the right shore, is only steps from an easy entry. The site is marked with buoys chained to the bottom, and a stepped rock wall runs from about 5 m down to 30 m, with seagrass meadows and plenty of fish in the shallows. Many divers do their first open-water dives here with an instructor, so it is busy with training groups. There can be some current, and in summer you share the shore with swimmers, a snack stand and public toilets. Shops in Horgen, Wädenswil and Zurich are the nearest for fills.\",tip:\"Parking is free at the large car park; watch out for swimmers at the entry in summer.\",best:[\"beginners\",\"lessons\",\"year-round\"],near:\"Free parking at the large car park on Seestrasse\",xsrc:[\"https://taucher.net/tauchplatz-grosser_parkplatz__herrliberg_zh-haz13937\"]}"
+   ]
+  },
+  {
+   "id": "dive-au",
+   "name": "Dive site Halbinsel Au",
+   "record": "{id:\"dive-au\",n:\"Dive site Halbinsel Au\",lat:47.2489,lon:8.6445,geo:\"est\",type:\"spot\",acts:[\"dive\"],addr:\"Halbinsel Au, Wädenswil\",prices:[],offers:\"Lake dive site on the Au peninsula.\",notes:\"Depth, entry and local rules are not verified — ask a dive centre.\",src:[\"taucher.net\",\"https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736\"],checked:\"2026-10-10\"}",
+   "reason": "only source was a directory/listing site: https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736",
+   "extra": [
+    "\"dive-au\":{max:52,profile:\"Wall from about 10 m down to 35–40 m; small caves at 18–20 m and 11 m\",level:\"Advanced divers only\",life:\"Burbot hide in the cracks of the wall\",note:\"Passenger boats dock at the pier (first summer arrival 10:32) — be out of the water before then.\"}",
+    "\"dive-au\":{about:\"Deep wall diving is the draw at the Au peninsula near Wädenswil, and it is for advanced divers only. You enter left of the passenger-boat pier, descend to about 10 m where the wall begins, and follow it on your left shoulder towards 35–40 m. After five to seven minutes you reach a single standing stone, about 10 m off the wall, then a tree lying across the gap at around 40 m, and beyond it a fissured wall where burbot hide. On the way back small caves sit at 18–20 m and at 11 m. Two arm-thick intake pipes near the pier pillars mark the exit. The listed maximum depth is about 52 m.\",tip:\"Passenger boats dock at the pier, with the first summer arrival at 10:32, so dive early and be out of the water before then.\",best:[\"experienced\",\"year-round\"],near:\"Park at Landgasthof Au, then about 300 m downhill to the boat pier (steep walk back)\",xsrc:[\"https://taucher.net/tauchplatz-halbinsel_au__zuerichsee-haz18378\"]}"
+   ]
+  },
+  {
+   "id": "dive-richterswil-horn",
+   "name": "Dive site Horn, Richterswil",
+   "record": "{id:\"dive-richterswil-horn\",n:\"Dive site Horn, Richterswil\",lat:47.2108,lon:8.7148,geo:\"est\",type:\"spot\",acts:[\"dive\"],addr:\"Horn, Richterswil\",prices:[],offers:\"Lake dive site at the Horn in Richterswil.\",notes:\"Depth, entry and local rules are not verified — ask a dive centre.\",src:[\"taucher.net\",\"https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736\"],checked:\"2026-10-10\"}",
+   "reason": "only source was a directory/listing site: https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736",
+   "extra": [
+    "\"dive-richterswil-horn\":{max:10,profile:\"Stone, then silt and a seagrass meadow; training platform at about 5 m\",level:\"Beginner-level shore dive\",note:\"The platform belongs to a local dive school — register by phone before using it.\"}",
+    "\"dive-richterswil-horn\":{about:\"A little meadow with a bench at the Horn, the small headland in Richterswil beside the youth hostel, leads to a stone staircase into the water. The bottom starts as stone, turns to silt and opens into a seagrass meadow, with a maximum depth of about 10 m, which makes it a beginner-level shore dive. A training platform sits at about 5 m. Two dive schools are based in Richterswil, so you will often meet course groups. It is a relaxed, shallow site for a first lake dive or for checking new kit rather than one for deep exploration.\",tip:\"The platform at 5 m is private property of the Local Diving school; register by phone before using it.\",best:[\"beginners\",\"lessons\",\"year-round\"],near:\"Parking garage near the youth hostel / Seeclub Richterswil\",xsrc:[\"https://taucher.net/tauchplatz-horn__richterswil__zuerichsee-haz18262\"]}"
+   ]
+  },
+  {
+   "id": "dive-rueschlikon",
+   "name": "Dive site Rüschlikon, Pumphüsli",
+   "record": "{id:\"dive-rueschlikon\",n:\"Dive site Rüschlikon, Pumphüsli\",lat:47.3085,lon:8.5598,geo:\"est\",type:\"spot\",acts:[\"dive\"],addr:\"Pumphüsli, Rüschlikon\",prices:[],offers:\"Lake dive site at Rüschlikon.\",notes:\"Depth, entry and local rules are not verified — ask a dive centre.\",src:[\"taucher.net\",\"https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736\"],checked:\"2026-10-10\"}",
+   "reason": "only source was a directory/listing site: https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736",
+   "extra": [
+    "\"dive-rueschlikon\":{maxTxt:\"about 10 m (sunken boat)\",profile:\"Small stones out to about 5 m; a sunken boat at about 10 m\",level:\"Suits beginners and divers returning after a break\",life:\"Shoals of small fish in the weed beds at 5 m, the occasional pike\"}",
+    "\"dive-rueschlikon\":{about:\"The Pumphüsli site in Rüschlikon, on the left shore, has parking right next to the entry, toilets and a covered spot to change when it rains. A wide staircase with a railing takes you over a bottom of small stones straight out to about 5 m, where a bicycle saddle on a long pole marks a good place for the safety stop. Turning right brings you to a sunken boat at about 10 m. On the way back, dense weed beds at 5 m hold shoals of small fish and the occasional pike, with sunlight playing through the green water. It suits beginners and divers returning after a break.\",tip:\"Use the bicycle saddle on its pole at about 5 m as your marker for the three-minute safety stop.\",best:[\"beginners\",\"year-round\",\"quiet\"],near:\"Parking right next to the site\",xsrc:[\"https://taucher.net/tauchplatz-rueschlikon__pumhuesli-haz3304\"]}"
+   ]
+  },
+  {
+   "id": "dive-maur",
+   "name": "Dive site Greifensee, Maur harbour",
+   "record": "{id:\"dive-maur\",n:\"Dive site Greifensee, Maur harbour\",lat:47.3396,lon:8.6662,geo:\"est\",type:\"spot\",acts:[\"dive\"],addr:\"Hafen Maur, Greifensee\",prices:[],offers:\"Dive site at Maur harbour on the Greifensee.\",notes:\"Depth, entry and local rules are not verified — ask a dive centre.\",src:[\"taucher.net\",\"https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736\"],checked:\"2026-10-10\"}",
+   "reason": "only source was a directory/listing site: https://taucher.net/tauchbasis-taucherhelm__brunnen-tauchplaetze-ffz1736",
+   "extra": [
+    "\"dive-maur\":{max:12,profile:\"Muddy bottom sloping very gently to about 12 m\",level:\"Good buoyancy needed\",vis:\"Usually just 1–2 m\",life:\"Roots, tree trunks and a few perch\",note:\"Diving on the Greifensee is allowed only at designated places; keep left of the harbour basin.\"}",
+    "\"dive-maur\":{about:\"Beside the harbour in Maur on the Greifensee, divers enter about 50 m left of the boat landing using the rowing-boat ramp and jetty. You must swim only to the left: the harbour basin to the right is off limits. The muddy bottom slopes very gently to about 12 m, with roots, tree trunks and a few perch, and visibility is usually just 1–2 m, so good buoyancy matters. About 20 minutes out you reach a yacht mooring with chains and buoy lines, and fishing lines are common near the entry. Motorboats are banned on the lake apart from the ferry, and diving is allowed only at certain spots.\",tip:\"Diving on the Greifensee is restricted to designated places; check the current rules with a local dive centre before you go.\",best:[\"experienced\",\"quiet\",\"year-round\"],near:\"Parking by the lake opposite the church; tight in midsummer\",xsrc:[\"https://taucher.net/tauchplatz-greifensee__maur_hafen-haz4564\"]}"
+   ]
+  },
+  {
+   "id": "zimi-sailing",
+   "name": "ZIMI sailing",
+   "record": "{id:\"zimi-sailing\",n:\"ZIMI sailing\",lat:47.3664,lon:8.5411,geo:\"est\",type:\"school\",acts:[\"sail\"],addr:\"Bürkliplatz, 8001 Zürich\",prices:[],offers:\"Sailing (listed under sailing schools).\",src:[\"Operator website\",\"https://ceccotorenas.ch/\"],checked:\"2026-10-10\",thin:!0}",
+   "reason": "only source was a directory listing; no operator website found"
+  },
+  {
+   "id": "kindersegelschule-zuerichsee",
+   "record": "{id:\"kindersegelschule-zuerichsee\",n:\"Kindersegelschule Zürichsee\",lat:47.3653,lon:8.5397,geo:\"est\",type:\"school\",acts:[\"sail\"],addr:\"c/o Zürcher Yacht Club, General-Guisan-Quai 17, 8002 Zürich\",phone:\"+41 43 288 02 19\",season:\"May to October\",prices:[[\"Course of 5 lessons × 2 hours\",\"CHF 350\"]],offers:\"Sailing for children: beginner course without experience (sails, tiller, manoeuvres, knots) and an advanced course; school holidays or Wednesdays/Fridays during term.\",src:[\"freizeit.ch\",\"https://www.freizeit.ch/freizeit/17471/kindersegelschule-zurichsee\"],checked:\"2026-10-10\"}",
+   "extra": [
+    "\"kindersegelschule-zuerichsee\":{about:\"Children learn to sail in Optimist dinghies here, operating as a guest of the Zürcher Yacht Club on General-Guisan-Quai, right by Bürkliplatz and the Arboretum. No experience is needed for the beginner course: young sailors rig the sail, steer with the tiller, practise simple manoeuvres, learn a little theory and tie their first sailor's knots. Those who want more move on to an advanced course that teaches handling the boat in stronger wind, the path to becoming an Opti skipper. Lessons run as holiday courses or on Wednesdays or Fridays during term, so it fits around school. The setting, in the lower basin in front of the city, is about as central as sailing gets.\",tip:\"Come by tram 7, 11 or 13 to Bürkliplatz. If you drive, park at Hafen Enge and walk about five minutes to the yacht club.\",best:[\"kids\",\"beginners\",\"lessons\",\"summer-only\"],near:\"Tram 7, 11, 13 to Bürkliplatz · car: Hafen Enge, about 5 min walk\",xsrc:[\"https://www.freizeit.ch/freizeit/17471/kindersegelschule-zurichsee\"]}",
+    "\"kindersegelschule-zuerichsee\":{req:\"No previous experience needed (beginner course).\",srcs:{req:\"https://www.freizeit.ch/freizeit/17471/kindersegelschule-zurichsee\"}}"
+   ],
+   "reason": "only source was a leisure directory (freizeit.ch)"
+  },
+  {
+   "id": "kite-spot-isleten",
+   "record": "{id:\"kite-spot-isleten\",n:\"Isleten kite spot – Urnersee\",lat:46.918935,lon:8.596685,geo:\"known\",type:\"spot\",acts:[\"kite\"],addr:\"Isleten, Lake Uri (Urnersee)\",prices:[],offers:\"Lake spot with pebble beach; small chop.\",notes:\"Since 2021 starting from Isleten is allowed only for club members and day members. Independent kitesurfing only.\",src:[\"kitejungle.com\",\"https://kitejungle.com/kite-places/switzerland/isleten-urnersee\"],checked:\"2026-10-10\"}",
+   "extra": [
+    "\"kite-spot-isleten\":{about:\"Isleten sits on the western shore of the Urnersee, the southern arm of Lake Lucerne, where steep limestone walls drop into the water. The beach is pebbly and the chop small. Unlike Silvaplana, this is not a thermal spot: the windiest months are December to March, when Föhn storms funnel down the Reuss valley, and summer days with wind are rare. Spot statistics count about 61 days a year with at least 12 knots. On big Föhn days the lake has seen gusts well above 40 knots, so it is strictly for independent, experienced riders who can judge gusty mountain wind.\",tip:\"Since 2021 launching at Isleten has been allowed only for club members and day members, so sort out membership before you rig.\",best:[\"experienced\",\"scenic\",\"year-round\"],xsrc:[\"https://kitejungle.com/kite-places/switzerland/isleten-urnersee\",\"https://www.surf-magazin.de/en/spots-and-areas/international/other-europe/switzerland-50-knot-day-on-lake-uri/\"]}"
+   ],
+   "reason": "spot statistics came from a kite-spot database (kitejungle.com)"
+  }
+ ]
+}

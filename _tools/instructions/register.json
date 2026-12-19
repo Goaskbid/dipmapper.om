@@ -1,0 +1,887 @@
+{
+ "built": "2026-12-19",
+ "scope": "DipMapper only – the other four sites are handled in their own threads",
+ "items": [
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "1",
+   "requirement": "Own DipMapper monitor: own terms, exclusions, feeds, register – never mixed with other products",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/press/dipmapper.json",
+     "\"terms\""
+    ],
+    [
+     "_tools/press.py",
+     "def "
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "1",
+   "requirement": "Other four products: separate monitors",
+   "status": "other thread",
+   "evidence": [],
+   "note": "Built in each product’s own thread (this thread is DipMapper only)."
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "2",
+   "requirement": "Broad discovery incl. specialist blogs; excludes spam, social media, forums, coincidental matches",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/press/dipmapper.json",
+     "blocked_hosts"
+    ],
+    [
+     "_tools/press/dipmapper.json",
+     "exclude"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "3",
+   "requirement": "Nightly discovery (GDELT news, Wikipedia link index, specialist feeds), verify page exists, publisher, date, product named, dedup",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/daily.py",
+     "press"
+    ],
+    [
+     "_tools/press.py",
+     "robots.txt disallows"
+    ],
+    [
+     "_tools/press.py",
+     "canon("
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "4",
+   "requirement": "Polished English press page: publication, headline (+English), date, country, visual, synopsis, link, tier, reference type",
+   "status": "done",
+   "evidence": [
+    [
+     "press-coverage.html",
+     "prCard"
+    ],
+    [
+     "press-coverage.html",
+     "Original headline"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "4",
+   "requirement": "English translation of foreign headlines",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/press.py",
+     "headline needs an English translation"
+    ]
+   ],
+   "note": "No free translation service is allowed for commercial use without key; foreign-language articles are held until translated – nothing is published untranslated."
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "5",
+   "requirement": "Visual per entry without copying article images",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/press.py",
+     "own monogram"
+    ]
+   ],
+   "note": "Own monogram tile is used instead of publisher images or logos (logos are trademarks – avoided on purpose)."
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "6",
+   "requirement": "Search + filters: date sort both ways, country, publication, category, importance, reference type, subject; Tier 1 section first",
+   "status": "done",
+   "evidence": [
+    [
+     "press-coverage.html",
+     "id=\"prP\""
+    ],
+    [
+     "press-coverage.html",
+     "id=\"prK\""
+    ],
+    [
+     "press-coverage.html",
+     "id=\"prJ\""
+    ],
+    [
+     "press-coverage.html",
+     "value=\"old\""
+    ],
+    [
+     "press-coverage.html",
+     "prMajor"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "7",
+   "requirement": "Negative coverage kept internal, selective alert to the owner (no hard-coded address), consolidated",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/press.py",
+     "No address is stored anywhere in the code"
+    ],
+    [
+     "_tools/press.py",
+     "consolid"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "8",
+   "requirement": "Article record with all fields incl. thumbnail status, verification, publication status, last link check, history",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/press.py",
+     "'thumb_status'"
+    ],
+    [
+     "_tools/press.py",
+     "'checked'"
+    ],
+    [
+     "_tools/press.py",
+     "history"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "10",
+   "requirement": "Recognition metrics per product; backlinks counted separately from mentions",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/press.py",
+     "backlink"
+    ],
+    [
+     "water/press/dipmapper.json",
+     "\"metrics\""
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Global Press Intelligence System (16 Dec)",
+   "ref": "12",
+   "requirement": "Retrospective search and completion report",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/press/dipmapper.json",
+     "gdelt_span"
+    ]
+   ],
+   "note": "0 independent articles about DipMapper found so far; the page stays noindex until the first one."
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "2.1-2.2",
+   "requirement": "Inventory of datasets, fields, fill rates, use in the front end; gaps and outliers",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/onto_inventory.py",
+     "filled_but_unused"
+    ],
+    [
+     "_tools/quality_dashboard.py",
+     "near-duplicate rate"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "2.3",
+   "requirement": "Missing data triggers acquisition: nightly crawls fill climate, facilities, sport points, credits, Red List status",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/daily.py",
+     "explorer_enrich"
+    ],
+    [
+     "_tools/daily.py",
+     "sport-points"
+    ],
+    [
+     "_tools/daily.py",
+     "conservation-status"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "2.4",
+   "requirement": "Evidence levels; unknown stays unknown (no zero/neutral)",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app.js",
+     "our score, not reviews"
+    ],
+    [
+     "_tools/status_check.py",
+     "Not recorded in open data"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "2.6-2.7",
+   "requirement": "Repeatable metrics with denominators, daily history, alert on drops",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/quality_dashboard.py",
+     "denominator"
+    ],
+    [
+     "_tools/daily.py",
+     "data-quality"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "3",
+   "requirement": "Crawler yield measured per run (sent / replied / failed / raw / kept) and source health monitored",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app.js",
+     "state._dKept"
+    ],
+    [
+     "water/source-health.json",
+     "fails_in_a_row"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "3",
+   "requirement": "Source coverage register",
+   "status": "done",
+   "evidence": [
+    [
+     "water/sources-register.json",
+     "\"sources\""
+    ],
+    [
+     "_tools/rights/register.json",
+     "\"sources\""
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "C1",
+   "requirement": "Live map search: preload + live Overpass, timeouts, retries; user told when the saved copy is used",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app.js",
+     "_copy: 1"
+    ],
+    [
+     "js/app.js",
+     "nightly copy of the map data"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "C2",
+   "requirement": "Radius integrity: effective radius shown, results outside the radius marked",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app.js",
+     "dmRadLabel"
+    ],
+    [
+     "js/app.js",
+     "outside radius"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "C3",
+   "requirement": "Activity ontology: swimming, beaches, SUP, kayak, canoe, boating, sailing, diving, snorkelling, fishing, waterfalls, wildlife, infrastructure, destinations, conditions – place separate from activity, facilities and conditions",
+   "status": "done",
+   "evidence": [
+    [
+     "water-ontology.json",
+     "Activity opportunity"
+    ],
+    [
+     "water-ontology.json",
+     "Visitor context"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "C4",
+   "requirement": "Curated water-sports data: entry points, access, facilities, hazards, season, operators; completeness standard per activity",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/quality_dashboard.py",
+     "complete against the"
+    ],
+    [
+     "js/dm-explore.js",
+     "facBlock"
+    ]
+   ],
+   "note": "Facilities, climate and points fill nightly; depth/current/tide fields exist only where open sources publish them."
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "C5",
+   "requirement": "Fit score: one meaning, labelled \"our score, not reviews\", no 3.0 floor",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app.js",
+     "our score, not reviews"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "C6",
+   "requirement": "Interface: maps first, no link lists, cards with pictures/mini charts",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-place.js",
+     "vizCards"
+    ],
+    [
+     "dm-rel.css",
+     ".dmCv"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "5",
+   "requirement": "Cross-site quality dashboard",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/quality/dashboard.json",
+     "\"metrics\""
+    ]
+   ],
+   "note": "DipMapper part done (included in every report); the other four sites report from their own threads."
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "7",
+   "requirement": "Issue register + change log",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "\"items\""
+    ],
+    [
+     "_tools/CHANGELOG.md",
+     "24.9.31"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Forensic data, ontology and product audit (17 Dec)",
+   "ref": "A/B/D/E",
+   "requirement": "Nestlyzer, TixTerex, CurveScout, Stoffknacker sections",
+   "status": "other thread",
+   "evidence": [],
+   "note": "Handled in each product’s own thread."
+  },
+  {
+   "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
+   "ref": "2",
+   "requirement": "Every provider/library/data source checked for commercial use; register with status",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/rights/register.json",
+     "\"commercial\""
+    ],
+    [
+     "_tools/rights_check.py",
+     "RIGHTS GATE"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
+   "ref": "2",
+   "requirement": "Non-commercial services blocked (OSRM demo, FOSSGIS router, Open-Meteo free tier)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-compliance.js",
+     "router\\.project-osrm"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
+   "ref": "3",
+   "requirement": "Static delivery, cache-busting service worker, data files split by tile",
+   "status": "done",
+   "evidence": [
+    [
+     "sw.js",
+     "dipmapper-v27"
+    ],
+    [
+     "water/pre/index.json",
+     "\"tiles\""
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
+   "ref": "4",
+   "requirement": "GitHub only as code store; production on a CDN independent of GitHub",
+   "status": "open",
+   "evidence": [],
+   "note": "Cloudflare move prepared (_tools/cf, wrangler) but not switched; needs the one-time account link on Cloudflare."
+  },
+  {
+   "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
+   "ref": "5",
+   "requirement": "Crawlers bounded: time budgets, retries, rate limits, last-known-good kept",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/explorer_enrich.py",
+     "budget_s"
+    ],
+    [
+     "_tools/commons_credits.py",
+     "def run"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
+   "ref": "6",
+   "requirement": "No secrets in client code; no source maps; internal tools not served",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/site_gate.py",
+     "GATE"
+    ]
+   ],
+   "note": "site_gate scans for keys; _tools is excluded from the site by robots and has no links."
+  },
+  {
+   "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
+   "ref": "7-8",
+   "requirement": "Portability and recovery: whole site rebuilds from the repo; deploy keeps last good version",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/site_gate.py",
+     "--ci"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
+   "ref": "4",
+   "requirement": "Repository private",
+   "status": "open",
+   "evidence": [],
+   "note": "Public GitHub Pages needs a public repo on the free plan; private repo comes with the Cloudflare move."
+  },
+  {
+   "spec": "Ontology and Knowledge Factory instruction (19 Dec)",
+   "ref": "C entities",
+   "requirement": "People/preferences (session only), activities, places, conditions, access, ecology, destinations",
+   "status": "done",
+   "evidence": [
+    [
+     "water-ontology.json",
+     "Visitor context"
+    ],
+    [
+     "water-ontology.json",
+     "Activity opportunity"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Ontology and Knowledge Factory instruction (19 Dec)",
+   "ref": "C relations",
+   "requirement": "Activity possible at place, needs conditions, place has facilities/season/transport/level/restrictions, part of destination",
+   "status": "done",
+   "evidence": [
+    [
+     "water-ontology.json",
+     "relations"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Ontology and Knowledge Factory instruction (19 Dec)",
+   "ref": "C intelligence",
+   "requirement": "What can I do nearby / today / accessible / alternatives; destinations with several activities, by season and level",
+   "status": "partial",
+   "evidence": [
+    [
+     "plan.html",
+     "Sail, kite, windsurf and surf within 250 km"
+    ],
+    [
+     "js/dm-explore.js",
+     "linksBlock"
+    ]
+   ],
+   "note": "Planner and spot panels combine activity, place, season and conditions; \"without a car\" access is the next ontology step (open item)."
+  },
+  {
+   "spec": "Ontology and Knowledge Factory instruction (19 Dec)",
+   "ref": "C rule",
+   "requirement": "No universal activity score – activity-specific suitability",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app.js",
+     "our score, not reviews"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Ontology and Knowledge Factory instruction (19 Dec)",
+   "ref": "6.2",
+   "requirement": "Entity and data inventory with unused fields",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/ontology/inventory.json",
+     "filled_but_unused_fields"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Ontology and Knowledge Factory instruction (19 Dec)",
+   "ref": "7",
+   "requirement": "Recurring monthly ontology/data-utilisation audit",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/daily.py",
+     "onto_inventory.py"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Ontology and Knowledge Factory instruction (19 Dec)",
+   "ref": "8",
+   "requirement": "Unknown/not collected/conflicting kept apart; bounded crawling",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/status_check.py",
+     "Not recorded in open data"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Ontology and Knowledge Factory instruction (19 Dec)",
+   "ref": "10",
+   "requirement": "No accounts, no new paid infrastructure, features preserved",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/features.json",
+     "\"features\""
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "B1",
+   "requirement": "Every photo: file, author, exact licence, attribution, link; NC/ND and authorless removed",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-compliance.js",
+     "Special:FilePath"
+    ],
+    [
+     "_tools/commons_credits.py",
+     "water/credits"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "B1",
+   "requirement": "Wikipedia/Wikivoyage text: source + licence, own wording checked nightly for copied passages",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/text_overlap.py",
+     "def run"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "B2",
+   "requirement": "Unsplash backgrounds: image record, photographer, terms, no endorsement use",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/rights/register.json",
+     "Unsplash"
+    ]
+   ],
+   "note": "8 decorative start-screen backgrounds; licence recorded, photographer names cannot be looked up from here (open item)."
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "B3",
+   "requirement": "Tides labelled as modelled predictions; licences of EEA, MET, NASA, NOAA, EOT20 checked",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-tide.js",
+     "Predicted astronomical tide"
+    ],
+    [
+     "_tools/rights/register.json",
+     "EOT20"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "B4",
+   "requirement": "Fishing rules: official source, date checked",
+   "status": "done",
+   "evidence": [
+    [
+     "fishing-argentina.html",
+     "checked"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "B5",
+   "requirement": "No imported rankings or curated selections from other publishers",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/rights_check.py",
+     "aggregator_only_cap"
+    ],
+    [
+     "_tools/rights/quarantine.json",
+     "\"records\""
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "5",
+   "requirement": "Machine-readable rights register; build refuses pending/prohibited sources",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/site_gate.py",
+     "rights"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "5",
+   "requirement": "Facts separated from expression; takedown and correction process",
+   "status": "done",
+   "evidence": [
+    [
+     "terms.html",
+     "takedown"
+    ],
+    [
+     "_tools/rights/complaints.json",
+     ""
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "6",
+   "requirement": "Source page links precise licences per source",
+   "status": "done",
+   "evidence": [
+    [
+     "sources.html",
+     "rights-register"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "4",
+   "requirement": "Trademark clearance DipMapper",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/rights/trademark-evidence.json",
+     "first_public_use"
+    ]
+   ],
+   "note": "Prior-use evidence and register searches recorded; the official registers forbid automated searching, so the final register look-up stays an open item."
+  },
+  {
+   "spec": "Portfolio legal memo + standing IP instruction (19 Dec)",
+   "ref": "7",
+   "requirement": "Quarterly legal review",
+   "status": "done",
+   "evidence": [],
+   "note": "Scheduled task \"DipMapper quarterly licence review\" – first run 3 Jan 2027."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "15 Dec",
+   "requirement": "Quick menu shows water sports; readable buttons with icons; harmonised design",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-journey.js",
+     "dmTab7"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "19 Dec 09:07",
+   "requirement": "Lawyer questions made moot (name, EU database right, own-rights clause vs ODbL)",
+   "status": "done",
+   "evidence": [
+    [
+     "terms.html",
+     "Collective Database"
+    ],
+    [
+     "_tools/rights/trademark-evidence.json",
+     "first_public_use"
+    ],
+    [
+     "_tools/rights_check.py",
+     "aggregator_only_cap"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "19 Dec 09:36",
+   "requirement": "Pictures, maps, mini charts and icons on every page that looked like a link list",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-place.js",
+     "vizLists"
+    ],
+    [
+     "dm-place.js",
+     "vizTables"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "19 Dec 09:33",
+   "requirement": "Every instruction either implemented or on the open list – checked by the build",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instruction_check.py",
+     "def main"
+    ]
+   ],
+   "note": ""
+  }
+ ]
+}

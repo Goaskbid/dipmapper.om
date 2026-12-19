@@ -41,6 +41,22 @@ for f in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 
         if 'dm-compliance.js' not in srcs: viol.append('%s loads %s without dm-compliance.js' % (os.path.relpath(f, ROOT), risky[0]))
         elif srcs.index('dm-compliance.js') > min(srcs.index(x) for x in risky): viol.append('%s loads %s before dm-compliance.js' % (os.path.relpath(f, ROOT), risky[0]))
     if re.search(r'open-meteo\.com', h) and 'dm-compliance.js' not in srcs: viol.append('%s mentions open-meteo inline without dm-compliance.js' % os.path.relpath(f, ROOT))
+# curated records must not rest on a third-party directory, listing or ranking alone (database-right hygiene)
+AGG = re.compile(r'((?<!the)local\.ch|freizeit\.ch|kitejungle\.|switzerlanding|alpen-guide\.|latitude\.to|taucher\.net|diveplannerpro\.com|tripadvisor\.|booking\.com|yelp\.|timeless-travels|afar\.com|newlyswissed\.com|fishbase\.|sealifebase\.|iucnredlist\.org)')
+agg_only = []
+for f in [os.path.join(ROOT, 'js', 'act-dir.js')]:
+    if not os.path.exists(f): continue
+    t = open(f, errors='ignore').read()
+    for part in t.split('{id:"')[1:]:
+        m = re.search(r'src:(\[[^\]]*\])', part[:6000])
+        if not m: continue
+        urls = re.findall(r'"(https?://[^"]+)"', m.group(1))
+        if urls and all(AGG.search(u) for u in urls): agg_only.append(part.split('"')[0])
+cap = reg.get('aggregator_only_cap', 0)
+if len(agg_only) > cap: viol.append('%d curated records rely only on a directory/listing site (cap %d): %s' % (len(agg_only), cap, ', '.join(agg_only[:8])))
+for f in glob.glob(os.path.join(ROOT, 'fish', '*.html')) + glob.glob(os.path.join(ROOT, 'wildlife-species-*.html')):
+    if re.search(r'href="https?://(www\.)?(fishbase|sealifebase)\.', open(f, errors='ignore').read()): viol.append('%s links FishBase/SeaLifeBase (CC BY-NC) as a source' % os.path.relpath(f, ROOT)); break
+print('records resting only on a listing site: %d (cap %d)' % (len(agg_only), cap))
 # render the register into sources.html
 src = os.path.join(ROOT, 'sources.html')
 if os.path.exists(src) and '--no-render' not in sys.argv:
@@ -52,7 +68,7 @@ if os.path.exists(src) and '--no-render' not in sys.argv:
         for s in reg['sources'])
     block = ('<!--RIGHTS-->\n<section id="rights-register"><h2>Rights register: every source, its licence and how we comply</h2>'
              '<p>Checked %s, next review %s. A release is refused automatically when the code calls a source that is not approved here. '
-             'Data files that DipMapper derives from OpenStreetMap (water/pre, water/osm, water/nx, water/xs point files and water/w_*.json) are made available under the '
+             'Data files that DipMapper derives from OpenStreetMap (water/pre, water/osm, water/nx, water/xs/sail.json, kite.json, wind.json, surf.json and wet.json, and water/w_*.json) are made available under the '
              '<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener license">Open Database License 1.0</a>; © OpenStreetMap contributors. '
              'Found something of yours used wrongly? Write to <a href="mailto:info@dipmapper.com">info@dipmapper.com</a> – see <a href="/terms#takedown">removal requests</a>.</p>'
              '<div class="tblWrap"><table><thead><tr><th>Source</th><th>Rights holder</th><th>Licence or terms</th><th>Status and conditions</th></tr></thead><tbody>%s</tbody></table></div></section>\n<!--/RIGHTS-->') % (reg['checked'], reg['next_review'], rows)

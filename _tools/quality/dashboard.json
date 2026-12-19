@@ -1,0 +1,369 @@
+{
+ "built": "2026-12-19",
+ "metrics": [
+  {
+   "area": "Swim places (OSM preload)",
+   "metric": "records",
+   "value": 18451,
+   "denominator": "all preloaded places",
+   "calculation": "rows in water/pre/*.json",
+   "status": null
+  },
+  {
+   "area": "Swim places (OSM preload)",
+   "metric": "named share",
+   "value": 0.735,
+   "denominator": "18451 places",
+   "calculation": "places with a name / all places",
+   "status": "ok"
+  },
+  {
+   "area": "Swim places (OSM preload)",
+   "metric": "near-duplicate rate",
+   "value": 0.0146,
+   "denominator": "18451 places",
+   "calculation": "same name within 60 m / all places",
+   "status": "ok"
+  },
+  {
+   "area": "Swim places (OSM preload)",
+   "metric": "days since refresh",
+   "value": 1.0,
+   "denominator": "-",
+   "calculation": "today minus water/pre/index.json \"at\"",
+   "status": "ok"
+  },
+  {
+   "area": "Swim places (OSM preload)",
+   "metric": "tiles",
+   "value": 32,
+   "denominator": "-",
+   "calculation": "tile files present",
+   "status": null
+  },
+  {
+   "area": "Activity points: sail",
+   "metric": "records",
+   "value": 1742,
+   "denominator": "-",
+   "calculation": "rows in water/xs/sail.json",
+   "status": null
+  },
+  {
+   "area": "Activity points: sail",
+   "metric": "near-duplicate rate",
+   "value": 0.0069,
+   "denominator": "1742 points",
+   "calculation": "same name within 60 m / all points",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: sail",
+   "metric": "days since refresh",
+   "value": 1.0,
+   "denominator": "-",
+   "calculation": "today minus file \"at\"",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: sail",
+   "metric": "geographic cells covered",
+   "value": 10,
+   "denominator": "10-degree cells",
+   "calculation": "distinct 10°x10° cells with at least one point",
+   "status": null
+  },
+  {
+   "area": "Activity points: kite",
+   "metric": "records",
+   "value": 50,
+   "denominator": "-",
+   "calculation": "rows in water/xs/kite.json",
+   "status": null
+  },
+  {
+   "area": "Activity points: kite",
+   "metric": "near-duplicate rate",
+   "value": 0.0,
+   "denominator": "50 points",
+   "calculation": "same name within 60 m / all points",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: kite",
+   "metric": "days since refresh",
+   "value": 1.0,
+   "denominator": "-",
+   "calculation": "today minus file \"at\"",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: kite",
+   "metric": "geographic cells covered",
+   "value": 6,
+   "denominator": "10-degree cells",
+   "calculation": "distinct 10°x10° cells with at least one point",
+   "status": null
+  },
+  {
+   "area": "Activity points: wind",
+   "metric": "records",
+   "value": 50,
+   "denominator": "-",
+   "calculation": "rows in water/xs/wind.json",
+   "status": null
+  },
+  {
+   "area": "Activity points: wind",
+   "metric": "near-duplicate rate",
+   "value": 0.0,
+   "denominator": "50 points",
+   "calculation": "same name within 60 m / all points",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: wind",
+   "metric": "days since refresh",
+   "value": 1.0,
+   "denominator": "-",
+   "calculation": "today minus file \"at\"",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: wind",
+   "metric": "geographic cells covered",
+   "value": 6,
+   "denominator": "10-degree cells",
+   "calculation": "distinct 10°x10° cells with at least one point",
+   "status": null
+  },
+  {
+   "area": "Activity points: surf",
+   "metric": "records",
+   "value": 173,
+   "denominator": "-",
+   "calculation": "rows in water/xs/surf.json",
+   "status": null
+  },
+  {
+   "area": "Activity points: surf",
+   "metric": "near-duplicate rate",
+   "value": 0.0,
+   "denominator": "173 points",
+   "calculation": "same name within 60 m / all points",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: surf",
+   "metric": "days since refresh",
+   "value": 1.0,
+   "denominator": "-",
+   "calculation": "today minus file \"at\"",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: surf",
+   "metric": "geographic cells covered",
+   "value": 9,
+   "denominator": "10-degree cells",
+   "calculation": "distinct 10°x10° cells with at least one point",
+   "status": null
+  },
+  {
+   "area": "Activity points: wet",
+   "metric": "records",
+   "value": 8263,
+   "denominator": "-",
+   "calculation": "rows in water/xs/wet.json",
+   "status": null
+  },
+  {
+   "area": "Activity points: wet",
+   "metric": "near-duplicate rate",
+   "value": 0.0016,
+   "denominator": "8263 points",
+   "calculation": "same name within 60 m / all points",
+   "status": "ok"
+  },
+  {
+   "area": "Activity points: wet",
+   "metric": "days since refresh",
+   "value": null,
+   "denominator": "-",
+   "calculation": "today minus file \"at\"",
+   "status": "stale"
+  },
+  {
+   "area": "Activity points: wet",
+   "metric": "geographic cells covered",
+   "value": 203,
+   "denominator": "10-degree cells",
+   "calculation": "distinct 10°x10° cells with at least one point",
+   "status": null
+  },
+  {
+   "area": "Curated guide: sail",
+   "metric": "complete against the sail standard",
+   "value": 1.0,
+   "denominator": "31 guide entries",
+   "calculation": "entries with all of water, m, lv, wind, haz, about filled / all entries",
+   "status": "ok"
+  },
+  {
+   "area": "Curated guide: sail",
+   "metric": "with monthly climate",
+   "value": 1.0,
+   "denominator": "31 entries",
+   "calculation": "entries with NASA POWER climate / all",
+   "status": "ok"
+  },
+  {
+   "area": "Curated guide: sail",
+   "metric": "with facilities checked",
+   "value": 0.0,
+   "denominator": "31 entries",
+   "calculation": "entries with an OSM facilities lookup / all",
+   "status": "filling nightly"
+  },
+  {
+   "area": "Curated guide: kite",
+   "metric": "complete against the kite standard",
+   "value": 1.0,
+   "denominator": "30 guide entries",
+   "calculation": "entries with all of water, m, lv, wind, haz, about filled / all entries",
+   "status": "ok"
+  },
+  {
+   "area": "Curated guide: kite",
+   "metric": "with monthly climate",
+   "value": 1.0,
+   "denominator": "30 entries",
+   "calculation": "entries with NASA POWER climate / all",
+   "status": "ok"
+  },
+  {
+   "area": "Curated guide: kite",
+   "metric": "with facilities checked",
+   "value": 0.0,
+   "denominator": "30 entries",
+   "calculation": "entries with an OSM facilities lookup / all",
+   "status": "filling nightly"
+  },
+  {
+   "area": "Curated guide: wind",
+   "metric": "complete against the wind standard",
+   "value": 1.0,
+   "denominator": "23 guide entries",
+   "calculation": "entries with all of water, m, lv, wind, haz, about filled / all entries",
+   "status": "ok"
+  },
+  {
+   "area": "Curated guide: wind",
+   "metric": "with monthly climate",
+   "value": 1.0,
+   "denominator": "23 entries",
+   "calculation": "entries with NASA POWER climate / all",
+   "status": "ok"
+  },
+  {
+   "area": "Curated guide: wind",
+   "metric": "with facilities checked",
+   "value": 0.0,
+   "denominator": "23 entries",
+   "calculation": "entries with an OSM facilities lookup / all",
+   "status": "filling nightly"
+  },
+  {
+   "area": "Curated guide: surf",
+   "metric": "complete against the surf standard",
+   "value": 1.0,
+   "denominator": "30 guide entries",
+   "calculation": "entries with all of water, m, lv, wind, haz, about filled / all entries",
+   "status": "ok"
+  },
+  {
+   "area": "Curated guide: surf",
+   "metric": "with monthly climate",
+   "value": 1.0,
+   "denominator": "30 entries",
+   "calculation": "entries with NASA POWER climate / all",
+   "status": "ok"
+  },
+  {
+   "area": "Curated guide: surf",
+   "metric": "with facilities checked",
+   "value": 0.0,
+   "denominator": "30 entries",
+   "calculation": "entries with an OSM facilities lookup / all",
+   "status": "filling nightly"
+  },
+  {
+   "area": "Curated records",
+   "metric": "records",
+   "value": 107,
+   "denominator": "-",
+   "calculation": "{id:…} records in js/act-dir.js",
+   "status": null
+  },
+  {
+   "area": "Curated records",
+   "metric": "with a named source",
+   "value": 1.0,
+   "denominator": "107 records",
+   "calculation": "records with src [label, url] / all",
+   "status": "ok"
+  },
+  {
+   "area": "Curated records",
+   "metric": "resting on a directory site",
+   "value": 0,
+   "denominator": "107 records",
+   "calculation": "records whose source URL is a directory/listing site (must be 0)",
+   "status": "ok"
+  },
+  {
+   "area": "Curated records",
+   "metric": "held back in quarantine",
+   "value": 9,
+   "denominator": "-",
+   "calculation": "records in _tools/rights/quarantine.json awaiting a primary source",
+   "status": null
+  },
+  {
+   "area": "Photos",
+   "metric": "Commons files with stored author + licence",
+   "value": 0,
+   "denominator": "-",
+   "calculation": "entries in water/credits/*.json (filled nightly)",
+   "status": null
+  },
+  {
+   "area": "Live sources",
+   "metric": "healthy",
+   "value": "9 of 12",
+   "denominator": "12 monitored sources",
+   "calculation": "last nightly check returned OK",
+   "status": "see NOAA CoastWatch ERDDAP (sea temperature), PacIOOS ERDDAP (waves), OpenStreetMap Overpass"
+  },
+  {
+   "area": "Rights register",
+   "metric": "sources by status",
+   "value": {
+    "APPROVED_WITH_CONDITIONS": 24,
+    "PROHIBITED": 8,
+    "APPROVED": 10
+   },
+   "denominator": "42 sources",
+   "calculation": "status field in _tools/rights/register.json",
+   "status": null
+  },
+  {
+   "area": "Press monitor",
+   "metric": "published references",
+   "value": 0,
+   "denominator": "-",
+   "calculation": "articles verified and published",
+   "status": "ok"
+  }
+ ]
+}
