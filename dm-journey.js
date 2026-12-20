@@ -79,3 +79,25 @@ window.DMJ={normal:normal,safeRoute:route,reveal:reveal,version:'23.85-audit-1'}
 /* 24.9.29 water sports in the bottom quick bar (sail, kite, wind, surf hub) */
 (function(D){function go(){var n=D.querySelector('nav.dmTab');if(!n||n.querySelector('[data-p="xsport"]'))return;var a=D.createElement('a');a.href='/water-sports-explorer';a.setAttribute('data-p','xsport');a.innerHTML='<span class="i" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-surf"/></svg></span>Sports';var f=n.querySelector('[data-p="fish"]');n.insertBefore(a,f||null);n.classList.add('dmTab7');if(/^\/(water-sports-explorer|sailing-explorer|kitesurfing-explorer|windsurfing-explorer|surfing-explorer|spot\/)/.test(location.pathname.replace(/\.html$/,''))){Array.prototype.forEach.call(n.querySelectorAll('a.on,a[aria-current]'),function(x){x.classList.remove('on');x.removeAttribute('aria-current')});a.classList.add('on');a.setAttribute('aria-current','page')}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(document);
+/* 24.9.37: "Read this page in …" – a menu row that opens the current page through Google's free page translation
+   (translate.goog). No script from Google runs on DipMapper, no new URLs, nothing for search engines to mix up;
+   the original stays English. Browsers that translate on their own (Chrome, Safari, Edge) keep doing so. */
+(function (D, W) {
+  var L = [['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'], ['pt', 'Português'], ['ru', 'Русский'], ['ja', '日本語'], ['zh-CN', '中文']];
+  function url(tl) {
+    var h = location.hostname, onProxy = /\.translate\.goog$/.test(h), p = location.pathname + location.search;
+    if (onProxy) { var u = new URL(location.href); u.searchParams.set('_x_tr_tl', tl); u.searchParams.set('_x_tr_hl', tl); return u.toString(); }
+    var sep = p.indexOf('?') >= 0 ? '&' : '?';
+    return 'https://dipmapper-com.translate.goog' + p + sep + '_x_tr_sl=en&_x_tr_tl=' + tl + '&_x_tr_hl=' + tl + '&_x_tr_pto=wapp' + location.hash;
+  }
+  function add() {
+    var m = D.querySelector('#dmMenu .dmMenuIn'); if (!m || m.querySelector('.dmLang')) return;
+    var s = D.createElement('div'); s.className = 'dmLang'; s.setAttribute('translate', 'no');
+    s.innerHTML = '<b><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-globe"/></svg> Read this page in</b><div>' +
+      L.map(function (l) { return '<a href="' + url(l[0]) + '" rel="nofollow noopener" lang="' + l[0] + '">' + l[1] + '</a>'; }).join('') +
+      (/\.translate\.goog$/.test(location.hostname) ? '<a href="https://dipmapper.com' + location.pathname.replace(/^\/$/, '/') + '" lang="en">English (original)</a>' : '') +
+      '</div><small>Translated by Google on the fly. Maps and live data work best on the English original.</small>';
+    m.appendChild(s);
+  }
+  D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', add) : add();
+})(document, window);

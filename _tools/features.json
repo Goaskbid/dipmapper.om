@@ -1736,6 +1736,73 @@
      "noindex=thin"
     ]
    ]
+  },
+  {
+   "id": "everything-linked",
+   "name": "Every object links into the knowledge graph: curated cards, atlas cards, spot guides, town guides, experiences; atlas features and spot guides are graph nodes",
+   "checks": [
+    [
+     "contains",
+     "_tools/curate_osm.py",
+     "Everything linked"
+    ],
+    [
+     "contains",
+     "atlas/lagoon-cuba.html",
+     "/graph?id=a:"
+    ],
+    [
+     "contains",
+     "spot/kite-brouwersdam.html",
+     "/graph?id=s:"
+    ],
+    [
+     "contains",
+     "dm-place.js",
+     "kgGx"
+    ],
+    [
+     "contains",
+     "dm-graph.js",
+     "Water feature"
+    ]
+   ]
+  },
+  {
+   "id": "curated-intros",
+   "name": "Each kind page of the directory opens with a hand-written 'Before you go' text for that kind",
+   "checks": [
+    [
+     "exists",
+     "_tools/curated/intros.json"
+    ],
+    [
+     "contains",
+     "curated/dive-centre-italy.html",
+     "Before you go"
+    ]
+   ]
+  },
+  {
+   "id": "language-menu",
+   "name": "Menu row 'Read this page in' (German, French, Spanish, Portuguese, Russian, Japanese, Chinese) via Google's page translation; English original unchanged",
+   "checks": [
+    [
+     "contains",
+     "dm-journey.js",
+     "Read this page in"
+    ],
+    [
+     "contains",
+     "dm-journey.js",
+     "translate.goog"
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     ".dmLang"
+    ]
+   ]
   }
  ]
 }

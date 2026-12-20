@@ -2,8 +2,8 @@
    Runs in the browser on water/kg/graph.json; nothing is sent anywhere. */
 (function () {
   var D = document, N = null, IDX = {}, cur = null;
-  var TY = { T: ['Town guide', '#c2410c', 'city'], P: ['Water place', '#0b6e7f', 'pin'], W: ['Wildlife', '#6741d9', 'binoculars'], R: ['Protected wetland', '#2f855a', 'leaf'], X: ['Experience', '#b45309', 'star'] };
-  var REACH = { T: 40, P: 12, W: 60, R: 30, X: 40 };
+  var TY = { T: ['Town guide', '#c2410c', 'city'], P: ['Water place', '#0b6e7f', 'pin'], W: ['Wildlife', '#6741d9', 'binoculars'], R: ['Protected wetland', '#2f855a', 'leaf'], X: ['Experience', '#b45309', 'star'], A: ['Water feature', '#0369a1', 'drop'], S: ['Spot guide', '#c2410c', 'wind'] };
+  var REACH = { T: 40, P: 12, W: 60, R: 30, X: 40, A: 20, S: 40 };
   var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function km(a, b, c, d) { var p = Math.PI / 180, x = Math.sin((c - a) * p / 2), y = Math.sin((d - b) * p / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * p) * Math.cos(c * p) * y * y)); }
@@ -13,6 +13,8 @@
     if (t === 'W') return 'wildlife within reach · ' + dd + (n[8] && n[8].length ? ' · best ' + n[8].slice(0, 3).map(function (m) { return MN[m - 1]; }).join(' ') : '');
     if (t === 'R') return 'protected wetland (Ramsar) · ' + dd;
     if (t === 'X') return 'curated experience · ' + dd;
+    if (t === 'A') return (n[6] || 'water feature') + ' in the atlas · ' + dd;
+    if (t === 'S') return (n[6] || 'spot guide') + ' · ' + dd;
     return (n[6] || 'place') + ' · ' + dd;
   }
   function links(c) {
@@ -44,7 +46,7 @@
   function search(q) {
     var l = D.getElementById('gxL'); q = q.trim().toLowerCase(); if (q.length < 2) { l.innerHTML = ''; return; }
     var r = []; for (var i = 0; i < N.length && r.length < 12; i++) if (N[i][2].toLowerCase().indexOf(q) >= 0) r.push(N[i]);
-    r.sort(function (a, b) { return (a[2].toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b[2].toLowerCase().indexOf(q) === 0 ? 0 : 1) || 'TXPWR'.indexOf(a[1]) - 'TXPWR'.indexOf(b[1]); });
+    r.sort(function (a, b) { return (a[2].toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b[2].toLowerCase().indexOf(q) === 0 ? 0 : 1) || 'TXSAPWR'.indexOf(a[1]) - 'TXSAPWR'.indexOf(b[1]); });
     l.innerHTML = r.map(function (n) { return '<button type="button" role="option" data-id="' + E(n[0]) + '" style="--c:' + TY[n[1]][1] + '"><b>' + E(n[2]) + '</b><small>' + E(n[1] === 'P' ? n[6] : TY[n[1]][0]) + (n[7] ? ' · ' + E(n[7].toUpperCase()) : '') + '</small></button>'; }).join('') || '<p class="gxH">No match yet.</p>';
   }
   function init() {
@@ -55,7 +57,7 @@
     q.addEventListener('input', function () { if (N) search(q.value); });
     D.getElementById('gxV').insertAdjacentHTML('beforeend', '<p class="gxH" id="gxLoad">Loading the graph …</p>');
     fetch('/water/kg/graph.json').then(function (r) { return r.json(); }).then(function (j) {
-      N = j.n; N.forEach(function (n) { IDX[n[0]] = n; }); var x = D.getElementById('gxLoad'); if (x) x.remove();
+      N = j.n; N.forEach(function (n) { if (n[1] === 'A' && n.length === 5) { var pg = n[0].slice(2, n[0].indexOf('.')), k = pg.split('-')[0]; n.push('/atlas/' + pg + '#' + n[0].slice(n[0].indexOf('.') + 1), k === 'hot' ? 'Hot spring' : k.charAt(0).toUpperCase() + k.slice(1), ''); } IDX[n[0]] = n; }); var x = D.getElementById('gxLoad'); if (x) x.remove();
       var id = new URLSearchParams(location.search).get('id'); if (id && IDX[id]) show(id, false); else if (q.value) search(q.value);
     }).catch(function () { var x = D.getElementById('gxLoad'); if (x) x.textContent = 'The graph could not be loaded – please try again.'; });
   }

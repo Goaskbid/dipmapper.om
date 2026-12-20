@@ -2017,3 +2017,10 @@ ul.dmTiles li a:active,ol.dmTiles li a:active{transform:scale(.98);background:#e
 .gxO{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:6px}
 .gxO i{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--c);color:var(--c);font:800 13px Manrope,system-ui,sans-serif;font-style:normal}
 .gxH{font:500 14px/1.5 Manrope,system-ui,sans-serif;color:#3d5d63}
+.dmLang{margin:12px 0 0;padding:12px;border-top:1px solid #dcebe8}
+.dmLang b{display:flex;align-items:center;gap:8px;font:800 14px Manrope,system-ui,sans-serif;color:#06343c}
+.dmLang b .ic{width:18px;height:18px;color:#0b6e7f}
+.dmLang div{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:8px 0}
+.dmLang a{display:block;padding:8px 10px;border:1px solid #cfe1dd;border-radius:12px 4px 12px 4px;text-align:center;text-decoration:none;color:#06343c;font:700 14px Manrope,system-ui,sans-serif}
+.dmLang a:active{background:#eef7f5;transform:scale(.97)}
+.dmLang small{font:500 12px/1.4 Manrope,system-ui,sans-serif;color:#5b7479}

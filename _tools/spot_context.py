@@ -53,7 +53,7 @@ def run():
         if not s:
             if h != h0: open(f, 'w', encoding='utf8').write(h); ch += 1
             continue
-        sec = '<section class="spX"><h2>The year here</h2><p>%s</p><p class="kgS">Climate: NASA POWER long-term averages (public domain). Facilities and stops: OpenStreetMap contributors (ODbL).</p></section><!--/spX-->' % E(' '.join(s))
+        sec = '<section class="spX"><h2>The year here</h2><p>%s</p><p><a class="kgCta" href="/graph?id=s:%s">See everything linked to this spot</a></p><p class="kgS">Climate: NASA POWER long-term averages (public domain). Facilities and stops: OpenStreetMap contributors (ODbL).</p></section><!--/spX-->' % (E(' '.join(s)), E(os.path.basename(f)[:-5]))
         mm = re.search(r'<section[^>]*>\s*<h2[^>]*>[^<]*(?:<[^>]+>[^<]*)*?Sources and licences', h)
         h = (h[:mm.start()] + sec + h[mm.start():]) if mm else h.replace('</main>', sec + '</main>', 1)
         n += 1

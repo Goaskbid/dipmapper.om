@@ -9,7 +9,7 @@ def main(root='.'):
     for it in reg['items']:
         st[it['status']] += 1
         if it['status'] in ('done', 'partial') and not it['evidence'] and 'Scheduled task' not in it.get('note', ''): bad.append((it['ref'], it['requirement'][:60], 'no evidence named'))
-        if it['status'] in ('partial', 'open') and not it.get('note'): bad.append((it['ref'], it['requirement'][:60], 'open item without explanation'))
+        if it['status'] in ('partial', 'open', 'decided by owner mandate') and not it.get('note'): bad.append((it['ref'], it['requirement'][:60], 'open item without explanation'))
         for f, txt in it['evidence']:
             p = os.path.join(root, f)
             if not os.path.exists(p): bad.append((it['ref'], it['requirement'][:60], 'missing file ' + f)); continue

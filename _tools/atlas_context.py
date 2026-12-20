@@ -82,6 +82,8 @@ def run():
             if w and fresh('w' + w[0][1][0]):
                 ms = w[0][1][4] or []
                 s.append('Wildlife nearby: <a href="%s">%s</a>%s.' % (E(w[0][1][6] if w[0][1][6] and 'legacy' not in w[0][1][6] else '/wildlife-calendar'), E(w[0][1][0]), (', best in ' + ', '.join(MN[x - 1] for x in ms[:3]) + (' and more' if len(ms) > 3 else '')) if ms else ''))
+            aid = re.match(r'<article class="atC" id="([^"]+)"', art)
+            if aid and '/atlas/' in f: s.append('<a href="/graph?id=a:%s.%s">See everything linked to it</a>.' % (os.path.basename(f)[:-5], aid.group(1)))
             if not s: return art
             cards += 1
             if '<div class="atB">' in art:

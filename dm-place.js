@@ -494,6 +494,9 @@
   }
   function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { vizCards(); vizTables(); vizLists(); } catch (e) {} }
   W.addEventListener('load', function () { setTimeout(function () { try { vizCards(); } catch (e) {} }, 6000); });
+  /* 24.9.37: every experience page links into the knowledge graph */
+  (function () { var m = /^\/pick\/([a-z0-9-]+)/.exec(location.pathname), main = D.querySelector('main'); if (!m || !main || D.querySelector('.kgGx')) return;
+    var p = D.createElement('p'); p.className = 'kgGx'; p.innerHTML = '<a class="kgCta" href="/graph?id=x:' + m[1] + '">See everything linked to this experience</a>'; main.appendChild(p); })();
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
   W.addEventListener('load', run);
   if (D.getElementById('dmActBar') || D.getElementById('resultsPanel')) { setInterval(function () { selRow(); destBox(); }, 700); W.addEventListener('resize', function () { setTimeout(selRow, 50); }); }

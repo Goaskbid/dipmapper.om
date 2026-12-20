@@ -163,6 +163,15 @@ def render_graph(idx):
     for r in ram: N.append(['r:' + str(r[0]), 'R', r[1], r[2], r[3], '', 'Ramsar wetland', str(r[4]).lower() if len(r) > 4 else ''])
     for x in picks:
         if isinstance(x.get('la'), (int, float)): N.append(['x:' + x['id'], 'X', x['n'], x['la'], x['lo'], '/pick/' + x['id'] if os.path.exists(os.path.join(R, 'pick', x['id'] + '.html')) else '/explore', x.get('a', 'Experience'), ''])
+    # 24.9.37: atlas water features (Wikidata, CC0) and spot guides join the graph, so every object on the site has a node
+    for f in glob.glob(os.path.join(R, 'atlas', '*.html')):
+        pg = os.path.basename(f)[:-5]; kind = pg.split('-')[0].replace('_', ' ').capitalize()
+        for m in re.finditer(r'<article class="atC" id="([^"]+)">(.*?)</article>', open(f, encoding='utf8').read(), re.S):
+            nm = re.search(r'<h3>(?:<span>\d+</span>)?(.*?)</h3>', m.group(2)); ll = re.search(r'destination=(-?[\d.]+),(-?[\d.]+)', m.group(2))
+            if nm and ll: N.append(['a:%s.%s' % (pg, m.group(1)), 'A', re.sub(r'<[^>]+>', '', nm.group(1)).strip()[:80], round(float(ll.group(1)), 4), round(float(ll.group(2)), 4)])  # url and kind are derived in the browser
+    for f in glob.glob(os.path.join(R, 'spot', '*.html')):
+        h = open(f, encoding='utf8').read(); m = re.search(r'data-la="(-?[\d.]+)" data-lo="(-?[\d.]+)"', h); t = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
+        if m and t: N.append(['s:' + os.path.basename(f)[:-5], 'S', re.sub(r'<[^>]+>', '', t.group(1)).strip()[:80], float(m.group(1)), float(m.group(2)), '/spot/' + os.path.basename(f)[:-5], {'kite': 'Kite spot guide', 'wind': 'Windsurf spot guide', 'surf': 'Surf spot guide', 'sail': 'Sailing spot guide'}.get(os.path.basename(f).split('-')[0], 'Spot guide'), ''])
     json.dump({'built': TODAY, 'licence': 'Places: OpenStreetMap contributors (ODbL); wetlands: Ramsar; towns, experiences, wildlife: DipMapper', 'n': N},
               open(os.path.join(R, 'water', 'kg', 'graph.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     body = ('<p class="crumb"><a href="/">DipMapper</a> › <a href="/water-ontology">Water ontology</a> › Link explorer</p><h1>Everything is connected</h1>'

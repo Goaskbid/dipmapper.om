@@ -63,6 +63,8 @@ def web(t):
     if w and not w.startswith('http'): w = 'https://' + w
     return w if re.match(r'^https?://[^\s"<>]+$', w) else ''
 def pick(key, opts): return opts[int(hashlib.md5(key.encode()).hexdigest(), 16) % len(opts)]
+try: INTROS = json.load(open(os.path.join(R, '_tools', 'curated', 'intros.json'), encoding='utf8'))
+except Exception: INTROS = {}
 def load_geo():
     p = os.path.join(R, '_tools', 'curated', 'geo.json')
     try: return p, json.load(open(p))
@@ -204,6 +206,7 @@ def card(r, desc, ctx):
     w = web(t)
     if w: links.append('<a href="%s" rel="noopener nofollow" target="_blank">Website</a>' % E(w))
     links.append('<a href="https://www.google.com/maps/dir/?api=1&amp;destination=%.5f,%.5f" rel="noopener" target="_blank">Route</a>' % (r['la'], r['lo']))
+    links.append('<a href="/graph?id=p:%s">Everything linked</a>' % r['id'])
     cx = ''.join('<a class="cuX" href="%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#%s"/></svg><b>%s</b><small>%s</small></a>' % (E(u), ic, E(a), E(b)) for u, ic, a, b in ctx)
     return ('<article class="spot cuS" id="o-%s" data-la="%.5f" data-lo="%.5f"><h2>%s</h2><div class="kind">%s · %s</div><p>%s</p><dl>%s</dl>%s<div class="links">%s</div>'
             '<p class="src">Facts: <a href="https://www.openstreetmap.org/%s/%s" rel="noopener nofollow" target="_blank">OpenStreetMap contributors</a> (ODbL) · context: DipMapper · checked %s</p></article>') % (
@@ -281,7 +284,8 @@ def run():
                         'Most are in %s. %d have a website and %d mapped opening hours.') % (nrec, CAT[c][0].lower(), cn, ', '.join(x for x, _ in regions) or cn, web_n, oh_n)
                 nav = '<p class="crumb"><a href="/">DipMapper</a> › <a href="/curated/">Water places</a> › <a href="/curated/%s">%s</a> › %s</p>' % (cs, E(cn), E(CAT[c][0]))
                 pn = ''.join('<a href="/curated/%s-%s%s">Part %d</a> ' % (c, cs, '' if k == 0 else '-%d' % (k + 1), k + 1) for k in range(len(parts))) if len(parts) > 1 else ''
-                body = nav + '<h1>%s</h1>' % E(title) + mapblock(ps, title, part) + '<p class="lede">%s</p>' % E(lede) + ('<p>%s</p>' % pn if pn else '') + '<section>' + ''.join(cards) + '</section>' + \
+                intro = INTROS.get(c, '')
+                body = nav + '<h1>%s</h1>' % E(title) + mapblock(ps, title, part) + '<p class="lede">%s</p>' % E(lede) + ('<section class="khS cuI"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg> Before you go</h2><p>%s</p></section>' % (CAT[c][2], E(intro)) if intro and pi == 0 else '') + ('<p>%s</p>' % pn if pn else '') + '<section>' + ''.join(cards) + '</section>' + \
                        '<section class="khS"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book"/></svg> How this list is made</h2><p>Every place here is named in OpenStreetMap and carries enough facts there to help you decide – a website, phone, opening hours, operator, fee or access. DipMapper adds the context: the nearest town guide, the nearest official bathing water and its European Environment Agency rating, protected wetlands and other places close by. Facts can change; the operator\'s own page and local signs always win. Data: OpenStreetMap contributors, ODbL 1.0 – reuse it under that licence.</p></section>'
                 desc = ('%d %s in %s%s with opening hours, contacts, access and nearby context on a map – from OpenStreetMap, checked %s.' % (len(part), CAT[c][0].lower(), cn, '' if pi == 0 else ', part %d' % (pi + 1), TODAY))[:168]
                 ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': len(part), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': r['n'], 'url': 'https://dipmapper.com' + r['u']} for i, r in enumerate(part[:50])]}
