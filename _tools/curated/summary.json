@@ -1,19 +1,25 @@
 {
- "built": "2026-12-19",
- "places": 3844,
- "countries": 17,
+ "built": "2026-12-20",
+ "places": 7111,
+ "countries": 21,
  "kinds": {
-  "dive-centre": 194,
-  "swim": 1607,
+  "pool": 1080,
+  "dive-centre": 195,
+  "ferry": 943,
+  "swim": 1473,
   "paddle-row": 371,
-  "boat-rental": 414,
+  "boat-rental": 415,
+  "waterpark": 765,
   "shop": 58,
   "surf": 147,
   "sailing": 137,
   "kite-wind": 75,
+  "thermal": 245,
   "marina": 575,
+  "ice": 265,
+  "slipway": 102,
   "dive-site": 217,
-  "wake": 49
+  "wake": 48
  },
- "pages": 120
+ "pages": 196
 }

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19",
+ "built": "2026-12-20",
  "metrics": [
   {
    "area": "Swim places (OSM preload)",
@@ -28,10 +28,10 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "days since refresh",
-   "value": 0.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus water/pre/index.json \"at\"",
-   "status": "stale"
+   "status": "ok"
   },
   {
    "area": "Swim places (OSM preload)",
@@ -60,10 +60,10 @@
   {
    "area": "Activity points: sail",
    "metric": "days since refresh",
-   "value": 0.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "stale"
+   "status": "ok"
   },
   {
    "area": "Activity points: sail",
@@ -92,10 +92,10 @@
   {
    "area": "Activity points: kite",
    "metric": "days since refresh",
-   "value": 0.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "stale"
+   "status": "ok"
   },
   {
    "area": "Activity points: kite",
@@ -124,10 +124,10 @@
   {
    "area": "Activity points: wind",
    "metric": "days since refresh",
-   "value": 0.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "stale"
+   "status": "ok"
   },
   {
    "area": "Activity points: wind",
@@ -156,10 +156,10 @@
   {
    "area": "Activity points: surf",
    "metric": "days since refresh",
-   "value": 0.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "stale"
+   "status": "ok"
   },
   {
    "area": "Activity points: surf",
@@ -348,7 +348,7 @@
   {
    "area": "Photos",
    "metric": "third-party images / credit elements in static pages",
-   "value": "12116 / 36830",
+   "value": "12116 / 36831",
    "denominator": "12116 images",
    "calculation": "static count only; the browser guard credits each Commons photo from its file record or removes it, and the nightly bake writes credits into the pages",
    "status": "filling nightly"
@@ -356,8 +356,8 @@
   {
    "area": "Curated from OpenStreetMap",
    "metric": "places",
-   "value": 3844,
-   "denominator": "17 countries",
+   "value": 7111,
+   "denominator": "21 countries",
    "calculation": "named places with enough mapped facts (website, phone, hours, operator, fee, access …)",
    "status": "ok"
   },

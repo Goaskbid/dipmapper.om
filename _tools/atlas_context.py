@@ -47,7 +47,8 @@ def run():
             except Exception: eea[cc] = None
         return eea[cc]
     pages = changed = cards = 0
-    for f in glob.glob(os.path.join(R, 'atlas', '*.html')):
+    spotpages = [f for f in glob.glob(os.path.join(R, '*.html')) if '<article class="spot" id=' in open(f, encoding='utf8', errors='ignore').read()]  # 24.9.36: the older curated pages too
+    for f in glob.glob(os.path.join(R, 'atlas', '*.html')) + spotpages:
         h = open(f, encoding='utf8').read(); h0 = h
         cc = ''
         parts = os.path.basename(f)[:-5].split('-')
@@ -83,8 +84,10 @@ def run():
                 s.append('Wildlife nearby: <a href="%s">%s</a>%s.' % (E(w[0][1][6] if w[0][1][6] and 'legacy' not in w[0][1][6] else '/wildlife-calendar'), E(w[0][1][0]), (', best in ' + ', '.join(MN[x - 1] for x in ms[:3]) + (' and more' if len(ms) > 3 else '')) if ms else ''))
             if not s: return art
             cards += 1
-            return re.sub(r'(<div class="atB"><h3>.*?</h3><p>.*?</p>)', lambda k: k.group(1) + '<p class="atX">' + ' '.join(s) + '</p>', art, count=1, flags=re.S)
-        h = re.sub(r'<article class="atC"[^>]*>.*?</article>', one, h, flags=re.S)
+            if '<div class="atB">' in art:
+                return re.sub(r'(<div class="atB"><h3>.*?</h3><p>.*?</p>)', lambda k: k.group(1) + '<p class="atX">' + ' '.join(s) + '</p>', art, count=1, flags=re.S)
+            return re.sub(r'(<div class="kind">.*?</div>\s*<p>.*?</p>)', lambda k: k.group(1) + '<p class="atX">' + ' '.join(s) + '</p>', art, count=1, flags=re.S)
+        h = re.sub(r'<article class="(?:atC|spot)"[^>]*>.*?</article>', one, h, flags=re.S)
         pages += 1
         if h != h0: open(f, 'w', encoding='utf8').write(h); changed += 1
     print('atlas context: %d pages, %d changed, %d cards with context' % (pages, changed, cards))

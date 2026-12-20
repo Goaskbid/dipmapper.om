@@ -48,7 +48,8 @@
    "commercial": true,
    "attribution": "© OpenStreetMap contributors",
    "api_limits": "Max 1 request/s for the whole application, no autocomplete, caching required. DipMapper: submit-only search, cached, throttled to 1.1 s per browser. At high traffic a shared cache is needed (open item)",
-   "status": "APPROVED_WITH_CONDITIONS"
+   "status": "APPROVED_WITH_CONDITIONS",
+   "note": "24.9.35: on Cloudflare requests go through DipMapper's cached relay with an identifying User-Agent (forecast cached per ~1 km cell until MET's Expires; searches 24 h), as both providers ask."
   },
   {
    "id": "photon",
@@ -148,7 +149,8 @@
    "commercial": true,
    "attribution": "Weather: MET Norway (CC BY 4.0)",
    "api_limits": "Browser use acceptable for low-volume sites; above that a caching proxy with identifying User-Agent is required (open item before 100k visits/month)",
-   "status": "APPROVED_WITH_CONDITIONS"
+   "status": "APPROVED_WITH_CONDITIONS",
+   "note": "24.9.35: on Cloudflare requests go through DipMapper's cached relay with an identifying User-Agent (forecast cached per ~1 km cell until MET's Expires; searches 24 h), as both providers ask."
   },
   {
    "id": "nasa-power",

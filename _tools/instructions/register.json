@@ -434,7 +434,7 @@
     ],
     [
      "_tools/CHANGELOG.md",
-     "24.9.34"
+     "24.9.35"
     ]
    ],
    "note": ""
@@ -498,9 +498,18 @@
    "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
    "ref": "4",
    "requirement": "GitHub only as code store; production on a CDN independent of GitHub",
-   "status": "open",
-   "evidence": [],
-   "note": "Cloudflare move prepared (_tools/cf, wrangler) but not switched; needs the one-time account link on Cloudflare."
+   "status": "partial",
+   "evidence": [
+    [
+     "wrangler.jsonc",
+     "ratelimits"
+    ],
+    [
+     "_tools/cf/osm-worker.js",
+     "async function relay"
+    ]
+   ],
+   "note": "Ready: build, Worker, relay and limits tested with a Wrangler dry run (8,7xx files of 20,000). Switch-over on 20 Dec with the owner, screen by screen."
   },
   {
    "spec": "Architecture, commercial readiness and IP protection (17 Dec)",
@@ -932,6 +941,61 @@
     ]
    ],
    "note": "Atlas and new directory cards carry context; town guides and older curated pages keep their hand-written texts."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 00:30",
+   "requirement": "Ready for the Cloudflare move tomorrow",
+   "status": "done",
+   "evidence": [
+    [
+     "wrangler.jsonc",
+     "cf_public.py"
+    ],
+    [
+     "_tools/cf_public.py",
+     "20_000"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 00:31",
+   "requirement": "Many more curated places in all categories globally; a real ontology",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/knowledge_graph.py",
+     "def run"
+    ],
+    [
+     "water/kg/index.json",
+     "\"links\""
+    ],
+    [
+     "_tools/sport_points.py",
+     "def catalogue"
+    ]
+   ],
+   "note": "Graph live; worldwide catalogues fill from the next nights (three per night)."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 00:37",
+   "requirement": "Make much more of the ontology idea",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-finder.js",
+     "where can I do these activities"
+    ],
+    [
+     "_tools/knowledge_graph.py",
+     "render_finder"
+    ]
+   ],
+   "note": ""
   },
   {
    "spec": "Owner instructions in this thread",

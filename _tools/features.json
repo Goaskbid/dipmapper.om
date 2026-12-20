@@ -1574,6 +1574,168 @@
      ".atX"
     ]
    ]
+  },
+  {
+   "id": "knowledge-graph",
+   "name": "Knowledge graph: instances and links built nightly; town guides show 'What you can do around here'; ontology page shows the graph today",
+   "checks": [
+    [
+     "exists",
+     "_tools/knowledge_graph.py"
+    ],
+    [
+     "exists",
+     "water/kg/index.json"
+    ],
+    [
+     "contains",
+     "water-ontology.html",
+     "class=\"kgO\""
+    ],
+    [
+     "contains",
+     "town-biarritz.html",
+     "class=\"kgT\""
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "knowledge_graph"
+    ]
+   ]
+  },
+  {
+   "id": "world-catalogues",
+   "name": "Worldwide catalogues for dive, boat hire, paddling and wake places feed the curated directory; preload takes continents in turn",
+   "checks": [
+    [
+     "contains",
+     "_tools/sport_points.py",
+     "def catalogue"
+    ],
+    [
+     "contains",
+     "_tools/curate_osm.py",
+     "world-*.json"
+    ],
+    [
+     "contains",
+     "_tools/preload.py",
+     "continents taken in turn"
+    ]
+   ]
+  },
+  {
+   "id": "cloudflare-ready",
+   "name": "Cloudflare: Workers static assets under the Free-plan file limit, rate limiter binding, cached MET/Nominatim relay with browser fallback",
+   "checks": [
+    [
+     "contains",
+     "wrangler.jsonc",
+     "\"ratelimits\""
+    ],
+    [
+     "contains",
+     "wrangler.jsonc",
+     "cf_public.py"
+    ],
+    [
+     "contains",
+     "_tools/cf/osm-worker.js",
+     "async function relay"
+    ],
+    [
+     "contains",
+     "dm-compliance.js",
+     "__dmRelay"
+    ],
+    [
+     "contains",
+     "_tools/cf_public.py",
+     "20_000"
+    ]
+   ]
+  },
+  {
+   "id": "destination-finder",
+   "name": "Destination finder: pick activities and a month, the graph returns the towns where they come together (wildlife in season, water quality, wetlands)",
+   "checks": [
+    [
+     "exists",
+     "destinations.html"
+    ],
+    [
+     "exists",
+     "dm-finder.js"
+    ],
+    [
+     "exists",
+     "water/kg/towns.json"
+    ],
+    [
+     "contains",
+     "destinations.html",
+     "dfMon"
+    ],
+    [
+     "contains",
+     "water-ontology.html",
+     "/destinations"
+    ]
+   ]
+  },
+  {
+   "id": "link-explorer",
+   "name": "Link explorer: any node of the knowledge graph with its typed links (activities, places within reach, wildlife season, wetlands, town guide), navigable",
+   "checks": [
+    [
+     "exists",
+     "graph.html"
+    ],
+    [
+     "exists",
+     "dm-graph.js"
+    ],
+    [
+     "exists",
+     "water/kg/graph.json"
+    ],
+    [
+     "contains",
+     "_tools/knowledge_graph.py",
+     "render_graph"
+    ]
+   ]
+  },
+  {
+   "id": "adsense-quality",
+   "name": "AdSense quality: account tag on key pages, hub pages with real text, spot pages with 'The year here', thin directory pages noindex (kept for visitors)",
+   "checks": [
+    [
+     "contains",
+     "index.html",
+     "google-adsense-account"
+    ],
+    [
+     "contains",
+     "activities.html",
+     "hubTxt"
+    ],
+    [
+     "exists",
+     "_tools/spot_context.py"
+    ],
+    [
+     "contains",
+     "spot/kite-brouwersdam.html",
+     "class=\"spX\""
+    ],
+    [
+     "contains",
+     "_tools/curate_osm.py",
+     "noindex=thin"
+    ]
+   ]
   }
  ]
 }

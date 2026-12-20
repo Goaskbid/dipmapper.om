@@ -49,3 +49,14 @@ var SH={};function shard(n){var b=new TextEncoder().encode(n),t=0;for(var i=0;i<
 function scan(root){if(root.tagName==="IMG")return check(root);if(root.querySelectorAll)Array.prototype.forEach.call(root.querySelectorAll("img"),check)}
 function start(){scan(D.body);new MutationObserver(function(ms){ms.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(x){if(x.nodeType===1)scan(x)});if(m.type==="attributes"&&m.target.tagName==="IMG"){m.target.__dmC=0;check(m.target)}})}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
 if(D.body)start();else D.addEventListener("DOMContentLoaded",start)})(window,document);
+
+/* 24.9.35: on dipmapper.com served by Cloudflare, MET Norway forecasts and Nominatim searches go through DipMapper's
+   cached relay (/api/met, /api/nominatim) – one identified, cached request per area instead of one per visitor.
+   Anywhere else, or if the relay does not answer, the browser asks the provider directly as before. */
+(function(W){var f=W.fetch;if(!f||f.__dmRelay||!/(^|\.)dipmapper\.com$/.test(location.hostname))return;
+var st=null;try{st=sessionStorage.getItem("dm_relay")}catch(e){}
+var ready=st?Promise.resolve(st==="1"):f("/api/osm/ping",{method:"GET",cache:"no-store"}).then(function(r){var ok=r.status===204;try{sessionStorage.setItem("dm_relay",ok?"1":"0")}catch(e){}return ok}).catch(function(){return false});
+var g=function(e,n){var u="string"==typeof e?e:e&&e.url||"",m=u.match(/^https:\/\/(api\.met\.no\/weatherapi|nominatim\.openstreetmap\.org)\/([^?]+)(\?.*)?$/);
+if(!m||(n&&n.method&&n.method!=="GET"))return f.apply(this,arguments);var self=this,args=arguments,loc=(m[1].indexOf("met")>=0?"/api/met/":"/api/nominatim/")+m[2]+(m[3]||"");
+return ready.then(function(ok){if(!ok)return f.apply(self,args);return f(loc).then(function(r){return r.ok?r:f.apply(self,args)},function(){return f.apply(self,args)})})};
+g.__dmRelay=1;g.__dmRoute=f.__dmRoute;W.fetch=g})(window);

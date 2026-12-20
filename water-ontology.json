@@ -1,6 +1,6 @@
 {
  "name": "DipMapper water ontology",
- "version": "24.9.34",
+ "version": "24.9.36",
  "url": "https://dipmapper.com/water-ontology",
  "licence": "Schema description © DipMapper.com. Reuse of the structure with a link is welcome; content terms at https://dipmapper.com/terms#rights",
  "evidence_levels": [
@@ -366,6 +366,20 @@
    "source": "DipMapper rights register (/sources#rights-register)",
    "evidence": "official",
    "identifier": "source ID"
+  },
+  {
+   "name": "Destination",
+   "covers": "A town or coast that offers several water activities within 25 km",
+   "source": "Derived by DipMapper from curated places, towns and activities",
+   "evidence": "calculated",
+   "identifier": "Town guide slug"
+  },
+  {
+   "name": "Facility",
+   "covers": "Shower, toilets, lifeguard, wheelchair access, fee",
+   "source": "OpenStreetMap",
+   "evidence": "community",
+   "identifier": "OSM tag"
   }
  ],
  "relations": [
@@ -518,6 +532,36 @@
    "subject": "A data file derived from OpenStreetMap",
    "predicate": "is offered under",
    "object": "the Open Database License 1.0, while DipMapper's own texts, rankings and curated records stay its own"
+  },
+  {
+   "subject": "A curated place",
+   "predicate": "offers",
+   "object": "one activity class (diving, boat hire, sailing, paddling, surfing, kite/wind/wing, wakeboard, swimming)"
+  },
+  {
+   "subject": "A curated place",
+   "predicate": "is located in",
+   "object": "a country and a region (offline GeoNames lookup)"
+  },
+  {
+   "subject": "A curated place",
+   "predicate": "has facility",
+   "object": "shower, toilets, lifeguard, wheelchair access or fee, as mapped"
+  },
+  {
+   "subject": "A town",
+   "predicate": "has nearby",
+   "object": "curated places within 25 km, grouped by activity"
+  },
+  {
+   "subject": "A town",
+   "predicate": "becomes a destination",
+   "object": "when four or more activity classes are within 25 km"
+  },
+  {
+   "subject": "A town",
+   "predicate": "is near",
+   "object": "wildlife spots, Ramsar wetlands, official bathing waters and curated experiences"
   }
  ]
 }

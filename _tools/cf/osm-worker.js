@@ -61,9 +61,32 @@ async function upstream(q,env){
  }
  return json({error:'Provider unavailable'},503,{'Retry-After':'30'});
 }
+/* 24.9.35: cached relay for MET Norway forecasts and Nominatim place search. Both providers ask for an identifying
+   User-Agent and for caching; a browser cannot send one, so on Cloudflare the site asks this relay instead. One cached
+   answer serves every visitor of the same ~1 km cell (forecast, until MET's Expires, 10–120 min) or the same query (search, 24 h). */
+const RELAY={
+ met:{host:'https://api.met.no/weatherapi/',ok:/^(locationforecast\/2\.0\/(compact|complete)|oceanforecast\/2\.0\/complete)$/,params:['lat','lon','altitude'],round:2,min:600,max:7200},
+ nominatim:{host:'https://nominatim.openstreetmap.org/',ok:/^(search|reverse|lookup)$/,params:['q','format','limit','lat','lon','zoom','addressdetails','accept-language','countrycodes','osm_ids','extratags','namedetails','featuretype','layer'],round:4,min:86400,max:86400}};
+async function relay(kind,path,url,env,ctx){
+ const R=RELAY[kind];if(!R.ok.test(path))return json({error:'Not relayed'},404);
+ const q=new URLSearchParams();for(const k of R.params){const v=url.searchParams.get(k);if(v==null)continue;q.set(k,(k==='lat'||k==='lon')&&isFinite(+v)?(+v).toFixed(R.round):String(v).slice(0,200))}
+ if(kind==='met'&&!point(q.get('lat'),q.get('lon')))return json({error:'Bad position'},400);
+ const target=R.host+path+'?'+q.toString(),cache=caches.default,key=new Request('https://relay.dipmapper/'+kind+'/'+encodeURIComponent(target));
+ try{const hit=await cache.match(key);if(hit){const r=new Response(hit.body,hit);r.headers.set('X-DM-Cache','hit');return r}}catch(e){}
+ let up;try{up=await fetch(target,{headers:{'User-Agent':'DipMapper/1.0 (+https://dipmapper.com/about; info@dipmapper.com)','Accept':'application/json'},cf:{cacheTtl:0}})}catch(e){return json({error:'Provider unavailable'},503,{'Retry-After':'30'})}
+ if(!up.ok)return json({error:'Provider answered '+up.status},up.status===429?429:502,{'Retry-After':'60'});
+ const body=await up.text();if(body.length>MAX_REPLY)return json({error:'Reply too large'},502);
+ const exp=Date.parse(up.headers.get('Expires')||'')||0,ttl=Math.max(R.min,Math.min(R.max,exp?Math.round((exp-Date.now())/1000):R.min));
+ const res=new Response(body,{status:200,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age='+ttl,'X-DM-Cache':'miss'}});
+ try{ctx.waitUntil(cache.put(key,res.clone()))}catch(e){}
+ return res;
+}
+let req_ip='';
 export default {async fetch(req,env,ctx){
  const url=new URL(req.url);
  if(url.pathname==='/api/osm/ping')return new Response(null,{status:204,headers:{'Cache-Control':'no-store'}});
+ const rm=url.pathname.match(/^\/api\/(met|nominatim)\/(.+)$/);
+ if(rm){if(req.method!=='GET')return json({error:'GET only'},405);req_ip=req.headers.get('CF-Connecting-IP')||'';return relay(rm[1],rm[2],url,env,ctx)}
  if(url.pathname!=='/api/osm')return env.ASSETS?env.ASSETS.fetch(req):new Response('Not found',{status:404});
  if(req.method!=='POST')return json({error:'POST only'},405,{Allow:'POST'});
  if(req.headers.get('Origin')&&req.headers.get('Origin')!==url.origin)return json({error:'Origin not permitted'},403);

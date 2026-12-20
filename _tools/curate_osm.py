@@ -19,7 +19,11 @@ CAT = {  # id: (label plural, label singular, icon, colour, min facts)
     'paddle-row': ('Canoe, kayak, SUP and rowing', 'paddling or rowing base', 'kayak', '#0f766e', 2), 'surf': ('Surf spots and schools', 'surf spot or school', 'surf', '#0369a1', 2),
     'kite-wind': ('Kite, windsurf and wing spots', 'kite, windsurf or wing spot', 'wind', '#c2410c', 1), 'wake': ('Wakeboard and water-ski', 'wakeboard or water-ski place', 'wave', '#7c3aed', 2),
     'shop': ('Water-sports shops', 'water-sports shop', 'bag', '#b45309', 2), 'marina': ('Marinas and harbours', 'marina', 'ship', '#334155', 3),
-    'swim': ('Bathing places and beaches', 'bathing place', 'swim', '#0b6e7f', 3)}
+    'swim': ('Bathing places and beaches', 'bathing place', 'swim', '#0b6e7f', 2),
+    # 24.9.36: more of DipMapper's categories
+    'pool': ('Swimming pools and lidos', 'swimming pool', 'swim', '#0e7490', 2), 'waterpark': ('Water parks', 'water park', 'wave', '#0891b2', 1),
+    'thermal': ('Thermal baths and hot springs', 'thermal bath or hot spring', 'spa', '#b45309', 1), 'ice': ('Ice rinks and natural ice', 'ice rink', 'snow', '#0e7490', 1),
+    'ferry': ('Ferry piers and boat departures', 'ferry pier', 'ship', '#475569', 1), 'slipway': ('Boat ramps and slipways', 'boat ramp', 'boat', '#64748b', 1)}
 def cat_of(t):
     a, l, sp, sh = t.get('amenity'), t.get('leisure'), t.get('sport', ''), t.get('shop')
     if a == 'dive_centre' or sh == 'scuba_diving': return 'dive-centre'
@@ -32,6 +36,13 @@ def cat_of(t):
     if 'sailing' in sp: return 'sailing'
     if any(x in sp for x in ('canoe', 'kayak', 'rowing', 'paddle', 'raft', 'stand_up')): return 'paddle-row'
     if any(x in sp for x in ('water_ski', 'wakeboard')): return 'wake'
+    if l == 'water_park': return 'waterpark'
+    if t.get('natural') == 'hot_spring' or t.get('bath:type') in ('thermal', 'onsen', 'hot_spring') or (a == 'public_bath' and re.search(r'(?i)therm|terme|termal|spa\b|onsen|hot spring|bains|bad\b|lázně|lazne|kupel|fürdő|furdo|hamam|hammam', t.get('name', ''))): return 'thermal'
+    if a == 'public_bath': return 'pool' if l == 'swimming_pool' or 'swimming' in sp else None
+    if l == 'ice_rink' or 'ice_skating' in sp: return 'ice'
+    if a == 'ferry_terminal': return 'ferry'
+    if l == 'slipway': return 'slipway'
+    if l == 'swimming_pool' or (l == 'sports_centre' and 'swimming' in sp): return 'pool'
     if l == 'marina': return 'marina'
     if l in ('beach_resort', 'bathing_place', 'swimming_area') or t.get('natural') == 'beach' or 'swimming' in sp: return 'swim'
     return None
@@ -77,6 +88,17 @@ def build():
             if facts < CAT[c][4]: continue
             rid = e[0][0] + str(e[1])
             rows[rid] = {'id': rid, 'c': c, 'n': n[:90], 'la': round(e[2], 5), 'lo': round(e[3], 5), 't': {k: v for k, v in t.items() if k in INFO or k in ('sport', 'amenity', 'leisure', 'shop', 'natural', 'shower', 'toilets', 'drinking_water', 'nudism', 'club')}, 'facts': facts}
+    # 24.9.35: worldwide catalogues (water/cur/world-*.json, weekly Overpass by sport) – the same rules, so every continent fills at once
+    for f in glob.glob(os.path.join(R, 'water', 'cur', 'world-*.json')):
+        try: es = json.load(open(f)).get('e', [])
+        except Exception: continue
+        for rid, la, lo, t in es:
+            if rid in rows: continue
+            n = (t.get('name') or '').strip(); c = cat_of(t)
+            if not n or len(n) < 3 or not c: continue
+            facts = sum(1 for i in INFO if t.get(i))
+            if facts < CAT[c][4]: continue
+            rows[rid] = {'id': rid, 'c': c, 'n': n[:90], 'la': la, 'lo': lo, 't': t, 'facts': facts}
     # countries: offline GeoNames lookup (reverse_geocoder, CC BY) cached per place so the nightly job needs no extra package
     todo = [r for r in rows.values() if r['id'] not in G]
     if todo:
@@ -131,7 +153,13 @@ def describe(r, towns, ram, bw, near_same):
         'wake': pick(r['id'], ['%s offers wakeboarding or water-skiing in %s.', 'At %s in %s you can ride behind a boat or a cable.', '%s is a wake and ski spot in %s.']),
         'shop': pick(r['id'], ['%s is a water-sports shop in %s.', 'Gear for the water: %s in %s.', '%s sells water-sports equipment in %s.']),
         'marina': pick(r['id'], ['%s is a marina in %s.', 'Boats berth at %s in %s.', '%s is a harbour for leisure boats in %s.']),
-        'swim': pick(r['id'], ['%s is a place to swim in %s.', 'You can swim at %s in %s.', '%s is a bathing place in %s.'])}[c]
+        'swim': pick(r['id'], ['%s is a place to swim in %s.', 'You can swim at %s in %s.', '%s is a bathing place in %s.']),
+        'pool': pick(r['id'], ['%s is a swimming pool in %s.', '%s is a pool for lengths in %s.', '%s, in %s, is a pool you can swim in.']),
+        'waterpark': pick(r['id'], ['%s is a water park in %s.', '%s offers slides and pools in %s.', '%s, in %s, is a water park.']),
+        'thermal': pick(r['id'], ['%s is a thermal bath or hot spring in %s.', '%s offers warm water in %s.', '%s, near %s, is fed by warm water.']),
+        'ice': pick(r['id'], ['%s is an ice rink in %s.', 'You can skate at %s in %s.', '%s, in %s, is a place to skate.']),
+        'ferry': pick(r['id'], ['%s is a ferry pier in %s.', 'Boats leave from %s in %s.', '%s, in %s, is a departure point for boats.']),
+        'slipway': pick(r['id'], ['%s is a boat ramp in %s.', 'Boats go into the water at %s in %s.', '%s, in %s, is a slipway.'])}[c]
     s = [lead.replace('%s', '{A}', 1).replace('%s', '{B}', 1).format(A=where if lead.startswith('Divers heading') else n, B=n if lead.startswith('Divers heading') else where)]
     acts = [ACT[a.strip()] for a in re.split(r'[;,]', t.get('sport', '')) if a.strip() in ACT]
     if len(acts) > 1: s.append('Mapped activities: %s.' % ', '.join(dict.fromkeys(acts)))
@@ -187,17 +215,29 @@ def shell():
     i = h.find('<main'); j = h.find('</main>') + 7
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h[:i], flags=re.S)
     return head, h[j:]
-def page(path, title, desc, body, ld):
+def page(path, title, desc, body, ld, noindex=False):
     head, tail = shell(); url = 'https://dipmapper.com/' + path[:-5].replace('/index', '/')
     head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(title), head, count=1)
     head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % E(desc), head, count=1)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, head, count=1)
+    if noindex: head = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex,follow">', head, count=1)
     head = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % E(title), head, count=1)
     head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % E(desc), head, count=1)
     head = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, head, count=1)
     head = head.replace('</head>', '<script type="application/ld+json">%s</script><style>.cuXs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%%,220px),1fr));gap:8px;margin:8px 0}.cuX{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border:1px solid #dcebe8;border-radius:12px 4px 12px 4px;text-decoration:none;color:#06343c}.cuX .ic{width:16px;height:16px;color:#0b6e7f}.cuX b{font:700 14px/1.3 Manrope,system-ui,sans-serif}.cuX small{font:600 12px/1.3 Manrope,system-ui,sans-serif;color:#3d5d63}.cuT{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%%,240px),1fr));gap:8px;margin:16px 0}.cuT a{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dcebe8;border-radius:16px 4px 16px 4px;background:#fff;text-decoration:none;color:#06343c}.cuT a i{flex:0 0 40px;height:40px;border-radius:12px 4px 12px 4px;display:grid;place-items:center;background:var(--c)}.cuT a i .ic{width:22px;height:22px;color:#fff;fill:#fff}.cuT a b{font:700 16px/1.3 Manrope,system-ui,sans-serif;display:block}.cuT a small{font:600 12px Manrope,system-ui,sans-serif;color:#3d5d63}.cuK{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 16px}.cuK p{margin:0}.cuK b{display:block;font:800 24px Manrope,system-ui,sans-serif;color:#06343c}.cuK span{font:600 12px Manrope,system-ui,sans-serif;color:#3d5d63}</style></head>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), 1)
     os.makedirs(os.path.dirname(os.path.join(R, path)), exist_ok=True)
     open(os.path.join(R, path), 'w', encoding='utf8').write(head + '<main id="main"><div class="wrap">' + body + '</div></main>' + tail)
+def country_text(cn, L, cats, regions):
+    top = cats.most_common(3); web_n = sum(1 for r in L if web(r['t'])); oh = sum(1 for r in L if r['t'].get('opening_hours'))
+    fr = sum(1 for r in L if r['t'].get('fee') == 'no'); wc = sum(1 for r in L if r['t'].get('wheelchair') in ('yes', 'limited'))
+    s = ['The directory knows %d water places in %s.' % (len(L), cn),
+         'The largest groups are %s.' % ', '.join('%s (%d)' % (CAT[c][0].lower(), n) for c, n in top)]
+    if regions: s.append('They cluster in %s%s.' % (', '.join(x for x, _ in regions[:3]), ' and ' + regions[3][0] if len(regions) > 3 else ''))
+    s.append('%d list a website and %d have mapped opening hours, so you can check before you travel.' % (web_n, oh))
+    if fr: s.append('%d are mapped as free to use.' % fr)
+    if wc: s.append('%d are marked fully or partly wheelchair accessible.' % wc)
+    s.append('Open a kind of place to see every entry on a map with its facts and what lies around it.')
+    return ' '.join(s)
 def mapblock(slugname, label, recs):
     cats = sorted({r['c'] for r in recs})
     j = {'pts': [[r['n'], r['la'], r['lo'], r.get('u', '#o-' + r['id']), r['c'], CAT[r['c']][1]] for r in recs],
@@ -245,7 +285,9 @@ def run():
                        '<section class="khS"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book"/></svg> How this list is made</h2><p>Every place here is named in OpenStreetMap and carries enough facts there to help you decide – a website, phone, opening hours, operator, fee or access. DipMapper adds the context: the nearest town guide, the nearest official bathing water and its European Environment Agency rating, protected wetlands and other places close by. Facts can change; the operator\'s own page and local signs always win. Data: OpenStreetMap contributors, ODbL 1.0 – reuse it under that licence.</p></section>'
                 desc = ('%d %s in %s%s with opening hours, contacts, access and nearby context on a map – from OpenStreetMap, checked %s.' % (len(part), CAT[c][0].lower(), cn, '' if pi == 0 else ', part %d' % (pi + 1), TODAY))[:168]
                 ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': len(part), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': r['n'], 'url': 'https://dipmapper.com' + r['u']} for i, r in enumerate(part[:50])]}
-                page(path, title[:68], desc, body, ld); pages.append(path)
+                words = sorted(len(describe(r, towns, ram, bw, 0)[0].split()) for r in part)
+                thin = words[len(words) // 2] < 30  # median description under 30 words: kept for visitors, not offered to search engines
+                page(path, title[:68], desc, body, ld, noindex=thin); pages.append(path)
             tiles.append((c, nrec, '/curated/%s-%s' % (c, cs)))
         # country page
         cp = 'curated/%s.html' % cs
@@ -254,6 +296,7 @@ def run():
         body = '<p class="crumb"><a href="/">DipMapper</a> › <a href="/curated/">Water places</a> › %s</p><h1>Water places in %s</h1>' % (E(cn), E(cn)) + mapblock(cs, 'Water places in ' + cn, L) + \
                '<div class="cuK">' + ''.join('<p><b>%s</b><span>%s</span></p>' % (a, b) for a, b in [(len(L), 'places'), (len(tiles), 'kinds of place'), (len(set(r['adm'] for r in L)), 'regions')]) + '</div>' + \
                '<p class="lede">Where to dive, sail, paddle, surf, rent a boat or swim in %s – %d places with the facts you need, most of them in %s.</p>' % (E(cn), len(L), E(', '.join(x for x, _ in regions) or cn)) + tl + \
+               '<section class="khS"><h2>%s at a glance</h2><p>%s</p></section>' % (E(cn), E(country_text(cn, L, cats, regions))) + \
                (('<h2>More places in %s</h2><section>' % E(cn)) + ''.join(card(r, *describe(r, towns, ram, bw, near_count(r))) for r in left) + '</section>' if left else '')
         page(cp, ('Water places in %s – dive, sail, paddle, swim' % cn)[:68], ('%d places to dive, sail, paddle, surf, rent a boat or swim in %s, on a map with hours, contacts and nearby context.' % (len(L), cn))[:168], body,
              {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Water places in ' + cn})
@@ -272,6 +315,14 @@ def run():
     keep = {os.path.basename(p) for p in pages}  # only after a complete run: remove pages whose places are gone (never before – a failed run keeps the site intact)
     for c in os.listdir(os.path.join(R, 'curated')):
         if c.endswith('.html') and c not in keep: os.remove(os.path.join(R, 'curated', c))
+    mk = {os.path.basename(p)[:-5] for p in pages} | {'all'}; mk |= {x.replace('.html', '') for x in keep}
+    for c in os.listdir(os.path.join(R, 'curated', 'm')):
+        if c.endswith('.json') and c[:-5] not in mk and c[:-5] != 'index': os.remove(os.path.join(R, 'curated', 'm', c))
+    os.makedirs(os.path.join(R, 'water', 'cur'), exist_ok=True)  # compact instance list for the knowledge graph (ODbL)
+    json.dump({'licence': 'OpenStreetMap contributors, ODbL 1.0', 'at': TODAY, 'fields': ['id', 'kind', 'name', 'lat', 'lon', 'cc', 'town', 'region', 'url', 'facts', 'sport', 'flags'],
+               'p': [[r['id'], r['c'], r['n'], r['la'], r['lo'], r['cc'], r['town'], r['adm'], r['u'], r['facts'], r['t'].get('sport', ''),
+                      ''.join(k for k, tg in (('s', 'shower'), ('t', 'toilets'), ('l', 'lifeguard'), ('w', 'wheelchair'), ('f', 'fee')) if r['t'].get(tg) == 'yes' or (tg == 'lifeguard' and r['t'].get('supervised') == 'yes'))] for r in allr]},
+              open(os.path.join(R, 'water', 'cur', 'curated.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump({'built': TODAY, 'places': len(allr), 'countries': len(hub), 'kinds': dict(kinds), 'pages': len(pages)}, open(os.path.join(R, '_tools', 'curated', 'summary.json'), 'w'), indent=1)
     print('curated from OSM: %d places, %d countries, %d pages' % (len(allr), len(hub), len(pages)))
     return {'places': len(allr), 'pages': pages}

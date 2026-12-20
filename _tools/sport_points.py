@@ -6,7 +6,31 @@ import json, os, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'DipMapper/1.0 (+https://dipmapper.com/about; info@dipmapper.com)'
 Q = {'kite': 'nwr[sport~"kitesurfing|kiteboarding|kite"]', 'wind': 'nwr[sport~"windsurfing|wingfoil"]', 'surf': 'nwr[sport~"(^|;)surfing"]',
-     'sail': 'nwr[sport~"sailing"]'}  # 24.9.31: sailing clubs/schools worldwide too (the preload only grows region by region)
+     'sail': 'nwr[sport~"sailing"]',  # 24.9.31: sailing clubs/schools worldwide too (the preload only grows region by region)
+     # 24.9.35: worldwide catalogues for the curated directory (named places only, kept with their facts)
+     'dive': 'nwr[amenity=dive_centre][name];nwr[shop=scuba_diving][name];nwr[sport~"scuba_diving|free_diving"][name]',
+     'rental': 'nwr[amenity=boat_rental][name]',
+     'paddle': 'nwr[sport~"canoe|kayak|stand_up_paddleboarding|rafting"][name]',
+     'wake': 'nwr[sport~"water_ski|wakeboard"][name]',
+     'warm': 'nwr[leisure=water_park][name];nwr[natural=hot_spring][name];nwr[amenity=public_bath][name]',  # 24.9.36
+     'ice': 'nwr[leisure=ice_rink][name]'}
+XS_KINDS = ('kite', 'wind', 'surf', 'sail')  # these also feed the explorer point files
+KEEP = ('name', 'sport', 'amenity', 'leisure', 'shop', 'club', 'natural', 'website', 'contact:website', 'phone', 'contact:phone', 'opening_hours',
+        'operator', 'fee', 'description', 'addr:street', 'addr:housenumber', 'addr:city', 'wheelchair', 'supervised', 'lifeguard', 'access',
+        'depth', 'maxdepth', 'surface', 'capacity', 'wikipedia', 'wikidata', 'shower', 'toilets', 'drinking_water', 'rental')
+def catalogue(k, es):
+    """water/cur/world-<k>.json: named places with their facts, for curate_osm (OpenStreetMap, ODbL). Never shrinks on a bad night."""
+    path = os.path.join(ROOT, 'water', 'cur', 'world-%s.json' % k); os.makedirs(os.path.dirname(path), exist_ok=True)
+    old = json.load(open(path)) if os.path.exists(path) else {'licence': 'OpenStreetMap contributors, ODbL 1.0', 'e': []}
+    rows = {e[0]: e for e in old['e']}
+    for e in es:
+        t = e.get('tags', {}); la = e.get('lat') or (e.get('center') or {}).get('lat'); lo = e.get('lon') or (e.get('center') or {}).get('lon')
+        if la is None or lo is None or not t.get('name'): continue
+        tt = {x: str(t[x])[:200] for x in KEEP if t.get(x)}
+        rows[e['type'][0] + str(e['id'])] = [e['type'][0] + str(e['id']), round(la, 5), round(lo, 5), tt]
+    out = {'licence': 'OpenStreetMap contributors, ODbL 1.0', 'at': time.strftime('%Y-%m-%d'), 'e': sorted(rows.values())}
+    json.dump(out, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
+    return len(rows)
 def ask(stmt):
     body = urllib.parse.urlencode({'data': '[out:json][timeout:180];%s;out center tags 20000;' % stmt}).encode()
     for url in ('https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter'):
@@ -21,11 +45,13 @@ def run(force=False):
     due = [k for k in Q if force or time.time() - s.get(k, 0) > 6.5 * 86400]
     if not due: print('sport points: weekly, not due'); return {'due': False}
     res = {}
-    first = [k for k in due if k not in s]  # 24.9.31: sports never fetched are all caught up in the first night, then one per night
+    first = [k for k in due if k not in s][:3]  # catch-up: at most three new queries a night, then one per night
     for k in (first or due[:1]) if not force else due:
         stmt = Q[k]
         es = ask(stmt)
         if es is None: res[k] = 'failed'; continue
+        cat = catalogue(k, es)
+        if k not in XS_KINDS: res[k] = '%d places' % cat; s[k] = time.time(); time.sleep(10); continue
         path = os.path.join(ROOT, 'water', 'xs', k + '.json')
         d = json.load(open(path)) if os.path.exists(path) else {'licence': 'OpenStreetMap contributors, ODbL', 'p': []}
         rows = {r[4] if len(r) > 4 else '%s,%s' % (r[0], r[1]): r for r in d['p']}; before = len(rows)

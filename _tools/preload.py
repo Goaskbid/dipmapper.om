@@ -199,7 +199,11 @@ def main(minutes=30):
     try: L = leaves()
     except Exception as e: print('preload: Geofabrik index unavailable tonight -', str(e)[:80], '- existing tiles stay online'); return
     now = time.time()
-    due = sorted((st['done'].get(i, 0), r, i, u) for r, i, u in L if now - st['done'].get(i, 0) > REFRESH_DAYS * 86400)  # never-done first, Europe first
+    # 24.9.35: never-done first, continents taken in turn (one region from each continent before the next round) so the whole world fills evenly
+    seen = {}; RL = []
+    for r, i, u in L: seen[r] = seen.get(r, 0) + 1; RL.append((seen[r], r, i, u))
+    due = sorted((st['done'].get(i, 0) > 0, st['done'].get(i, 0), k, r, i, u) for k, r, i, u in RL if now - st['done'].get(i, 0) > REFRESH_DAYS * 86400)
+    due = [(d, r, i, u) for _, d, _k, r, i, u in due]
     n = 0
     for _, _r, i, u in due:
         if time.time() > deadline - 240: break

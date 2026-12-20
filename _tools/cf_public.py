@@ -19,7 +19,7 @@ SKIP_FILES = {'wrangler.jsonc', 'wrangler.toml', 'package.json', 'package-lock.j
               # 24.9.16 exposure audit: build and operations files that no page reads (checked against every page and script)
               'data-collect2.json', 'linkcheck.json', 'water-status.json', 'tides-status.json', 'tide-points.json', '_delete_paths.txt'}
 FORBID = re.compile(r'(\.map$|\.env|\.py$|\.sh$|\.zip$|\.ya?ml$|\.md$|id_rsa|\.pem$|\.key$)', re.I)
-MAX_FILES, WARN_FILES = 100_000, 80_000
+MAX_FILES, WARN_FILES = 20_000, 16_000  # Workers Free plan: 20,000 static files per version
 MAX_BYTES, WARN_BYTES = 25 * 1024 * 1024, 20 * 1024 * 1024
 
 HEADERS = """/*
