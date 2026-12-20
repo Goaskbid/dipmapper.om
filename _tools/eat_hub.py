@@ -39,5 +39,23 @@ def run():
     i = s.find('class="dmPlSw"') + m.end() if m else s.find('</section>', s.find('<main')) + 10
     s = s[:i] + blk + s[i:]; s = s.replace('</head>', css + '</head>', 1)
     if s != s0: open(p, 'w', encoding='utf8').write(s)
+    # 24.9.41: every beach-town tile gets a line from the knowledge graph – venues mapped, water quality, a day trip
+    try: TW = json.load(open(os.path.join(R, 'water', 'kg', 'towns.json'), encoding='utf8'))
+    except Exception: TW = {}
+    s = open(p, encoding='utf8').read(); s0 = s
+    s = re.sub(r'<span class="eatY">.*?</span>', '', s)
+    def tile(m):
+        o = TW.get(m.group(1))
+        if not o: return m.group(0)
+        bits = []; e = (o.get('acts') or {}).get('eat')
+        if e and e.get('n'): bits.append('%d fish restaurants and bars mapped by the water%s' % (e['n'], (', among them ' + ' and '.join(html.unescape(x[0]) for x in e['ex'][:2])) if e.get('ex') else ''))
+        bw = o.get('bw') or {}; tot = sum(bw.values())
+        if tot: bits.append('%d of %d official bathing waters nearby rated excellent' % (bw.get('E', 0), tot))
+        if o.get('exp'): x = o['exp'][0]; bits.append(('on the doorstep: %s' % html.unescape(x[0])) if x[2] < 2 else ('day trip: %s, %d km' % (html.unescape(x[0]), x[2])))
+        if not bits: return m.group(0)
+        txt = '. '.join(b[:1].upper() + b[1:] for b in bits) + '.'
+        return m.group(0) + '<span class="eatY">%s</span>' % E(txt)
+    s = re.sub(r'<a href="/(town-[a-z0-9-]+)#eat"[^>]*>.*?<span class="eatX">.*?</span>', tile, s, flags=re.S)
+    if s != s0: open(p, 'w', encoding='utf8').write(s)
     print('eat hub: %d venues in %d countries' % (len(rows), len(by))); return len(rows)
 if __name__ == '__main__': run()

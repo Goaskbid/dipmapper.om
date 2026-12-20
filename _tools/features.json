@@ -2179,6 +2179,96 @@
      "class=\"eatC\""
     ]
    ]
+  },
+  {
+   "id": "river-waves",
+   "name": "Surf explorer: river waves and wave pools (Bremgarten, Urbansurf Zürich, Thun, Lucerne, Eisbach, Floßlände) as their own category, ranked first",
+   "checks": [
+    [
+     "contains",
+     "water/xs/surf.json",
+     "Bremgarten river wave"
+    ],
+    [
+     "contains",
+     "js/dm-explore.js",
+     "['w', 'River waves & wave pools'"
+    ],
+    [
+     "contains",
+     "_tools/sport_points.py",
+     "surf-waves.json"
+    ],
+    [
+     "contains",
+     "surfing-explorer.html",
+     "river waves and wave pools"
+    ]
+   ]
+  },
+  {
+   "id": "unique-hero-photos",
+   "name": "Every page has its own header photo search (no two pages share one)",
+   "checks": [
+    [
+     "contains",
+     "_tools/hero_unify.py",
+     "def dedupe"
+    ],
+    [
+     "contains",
+     "kitesurfing-explorer.html",
+     "kitesurfer tarifa"
+    ]
+   ]
+  },
+  {
+   "id": "ads-in-layout",
+   "name": "Google ads framed in our layout (label, content width, empty slots collapse); anchor ads never cover the bottom bar or back-to-top",
+   "checks": [
+    [
+     "contains",
+     "dm-rel.css",
+     ".google-auto-placed"
+    ],
+    [
+     "contains",
+     "dm-rel.js",
+     "--dmAnchorB"
+    ]
+   ]
+  },
+  {
+   "id": "real-minimaps",
+   "name": "Mini-maps with real coastlines (Natural Earth) instead of abstract dot boxes",
+   "checks": [
+    [
+     "contains",
+     "dm-place.js",
+     "function realMini"
+    ],
+    [
+     "contains",
+     "img/land-110m.svg",
+     "Natural Earth"
+    ]
+   ]
+  },
+  {
+   "id": "card-prose",
+   "name": "Experience cards carry a second paragraph: best months, place and two pieces of advice per kind",
+   "checks": [
+    [
+     "contains",
+     "_tools/card_prose.py",
+     "def story"
+    ],
+    [
+     "contains",
+     "diving.html",
+     "data-cp=\"1\""
+    ]
+   ]
   }
  ]
 }

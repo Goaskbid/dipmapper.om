@@ -5,9 +5,9 @@ Nothing is removed – every element inside the old hero is kept in order. Idemp
 import glob, html, os, re, sys
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SEC = [(r'^spot/', 'Water sports spot guide'), (r'^waters/', 'Fishing water'), (r'^fish/', 'Fish species'), (r'^guides/', 'Guide'), (r'^p/', 'Water experience'),
-       (r'surf', 'Surfing'), (r'kite', 'Kitesurfing'), (r'windsurf', 'Windsurfing'), (r'sail', 'Sailing'), (r'dark-sky', 'Dark skies'), (r'wetland', 'Wetlands'),
+       (r'kite', 'Kitesurfing'), (r'windsurf', 'Windsurfing'), (r'surf', 'Surfing'), (r'sail', 'Sailing'), (r'dark-sky', 'Dark skies'), (r'wetland', 'Wetlands'),
        (r'whale|wildlife', 'Sea life'), (r'aquarium', 'Aquariums'), (r'scuba|snorkel|dive', 'Diving'), (r'water-experiences-', 'Water experiences'), (r'', 'DipMapper')]
-QUERY = {'Surfing': 'surfing wave', 'Kitesurfing': 'kitesurfing', 'Windsurfing': 'windsurfing', 'Sailing': 'sailing yacht', 'Dark skies': 'milky way lake',
+QUERY = {'Surfing': 'surfer riding wave|surfing hossegor|river surfing eisbach', 'Kitesurfing': 'kitesurfing|kitesurfer tarifa|kiteboarding jump', 'Windsurfing': 'windsurfing|windsurfer sylt|windsurfing fuerteventura', 'Sailing': 'sailing yacht', 'Dark skies': 'milky way lake',
          'Wetlands': 'wetland birds', 'Sea life': 'humpback whale', 'Aquariums': 'aquarium tunnel', 'Diving': 'coral reef diver'}
 def run():
     n = 0
@@ -40,5 +40,33 @@ def run():
             html.escape(q, quote=True), crumb, html.escape(sec), h1, lede))
         s = s[:m.start()] + hero + '<main id="main" class="shell article dmWideM"><div class="dmWideW">' + s[m.end():]
         open(f, 'w', encoding='utf8').write(s); n += 1
-    print('hero unify: %d pages moved to the shared photo hero and width' % n); return n
-if __name__ == '__main__': run()
+    print('hero unify: %d pages moved to the shared photo hero and width' % n); dedupe(); return n
+# 24.9.41: every page gets its own header photo – no two pages share the same photo search
+FIX = [(r'^kitesurfing-explorer\.html$', 'kitesurfing|kitesurfer tarifa|kiteboarding jump'), (r'^windsurfing-explorer\.html$', 'windsurfing|windsurfer sylt|windsurfing fuerteventura'),
+       (r'^surfing-explorer\.html$', 'surfer riding wave|surfing hossegor|river surfing eisbach'), (r'^snorkel\.html$', 'snorkeling coral reef|snorkeler tropical fish'),
+       (r'^scuba\.html$', 'scuba diver coral reef|scuba diving wreck'), (r'^snorkel-excursion\.html$', 'snorkeling boat trip|snorkel excursion lagoon'),
+       (r'^whale-watch\.html$', 'humpback whale breaching|whale watching boat'), (r'^wildlife-guide\.html$', 'sea turtle|harbour seal|puffin'),
+       (r'^wildlife-calendar-legacy\.html$', 'dolphins|orca'), (r'^aquariums-in-shopping-malls\.html$', 'aquarium shopping mall|aquarium tank fish'),
+       (r'^press-coverage\.html$', 'lake swimming|beach aerial')]
+def dedupe():
+    n = 0
+    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html'))):
+        rel = os.path.relpath(f, R).replace(os.sep, '/'); s = open(f, encoding='utf8').read()
+        m = re.search(r'data-heroph="([^"]*)"', s)
+        if not m: continue
+        cur = html.unescape(m.group(1)); new = None
+        for pat, q in FIX:
+            if re.search(pat, rel): new = q
+        b = os.path.basename(rel)[:-5]
+        if not new and rel.startswith('spot/'):
+            act = {'kite': 'kitesurfing', 'wind': 'windsurfing', 'sail': 'sailing', 'surf': 'surfing'}.get(b.split('-')[0])
+            if act and not cur.lower().startswith(act): new = '%s %s|%s' % (act, cur.split('|')[0], cur.split('|')[0])
+        if not new and rel.startswith('waters/') and '|' not in cur and not cur.lower().startswith('fishing'): new = 'fishing %s|%s' % (cur, cur)
+        if not new and rel.startswith('curated/'):
+            if b.startswith('fish-food-') and 'seafood' not in cur: new = '%s seafood restaurant|%s fish market|%s harbour' % (cur, cur, cur)
+            elif b.startswith('water-bar-') and 'bar' not in cur: new = '%s beach bar|%s sunset beach|%s waterfront' % (cur, cur, cur)
+            elif re.match(r'^[a-z-]+$', b) and '-' not in b.replace('south-africa', 'x').replace('new-zealand', 'x') and '|' not in cur and 'coast' not in cur: new = '%s coast|%s lake|%s beach' % (cur, cur, cur)
+        if new and new != cur:
+            s = s[:m.start(1)] + html.escape(new, quote=True) + s[m.end(1):]; open(f, 'w', encoding='utf8').write(s); n += 1
+    print('hero photos: %d pages given their own photo search' % n); return n
+if __name__ == '__main__': run(); dedupe()

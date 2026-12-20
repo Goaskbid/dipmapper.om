@@ -585,6 +585,21 @@
    "commercial": true,
    "status": "APPROVED_WITH_CONDITIONS",
    "conditions": "Used only to find articles; no GDELT content is displayed"
+  },
+  {
+   "id": "natural-earth",
+   "name": "Natural Earth land outlines (via the world-atlas package)",
+   "holder": "Natural Earth (public domain); world-atlas packaging by Mike Bostock (ISC)",
+   "hosts": [],
+   "type": "geodata",
+   "licence": "Public domain (Natural Earth); ISC for the packaging",
+   "licence_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "commercial": true,
+   "modify": true,
+   "redistribute": true,
+   "attribution": "Not required; noted in img/land-110m.svg",
+   "share_alike": "none",
+   "status": "APPROVED"
   }
  ],
  "aggregator_only_cap": 0

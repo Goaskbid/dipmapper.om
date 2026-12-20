@@ -79,6 +79,7 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import knowledge_graph, glob as _g
     kg = knowledge_graph.run(); add('water/kg', 'water/cur', 'water-ontology.html', 'destinations.html', 'graph.html', *_g.glob('town-*.html'))
     import hero_unify as _hu; _hu.run()  # pages rebuilt by the graph keep the shared hero and width
+    import card_prose; card_prose.run()  # 24.9.41: second paragraph on experience cards
     add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%d places on %d pages; graph %d instances, %d links' % (cu['places'], len(cu['pages']), kg['instances'], kg['links']))
 except Exception as e: stage('curated-places', False, e)
 try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)

@@ -160,3 +160,6 @@ var c=D.createElement('aside');c.className='dmWidg';c.setAttribute('aria-label',
 var t=b.querySelector('span'),a=b.querySelector('a.fbBtn'),p=D.createElement('p');if(t)p.textContent=t.textContent;c.appendChild(p);if(a)c.appendChild(a);
 var w=D.createElement('div');w.className='wrap dmWidgW';w.appendChild(c);m.parentNode.insertBefore(w,m.nextSibling);b.remove();}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();})(document);
+/* 24.9.41 – keep Google anchor ads clear of our own fixed bars */
+(function(W,D){if(!W.MutationObserver)return;var t=0;function fit(){t=0;var b=0,top=0;[].forEach.call(D.querySelectorAll('ins.adsbygoogle[data-anchor-status],.adsbygoogle-noablate[data-anchor-status]'),function(a){if(a.getAttribute('data-anchor-status')!=='displayed')return;var r=a.getBoundingClientRect();if(!r.height)return;if(r.top>innerHeight/2)b=Math.max(b,Math.round(innerHeight-r.top));else top=Math.max(top,Math.round(r.bottom));});D.documentElement.style.setProperty('--dmAnchorB',b+'px');D.documentElement.style.setProperty('--dmAnchorT',top+'px');}
+new MutationObserver(function(){if(!t)t=setTimeout(fit,300);}).observe(D.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-anchor-status','style']});W.addEventListener('resize',function(){if(!t)t=setTimeout(fit,300);});})(window,document);

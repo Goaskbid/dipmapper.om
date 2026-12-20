@@ -2131,3 +2131,18 @@ html body .dmWideW{max-width:none;margin:0;padding:0}
 /* 24.9.40 town lists: mini-map per country, photos on town tiles */
 .eatMap{margin:8px 0 12px;max-width:420px}.eatMap svg{width:100%;height:auto;display:block}.eatMap figcaption{font:600 12px Manrope,system-ui,sans-serif;color:#3d5d63;margin-top:4px}
 .eatT>a{overflow:hidden}.eatT>a .dmRpF{margin:-14px -14px 10px;border-radius:14px 14px 0 0}.eatT>a .dmRpF img{aspect-ratio:16/9}
+/* 24.9.41: Google ads sit inside our layout – a framed card at content width with a small label; empty slots collapse */
+html body .google-auto-placed,html body .dmAd{box-sizing:border-box;max-width:1040px;width:auto!important;margin:28px auto!important;padding:10px 12px 12px;border:1px solid #dcebe8;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(6,52,60,.06);overflow:hidden;clear:both;position:relative}
+html body .google-auto-placed::before,html body .dmAd .dmAdLabel{content:'Advertisement';display:block;margin:0 0 8px;font:700 10px/1 Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#56696f}
+html body .google-auto-placed:has(ins.adsbygoogle[data-ad-status="unfilled"]),html body .dmAd:has(ins.adsbygoogle[data-ad-status="unfilled"]),html body ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+html body .google-auto-placed ins,html body .dmAd ins{margin:0 auto!important}
+/* anchor ads never cover our bottom bar or the back-to-top button */
+html{--dmAnchorB:0px;--dmAnchorT:0px}
+@media (max-width:900px){html body .dmTab{bottom:var(--dmAnchorB)!important}}
+html body #dmBackTop,html body .dmBackTop{bottom:calc(16px + var(--dmAnchorB))!important}
+/* 24.9.41 real mini-maps */
+.dmRealMini{border-radius:14px;box-shadow:inset 0 0 0 1px #d6e8e4;background:#cfe6ee}
+.eatMap svg{border-radius:14px;aspect-ratio:3/2;background:#cfe6ee}
+html body .dmCv .dmRealMini,html body svg.dmRealMini{width:132px;height:88px;flex:0 0 132px}
+.eatT .eatY{display:block;margin:6px 0 4px;font:500 13px/1.5 Manrope,system-ui,sans-serif;color:#2c4d53}
+html body .dmRpF .dmCred,html body .dmRpF figcaption{opacity:1!important;color:#4a5e63!important}

@@ -434,7 +434,7 @@
     ],
     [
      "_tools/CHANGELOG.md",
-     "24.9.40"
+     "24.9.41"
     ]
    ],
    "note": ""
@@ -1469,6 +1469,82 @@
     ]
    ],
    "note": "Countries closest to the visitor come first (in season now when no location is known); every town tile gets the town photo, every country a mini-map."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 23:47",
+   "requirement": "Surf and kite must not share a header photo; show real river waves (Hardbrücke/Urbansurf, Bremgarten) instead of a building near Mall of Switzerland",
+   "status": "done",
+   "evidence": [
+    [
+     "kitesurfing-explorer.html",
+     "kitesurfer tarifa"
+    ],
+    [
+     "water/xs/surf.json",
+     "Bremgarten river wave"
+    ],
+    [
+     "js/dm-explore.js",
+     "['w', 'River waves & wave pools'"
+    ]
+   ],
+   "note": "Six curated river waves and wave pools ranked first; the mislabelled building removed; 366 pages given their own header photo search."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 23:58",
+   "requirement": "AdSense windows integrated well into our UI and layout",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     ".google-auto-placed"
+    ],
+    [
+     "dm-rel.js",
+     "--dmAnchorB"
+    ]
+   ],
+   "note": "Framed card at content width with a small label; unfilled slots disappear; anchor ads never cover our bars. AdSense code itself unchanged."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "21 Dec 00:04",
+   "requirement": "No artificial mini-maps",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-place.js",
+     "function realMini"
+    ],
+    [
+     "img/land-110m.svg",
+     "Natural Earth"
+    ]
+   ],
+   "note": "Every card mini-map and country town map now draws real coastlines from Natural Earth (public domain) with the place as a dot."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "21 Dec 00:05",
+   "requirement": "Texts about four times longer, non-boilerplate, varied – everywhere",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/card_prose.py",
+     "def story"
+    ],
+    [
+     "_tools/atlas_prose.py",
+     "def upgrade"
+    ],
+    [
+     "_tools/knowledge_graph.py",
+     "def town_story"
+    ]
+   ],
+   "note": "Done so far: atlas cards (two pieces of advice each), directory cards (two or three), town guides (written paragraph), experience cards (second paragraph with season, place, advice), 178 highlights and 23 events written by hand. Still short: list tiles on country and ranking pages – next."
   },
   {
    "spec": "Owner instructions in this thread",

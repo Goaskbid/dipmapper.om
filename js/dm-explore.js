@@ -44,10 +44,10 @@ var BOAT = {
   surf: {
     name: 'surfing', icon: 'i-surf', col: '#0891b2',
     q: ['nwr["surfing"]', 'nwr["sport"="surfing"]', 'nwr["shop"="surf"]', 'nwr["rental"~"surf"]'],
-    cats: [['p', 'Surf breaks', '#2b6cb0'], ['c', 'Surf schools', '#6741d9'], ['r', 'Shops & rental', '#b45309'], ['x', 'Not allowed', '#c92a2a']],
+    cats: [['w', 'River waves & wave pools', '#0e7490'], ['p', 'Surf breaks', '#2b6cb0'], ['c', 'Surf schools', '#6741d9'], ['r', 'Shops & rental', '#b45309'], ['x', 'Not allowed', '#c92a2a']],
     cat: function (g) { return g.surfing === 'no' ? 'x' : /school/.test(g.amenity || '') || g.club ? 'c' : g.rental || g.shop ? 'r' : 'p'; },
     levels: {beginner: [0.5, 1.2, 8], advanced: [1.2, 3.5, 10]},
-    jump: [['Hossegor', 43.66, -1.44, 11], ['Nazaré', 39.60, -9.07, 12], ['Peniche', 39.36, -9.38, 12], ['Ericeira', 38.97, -9.42, 12], ['Mundaka', 43.41, -2.70, 12], ['Taghazout', 30.54, -9.71, 12], ['Bundoran', 54.48, -8.28, 12], ['Newquay', 50.42, -5.08, 12], ['Uluwatu, Bali', -8.82, 115.09, 12], ['Jeffreys Bay', -34.05, 24.93, 12], ['North Shore, Oahu', 21.66, -158.06, 11], ['Byron Bay', -28.64, 153.62, 12]]
+    jump: [['Bremgarten river wave', 47.357, 8.330, 13], ['Eisbach, Munich', 48.1434, 11.5877, 14], ['Hossegor', 43.66, -1.44, 11], ['Nazaré', 39.60, -9.07, 12], ['Peniche', 39.36, -9.38, 12], ['Ericeira', 38.97, -9.42, 12], ['Mundaka', 43.41, -2.70, 12], ['Taghazout', 30.54, -9.71, 12], ['Bundoran', 54.48, -8.28, 12], ['Newquay', 50.42, -5.08, 12], ['Uluwatu, Bali', -8.82, 115.09, 12], ['Jeffreys Bay', -34.05, 24.93, 12], ['North Shore, Oahu', 21.66, -158.06, 11], ['Byron Bay', -28.64, 153.62, 12]]
   },
   wet: {
     name: 'wetlands', icon: 'i-bird', col: '#087f5b',
@@ -284,7 +284,7 @@ function guideBlock(g) {
 function loadWorld() {
   if (KIND === 'wet' || KIND === 'dark') return Promise.resolve();
   return getJSON('/water/xs/' + KIND + '.json', 20000).then(function (j) {
-    (j.p || []).forEach(function (p) { add(p[4] || (p[0] + ',' + p[1]), {la: p[0], lo: p[1], c: p[2], n: p[3], g: null, from: 'world'}); });
+    (j.p || []).forEach(function (p) { add(p[4] || (p[0] + ',' + p[1]), {la: p[0], lo: p[1], c: p[2], n: p[3], g: p[5] ? {description: p[5]} : null, from: 'world'}); });
     draw();
   }).catch(function () {});
 }
@@ -304,9 +304,10 @@ function renderCounts() {
   C.cats.forEach(function (c) { var b = $('.dxChip[data-c="' + c[0] + '"] b'); if (b) b.textContent = n[c[0]] ? n[c[0]].toLocaleString('en') : '0'; });
 }
 function inView(p) { if (!map) return true; var b = map.getBounds(); return p.la >= b.getSouth() && p.la <= b.getNorth() && p.lo >= b.getWest() && p.lo <= b.getEast(); }
-function evidence(p) { var g = p.g || {}; return (p.n ? 3 : 0) + (p.img ? 2 : 0) + (p.c === 'R' ? 3 : 0) + (g.website || g['contact:website'] ? 1 : 0) + Object.keys(g).length / 10; }
+function evidence(p) { var g = p.g || {}; return (p.c === 'w' ? 6 : 0) + (p.n ? 3 : 0) + (p.img ? 2 : 0) + (p.c === 'R' ? 3 : 0) + (g.website || g['contact:website'] ? 1 : 0) + Object.keys(g).length / 10; }
 function facts(p) {
   var g = p.g || {}, f = [];
+  if (g.description) f.push(['i-sparkle', g.description.length > 90 ? g.description.slice(0, 88).replace(/\s\S*$/, '') + ' …' : g.description]);
   if (g.opening_hours) f.push(['i-calendar', g.opening_hours.length > 28 ? 'Opening hours listed' : g.opening_hours]);
   var r = (g.rental || '') + (g.sport ? ';' + g.sport : ''); r = r.split(';').map(function (x) { return x.trim().replace(/_/g, ' '); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 3);
   if (r.length) f.push(['i-tag', r.join(' · ')]);

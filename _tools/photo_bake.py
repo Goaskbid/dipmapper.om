@@ -22,7 +22,7 @@ def shard(k):  # same as the page: 31-hash over UTF-16 units, 128 small files in
 def bucket(la, lo, k=''): return shard(k) if la is None or lo is None else '%d_%d' % (math.floor(la / 10) * 10, math.floor(lo / 10) * 10)
 def targets():
     hero, card, seen = [], [], set()
-    for f in glob.glob(os.path.join(R, '**/*.html'), recursive=True):
+    for f in sorted(glob.glob(os.path.join(R, '**/*.html'), recursive=True), key=lambda f: os.path.relpath(f, R).count(os.sep)):   # top-level pages first
         rel = os.path.relpath(f, R)
         if rel.split(os.sep)[0] in ('_tools', 'vendor', 'sx', 'water', '.git'): continue
         s = open(f, encoding='utf8').read()

@@ -427,6 +427,14 @@
     [/waterfall/i, 'river', '#0369a1'], [/hot spring|thermal|spa|sauna/i, 'spa', '#b45309'], [/spring/i, 'drop', '#0891b2'], [/lagoon|cove|bay|beach/i, 'beach', '#d97706'], [/reservoir|lake/i, 'wave', '#0b6e7f'], [/river/i, 'river', '#0369a1'], [/swim|bath|pool|badi/i, 'swim', '#0b6e7f']];
   function actOf(t) { for (var i = 0; i < ACT.length; i++) if (ACT[i][0].test(t)) return ACT[i]; return [null, 'pin', '#0b6e7f']; }
   var DTI = { 'season': 'calendar', 'opening': 'calendar', 'address': 'pin', 'where': 'pin', 'getting there': 'compass', 'public transport': 'compass', 'parking': 'locate', 'access': 'shield', 'entry': 'tag', 'price': 'tag', 'operator': 'flag', 'setting': 'leaf', 'phone': 'phone', 'e-mail': 'mail', 'requirements': 'check', 'plan around': 'alert', 'sources': 'book' };
+  /* 24.9.41 – real mini-maps: coastlines from Natural Earth (public domain), the place as a dot, neighbours as small dots */
+  function realMini(la, lo, col, others, label, span) {
+    span = span || 14; var w = span * 1.5, h = span, x0 = lo - w / 2, y0 = -la - h / 2;
+    var od = (others || []).filter(function (q) { return Math.abs(q.lo - lo) < w / 2 && Math.abs(q.la - la) < h / 2; }).slice(0, 40).map(function (q) { return '<circle cx="' + q.lo.toFixed(2) + '" cy="' + (-q.la).toFixed(2) + '" r="' + (span / 60).toFixed(2) + '" fill="#5d7f86"/>'; }).join('');
+    var r = span / 28;
+    return '<svg class="dmCvLoc dmRealMini" viewBox="' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' ' + w.toFixed(2) + ' ' + h.toFixed(2) + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(label || 'Map') + '"><rect x="' + x0.toFixed(2) + '" y="' + y0.toFixed(2) + '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) + '" fill="#cfe6ee"/><use href="/img/land-110m.svg#l" fill="#e9efe2" stroke="#a9c2b0" stroke-width="' + (span / 220).toFixed(3) + '"/>' + od +
+      '<circle cx="' + lo.toFixed(2) + '" cy="' + (-la).toFixed(2) + '" r="' + (r * 2.2).toFixed(2) + '" fill="' + col + '" opacity=".22"/><circle cx="' + lo.toFixed(2) + '" cy="' + (-la).toFixed(2) + '" r="' + r.toFixed(2) + '" fill="' + col + '" stroke="#fff" stroke-width="' + (r / 2.5).toFixed(2) + '"/></svg>';
+  }
   function vizCards() {
     var main = D.querySelector('main') || D.body; if (!main) return;  /* runs again later: a card whose photo the credit guard removed gets a strip then */
     var cards = [].slice.call(main.querySelectorAll('article')).filter(function (c) { return !c.closest('.prG,#prG,#prG1,.dmTabMap,.gxP,nav,footer') && cardLL(c); });
@@ -455,8 +463,7 @@
     P.forEach(function (p) {
       var c = p.c; if (c.dataset.nocv || c.querySelector('.dmCv') || [].some.call(c.querySelectorAll('img:not(.fl),picture,canvas'), function (x) { return x.isConnected && !x.hidden && x.style.display !== 'none'; }) || c.querySelector('svg:not(.ic):not(.dmCvLoc)')) return;
       var kind = ((c.querySelector('.kind') || {}).textContent || ''), a = actOf(p.n + ' ' + kind + ' ' + D.title), t = c.textContent, pt = xy(p);
-      var dots = P.length > 1 ? P.map(function (q) { var z = xy(q); return q === p ? '' : '<circle cx="' + z[0].toFixed(1) + '" cy="' + z[1].toFixed(1) + '" r="2.2" fill="#9fb8bd"/>'; }).join('') : '<path d="M32 14v36M14 32h36" stroke="#c9dadd" stroke-width="1.5"/>';
-      var loc = '<svg class="dmCvLoc" viewBox="0 0 64 64" role="img" aria-label="Position among the places on this page"><rect x="1" y="1" width="62" height="62" rx="14" fill="#eef6f5" stroke="#d6e8e4"/>' + dots + '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="8" fill="' + a[2] + '" opacity=".18"/><circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="4.2" fill="' + a[2] + '" stroke="#fff" stroke-width="1.6"/><path d="M56 8l-3 7h6z" fill="#7a9ca2"/></svg>';
+      var loc = realMini(p.la, p.lo, a[2], P.filter(function (q) { return q !== p; }), 'Where it is');
       var dd = '', ms = null;
       [].forEach.call(c.querySelectorAll('dt'), function (x) { if (/season|opening|best|when/i.test(x.textContent) && !ms) { var v = x.nextElementSibling; ms = seasonMonths(v ? v.textContent : ''); } });
       var chart = '';
@@ -555,7 +562,14 @@
       var dots = T.map(function (a) { var p = xy(a); return '<a href="' + esc(a.getAttribute('href')) + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6" fill="#0e7490" stroke="#fff" stroke-width="2"/><text x="' + (p[0] + 9).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" font-size="11" font-weight="700" fill="#06343c">' + esc(a.dataset.tn) + '</text></a>'; }).join('');
       if (T.length < 2) return;
       var fig = D.createElement('figure'); fig.className = 'eatMap';
-      fig.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Where the towns lie"><rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="14" fill="#eef6f5" stroke="#d6e8e4"/>' + dots + '</svg><figcaption>' + T.length + ' town' + (T.length > 1 ? 's' : '') + (inS ? ' · ' + inS + ' at their best this month' : '') + '</figcaption>';
+      var cLa = (a0 + a1) / 2, cLo = (b0 + b1) / 2, spn = Math.max(a1 - a0, (b1 - b0) / 1.5, 1.2) * 1.35, tw = spn * 1.5, th = spn;
+      var placed = [], xr = cLo + tw / 2;
+      var marks = T.map(function (a) {
+        var x = +a.dataset.tlo, y = -a.dataset.tla, fs = spn / 14, lw = a.dataset.tn.length * fs * 0.55, right = x + spn / 30 + lw > xr - spn / 40, lx = right ? x - spn / 30 - lw : x + spn / 30;
+        var ok = T.length <= 12 && !placed.some(function (b) { return Math.abs(b[1] - y) < fs * 1.1 && lx < b[0] + b[2] && lx + lw > b[0]; });
+        if (ok) placed.push([lx, y, lw]);
+        return '<a href="' + esc(a.getAttribute('href')) + '"><circle cx="' + x.toFixed(3) + '" cy="' + y.toFixed(3) + '" r="' + (spn / 45).toFixed(3) + '" fill="#0e7490" stroke="#fff" stroke-width="' + (spn / 160).toFixed(3) + '"><title>' + esc(a.dataset.tn) + '</title></circle>' + (ok ? '<text x="' + lx.toFixed(3) + '" y="' + (y + spn / 90).toFixed(3) + '" font-size="' + fs.toFixed(3) + '" font-weight="700" fill="#06343c" stroke="#fff" stroke-width="' + (spn / 110).toFixed(3) + '" paint-order="stroke">' + esc(a.dataset.tn) + '</text>' : '') + '</a>'; }).join('');
+      fig.innerHTML = '<svg viewBox="' + (cLo - tw / 2).toFixed(3) + ' ' + (-cLa - th / 2).toFixed(3) + ' ' + tw.toFixed(3) + ' ' + th.toFixed(3) + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Where the towns lie"><rect x="' + (cLo - tw / 2).toFixed(3) + '" y="' + (-cLa - th / 2).toFixed(3) + '" width="' + tw.toFixed(3) + '" height="' + th.toFixed(3) + '" fill="#cfe6ee"/><use href="/img/land-110m.svg#l" fill="#e9efe2" stroke="#a9c2b0" stroke-width="' + (spn / 300).toFixed(4) + '"/>' + marks + '</svg><figcaption>' + T.length + ' town' + (T.length > 1 ? 's' : '') + (inS ? ' · ' + inS + ' at their best this month' : '') + '</figcaption>';
       var h3 = sec.querySelector('h3'); h3.parentNode.insertBefore(fig, h3.nextSibling);
     });
     var box = secs[0].parentNode, ord = secs.slice().sort(function (x, y) { if (x._d != null && y._d != null) return x._d - y._d; return y._s - x._s; });

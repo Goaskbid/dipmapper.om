@@ -2,7 +2,7 @@
 had only 50 kite and 50 windsurf points. Once a week per sport (one sport per night) this asks Overpass for every OpenStreetMap object tagged with the
 sport worldwide (one query per sport, tag-indexed, 180 s timeout) and merges the result into water/xs/<kind>.json.
 Bounded: three requests a week; answers carrying a 'remark' (incomplete) are ignored; the file is never shrunk."""
-import json, os, time, urllib.parse, urllib.request
+import re, json, os, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'DipMapper/1.0 (+https://dipmapper.com/about; info@dipmapper.com)'
 Q = {'kite': 'nwr[sport~"kitesurfing|kiteboarding|kite"]', 'wind': 'nwr[sport~"windsurfing|wingfoil"]', 'surf': 'nwr[sport~"(^|;)surfing"]',
@@ -66,7 +66,13 @@ def run(force=False):
             if la is None or lo is None: continue
             c = 'm' if t.get('leisure') == 'marina' else 's' if t.get('leisure') == 'slipway' else 'c' if t.get('club') or t.get('amenity') == 'school' or t.get('school') else 'r' if t.get('shop') or t.get('rental') else 'p'
             rid = e['type'][0] + str(e['id']); rows.setdefault(rid, [round(la, 4), round(lo, 4), c, (t.get('name') or '')[:60], rid])
-        d['p'] = sorted(rows.values()); d['at'] = time.strftime('%Y-%m-%d')
+        if k == 'surf':   # 24.9.41: curated river waves and wave pools stay in, mislabelled buildings stay out
+            try:
+                for n, la, lo, desc, src in json.load(open(os.path.join(ROOT, '_tools', 'curated', 'surf-waves.json'), encoding='utf8'))['p']:
+                    rid = 'dmw-' + re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')[:40]; rows[rid] = [la, lo, 'w', n[:60], rid, desc]
+            except Exception as x: print('surf waves', x)
+            rows = {i: r for i, r in rows.items() if not re.search(r'(?i)freizeitgeb[aä]ude|^building$', r[3] or '')}
+        d['p'] = sorted(rows.values(), key=lambda r: (r[0], r[1])); d['at'] = time.strftime('%Y-%m-%d')
         json.dump(d, open(path, 'w'), ensure_ascii=False, separators=(',', ':')); res[k] = '%d -> %d' % (before, len(rows)); s[k] = time.time()
         time.sleep(10)
     s['last'] = res; json.dump(s, open(st, 'w'))
