@@ -453,7 +453,7 @@
     }
     /* b) a picture strip on every card that has no picture */
     P.forEach(function (p) {
-      var c = p.c; if (c.querySelector('.dmCv') || [].some.call(c.querySelectorAll('img,picture,canvas'), function (x) { return x.isConnected && !x.hidden && x.style.display !== 'none'; }) || c.querySelector('svg:not(.ic):not(.dmCvLoc)')) return;
+      var c = p.c; if (c.dataset.nocv || c.querySelector('.dmCv') || [].some.call(c.querySelectorAll('img:not(.fl),picture,canvas'), function (x) { return x.isConnected && !x.hidden && x.style.display !== 'none'; }) || c.querySelector('svg:not(.ic):not(.dmCvLoc)')) return;
       var kind = ((c.querySelector('.kind') || {}).textContent || ''), a = actOf(p.n + ' ' + kind + ' ' + D.title), t = c.textContent, pt = xy(p);
       var dots = P.length > 1 ? P.map(function (q) { var z = xy(q); return q === p ? '' : '<circle cx="' + z[0].toFixed(1) + '" cy="' + z[1].toFixed(1) + '" r="2.2" fill="#9fb8bd"/>'; }).join('') : '<path d="M32 14v36M14 32h36" stroke="#c9dadd" stroke-width="1.5"/>';
       var loc = '<svg class="dmCvLoc" viewBox="0 0 64 64" role="img" aria-label="Position among the places on this page"><rect x="1" y="1" width="62" height="62" rx="14" fill="#eef6f5" stroke="#d6e8e4"/>' + dots + '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="8" fill="' + a[2] + '" opacity=".18"/><circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="4.2" fill="' + a[2] + '" stroke="#fff" stroke-width="1.6"/><path d="M56 8l-3 7h6z" fill="#7a9ca2"/></svg>';
@@ -465,7 +465,7 @@
       } else {
         var lg = /in (\d+) languages|(\d+) language editions/.exec(t), n1 = /one language|1 languages/.test(t) ? 1 : lg ? +(lg[1] || lg[2]) : 0;
         if (n1) { var lv = Math.min(5, Math.max(1, Math.round(Math.log(n1 + 1) / Math.log(60) * 5))); chart = '<span class="dmCvK" role="img" aria-label="Known in ' + n1 + ' Wikipedia language editions">' + [1, 2, 3, 4, 5].map(function (i) { return '<i class="' + (i <= lv ? 'on' : '') + '" style="--c:' + a[2] + '"></i>'; }).join('') + '</span><small>Known in ' + n1 + ' language' + (n1 > 1 ? 's' : '') + '</small>'; }
-        else { var dk = 0; if (P.length > 1) { var R = Math.PI / 180, dx = (p.lo - clo) * R * kx, dy = (p.la - cla) * R; dk = Math.round(6371 * Math.sqrt(dx * dx + dy * dy)); } chart = '<small>' + (P.length > 1 ? (dk < 1 ? 'At the centre of this list' : dk + ' km from the centre of this list') : 'Exact position on the live map') + '</small>'; }
+        else { chart = ''; }  /* 24.9.39: no filler text – the locator says where it is */
       }
       var strip = D.createElement('div'); strip.className = 'dmCv'; strip.style.setProperty('--c', a[2]);
       strip.innerHTML = loc + '<span class="dmCvI" aria-hidden="true"><svg class="ic"><use href="/icons.svg#i-' + a[1] + '"/></svg></span><span class="dmCvT">' + chart + '</span>';
@@ -492,7 +492,51 @@
       li.forEach(function (l) { var a = l.querySelector('a'), x = actOf(a.textContent + ' ' + a.getAttribute('href')); if (!a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', '<span class="dmTiI" style="--c:' + x[2] + '"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + x[1] + '"/></svg></span>'); });
     });
   }
-  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { vizCards(); vizTables(); vizLists(); } catch (e) {} }
+  /* 24.9.39 – cards that point to an experience get its facts from the catalogue: photo, place, season strip, score and a locator */
+  var RICH = null, PREQ = null;
+  function withPre(cb) { if (W.dmPre && W.dmPreKey) return cb(); if (!PREQ) { PREQ = []; var sc = D.createElement('script'); sc.src = '/dm-photos.js'; sc.defer = true; sc.onload = function () { var q = PREQ; PREQ = []; q.forEach(function (f) { if (W.dmPre) f(); }); }; D.head.appendChild(sc); } PREQ.push(cb); }
+  function richPicks() {
+    var main = D.querySelector('main'); if (!main) return;
+    var cards = [].slice.call(main.querySelectorAll('article')).filter(function (c) { if (c.dataset.rp || c.closest('nav,footer,.gxP')) return false; var a = c.querySelector('h2 a[href],h3 a[href]'); return a && /^\/(?:p\/)?pick-([a-z0-9-]+)$/.test(a.getAttribute('href')); });
+    if (!cards.length) return;
+    (W.dmPicksP = W.dmPicksP || fetch('/picks.json').then(function (r) { if (!r.ok) throw Error('x'); return r.json(); }).catch(function (e) { W.dmPicksP = null; throw e; })).then(function (L) {
+      if (!RICH) { RICH = {}; (L || []).forEach(function (p) { if (p && p.id) RICH[p.id] = p; }); }
+      cards.forEach(function (c) {
+        if (c.dataset.rp) return; c.dataset.rp = '1';
+        var id = /pick-([a-z0-9-]+)$/.exec(c.querySelector('h2 a,h3 a').getAttribute('href'))[1], p = RICH[id] || RICH[id.replace(/^(p-)/, '')];
+        if (!p || p.la == null) return;
+        c.dataset.la = p.la; c.dataset.lo = p.lo;
+        var ms = seasonMonths(p.se || ''), now = new Date().getMonth(), sc = Math.max(0, Math.min(100, +p.s || 0));
+        var meta = D.createElement('div'); meta.className = 'dmRpM';
+        meta.innerHTML = '<span class="dmRpK"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + actOf(p.a + ' ' + p.n)[1] + '"/></svg>' + esc(p.a || '') + '</span>' +
+          (p.g || p.ar ? '<span class="dmRpW"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-pin"/></svg>' + esc(p.g || (p.ar + ', ' + p.c)) + '</span>' : '') +
+          (sc ? '<span class="dmRpS" title="DipMapper score: how strongly sources and our checks back this experience"><b>' + sc + '</b>/100</span>' : '') +
+          (ms ? '<span class="dmRpC" role="img" aria-label="Season: ' + esc(p.se) + '">' + MN.map(function (m, i) { return '<i class="' + (ms.indexOf(i) >= 0 ? 'on' : '') + (i === now ? ' now' : '') + '">' + m.charAt(0) + '</i>'; }).join('') + '</span>' : '');
+        var h = c.querySelector('h2,h3'); h.parentNode.insertBefore(meta, h.nextSibling);
+        withPre(function () { W.dmPre(W.dmPreKey(p.n, p.la, p.lo)).then(function (list) {
+          var x = (list || [])[0]; if (!x || !/^https:\/\/upload\.wikimedia\.org\//.test(x.s || '') || !x.a || !x.l || c.querySelector('.dmRpF')) return;
+          var f = D.createElement('figure'); f.className = 'dmRpF';
+          f.innerHTML = '<img src="' + esc(x.s) + '" alt="' + esc(p.n) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption class="dmCred">' + esc(x.a) + ' · ' + esc(x.l) + ' · <a href="' + esc(x.p) + '" target="_blank" rel="noopener">Commons</a></figcaption>';
+          var strip = c.querySelector('.dmCv'); if (strip) strip.remove();
+          c.insertBefore(f, c.firstChild);
+        }).catch(function () {}); });
+      });
+      try { vizCards(); } catch (e) {}
+    }).catch(function () {});
+  }
+  /* 24.9.39 – any card that names its place (data-pn + coordinates) gets the photo found in advance for it */
+  function prePhotoCards() {
+    [].forEach.call(D.querySelectorAll('main article[data-pn][data-la][data-lo]:not([data-pp])'), function (c) {
+      c.dataset.pp = '1';
+      withPre(function () { W.dmPre(W.dmPreKey(c.dataset.pn, +c.dataset.la, +c.dataset.lo)).then(function (list) {
+        var x = (list || [])[0]; if (!x || !/^https:\/\/upload\.wikimedia\.org\//.test(x.s || '') || !x.a || !x.l || c.querySelector('.dmRpF')) return;
+        var f = D.createElement('figure'); f.className = 'dmRpF';
+        f.innerHTML = '<img src="' + esc(x.s) + '" alt="' + esc(c.dataset.pn) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption class="dmCred">' + esc(x.a) + ' · ' + esc(x.l) + ' · <a href="' + esc(x.p) + '" target="_blank" rel="noopener">Commons</a></figcaption>';
+        var strip = c.querySelector('.dmCv'); if (strip) strip.remove(); c.insertBefore(f, c.firstChild);
+      }).catch(function () {}); });
+    });
+  }
+  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { richPicks(); prePhotoCards(); vizCards(); vizTables(); vizLists(); } catch (e) {} }
   W.addEventListener('load', function () { setTimeout(function () { try { vizCards(); } catch (e) {} }, 6000); });
   /* 24.9.37: every experience page links into the knowledge graph */
   (function () { var m = /^\/pick\/([a-z0-9-]+)/.exec(location.pathname), main = D.querySelector('main'); if (!m || !main || D.querySelector('.kgGx')) return;

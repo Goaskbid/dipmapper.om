@@ -101,3 +101,9 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()}
   }
   D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', add) : add();
 })(document, window);
+
+/* 24.9.38: every page knows its section colour, also pages that were built without one */
+(function (D) { var b = D.body; if (!b) return; var p = location.pathname.replace(/\.html$/, ''), m;
+  var map = [[/^\/spot\/kite-/, 'xkite'], [/^\/spot\/wind-/, 'xwind'], [/^\/spot\/surf-/, 'xsurf'], [/^\/spot\/sail-/, 'xsail'], [/^\/curated\//, 'xdir'], [/^\/(graph|destinations|water-ontology)$/, 'xgraph'],
+    [/^\/atlas\//, 'xatlas'], [/^\/(kitesurfing|surfing|sailing|windsurfing|sup|boat-rental|water-sports)-/, 'xsport'], [/^\/fish\//, 'fish'], [/^\/town-/, 'towns'], [/^\/pick\//, 'todo']];
+  for (var i = 0; i < map.length; i++) if (map[i][0].test(p)) { if (!b.getAttribute('data-p') || /^\/(spot|atlas)\//.test(p)) b.setAttribute('data-p', map[i][1]); break; } })(document);

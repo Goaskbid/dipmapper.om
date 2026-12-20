@@ -87,7 +87,7 @@ def run():
             if not s: return art
             cards += 1
             if '<div class="atB">' in art:
-                return re.sub(r'(<div class="atB"><h3>.*?</h3><p>.*?</p>)', lambda k: k.group(1) + '<p class="atX">' + ' '.join(s) + '</p>', art, count=1, flags=re.S)
+                return re.sub(r'(<div class="atB"><h3>.*?</h3><p(?: data-pr="1")?>.*?</p>)', lambda k: k.group(1) + '<p class="atX">' + ' '.join(s) + '</p>', art, count=1, flags=re.S)
             return re.sub(r'(<div class="kind">.*?</div>\s*<p>.*?</p>)', lambda k: k.group(1) + '<p class="atX">' + ' '.join(s) + '</p>', art, count=1, flags=re.S)
         h = re.sub(r'<article class="(?:atC|spot)"[^>]*>.*?</article>', one, h, flags=re.S)
         pages += 1

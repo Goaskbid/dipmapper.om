@@ -15,9 +15,9 @@ ACT = {  # activity class -> (label, icon, colour) ; place kinds map onto activi
     'diving': ('Diving and snorkelling', 'coral', '#be185d'), 'boating': ('Boat hire', 'ship', '#1e40af'), 'sailing': ('Sailing', 'boat', '#1d4ed8'),
     'paddling': ('Canoe, kayak, SUP and rowing', 'kayak', '#0f766e'), 'surfing': ('Surfing', 'surf', '#0369a1'), 'wind': ('Kite, windsurf and wing', 'wind', '#c2410c'),
     'wake': ('Wakeboard and water-ski', 'wave', '#7c3aed'), 'swimming': ('Swimming', 'swim', '#0b6e7f'), 'gear': ('Gear and shops', 'bag', '#b45309'), 'harbour': ('Marinas', 'ship', '#334155'),
-    'pools': ('Pools and water parks', 'swim', '#0891b2'), 'thermal': ('Thermal baths and hot springs', 'spa', '#b45309'), 'ice': ('Ice skating', 'snow', '#0e7490'), 'boats': ('Ferries and boat ramps', 'ship', '#475569')}
+    'pools': ('Pools and water parks', 'swim', '#0891b2'), 'thermal': ('Thermal baths and hot springs', 'spa', '#b45309'), 'ice': ('Ice skating', 'snow', '#0e7490'), 'boats': ('Ferries and boat ramps', 'ship', '#475569'), 'eat': ('Fish restaurants and waterfront bars', 'bowl', '#0e7490')}
 KIND2ACT = {'dive-centre': 'diving', 'dive-site': 'diving', 'boat-rental': 'boating', 'sailing': 'sailing', 'paddle-row': 'paddling', 'surf': 'surfing',
-            'kite-wind': 'wind', 'wake': 'wake', 'swim': 'swimming', 'shop': 'gear', 'marina': 'harbour', 'pool': 'pools', 'waterpark': 'pools', 'thermal': 'thermal', 'ice': 'ice', 'ferry': 'boats', 'slipway': 'boats'}
+            'kite-wind': 'wind', 'wake': 'wake', 'swim': 'swimming', 'shop': 'gear', 'marina': 'harbour', 'pool': 'pools', 'waterpark': 'pools', 'thermal': 'thermal', 'ice': 'ice', 'ferry': 'boats', 'slipway': 'boats', 'fish-food': 'eat', 'water-bar': 'eat'}
 QUAL = {'E': 'excellent', 'G': 'good', 'S': 'sufficient', 'P': 'poor'}
 def km(a, b, c, d):
     p = math.pi / 180; x = math.sin((c - a) * p / 2); y = math.sin((d - b) * p / 2)
@@ -113,8 +113,8 @@ def run():
         sec = ('<section class="kgT" aria-label="What you can do around here"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-compass"/></svg> What you can do around here</h2>'
                '<p>%s</p>%s%s<p><a class="kgCta" href="/destinations">Compare destinations for your activities</a> <a class="kgCta" href="/graph?id=t:%s">See everything linked to this town</a></p><p class="kgS">From DipMapper\'s water knowledge graph: places from OpenStreetMap (ODbL), bathing-water classes from the EEA, wetlands from the Ramsar list. Updated %s.</p></section><!--/kgT-->') % (
             E(lead), ('<div class="kgG">%s</div>' % tiles) if tiles else '', ('<ul class="kgL">%s</ul>' % ''.join('<li>%s</li>' % E(x) for x in extra)) if extra else '', E(slug), TODAY)
-        m = re.search(r'<section[^>]*>(?:(?!<section).)*?fbBtn', h, flags=re.S)
-        h = (h[:m.start()] + sec + h[m.start():]) if m else h.replace('</main>', sec + '</main>', 1)
+        mi = h.find('<main'); fb = h.find('<section class="khS dmFb"', mi if mi >= 0 else 0)  # 24.9.38: always inside main, before the feedback box (was placed above the hero)
+        h = (h[:fb] + sec + h[fb:]) if fb > mi >= 0 else h.replace('</main>', sec + '</main>', 1)
         if h != h0: open(f, 'w', encoding='utf8').write(h); ch += 1
     print('knowledge graph: %d instances, %d links, %d multi-activity destinations, %d town guides updated' % (idx['instances'], idx['links'], len(dest), ch))
     return idx

@@ -1803,6 +1803,329 @@
      ".dmLang"
     ]
    ]
+  },
+  {
+   "id": "beach-refresh",
+   "name": "Beach refresh: sand-and-sea look, one accent colour per section (incl. spot, directory, graph, atlas pages), readable line lengths, contrast fixes (axe: 0 violations on 18 key pages)",
+   "checks": [
+    [
+     "contains",
+     "dm-rel.css",
+     "24.9.38 beach refresh"
+    ],
+    [
+     "contains",
+     "dm-journey.js",
+     "section colour"
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     "[data-p=\"xdir\"]"
+    ]
+   ]
+  },
+  {
+   "id": "map-distinct",
+   "name": "The live map looks different from the guides everywhere it is offered (LIVE badge, dark-green cards) and the home page explains the two ways in",
+   "checks": [
+    [
+     "contains",
+     "dm-rel.css",
+     "content:\"LIVE\""
+    ],
+    [
+     "contains",
+     "index.html",
+     "Two ways in"
+    ]
+   ]
+  },
+  {
+   "id": "curated-photos",
+   "name": "Directory places linked to Wikidata show their Commons photo (credited or removed by the guard); weekly fetch",
+   "checks": [
+    [
+     "exists",
+     "_tools/curated_photos.py"
+    ],
+    [
+     "contains",
+     "_tools/curate_osm.py",
+     "cuF"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "curated_photos"
+    ]
+   ]
+  },
+  {
+   "id": "hero-gallery-everywhere",
+   "name": "Hero photo plus three rotating, licence-checked free photos on town, pick, waters, fish, spot, atlas and directory pages (24.9.39)",
+   "checks": [
+    [
+     "contains",
+     "spot/kite-brouwersdam.html",
+     "class=\"dmRot\""
+    ],
+    [
+     "contains",
+     "atlas/lagoon-cuba.html",
+     "class=\"dmRot\""
+    ],
+    [
+     "contains",
+     "curated/index.html",
+     "class=\"dmRot\""
+    ],
+    [
+     "page_script",
+     "spot/kite-brouwersdam.html",
+     "/dm-photos.js"
+    ],
+    [
+     "contains",
+     "_tools/hero_gallery.py",
+     "def run"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "hero_gallery.run()"
+    ],
+    [
+     "contains",
+     "_tools/photo_bake.py",
+     "'v': 3"
+    ],
+    [
+     "contains",
+     "dm-photos.js",
+     "selfie|wedding"
+    ]
+   ]
+  },
+  {
+   "id": "map-colours-by-kind",
+   "name": "One colour per kind of place on every map (home map, To do map, legends)",
+   "checks": [
+    [
+     "contains",
+     "dm-rel.js",
+     "DM_KIND_COL"
+    ],
+    [
+     "contains",
+     "dm-home.js",
+     "'p-nature','#15803d'"
+    ],
+    [
+     "contains",
+     "explore.html",
+     "var(--mk"
+    ],
+    [
+     "contains",
+     "index.html",
+     "Hot springs &amp; saunas"
+    ]
+   ]
+  },
+  {
+   "id": "white-spots-places",
+   "name": "Home map: 104 more experiences in former white spots (Russia, Central Asia, Mongolia, China, Middle East, Africa, Arctic) incl. drive-on beaches",
+   "checks": [
+    [
+     "contains",
+     "home-index.json",
+     "Lake Baikal"
+    ],
+    [
+     "contains",
+     "home-index.json",
+     "Drive-on beach"
+    ],
+    [
+     "contains",
+     "home-index.json",
+     "Issyk-Kul"
+    ]
+   ]
+  },
+  {
+   "id": "records-story",
+   "name": "Wildlife records told as a story with a month chart instead of a list of record links",
+   "checks": [
+    [
+     "contains",
+     "dm-live.js",
+     "dmRecStory"
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     ".dmRecM"
+    ]
+   ]
+  },
+  {
+   "id": "atlas-prose",
+   "name": "Atlas cards: varied descriptions with place, practical advice and how well known it is (19,899 cards)",
+   "checks": [
+    [
+     "contains",
+     "_tools/atlas_prose.py",
+     "def run"
+    ],
+    [
+     "contains",
+     "atlas/lagoon-italy.html",
+     "data-pr=\"1\""
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "atlas_prose.run()"
+    ]
+   ]
+  },
+  {
+   "id": "hero-tidy",
+   "name": "Page heroes tidy: one action row; business widget offer as a small logo card at the end of the page",
+   "checks": [
+    [
+     "contains",
+     "dm-rel.js",
+     "dmWidg"
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     ".dmWidg{"
+    ]
+   ]
+  },
+  {
+   "id": "water-events",
+   "name": "Water events register (festivals, regattas, tournaments) with nightly upkeep, map and countdown",
+   "checks": [
+    [
+     "contains",
+     "events.html",
+     "Kieler Woche"
+    ],
+    [
+     "contains",
+     "_tools/events_build.py",
+     "def next_rule"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "events_build.run()"
+    ],
+    [
+     "contains",
+     "activities.html",
+     "href=\"/events\""
+    ]
+   ]
+  },
+  {
+   "id": "food-directory",
+   "name": "Fish restaurants and waterfront bars as curated directory kinds with the eat hub on the fish restaurants page",
+   "checks": [
+    [
+     "contains",
+     "_tools/curate_osm.py",
+     "'fish-food'"
+    ],
+    [
+     "contains",
+     "fish-restaurants.html",
+     "dmEatHub"
+    ],
+    [
+     "contains",
+     "_tools/eat_hub.py",
+     "def run"
+    ]
+   ]
+  },
+  {
+   "id": "rich-pick-cards",
+   "name": "Experience cards get photo, place, score and season strip from the catalogue",
+   "checks": [
+    [
+     "contains",
+     "dm-place.js",
+     "function richPicks"
+    ],
+    [
+     "contains",
+     "dm-rel.css",
+     ".dmRpM{"
+    ],
+    [
+     "contains",
+     "_tools/photo_bake.py",
+     "picks.json"
+    ]
+   ]
+  },
+  {
+   "id": "world-highlights",
+   "name": "Water highlights of the world: 178 hand-picked places in 7 themes with map, photos, month strips",
+   "checks": [
+    [
+     "contains",
+     "highlights.html",
+     "Blue Hole, Dahab"
+    ],
+    [
+     "contains",
+     "highlights.html",
+     "Caumasee"
+    ],
+    [
+     "contains",
+     "_tools/highlights_build.py",
+     "def run"
+    ],
+    [
+     "contains",
+     "index.html",
+     "href=\"/highlights\""
+    ]
+   ]
+  },
+  {
+   "id": "one-layout",
+   "name": "One hero and one page width on every page (explorers, guides, directory, events, highlights)",
+   "checks": [
+    [
+     "contains",
+     "_tools/hero_unify.py",
+     "dmWideM"
+    ],
+    [
+     "contains",
+     "curated/dive-centre-italy.html",
+     "class=\"thero"
+    ],
+    [
+     "contains",
+     "surfing-explorer.html",
+     "class=\"thero"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "_hu.run()"
+    ]
+   ]
   }
  ]
 }

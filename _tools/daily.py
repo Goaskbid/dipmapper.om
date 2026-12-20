@@ -62,13 +62,23 @@ try:  # 24.9.30: author and licence for every Commons photo on static pages (wat
     add('water/credits', *cc['pages']); stage('photo-credits', True, '%d known, %d to go, %d pages credited' % (cc['known'], cc['left'], len(cc['pages'])))
 except Exception as e: stage('photo-credits', False, e)
 try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with the preload every night
+    try:
+        import curated_photos; curated_photos.run(); add('water/cur/photos.json')
+    except Exception as e: print('curated photos: skipped tonight -', str(e)[:80])
     import curate_osm
     cu = curate_osm.run()
     import atlas_context
     ac = atlas_context.run(); add('atlas')
+    import atlas_prose; atlas_prose.run()  # 24.9.39: varied card descriptions for new atlas entries
     import spot_context; spot_context.run(); add('spot')
+    import eat_hub; eat_hub.run(); add('fish-restaurants.html')  # 24.9.39
+    import events_build; events_build.run(); add('events.html', 'water/events.json', 'water/events-check.json', 'sx')  # 24.9.39: water events register
+    import highlights_build; highlights_build.run(); add('highlights.html')  # 24.9.39
+    import hero_unify; hero_unify.run()  # 24.9.39: one hero design everywhere
+    import hero_gallery; hero_gallery.run(); add('atlas', 'spot', 'curated')  # 24.9.39: hero photo + 3 rotating photos
     import knowledge_graph, glob as _g
     kg = knowledge_graph.run(); add('water/kg', 'water/cur', 'water-ontology.html', 'destinations.html', 'graph.html', *_g.glob('town-*.html'))
+    import hero_unify as _hu; _hu.run()  # pages rebuilt by the graph keep the shared hero and width
     add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%d places on %d pages; graph %d instances, %d links' % (cu['places'], len(cu['pages']), kg['instances'], kg['links']))
 except Exception as e: stage('curated-places', False, e)
 try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)

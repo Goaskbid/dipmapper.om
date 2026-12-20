@@ -150,3 +150,13 @@ function patch(){var M=W.maplibregl&&W.maplibregl.Map;if(!M||M.prototype.__dmP)r
  var r=add.apply(this,arguments);var self=this;if(!self.__dmC){if(self.isStyleLoaded&&self.isStyleLoaded())boost(self);else self.once('load',function(){boost(self)})}return r};return true}
 var iv=setInterval(function(){if(patch()||Date.now()-t0>600000)clearInterval(iv)},250);patch();
 })(window);
+/* 24.9.39 – one colour per kind of place, the same on every map of the site (home map, To do, guides) */
+(function(W){var C={swim:'#0891b2',warm:'#e11d48',dive:'#4338ca',sea:'#db2777',nature:'#15803d',boat:'#ea580c',other:'#475569'},
+K={warm:['Thermal bath','Hot spring','Sauna & swim'],nature:['Waterfall','Lagoon','Fjord','Cave swimming','Glow-worm boat','Mountain lake','Geysers'],boat:['Kayaking','Rafting','Scenic cruise','Ferry','Boat trip','Island boat trip','Boat rental','Kayak rental','Jet ski','Wind sports','Culinary cruise'],swim:['Beach','Drive-on beach','Swimming','Pool','Water park','Surf park','River tubing','Surfing'],dive:['Diving','Snorkelling','Snorkelling trip','Wreck dive','Snorkel trail','Underwater art','Glass-bottom boat'],sea:['Whale watching','Seal watching','Dolphin watching','Seabirds','Marine wildlife','Wildlife boat trip','Turtle watching','Shore wildlife','Shark watch','Seal centre','Bioluminescence','Salmon leap','Aquarium']};
+W.DM_KIND_COL=C;W.dmKind=function(a){for(var k in K)if(K[k].indexOf(a)>=0)return k;return'other'};W.dmKindCol=function(a){return C[W.dmKind(a)]};})(window);
+/* 24.9.39 – tidy page heroes: the business widget offer moves out of the hero into a small card at the end of the page, with our logo */
+(function(D){function go(){var b=D.querySelector('.thero .fbBand');if(!b||b.dataset.moved)return;var m=D.querySelector('main');if(!m)return;b.dataset.moved='1';
+var c=D.createElement('aside');c.className='dmWidg';c.setAttribute('aria-label','Free widget for businesses');var lg=D.createElement('img');lg.src='/img/logo25s-c8f765219f.webp';lg.alt='DipMapper';lg.width=120;lg.height=30;lg.loading='lazy';c.appendChild(lg);
+var t=b.querySelector('span'),a=b.querySelector('a.fbBtn'),p=D.createElement('p');if(t)p.textContent=t.textContent;c.appendChild(p);if(a)c.appendChild(a);
+var w=D.createElement('div');w.className='wrap dmWidgW';w.appendChild(c);m.parentNode.insertBefore(w,m.nextSibling);b.remove();}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();})(document);

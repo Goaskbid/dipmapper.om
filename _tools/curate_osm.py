@@ -14,16 +14,17 @@ E = lambda s: html.escape(str(s), quote=True)
 INFO = ('website', 'contact:website', 'phone', 'contact:phone', 'opening_hours', 'operator', 'fee', 'description', 'addr:street',
         'email', 'contact:email', 'wheelchair', 'supervised', 'lifeguard', 'access', 'depth', 'maxdepth', 'surface', 'capacity', 'wikipedia', 'wikidata')
 CAT = {  # id: (label plural, label singular, icon, colour, min facts)
-    'dive-centre': ('Dive centres', 'dive centre', 'mask', '#be185d', 2), 'dive-site': ('Dive sites', 'dive site', 'coral', '#9d174d', 1),
-    'boat-rental': ('Boat rental', 'boat rental', 'ship', '#1e40af', 2), 'sailing': ('Sailing clubs and schools', 'sailing club or school', 'boat', '#1d4ed8', 2),
-    'paddle-row': ('Canoe, kayak, SUP and rowing', 'paddling or rowing base', 'kayak', '#0f766e', 2), 'surf': ('Surf spots and schools', 'surf spot or school', 'surf', '#0369a1', 2),
-    'kite-wind': ('Kite, windsurf and wing spots', 'kite, windsurf or wing spot', 'wind', '#c2410c', 1), 'wake': ('Wakeboard and water-ski', 'wakeboard or water-ski place', 'wave', '#7c3aed', 2),
-    'shop': ('Water-sports shops', 'water-sports shop', 'bag', '#b45309', 2), 'marina': ('Marinas and harbours', 'marina', 'ship', '#334155', 3),
-    'swim': ('Bathing places and beaches', 'bathing place', 'swim', '#0b6e7f', 2),
+    'dive-centre': ('Dive centres', 'dive centre', 'mask', '#4338ca', 2), 'dive-site': ('Dive sites', 'dive site', 'coral', '#4338ca', 1),
+    'boat-rental': ('Boat rental', 'boat rental', 'ship', '#ea580c', 2), 'sailing': ('Sailing clubs and schools', 'sailing club or school', 'boat', '#ea580c', 2),
+    'paddle-row': ('Canoe, kayak, SUP and rowing', 'paddling or rowing base', 'kayak', '#ea580c', 2), 'surf': ('Surf spots and schools', 'surf spot or school', 'surf', '#0891b2', 2),
+    'kite-wind': ('Kite, windsurf and wing spots', 'kite, windsurf or wing spot', 'wind', '#ea580c', 1), 'wake': ('Wakeboard and water-ski', 'wakeboard or water-ski place', 'wave', '#ea580c', 2),
+    'shop': ('Water-sports shops', 'water-sports shop', 'bag', '#475569', 2), 'marina': ('Marinas and harbours', 'marina', 'ship', '#ea580c', 3),
+    'swim': ('Bathing places and beaches', 'bathing place', 'swim', '#0891b2', 2),
     # 24.9.36: more of DipMapper's categories
-    'pool': ('Swimming pools and lidos', 'swimming pool', 'swim', '#0e7490', 2), 'waterpark': ('Water parks', 'water park', 'wave', '#0891b2', 1),
-    'thermal': ('Thermal baths and hot springs', 'thermal bath or hot spring', 'spa', '#b45309', 1), 'ice': ('Ice rinks and natural ice', 'ice rink', 'snow', '#0e7490', 1),
-    'ferry': ('Ferry piers and boat departures', 'ferry pier', 'ship', '#475569', 1), 'slipway': ('Boat ramps and slipways', 'boat ramp', 'boat', '#64748b', 1)}
+    'pool': ('Swimming pools and lidos', 'swimming pool', 'swim', '#0891b2', 2), 'waterpark': ('Water parks', 'water park', 'wave', '#0891b2', 1),
+    'thermal': ('Thermal baths and hot springs', 'thermal bath or hot spring', 'spa', '#e11d48', 1), 'ice': ('Ice rinks and natural ice', 'ice rink', 'snow', '#475569', 1),
+    'fish-food': ('Fish and seafood by the water', 'fish restaurant', 'bowl', '#0e7490', 1), 'water-bar': ('Beach, lake and harbour bars', 'waterfront bar', 'sunrise', '#c2410c', 1),
+    'ferry': ('Ferry piers and boat departures', 'ferry pier', 'ship', '#ea580c', 1), 'slipway': ('Boat ramps and slipways', 'boat ramp', 'boat', '#ea580c', 1)}
 def cat_of(t):
     a, l, sp, sh = t.get('amenity'), t.get('leisure'), t.get('sport', ''), t.get('shop')
     if a == 'dive_centre' or sh == 'scuba_diving': return 'dive-centre'
@@ -63,6 +64,8 @@ def web(t):
     if w and not w.startswith('http'): w = 'https://' + w
     return w if re.match(r'^https?://[^\s"<>]+$', w) else ''
 def pick(key, opts): return opts[int(hashlib.md5(key.encode()).hexdigest(), 16) % len(opts)]
+try: PHOTOS = json.load(open(os.path.join(R, 'water', 'cur', 'photos.json'), encoding='utf8')).get('p', {})
+except Exception: PHOTOS = {}
 try: INTROS = json.load(open(os.path.join(R, '_tools', 'curated', 'intros.json'), encoding='utf8'))
 except Exception: INTROS = {}
 def load_geo():
@@ -90,6 +93,21 @@ def build():
             if facts < CAT[c][4]: continue
             rid = e[0][0] + str(e[1])
             rows[rid] = {'id': rid, 'c': c, 'n': n[:90], 'la': round(e[2], 5), 'lo': round(e[3], 5), 't': {k: v for k, v in t.items() if k in INFO or k in ('sport', 'amenity', 'leisure', 'shop', 'natural', 'shower', 'toilets', 'drinking_water', 'nudism', 'club')}, 'facts': facts}
+    # 24.9.39: fish restaurants and waterfront bars from the town venue files (water/osm – every venue there is within sight of water)
+    WK = {'beach': 'on the beach', 'lake': 'by the lake', 'river': 'on the river', 'harbour': 'on the harbour', 'sea': 'by the sea', 'coast': 'on the coast', 'marina': 'at the marina'}
+    for f in glob.glob(os.path.join(R, 'water', 'osm', '*.json')):
+        try: d = json.load(open(f, encoding='utf8'))
+        except Exception: continue
+        for grp, c in (('fish', 'fish-food'), ('bars', 'water-bar'), ('food', None)):
+            for v in d.get(grp, []):
+                t = dict(v.get('tags') or {}); n = (t.get('name') or '').strip()
+                if not n or len(n) < 3 or v.get('lat') is None: continue
+                cc = c or ('fish-food' if re.search(r'fish|seafood|sushi|oyster', t.get('cuisine', '')) else 'water-bar' if t.get('amenity') in ('bar', 'pub', 'biergarten', 'cafe') else None)
+                if not cc: continue
+                rid = v.get('type', 'node')[0] + str(v.get('id'))
+                if rid in rows: continue
+                t['dm:near'] = WK.get(t.get('dm:water', ''), '')
+                rows[rid] = {'id': rid, 'c': cc, 'n': n[:90], 'la': round(v['lat'], 5), 'lo': round(v['lon'], 5), 't': t, 'facts': sum(1 for i in INFO if t.get(i))}
     # 24.9.35: worldwide catalogues (water/cur/world-*.json, weekly Overpass by sport) – the same rules, so every continent fills at once
     for f in glob.glob(os.path.join(R, 'water', 'cur', 'world-*.json')):
         try: es = json.load(open(f)).get('e', [])
@@ -141,6 +159,32 @@ def context():
 QUAL = {'E': 'excellent', 'G': 'good', 'S': 'sufficient', 'P': 'poor'}
 ACT = {'scuba_diving': 'scuba diving', 'free_diving': 'freediving', 'canoe': 'canoeing', 'kayak': 'kayaking', 'rowing': 'rowing', 'sailing': 'sailing', 'surfing': 'surfing', 'kitesurfing': 'kitesurfing',
        'windsurfing': 'windsurfing', 'wingfoil': 'wing foiling', 'water_ski': 'water-skiing', 'wakeboarding': 'wakeboarding', 'swimming': 'swimming', 'stand_up_paddleboarding': 'stand-up paddling', 'paddle': 'paddling', 'raft': 'rafting', 'rafting': 'rafting', 'hydrospeed': 'hydrospeed'}
+KTIP = {
+ 'fish-food': ['Ask what came in today – the best fish by the water is usually whatever is not on the printed menu.', 'Tables by the water go first at sunset; book or come early on summer evenings.', 'Whole fish is often priced by weight – ask before ordering so the bill holds no surprise.', 'Kitchens in small harbour places can close between lunch and dinner; check the hours before a long walk.'],
+ 'water-bar': ['Sunset is the busy hour; come a little earlier for a table at the front.', 'Many bars by the water are seasonal and close in winter or in bad weather.', 'Swimwear is fine at some beach bars and not at others – a shirt solves it either way.', 'Ask about music nights and events; waterfront bars often host them in season.'],  # 24.9.39: what to expect at each kind of place – general and true, one or two per card, varied by place
+ 'dive-centre': ['Most centres ask for your certification card and logbook, and a refresher dive if your last one was a while ago.', 'Book the boat dives a day ahead in season; shore dives and courses are often easier to fit in at short notice.', 'Ask which sites suit the day’s wind and visibility – the crew knows where the water is clearest right now.', 'Rental kit is usually available, but a mask that fits your own face makes every dive better.'],
+ 'dive-site': ['Conditions change with wind, swell and tide; plan the dive with someone who knows the site that week.', 'Dive with a buddy and a surface marker buoy where boats pass – entry points are not always closed to traffic.', 'Look but do not touch: corals, sponges and seagrass recover slowly from a careless fin.', 'Visibility is often best in the morning, before wind stirs up the water.'],
+ 'boat-rental': ['Many small boats need no licence; larger engines do. Ask what yours needs before you set off.', 'Check the forecast and the time you have to be back – the wind usually picks up in the afternoon.', 'Life jackets come with the boat; wear them, especially with children aboard.', 'Booking ahead pays off on summer weekends, when the best boats go early.'],
+ 'sailing': ['Clubs and schools often offer taster sessions, so a first day on the water need not mean a full course.', 'Light morning winds suit beginners; stronger afternoon breezes are when the experienced crews head out.', 'Ask about guest moorings and club racing evenings – visitors are often welcome to crew.', 'Bring soft-soled shoes, a windproof layer and sun protection, even on a cloudy day.'],
+ 'paddle-row': ['Calm mornings are the paddler’s friend; wind and boat traffic tend to build later in the day.', 'Hire bases usually provide a buoyancy aid – keep it on, even close to shore.', 'Stay clear of weirs, dams and busy shipping lanes; ask locally for a safe route.', 'A dry bag for your phone and keys turns a wet surprise into a non-event.'],
+ 'surf': ['Waves change with swell, wind and tide – check a forecast and watch the break for a while before paddling out.', 'Beginners do best on smaller days in the white water, with a soft board and a lesson.', 'Respect the line-up: the surfer closest to the peak has the wave.', 'Rip currents run out where waves are not breaking; surf schools use them – swimmers should avoid them.'],
+ 'kite-wind': ['Wind direction matters more than strength here: side-shore winds are the safest for most riders.', 'Launch and land in the marked zone and give swimmers plenty of room.', 'If you are learning, book a school – they know the local rules, shallows and gusts.', 'Gusty, offshore days are for watching from the beach, not for going out.'],
+ 'wake': ['Cable parks run sessions by the hour; beginners usually start on the slow, straight cable.', 'Helmet and impact vest are standard – rent them if you have none.', 'Morning sessions are often quieter and the water calmer.', 'Watching the regulars for ten minutes teaches more than any instructions on the dock.'],
+ 'shop': ['Shops near the water often rent as well as sell – a good way to try gear before buying.', 'Ask the staff about local conditions; they hear every day where the water was good.', 'Repairs, wax, spare fins and leashes are the things you only miss when you are already at the beach.', 'Opening hours can be seasonal; out of season, call before making a special trip.'],
+ 'marina': ['Marinas are the place for harbour cruises, skippered day trips and boats for hire.', 'Visitor berths fill up fast in summer; skippers should call the harbour office ahead.', 'Evening is when a marina comes alive, with crews back in and dinner on the quay.', 'Swimming inside a marina is usually not allowed – the nearest beach is rarely far.'],
+ 'swim': ['Water quality and temperature change through the season; after heavy rain, give it a day or two before swimming.', 'Swim where others swim and where you can see the bottom near the entry – the safest spot is usually the obvious one.', 'Early morning is the quiet hour, with the calmest water and the clearest view.', 'Bring water shoes if the shore is rocky or covered in shells.'],
+ 'pool': ['Public pools often keep set times for lanes, families and courses – check before you go.', 'Outdoor pools have short seasons in cooler countries; indoor ones run all year.', 'Lunchtime and weekday evenings are when lap swimmers come; mornings at weekends belong to families.', 'Bring a padlock coin and flip-flops – most changing areas expect both.'],
+ 'waterpark': ['Water parks are busiest on hot weekends and school holidays; weekday mornings are the calmest.', 'Many slides have height limits for children – check before promising a ride.', 'Online tickets are often cheaper and skip the queue at the gate.', 'Sun cream wears off quickly on slides; reapply at every break.'],
+ 'thermal': ['Warm water works best with breaks – drink water and step out to cool down from time to time.', 'Mineral water can tarnish silver; leave jewellery in the locker.', 'Cold, grey days are when warm pools feel best – and often when they are busiest.', 'Many thermal baths have quiet zones and sauna areas with their own rules and prices.'],
+ 'ice': ['Rinks usually rent skates; thick socks make rental boots far more comfortable.', 'Public sessions alternate with hockey and figure skating, so check the timetable.', 'Natural ice is only safe where it is officially opened – never step onto it unchecked.', 'Gloves help more than you think, especially for the first few laps.'],
+ 'ferry': ['Ferries are a cheap way to see a lake or coast from the water – often the best sightseeing boat in town.', 'Timetables thin out in winter and late in the evening; check the last connection back.', 'Sit on the open deck for the views and the wind in your face.', 'Bikes are usually allowed on board, sometimes for a small extra fare.'],
+ 'slipway': ['Check the ramp at low water before launching – algae and steep drops catch people out.', 'Some slipways charge a launch fee or need a permit; ask at the harbour office.', 'Leave space for others: rig and prepare the boat away from the ramp.', 'Parking for the car and trailer is often the real bottleneck on busy days.']}
+def ktip(r, n=1):
+    L = KTIP.get(r['c'], []); 
+    if not L: return []
+    h = 0
+    for ch in r['id']: h = (h * 31 + ord(ch)) & 0xffffffff
+    return [L[(h + i) % len(L)] for i in range(min(n, len(L)))]
 def describe(r, towns, ram, bw, near_same):
     t, c, n = r['t'], r['c'], r['n']
     where = r['town'] + (', ' + r['adm'] if r['adm'] and r['adm'] != r['town'] else '')
@@ -160,12 +204,20 @@ def describe(r, towns, ram, bw, near_same):
         'waterpark': pick(r['id'], ['%s is a water park in %s.', '%s offers slides and pools in %s.', '%s, in %s, is a water park.']),
         'thermal': pick(r['id'], ['%s is a thermal bath or hot spring in %s.', '%s offers warm water in %s.', '%s, near %s, is fed by warm water.']),
         'ice': pick(r['id'], ['%s is an ice rink in %s.', 'You can skate at %s in %s.', '%s, in %s, is a place to skate.']),
+        'fish-food': pick(r['id'], ['%s serves fish and seafood in %s.', 'For the day’s catch in %s, try %s.', '%s, in %s, puts fish on the menu within sight of the water.']),
+        'water-bar': pick(r['id'], ['%s is a bar by the water in %s.', 'Drinks with a view of the water: %s in %s.', '%s, in %s, is a place for a drink close to the water.']),
         'ferry': pick(r['id'], ['%s is a ferry pier in %s.', 'Boats leave from %s in %s.', '%s, in %s, is a departure point for boats.']),
         'slipway': pick(r['id'], ['%s is a boat ramp in %s.', 'Boats go into the water at %s in %s.', '%s, in %s, is a slipway.'])}[c]
-    s = [lead.replace('%s', '{A}', 1).replace('%s', '{B}', 1).format(A=where if lead.startswith('Divers heading') else n, B=n if lead.startswith('Divers heading') else where)]
+    sw = lead.startswith('Divers heading') or lead.startswith('For the day')
+    s = [lead.replace('%s', '{A}', 1).replace('%s', '{B}', 1).format(A=where if sw else n, B=n if sw else where)]
+    if t.get('dm:near'): s.append('It sits %s.' % t['dm:near'])
+    if t.get('cuisine'): s.append('Kitchen: %s.' % ', '.join(x.strip().replace('_', ' ') for x in t['cuisine'].split(';')[:3]))
+    if t.get('outdoor_seating') == 'yes': s.append('There are tables outside.')
+    if t.get('dm:parking'): s.append('Nearest parking: %s.' % t['dm:parking'])
+    extra_tips = ktip(r, 1 if r.get('facts', 0) >= 4 else 2)
     acts = [ACT[a.strip()] for a in re.split(r'[;,]', t.get('sport', '')) if a.strip() in ACT]
     if len(acts) > 1: s.append('Mapped activities: %s.' % ', '.join(dict.fromkeys(acts)))
-    if t.get('operator') and slug(t['operator']) not in slug(n): s.append('It is run by %s.' % t['operator'][:80])
+    if t.get('operator') and slug(t['operator']) not in slug(n): s.append('It is run by %s.' % t['operator'][:80].rstrip('.'))
     if t.get('opening_hours'): s.append(pick(r['id'] + 'h', ['Opening hours as mapped: %s.', 'Mapped hours: %s.']) % hours(t['opening_hours']))
     fee = t.get('fee')
     if fee == 'no': s.append('Access is free of charge.')
@@ -190,6 +242,7 @@ def describe(r, towns, ram, bw, near_same):
         s.append(('The nearest official bathing water, %s (%s), was rated %s by the European Environment Agency.' % (nm, dd, QUAL[b[0][1][4]])) if nm and '?' not in nm else ('The nearest official bathing water is %s and was rated %s by the European Environment Agency.' % (dd, QUAL[b[0][1][4]])))
     rm = sorted(((km(r['la'], r['lo'], p[2], p[3]), p) for p in ram if p[4] == r['cc']), key=lambda z: z[0])[:1]
     if rm and rm[0][0] <= 15: s.append('%s, a protected wetland of international importance (Ramsar), lies %d km away.' % (rm[0][1][1], max(1, round(rm[0][0]))))
+    s.extend(extra_tips)
     if near_same: s.append('Within 2 km there %s %d more %s in this directory.' % ('is' if near_same == 1 else 'are', near_same, 'place' if near_same == 1 else 'places'))
     return ' '.join(s), ctx
 def card(r, desc, ctx):
@@ -208,7 +261,9 @@ def card(r, desc, ctx):
     links.append('<a href="https://www.google.com/maps/dir/?api=1&amp;destination=%.5f,%.5f" rel="noopener" target="_blank">Route</a>' % (r['la'], r['lo']))
     links.append('<a href="/graph?id=p:%s">Everything linked</a>' % r['id'])
     cx = ''.join('<a class="cuX" href="%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#%s"/></svg><b>%s</b><small>%s</small></a>' % (E(u), ic, E(a), E(b)) for u, ic, a, b in ctx)
-    return ('<article class="spot cuS" id="o-%s" data-la="%.5f" data-lo="%.5f"><h2>%s</h2><div class="kind">%s · %s</div><p>%s</p><dl>%s</dl>%s<div class="links">%s</div>'
+    q = str(t.get('wikidata', '')).split(';')[0].strip(); ph = PHOTOS.get(q)
+    fig = ('<figure class="cuF"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=640" alt="%s" loading="lazy" decoding="async" width="640" height="400"></figure>' % (E(ph), E(r['n']))) if ph else ''
+    return ('<article class="spot cuS" id="o-%s" data-la="%.5f" data-lo="%.5f">' + fig + '<h2>%s</h2><div class="kind">%s · %s</div><p>%s</p><dl>%s</dl>%s<div class="links">%s</div>'
             '<p class="src">Facts: <a href="https://www.openstreetmap.org/%s/%s" rel="noopener nofollow" target="_blank">OpenStreetMap contributors</a> (ODbL) · context: DipMapper · checked %s</p></article>') % (
         r['id'], r['la'], r['lo'], E(r['n']), E(c[1]), E(r['town']), E(desc),
         ''.join('<dt>%s</dt><dd>%s</dd>' % (k, v if k in ('Phone', 'Operator') else E(v)) for k, v in dl), ('<div class="cuXs">%s</div>' % cx) if cx else '',
@@ -216,6 +271,7 @@ def card(r, desc, ctx):
 def shell():
     h = open(os.path.join(R, 'kitesurfing-switzerland.html'), encoding='utf8').read()
     i = h.find('<main'); j = h.find('</main>') + 7
+    t = h.find('<section class="thero'); i = t if 0 < t < i else i   # 24.9.39: the shell page now has the shared hero – never copy it
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h[:i], flags=re.S)
     return head, h[j:]
 def page(path, title, desc, body, ld, noindex=False):

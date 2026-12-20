@@ -10,8 +10,8 @@ OUT = os.path.join(R, 'water/photos')
 UA = 'DipMapperPhotos/1.0 (https://dipmapper.com; info@dipmapper.com) python-urllib'
 API = 'https://commons.wikimedia.org/w/api.php'
 FEAT, QI = 'incategory:Featured_pictures_on_Wikimedia_Commons', 'incategory:Quality_images'
-LIC = re.compile(r'CC|Public domain|PD', re.I)
-BAD = re.compile(r'\b(map|karte|carte|mapa|logo|icon|flag|coat of arms|wappen|diagram|chart|stamp|coin|banknote|screenshot|poster)\b', re.I)
+LIC = re.compile(r'^(CC0( 1\.0)?|CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)|Public domain( mark)?|PDM( 1\.0)?)$', re.I)  # 24.9.39: no NC/ND, no unclear licences
+BAD = re.compile(r'\b(map|karte|carte|mapa|logo|icon|flag|coat of arms|wappen|diagram|chart|stamp|coin|banknote|screenshot|poster|portrait|selfie|wedding|nude|naked|bikini|people|crowd|protest|accident|grave|tomb|document|scan|drawing)\b', re.I)
 def key(n, la, lo):
     n = str(n or '').strip().lower()
     return '%s|%s|%s' % (n, '-' if la is None else '%.2f' % la, '-' if lo is None else '%.2f' % lo)
@@ -29,6 +29,9 @@ def targets():
         for m in re.finditer(r'data-heroph="([^"]*)"', s):
             for q in html.unescape(m.group(1)).split('|'):
                 if q and ('h', q) not in seen: seen.add(('h', q)); hero.append((q, None, None, 1920))
+        for m in re.finditer(r'<div class="dmRot"[^>]*\bdata-name="([^"]+)"[^>]*data-la="(-?[\d.]+)" data-lo="(-?[\d.]+)"', s):
+            q = html.unescape(m.group(1)); la, lo = float(m.group(2)), float(m.group(3)); k = key(q, la, lo)
+            if k not in seen: seen.add(k); hero.append((q, la, lo, 1280))
         for m in re.finditer(r'<[^>]*\bdata-q="([^"]+)"[^>]*>', s):
             q = html.unescape(m.group(1)); ll = re.search(r'data-ll="(-?[\d.]+)\|(-?[\d.]+)"', m.group(0))
             la, lo = (float(ll.group(1)), float(ll.group(2))) if ll else (None, None)
@@ -42,6 +45,18 @@ def targets():
             except Exception: continue
             k = key(q, la, lo)
             if k not in seen: seen.add(k); card.append((q, la, lo, 800))
+    try:   # 24.9.39: every experience in the catalogue gets photos for its card
+        for x in json.load(open(os.path.join(R, 'picks.json'), encoding='utf8')):
+            if x.get('la') is None: continue
+            k = key(x['n'], float(x['la']), float(x['lo']))
+            if k not in seen: seen.add(k); card.append((x['n'], float(x['la']), float(x['lo']), 800))
+    except Exception: pass
+    try:   # 24.9.39: highlights on the home map (home-index.json) get photos for their cards too
+        for x in json.load(open(os.path.join(R, 'home-index.json'), encoding='utf8')).get('p', []):
+            if x.get('la') is None: continue
+            k = key(x['n'], float(x['la']), float(x['lo']))
+            if k not in seen: seen.add(k); card.insert(0, (x['n'], float(x['la']), float(x['lo']), 800))
+    except Exception: pass
     tour = re.findall(r"q: '([^']+)'", open(os.path.join(R, 'dm-tour.js'), encoding='utf8').read())   # the film's photos come first
     for q in tour + ['coral reef snorkeling', 'humpback whale breaching', 'mountain lake']:
         if ('h', q) not in seen: seen.add(('h', q)); hero.insert(0, (q, None, None, 1920))
@@ -57,6 +72,7 @@ def find(q, la, lo, wd):
     minw, ratio = (800, 1.1) if wd <= 800 else (1600, 1.2)
     tries = [q, q + ' ' + QI] if wd <= 800 else [q + ' ' + FEAT, q + ' ' + QI, q]
     if la is not None: tries.append('@%s|%s' % (la, lo))
+    out = []
     for t in tries:
         if t.startswith('@'): ps = get({'generator': 'geosearch', 'ggsnamespace': '6', 'ggslimit': '30', 'ggsradius': '10000', 'ggscoord': t[1:]})
         else: ps = get({'generator': 'search', 'gsrnamespace': '6', 'gsrlimit': '12', 'gsrsearch': t + ' filetype:bitmap'})
@@ -68,8 +84,12 @@ def find(q, la, lo, wd):
             if w < minw or w < h * ratio or not LIC.search(lic) or BAD.search(p.get('title', '')): continue
             src = ii.get('thumburl') or ii.get('url')
             if not src or 'upload.wikimedia.org' not in src: continue
-            return [{'s': src, 'p': ii.get('descriptionurl'), 'a': plain((md.get('Artist') or {}).get('value'))[:60] or 'Wikimedia Commons', 'l': lic}]
-    return []
+            au = plain((md.get('Artist') or {}).get('value'))[:60]
+            if not au and not re.match(r'(?i)public domain|pdm|cc0', lic): continue  # credit needs an author
+            if any(x['p'] == ii.get('descriptionurl') for x in out): continue
+            out.append({'s': src, 'p': ii.get('descriptionurl'), 'a': au or 'Public domain', 'l': lic, 't': p.get('title', '')})
+            if len(out) >= 4: return out
+    return out
 def main(minutes=20):
     os.makedirs(OUT, exist_ok=True); t0 = time.time(); files = {}
     def load(b):
@@ -81,7 +101,7 @@ def main(minutes=20):
     hero, card = targets(); today = time.strftime('%Y-%m-%d')
     def due(t):
         e = load(bucket(t[1], t[2], key(t[0], t[1], t[2]))).get(key(t[0], t[1], t[2]))
-        if not e or e.get('v') != 2: return (0, '')
+        if not e or e.get('v') != 3: return (0 if not e else 1, e.get('at', '') if e else '')  # v3: up to four photos – older entries are refreshed
         age = (time.time() - time.mktime(time.strptime(e['at'], '%Y-%m-%d'))) / 864e2
         if (e.get('r') and age > 365) or (not e.get('r') and age > 60): return (1, e['at'])
         return None
@@ -95,7 +115,7 @@ def main(minutes=20):
             fails += 1; print('photos:', q, str(e)[:60]); time.sleep(10)
             if fails > 20: print('photos: Commons keeps failing, stopping for tonight'); break
             continue
-        load(bucket(la, lo, key(q, la, lo)))[key(q, la, lo)] = {'at': today, 'v': 2, 'r': r}; done += 1; found += bool(r)
+        load(bucket(la, lo, key(q, la, lo)))[key(q, la, lo)] = {'at': today, 'v': 3, 'r': r}; done += 1; found += bool(r)
     for b, d in files.items():
         json.dump(d, open(os.path.join(OUT, b + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     ixp = os.path.join(R, 'water/index.json')

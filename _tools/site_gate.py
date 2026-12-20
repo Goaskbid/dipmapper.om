@@ -285,6 +285,12 @@ try:
             if not ok: fail['feature missing (see _tools/features.json)'].append('%s: %s' % (_ft['id'], ' '.join(map(str, _c[1:]))))
     info['features_checked'] = len(_F['features'])
 except FileNotFoundError: warn['feature register missing'].append('_tools/features.json')
+try:  # 24.9.38 graph blocks must sit inside <main>, below the hero (24.9.36 put them above the town hero)
+    import glob as _gl
+    for _f in _gl.glob(os.path.join(ROOT, 'town-*.html')):
+        _h = open(_f, encoding='utf8', errors='ignore').read(); _i = _h.find('class="kgT"')
+        if _i >= 0 and not (0 <= _h.find('<main') < _i): fail['graph block above the page hero'].append(os.path.basename(_f))
+except Exception as _e: warn['graph block placement check could not run'].append(str(_e)[:80])
 try:  # 24.9.31 instruction gate: every owner instruction is done (with evidence that still exists) or on the open list
     import subprocess as _sp
     _r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'instruction_check.py'), ROOT], capture_output=True, text=True)

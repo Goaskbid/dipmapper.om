@@ -434,7 +434,7 @@
     ],
     [
      "_tools/CHANGELOG.md",
-     "24.9.37"
+     "24.9.39"
     ]
    ],
    "note": ""
@@ -940,7 +940,7 @@
      "pages with third-party photos"
     ]
    ],
-   "note": "Atlas and new directory cards carry context; town guides and older curated pages keep their hand-written texts."
+   "note": "Atlas cards rewritten (varied, practical); directory cards with advice per kind; photos: hero + 3 rotating on 2,230+ pages, licence-checked nightly."
   },
   {
    "spec": "Owner instructions in this thread",
@@ -978,7 +978,7 @@
      "def catalogue"
     ]
    ],
-   "note": "Graph live; worldwide catalogues fill from the next nights (three per night)."
+   "note": "Graph live (63,826 instances, 29,246 links); 7,849 curated places in 28 countries; worldwide catalogues add up to six kinds a night (swimming areas, marinas, ferry piers, slipways, pool centres added in 24.9.39)."
   },
   {
    "spec": "Owner instructions in this thread",
@@ -1025,7 +1025,7 @@
      "def catalogue"
     ]
    ],
-   "note": "7,111 places today; worldwide catalogues and the preload add more every night."
+   "note": "7,849 places in 28 countries today (incl. 738 fish restaurants and waterfront bars); worldwide catalogues and the preload add more every night."
   },
   {
    "spec": "Owner instructions in this thread",
@@ -1085,6 +1085,318 @@
     ]
    ],
    "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 07:24",
+   "requirement": "Beauty up: more modern, beachy, readable; distinct colour per tab; contrast checked",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "24.9.38 beach refresh"
+    ],
+    [
+     "dm-journey.js",
+     "section colour"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 07:24",
+   "requirement": "Map clearly distinct from curated content; first-time users understand intuitively",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "content:\"LIVE\""
+    ],
+    [
+     "index.html",
+     "Two ways in"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 07:24",
+   "requirement": "All curated content with great pictures, text and links in context",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/curated_photos.py",
+     "def run"
+    ],
+    [
+     "_tools/curated/intros.json",
+     "dive-centre"
+    ],
+    [
+     "_tools/curate_osm.py",
+     "Everything linked"
+    ]
+   ],
+   "note": "Photos where OpenStreetMap links the place to Wikidata (filled weekly); every other card shows its own picture strip (locator, icon, mini chart) – no stock photos."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:05",
+   "requirement": "Hero photo plus 3 rotating photos for places and things – audited, high quality, free licence",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/hero_gallery.py",
+     "def run"
+    ],
+    [
+     "_tools/photo_bake.py",
+     "'v': 3"
+    ],
+    [
+     "dm-photos.js",
+     "selfie|wedding"
+    ],
+    [
+     "atlas/lagoon-cuba.html",
+     "class=\"dmRot\""
+    ],
+    [
+     "curated/index.html",
+     "class=\"dmRot\""
+    ]
+   ],
+   "note": "Galleries on 2,230 pages; photos are chosen nightly from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA only; named author; landscape, at least 800 px) and fill in over the coming nights."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:13",
+   "requirement": "Fill the white spots on the map (Russia etc.) with places for swimming, water sports and fishing",
+   "status": "done",
+   "evidence": [
+    [
+     "home-index.json",
+     "Lake Baikal"
+    ],
+    [
+     "home-index.json",
+     "Kamchatka"
+    ]
+   ],
+   "note": "90 experiences in Russia, Central Asia, the Caucasus, Mongolia, China, the Middle East, Africa, Alaska/Canada, South America, Greenland and Nepal; the curated directory widens to more countries nightly."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:14",
+   "requirement": "Map dots: consistent colours and schemes across the whole site and all tabs",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "DM_KIND_COL"
+    ],
+    [
+     "explore.html",
+     "var(--mk"
+    ],
+    [
+     "dm-home.js",
+     "'p-boat','#ea580c'"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:17",
+   "requirement": "Add drive-on beaches (Autostrände)",
+   "status": "done",
+   "evidence": [
+    [
+     "home-index.json",
+     "Drive-on beach"
+    ]
+   ],
+   "note": "14 drive-on beaches in the US, Australia, New Zealand, Denmark, Wales and Brazil."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:19",
+   "requirement": "Audit and repair layout: no overlaps, even widths, no non-content; widgets discreet with our logo; no link lists",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "photo credits sit under the photo"
+    ],
+    [
+     "dm-rel.js",
+     "dmWidg"
+    ],
+    [
+     "dm-photos.js",
+     "if(state!=='load')"
+    ],
+    [
+     "dm-live.js",
+     "dmRecStory"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:25",
+   "requirement": "Interesting, varied, non-boilerplate texts for all things, places and activities",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/atlas_prose.py",
+     "def run"
+    ],
+    [
+     "dm-live.js",
+     "dmRecStory"
+    ]
+   ],
+   "note": "24.9.39: 19,899 atlas cards rewritten, every directory card gets practical advice for its kind, wildlife records told as stories, 23 event texts, 104 new experience texts. Town blocks next."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:41",
+   "requirement": "Water bars and fish restaurants as their own curated directory in Places, also outside towns and at lakes",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/curate_osm.py",
+     "'water-bar'"
+    ],
+    [
+     "fish-restaurants.html",
+     "dmEatHub"
+    ]
+   ],
+   "note": "738 venues in 9 countries today; grows as the venue files reach more coasts and lakes."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:42",
+   "requirement": "Local festivities and water-sport/fishing events in an auto-updating register (Kieler Woche, Loy Krathong, America’s Cup …)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/events/register.json",
+     "kieler-woche"
+    ],
+    [
+     "_tools/events_build.py",
+     "def next_rule"
+    ],
+    [
+     "events.html",
+     "Loy Krathong"
+    ]
+   ],
+   "note": "23 events; 14 with dates (confirmed from organisers or rule-based); others show the usual timing until dates are published. Pro riders’ personal schedules are not published anywhere reliable, so they are not listed."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:34",
+   "requirement": "Every list richer: icons, pictures, minimaps, database facts and scores",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-place.js",
+     "function richPicks"
+    ],
+    [
+     "dm-place.js",
+     "img:not(.fl)"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 12:06",
+   "requirement": "Highlights done well: Blue Hole (Dahab, Belize), harbour cruises, historic sites (Ufenau / Ulrich von Hutten), pink and magnetic beaches, Belize, Russia, Black Sea – ontology and nice display",
+   "status": "done",
+   "evidence": [
+    [
+     "highlights.html",
+     "Ufenau"
+    ],
+    [
+     "highlights.html",
+     "Ureki"
+    ],
+    [
+     "home-index.json",
+     "Great Blue Hole"
+    ]
+   ],
+   "note": "178 hand-written highlights in 7 themes on /highlights and the home map; photos found in advance nightly."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 12:07",
+   "requirement": "Panama Canal, sea fortresses, glass-bottom boats, jet skis, places where history happened; Caumasee; geysers",
+   "status": "done",
+   "evidence": [
+    [
+     "highlights.html",
+     "Panama Canal"
+    ],
+    [
+     "highlights.html",
+     "Suomenlinna"
+    ],
+    [
+     "highlights.html",
+     "Silver Springs"
+    ],
+    [
+     "highlights.html",
+     "Caumasee"
+    ],
+    [
+     "highlights.html",
+     "Strokkur"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:56",
+   "requirement": "Curated tabs and pages with one layout (same hero and width as Fishing and Diving)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/hero_unify.py",
+     "dmWideM"
+    ],
+    [
+     "curated/dive-centre-italy.html",
+     "class=\"thero"
+    ]
+   ],
+   "note": "762 more pages on the shared hero (2,809 in all), every directory, events, highlights and guide page on the shared width; re-applied nightly."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 11:58",
+   "requirement": "Table overview showing what is done",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "\"items\""
+    ]
+   ],
+   "note": "In the report and in the reply."
   },
   {
    "spec": "Owner instructions in this thread",

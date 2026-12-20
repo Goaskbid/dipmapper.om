@@ -13,7 +13,13 @@ Q = {'kite': 'nwr[sport~"kitesurfing|kiteboarding|kite"]', 'wind': 'nwr[sport~"w
      'paddle': 'nwr[sport~"canoe|kayak|stand_up_paddleboarding|rafting"][name]',
      'wake': 'nwr[sport~"water_ski|wakeboard"][name]',
      'warm': 'nwr[leisure=water_park][name];nwr[natural=hot_spring][name];nwr[amenity=public_bath][name]',  # 24.9.36
-     'ice': 'nwr[leisure=ice_rink][name]'}
+     'ice': 'nwr[leisure=ice_rink][name]',
+     # 24.9.39: more of the world for the curated directory – swimming areas, marinas, ferry piers and boat ramps
+     'swimarea': 'nwr[leisure~"^(swimming_area|bathing_place)$"][name]',
+     'marina': 'nwr[leisure=marina][name]',
+     'ferry': 'nwr[amenity=ferry_terminal][name]',
+     'slipway': 'nwr[leisure=slipway][name]',
+     'lido': 'nwr[leisure=sports_centre][sport~"swimming"][name]'}
 XS_KINDS = ('kite', 'wind', 'surf', 'sail')  # these also feed the explorer point files
 KEEP = ('name', 'sport', 'amenity', 'leisure', 'shop', 'club', 'natural', 'website', 'contact:website', 'phone', 'contact:phone', 'opening_hours',
         'operator', 'fee', 'description', 'addr:street', 'addr:housenumber', 'addr:city', 'wheelchair', 'supervised', 'lifeguard', 'access',
@@ -45,7 +51,7 @@ def run(force=False):
     due = [k for k in Q if force or time.time() - s.get(k, 0) > 6.5 * 86400]
     if not due: print('sport points: weekly, not due'); return {'due': False}
     res = {}
-    first = [k for k in due if k not in s][:3]  # catch-up: at most three new queries a night, then one per night
+    first = [k for k in due if k not in s][:6]  # catch-up: at most six new queries a night (24.9.39), then one per night
     for k in (first or due[:1]) if not force else due:
         stmt = Q[k]
         es = ask(stmt)

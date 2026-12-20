@@ -1,7 +1,7 @@
 {
  "built": "2026-12-20",
- "places": 7111,
- "countries": 21,
+ "places": 7849,
+ "countries": 28,
  "kinds": {
   "pool": 1080,
   "dive-centre": 195,
@@ -19,7 +19,9 @@
   "ice": 265,
   "slipway": 102,
   "dive-site": 217,
-  "wake": 48
+  "wake": 48,
+  "fish-food": 202,
+  "water-bar": 536
  },
- "pages": 196
+ "pages": 222
 }

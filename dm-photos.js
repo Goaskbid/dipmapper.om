@@ -3,7 +3,7 @@
 (function(W,D){
 'use strict';
 var API='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=1280&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl|Attribution|ImageDescription';
-var TTL=1800000, BAD=/(map|karte|logo|flag|diagram|plan\b|stamp|coat of arms|chart|sign\b|poster|svg|drawing|illustration|museum specimen|skeleton|scan|text|document|grave|tomb)/i;
+var TTL=1800000, BAD=/(map|karte|logo|flag|diagram|plan\b|stamp|coat of arms|chart|sign\b|poster|svg|drawing|illustration|museum specimen|skeleton|scan|text|document|grave|tomb|portrait|selfie|wedding|nude|naked|bikini|crowd|protest|accident|people)/i;
 function plain(v){var t=D.createElement('template');t.innerHTML=typeof v==='string'?v:'';return (t.content.textContent||'').replace(/\s+/g,' ').trim();}
 function url(v,host){try{var u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&host.test(u.hostname)?u.href:null}catch(e){return null}}
 function licence(label,link){
@@ -29,7 +29,7 @@ function pick(pages){var out=[];Object.keys(pages||{}).forEach(function(key){var
 function element(tag,text){var e=D.createElement(tag);if(text!==undefined)e.textContent=text;return e}
 function link(text,href){var a=element('a',text);a.href=href;a.target='_blank';a.rel='noopener';return a}
 function show(box,photos){
- if(!photos.length){ph(box,'none');return;}
+ if(!photos.length){box.hidden=true;box.replaceChildren();return;} /* 24.9.39: no photo – no empty placeholder */
  box.classList.remove('dmPh0');
  box.hidden=false;box.classList.add('on');box.replaceChildren();box.setAttribute('role','region');box.setAttribute('aria-label','Reference photographs');
  var verified=photos.every(function(p){return p.subject_verified}),pre=photos.every(function(p){return p.pre}),note=element('p',verified?'Reviewed photographs of this subject':pre?'Free photos from Wikimedia Commons – checked for licence, size and place':box.dataset.q?'Free photos from Wikimedia Commons, found by name':'Free photos from Wikimedia Commons, of and around this place');note.className='dmPhotoSource';box.appendChild(note);
@@ -47,7 +47,7 @@ function show(box,photos){
  go(0);
  if(verified&&box.dataset.hero){var hero=D.querySelector('.dmSpHero');if(hero)hero.hidden=true;}
 }
-function ph(box,state){var ic=box.dataset.q?'fish':'wave';box.hidden=false;box.classList.remove('on');box.classList.add('dmPh0');box.innerHTML='<div class="dmPhB"><span class="dmPhI"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+ic+'"/></svg></span><img class="dmPhL" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper" width="150" height="37"><span class="dmPhT">'+(state==='load'?'Loading photos…':'No free photo of '+(box.dataset.name?esc(box.dataset.name):'this place')+' yet')+'</span></div>';}
+function ph(box,state){if(state!=='load'){box.hidden=true;box.replaceChildren();return;}var ic=box.dataset.q?'fish':'wave';box.hidden=false;box.classList.remove('on');box.classList.add('dmPh0');box.innerHTML='<div class="dmPhB"><span class="dmPhI"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+ic+'"/></svg></span><img class="dmPhL" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper" width="150" height="37"><span class="dmPhT">'+(state==='load'?'Loading photos…':'No free photo of '+(box.dataset.name?esc(box.dataset.name):'this place')+' yet')+'</span></div>';}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function path(){return location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/'}
 function load(box){
