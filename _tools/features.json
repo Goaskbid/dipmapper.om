@@ -2126,6 +2126,59 @@
      "_hu.run()"
     ]
    ]
+  },
+  {
+   "id": "one-ontology",
+   "name": "Highlights and water events are part of the knowledge graph (nodes, links, town stories, link explorer)",
+   "checks": [
+    [
+     "contains",
+     "_tools/knowledge_graph.py",
+     "'Highlight (hand-picked)'"
+    ],
+    [
+     "contains",
+     "dm-graph.js",
+     "H: ['Highlight'"
+    ],
+    [
+     "contains",
+     "water/kg/index.json",
+     "Water event"
+    ]
+   ]
+  },
+  {
+   "id": "town-stories",
+   "name": "Town guides: a written paragraph about what to do, water quality, highlights and events nearby",
+   "checks": [
+    [
+     "contains",
+     "_tools/knowledge_graph.py",
+     "def town_story"
+    ],
+    [
+     "contains",
+     "town-kiel.html",
+     "On the calendar: Kieler Woche"
+    ]
+   ]
+  },
+  {
+   "id": "eat-near-first",
+   "name": "Fish & bars town list: nearest first, photos, mini-maps",
+   "checks": [
+    [
+     "contains",
+     "dm-place.js",
+     "function eatTowns"
+    ],
+    [
+     "contains",
+     "fish-restaurants.html",
+     "class=\"eatC\""
+    ]
+   ]
   }
  ]
 }

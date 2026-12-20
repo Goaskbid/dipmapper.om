@@ -15,9 +15,9 @@ def run():
     top = sorted(rows, key=lambda r: (-r['facts'], r['name']))[:12]
     def card(r):
         k = r['kind'] == 'fish-food'
-        return ('<article class="ehC"><span class="ehI" style="--c:%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg></span><div><b>%s</b>'
+        return ('<article class="ehC" data-pn="%s" data-la="%.4f" data-lo="%.4f"><span class="ehI" style="--c:%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg></span><div><b>%s</b>'
                 '<small><img class="fl" src="/flags/%s.png" width="20" height="15" alt="" loading="lazy"> %s · %s</small><a href="%s">Open its card</a></div></article>') % (
-            '#0e7490' if k else '#c2410c', 'bowl' if k else 'sunrise', E(r['name']), E(r['cc']), E(r['town']), 'Fish and seafood' if k else 'Bar by the water', E(r['url']))
+            E(r['name']), r['lat'], r['lon'], '#0e7490' if k else '#c2410c', 'bowl' if k else 'sunrise', E(r['name']), E(r['cc']), E(r['town']), 'Fish and seafood' if k else 'Bar by the water', E(r['url']))
     tiles = []
     for cc, L in sorted(by.items(), key=lambda x: -len(x[1])):
         f = sum(1 for r in L if r['kind'] == 'fish-food'); b = len(L) - f
@@ -26,7 +26,7 @@ def run():
             E(u), E(cc), E(re.sub(r'^/curated/(fish-food|water-bar)-', '', u).replace('-', ' ').title()), f, b))
     blk = ('<!--dmEatHub--><section class="khS ehS" id="eat-directory"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-bowl"/></svg> Tables by the water</h2>'
            '<p>%d fish restaurants and waterfront bars in %d countries, each mapped within sight of a beach, lake, river or harbour – a fish hut on a quay, a lakeside terrace, a bar with its feet in the sand. '
-           'They grow every night as our map data reaches more coasts and lakes.</p><div class="ehG">%s</div><h3>By country</h3><div class="ehTs">%s</div></section><!--/dmEatHub-->') % (
+           'Each card says where the place sits – on the beach, by the lake, on the harbour – what the kitchen is known for when that is mapped, whether there are tables outside, the opening hours and the nearest parking. The list grows every night as our map data reaches more coasts and lakes; below it, every beach town with its own eating-out guide.</p><div class="ehG">%s</div><h3>By country</h3><div class="ehTs">%s</div></section><!--/dmEatHub-->') % (
         len(rows), len(by), ''.join(card(r) for r in top), ''.join(tiles))
     css = ('<style id="ehCss">.ehG{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}.ehC{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #dcebe8;border-radius:16px;background:#fff}'
            '.ehI{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c)}.ehI .ic{width:22px;height:22px;color:#fff}.ehC b{display:block;font:700 15px/1.3 Manrope,system-ui,sans-serif;color:#06343c}'

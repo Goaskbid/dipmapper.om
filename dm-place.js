@@ -526,17 +526,44 @@
   }
   /* 24.9.39 – any card that names its place (data-pn + coordinates) gets the photo found in advance for it */
   function prePhotoCards() {
-    [].forEach.call(D.querySelectorAll('main article[data-pn][data-la][data-lo]:not([data-pp])'), function (c) {
+    [].forEach.call(D.querySelectorAll('main [data-pn][data-la][data-lo]:not([data-pp])'), function (c) {
       c.dataset.pp = '1';
       withPre(function () { W.dmPre(W.dmPreKey(c.dataset.pn, +c.dataset.la, +c.dataset.lo)).then(function (list) {
         var x = (list || [])[0]; if (!x || !/^https:\/\/upload\.wikimedia\.org\//.test(x.s || '') || !x.a || !x.l || c.querySelector('.dmRpF')) return;
         var f = D.createElement('figure'); f.className = 'dmRpF';
-        f.innerHTML = '<img src="' + esc(x.s) + '" alt="' + esc(c.dataset.pn) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption class="dmCred">' + esc(x.a) + ' · ' + esc(x.l) + ' · <a href="' + esc(x.p) + '" target="_blank" rel="noopener">Commons</a></figcaption>';
+        f.innerHTML = '<img src="' + esc(x.s) + '" alt="' + esc(c.dataset.pn) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption class="dmCred">' + esc(x.a) + ' · ' + esc(x.l) + (c.tagName === 'A' ? ' · Wikimedia Commons' : ' · <a href="' + esc(x.p) + '" target="_blank" rel="noopener">Commons</a>') + '</figcaption>';
         var strip = c.querySelector('.dmCv'); if (strip) strip.remove(); c.insertBefore(f, c.firstChild);
       }).catch(function () {}); });
     });
   }
-  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { richPicks(); prePhotoCards(); vizCards(); vizTables(); vizLists(); } catch (e) {} }
+  /* 24.9.40 – town lists by country: nearest country first (or in season now), a photo on every town and a mini-map per country */
+  function eatTowns() {
+    var secs = [].slice.call(D.querySelectorAll('section.eatC')); if (!secs.length || secs[0].dataset.done) return;
+    var loc = null; try { loc = JSON.parse(localStorage.getItem('dm_loc') || 'null'); } catch (e) {}
+    var la0 = loc && (+loc.la || +loc.lat), lo0 = loc && (+loc.lo || +loc.lon), now = new Date().getMonth(), MS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    secs.forEach(function (sec) {
+      sec.dataset.done = '1';
+      var T = [].slice.call(sec.querySelectorAll('a[data-tla][data-tlo]')); if (!T.length) return;
+      var la = 0, lo = 0, inS = 0; T.forEach(function (a) { la += +a.dataset.tla; lo += +a.dataset.tlo; var b = (a.querySelector('.eatB') || {}).textContent || ''; if (b.toLowerCase().indexOf(MS[now]) >= 0) inS++; });
+      la /= T.length; lo /= T.length; sec._d = isFinite(la0) && isFinite(lo0) && la0 ? Math.hypot(la - la0, (lo - lo0) * Math.cos(la * Math.PI / 180)) : null; sec._s = inS;
+      /* photos: the town pages' own pictures, found in advance */
+      T.forEach(function (a) { a.dataset.pn = a.dataset.tn; a.dataset.la = a.dataset.tla; a.dataset.lo = a.dataset.tlo; });
+      /* mini-map: the towns of this country, placed relative to each other */
+      var a0 = Math.min.apply(null, T.map(function (a) { return +a.dataset.tla; })), a1 = Math.max.apply(null, T.map(function (a) { return +a.dataset.tla; })), b0 = Math.min.apply(null, T.map(function (a) { return +a.dataset.tlo; })), b1 = Math.max.apply(null, T.map(function (a) { return +a.dataset.tlo; }));
+      var k = Math.cos((a0 + a1) / 2 * Math.PI / 180), sp = Math.max(a1 - a0, (b1 - b0) * k, 0.3), W = 300, H = 160;
+      function xy(a) { return [W / 2 + (W / 2 - 30) * ((+a.dataset.tlo - (b0 + b1) / 2) * k) / (sp / 2), H / 2 - (H / 2 - 22) * (+a.dataset.tla - (a0 + a1) / 2) / (sp / 2)]; }
+      var dots = T.map(function (a) { var p = xy(a); return '<a href="' + esc(a.getAttribute('href')) + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6" fill="#0e7490" stroke="#fff" stroke-width="2"/><text x="' + (p[0] + 9).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" font-size="11" font-weight="700" fill="#06343c">' + esc(a.dataset.tn) + '</text></a>'; }).join('');
+      if (T.length < 2) return;
+      var fig = D.createElement('figure'); fig.className = 'eatMap';
+      fig.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Where the towns lie"><rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="14" fill="#eef6f5" stroke="#d6e8e4"/>' + dots + '</svg><figcaption>' + T.length + ' town' + (T.length > 1 ? 's' : '') + (inS ? ' · ' + inS + ' at their best this month' : '') + '</figcaption>';
+      var h3 = sec.querySelector('h3'); h3.parentNode.insertBefore(fig, h3.nextSibling);
+    });
+    var box = secs[0].parentNode, ord = secs.slice().sort(function (x, y) { if (x._d != null && y._d != null) return x._d - y._d; return y._s - x._s; });
+    ord.forEach(function (sc) { box.appendChild(sc); });
+    var lab = D.getElementById('eatOrd'); if (lab) lab.textContent = secs[0]._d != null ? 'Countries closest to you come first.' : 'Countries with towns at their best this month come first.';
+    var toc = D.querySelector('.dmIdToc'); if (toc) ord.forEach(function (sc) { var h = sc.querySelector('h3'); var l = h && toc.querySelector('a[href="#' + h.id + '"]'); if (l) toc.appendChild(l); });
+  }
+  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { eatTowns(); richPicks(); prePhotoCards(); vizCards(); vizTables(); vizLists(); } catch (e) {} }
   W.addEventListener('load', function () { setTimeout(function () { try { vizCards(); } catch (e) {} }, 6000); });
   /* 24.9.37: every experience page links into the knowledge graph */
   (function () { var m = /^\/pick\/([a-z0-9-]+)/.exec(location.pathname), main = D.querySelector('main'); if (!m || !main || D.querySelector('.kgGx')) return;

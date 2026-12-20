@@ -10,10 +10,16 @@
   "Curated experience": 1000,
   "Spot guide (sail, kite, wind, surf)": 114,
   "Species": 99,
+  "Highlight (hand-picked)": 178,
+  "Water event": 23,
   "Country": 64,
   "Activity": 15
  },
  "relations": {
+  "highlight – located in – country": 178,
+  "highlight – offers activity – activity": 178,
+  "event – takes place in – country": 23,
+  "event – about – activity": 23,
   "place – offers activity – activity": 7849,
   "place – located in – country": 7849,
   "place – located in – region": 7843,
@@ -23,10 +29,12 @@
   "town – near wildlife spot – wildlife spot": 68,
   "town – near protected wetland – wetland": 66,
   "town – near curated experience – experience": 284,
+  "town – near highlight – highlight": 50,
+  "town – hosts or is near – event": 28,
   "experience – offers activity – activity": 1000
  },
- "instances": 63826,
- "links": 29246,
+ "instances": 64027,
+ "links": 29726,
  "multi_activity_destinations": [
   [
    "town-biarritz",

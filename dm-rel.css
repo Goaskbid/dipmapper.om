@@ -2123,3 +2123,11 @@ html body main>section.dmAboutTeaser,html body main>section.dmTeam3,html body ma
 html body .atC figure>figcaption{opacity:1!important;color:#4a5e63!important;position:static;inset:auto;padding:4px 12px 0;font:500 10.5px/1.35 Manrope,system-ui,sans-serif;color:#4a5e63;text-shadow:none;background:none}
 html body .atC figure>figcaption a{color:#36555b}
 html body .dmWideW{max-width:none;margin:0;padding:0}
+/* 24.9.40: the in-season colours explained right under the map toggles */
+.hmKinds{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 4px;font:600 12px/1.3 Manrope,system-ui,sans-serif;color:#24393d}
+.hmKinds span{display:inline-flex;align-items:center;gap:6px}
+.hmKinds i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(6,52,60,.25)}
+.hmKinds i .ic{width:12px;height:12px;color:#fff}
+/* 24.9.40 town lists: mini-map per country, photos on town tiles */
+.eatMap{margin:8px 0 12px;max-width:420px}.eatMap svg{width:100%;height:auto;display:block}.eatMap figcaption{font:600 12px Manrope,system-ui,sans-serif;color:#3d5d63;margin-top:4px}
+.eatT>a{overflow:hidden}.eatT>a .dmRpF{margin:-14px -14px 10px;border-radius:14px 14px 0 0}.eatT>a .dmRpF img{aspect-ratio:16/9}

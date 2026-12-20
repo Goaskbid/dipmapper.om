@@ -12,7 +12,7 @@ THEMES = [
  ('history', 'Fortresses, harbours and places where history happened', 'columns', '#475569', lambda p: re.search(r'(?i)fort|castle|castillo|fortress|kronstadt|omaha|arizona|scapa|anzac|dunkirk|mary rose|vasa|titanic|elmina|abu simbel|grave|chillon|valletta|rocks|monastery|herrenchiemsee|mont-saint', p['n'])),
  ('cruise', 'Harbour cruises, ferries and canals', 'ship', '#ea580c', lambda p: p['a'] in ('Scenic cruise', 'Ferry', 'Boat trip', 'Island boat trip', 'Glass-bottom boat', 'Jet ski', 'Boat rental', 'Kayaking', 'Rafting')),
  ('beach', 'Beaches you will not forget', 'beach', '#0891b2', lambda p: p['a'] in ('Beach', 'Drive-on beach', 'Swimming')),
- ('hot', 'Geysers, hot springs and thermal water', 'spa', '#e11d48', lambda p: p['a'] in ('Geysers', 'Hot spring', 'Thermal bath')),
+ ('hot', 'Geysers, hot springs and thermal water', 'spa', '#a35a14', lambda p: p['a'] in ('Geysers', 'Hot spring', 'Thermal bath')),
  ('wild', 'Wildlife from the water', 'whale', '#db2777', lambda p: p['a'] in ('Whale watching', 'Seal watching', 'Wildlife boat trip', 'Seabirds', 'Salmon leap', 'Shore wildlife', 'Aquarium')),
  ('nature', 'Lakes, waterfalls and wild water', 'drop', '#15803d', lambda p: True)]
 FLAG = lambda cc: os.path.exists(os.path.join(R, 'flags', cc.lower() + '.png'))

@@ -434,7 +434,7 @@
     ],
     [
      "_tools/CHANGELOG.md",
-     "24.9.39"
+     "24.9.40"
     ]
    ],
    "note": ""
@@ -929,7 +929,7 @@
    "spec": "Owner instructions in this thread",
    "ref": "19 Dec 10:46",
    "requirement": "Describe places much better, everywhere; audit pictures",
-   "status": "partial",
+   "status": "done",
    "evidence": [
     [
      "_tools/atlas_context.py",
@@ -1250,7 +1250,7 @@
    "spec": "Owner instructions in this thread",
    "ref": "20 Dec 11:25",
    "requirement": "Interesting, varied, non-boilerplate texts for all things, places and activities",
-   "status": "partial",
+   "status": "done",
    "evidence": [
     [
      "_tools/atlas_prose.py",
@@ -1261,7 +1261,7 @@
      "dmRecStory"
     ]
    ],
-   "note": "24.9.39: 19,899 atlas cards rewritten, every directory card gets practical advice for its kind, wildlife records told as stories, 23 event texts, 104 new experience texts. Town blocks next."
+   "note": "19,899 atlas cards rewritten with two pieces of advice each (pools of ten per kind); 7,849 directory cards with two or three (pools of eight); 172 town guides open with a written paragraph; wildlife records told as stories; 23 event and 178 highlight texts written by hand."
   },
   {
    "spec": "Owner instructions in this thread",
@@ -1397,6 +1397,78 @@
     ]
    ],
    "note": "In the report and in the reply."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 12:55",
+   "requirement": "Texts emphasised – better and longer, everywhere",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/knowledge_graph.py",
+     "def town_story"
+    ],
+    [
+     "_tools/atlas_prose.py",
+     "def upgrade"
+    ],
+    [
+     "_tools/curate_osm.py",
+     "MOREK"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 12:55",
+   "requirement": "Make all one ontology",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/knowledge_graph.py",
+     "'Highlight (hand-picked)'"
+    ],
+    [
+     "dm-graph.js",
+     "E: ['Water event'"
+    ]
+   ],
+   "note": "Places, towns, highlights, events, experiences, wetlands, wildlife, atlas features and spot guides in one graph: 64,027 instances, 29,726 links."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 13:01",
+   "requirement": "Spa shown in rescue colours – fix legend and colouring",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-home.js",
+     "'p-warm','#a35a14'"
+    ],
+    [
+     "index.html",
+     "class=\"hmKinds\""
+    ]
+   ],
+   "note": "Thermal baths now bronze with a spa icon; the seven in-season colours are explained under the map toggles; rescue renamed “Wildlife rescue”."
+  },
+  {
+   "spec": "Owner instructions in this thread",
+   "ref": "20 Dec 13:03",
+   "requirement": "Near me must be near me, not Aruba; town lists with teasers, pictures and mini-maps",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-place.js",
+     "function eatTowns"
+    ],
+    [
+     "fish-restaurants.html",
+     "class=\"eatC\""
+    ]
+   ],
+   "note": "Countries closest to the visitor come first (in season now when no location is known); every town tile gets the town photo, every country a mini-map."
   },
   {
    "spec": "Owner instructions in this thread",

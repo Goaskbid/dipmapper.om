@@ -2,8 +2,8 @@
    Runs in the browser on water/kg/graph.json; nothing is sent anywhere. */
 (function () {
   var D = document, N = null, IDX = {}, cur = null;
-  var TY = { T: ['Town guide', '#c2410c', 'city'], P: ['Water place', '#0b6e7f', 'pin'], W: ['Wildlife', '#6741d9', 'binoculars'], R: ['Protected wetland', '#2f855a', 'leaf'], X: ['Experience', '#b45309', 'star'], A: ['Water feature', '#0369a1', 'drop'], S: ['Spot guide', '#c2410c', 'wind'] };
-  var REACH = { T: 40, P: 12, W: 60, R: 30, X: 40, A: 20, S: 40 };
+  var TY = { T: ['Town guide', '#c2410c', 'city'], P: ['Water place', '#0b6e7f', 'pin'], W: ['Wildlife', '#6741d9', 'binoculars'], R: ['Protected wetland', '#2f855a', 'leaf'], X: ['Experience', '#b45309', 'star'], A: ['Water feature', '#0369a1', 'drop'], H: ['Highlight', '#db2777', 'star'], E: ['Water event', '#ea580c', 'calendar'], S: ['Spot guide', '#c2410c', 'wind'] };
+  var REACH = { T: 40, P: 12, W: 60, R: 30, X: 40, A: 20, S: 40, H: 80, E: 60 };
   var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function km(a, b, c, d) { var p = Math.PI / 180, x = Math.sin((c - a) * p / 2), y = Math.sin((d - b) * p / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * p) * Math.cos(c * p) * y * y)); }
@@ -15,6 +15,8 @@
     if (t === 'X') return 'curated experience · ' + dd;
     if (t === 'A') return (n[6] || 'water feature') + ' in the atlas · ' + dd;
     if (t === 'S') return (n[6] || 'spot guide') + ' · ' + dd;
+    if (t === 'H') return 'highlight worth the trip · ' + dd;
+    if (t === 'E') return 'water event' + (n[6] ? ' · ' + n[6] : '') + ' · ' + dd;
     return (n[6] || 'place') + ' · ' + dd;
   }
   function links(c) {
@@ -46,7 +48,7 @@
   function search(q) {
     var l = D.getElementById('gxL'); q = q.trim().toLowerCase(); if (q.length < 2) { l.innerHTML = ''; return; }
     var r = []; for (var i = 0; i < N.length && r.length < 12; i++) if (N[i][2].toLowerCase().indexOf(q) >= 0) r.push(N[i]);
-    r.sort(function (a, b) { return (a[2].toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b[2].toLowerCase().indexOf(q) === 0 ? 0 : 1) || 'TXSAPWR'.indexOf(a[1]) - 'TXSAPWR'.indexOf(b[1]); });
+    r.sort(function (a, b) { return (a[2].toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b[2].toLowerCase().indexOf(q) === 0 ? 0 : 1) || 'THEXSAPWR'.indexOf(a[1]) - 'THEXSAPWR'.indexOf(b[1]); });
     l.innerHTML = r.map(function (n) { return '<button type="button" role="option" data-id="' + E(n[0]) + '" style="--c:' + TY[n[1]][1] + '"><b>' + E(n[2]) + '</b><small>' + E(n[1] === 'P' ? n[6] : TY[n[1]][0]) + (n[7] ? ' · ' + E(n[7].toUpperCase()) : '') + '</small></button>'; }).join('') || '<p class="gxH">No match yet.</p>';
   }
   function init() {
