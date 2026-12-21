@@ -45,7 +45,7 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
     if (W.dmPreKey) {
       var g0 = ll && /^-?[\d.]+\|-?[\d.]+$/.test(ll) ? ll.split('|') : null, pk = W.dmPreKey(q, g0 ? g0[0] : null, g0 ? g0[1] : null);
       if (pk) return W.dmPre(pk).then(function (list) {
-        if (list === null) return null;   /* 24.6.2: checked in advance, no free photo – no slow search on every visit */
+        if (list === null && wd < 1280) return null;   /* 24.6.2: checked in advance, no free photo – no slow search on every visit; 24.9.45: big header photos always search live */
         var x = (list || []).filter(function (y) { return !y.t || relT(y.t); })[0];
         if (x && x.s) { var src = wd <= 800 ? x.s.replace(/\/1280px-/, '/800px-') : x.s; return { src: src, page: x.p, by: x.a || 'Wikimedia Commons', lic: x.l }; }
         return net();

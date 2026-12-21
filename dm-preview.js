@@ -56,6 +56,18 @@
       var s = D.createElement('script'); s.src = '/dm-photos.js?v=' + (W.DM_PHOTOS_V || '24944'); s.onload = function () { go().then(res); }; s.onerror = function () { res(null); }; D.head.appendChild(s);
     });
   }
+  function card(name, kindTxt, why, img, link) {
+    var c = D.createElement('canvas'); c.width = 1080; c.height = 1350; var g = c.getContext('2d');
+    var gr = g.createLinearGradient(0, 0, 0, 1350); gr.addColorStop(0, '#053b46'); gr.addColorStop(1, '#0b6e7f'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1350);
+    function wrap(t, x, y, w, lh, max) { var words = String(t || '').split(' '), line = '', n = 0; for (var i = 0; i < words.length; i++) { var test = line + words[i] + ' '; if (g.measureText(test).width > w && line) { g.fillText(line, x, y); line = words[i] + ' '; y += lh; if (++n >= max) return y; } else line = test; } g.fillText(line, x, y); return y + lh; }
+    var p = new Promise(function (res) { if (!img || !img.src) return res(); var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { var r = Math.max(1080 / im.width, 700 / im.height), w = im.width * r, h = im.height * r; g.drawImage(im, (1080 - w) / 2, (700 - h) / 2, w, h); res(); }; im.onerror = function () { res(); }; im.src = img.src; setTimeout(res, 6000); });
+    return p.then(function () {
+      g.fillStyle = '#5eead4'; g.font = '700 34px Manrope, system-ui, sans-serif'; g.fillText(String(kindTxt || '').toUpperCase().slice(0, 40), 60, 790);
+      g.fillStyle = '#fff'; g.font = '800 72px Manrope, system-ui, sans-serif'; var y = wrap(name, 60, 875, 960, 80, 2);
+      g.fillStyle = '#e6f7f7'; g.font = '500 36px Manrope, system-ui, sans-serif'; wrap(why, 60, y + 20, 960, 50, 5);
+      return new Promise(function (res) { var lg = new Image(); lg.onload = function () { g.drawImage(lg, 60, 1240, 240, 59); res(); }; lg.onerror = res; lg.src = '/img/logo25-a5bb62b7bc.webp'; });
+    }).then(function () { g.fillStyle = '#cdeff0'; g.font = '600 28px Manrope, system-ui, sans-serif'; g.fillText('dipmapper.com', 800, 1280); return new Promise(function (res) { try { c.toBlob(res, 'image/jpeg', .86); } catch (e) { res(null); } }); });
+  }
   var box = null, last = null;
   function close() { if (!box) return; box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); setTimeout(function () { if (box && !box.classList.contains('on')) box.hidden = true; }, 220); if (last && last.focus) try { last.focus(); } catch (e) {} }
   function shell() {
@@ -69,7 +81,7 @@
   }
   function fromCard(el) {
     if (!el) return null;
-    var h = el.querySelector('h2,h3'), kind = el.querySelector('.kind, .hlH small, .evH small'), p = el.querySelector('.dsrT') || el.querySelector(':scope > p:not(.src):not(.hlL):not(.evL)');
+    var h = el.querySelector('h2,h3'), kind = el.querySelector('.kind, .hlH small, .evH small'), p = el.querySelector('.dsrT') || el.querySelector(':scope > p:not(.src):not(.hlL):not(.evL):not(.scL)');
     var rows = [].slice.call(el.querySelectorAll('.dsrV dt')).filter(function (dt) { return !/combine/i.test(dt.textContent); }).slice(0, 4).map(function (dt) { return [dt.textContent.trim(), dt.nextElementSibling ? dt.nextElementSibling.innerHTML : '']; });
     var ms = [].slice.call(el.querySelectorAll('.hlM i, .evM i')).map(function (i, k) { return i.classList.contains('on') ? k + 1 : 0; }).filter(Boolean);
     return {title: h ? h.textContent.trim() : '', kind: kind ? kind.textContent.trim() : '', desc: p ? p.textContent.trim() : '', rows: rows, ms: ms, pn: el.getAttribute('data-pn')};
@@ -114,6 +126,7 @@
         '<h2 class="pvT">' + esc(o.n) + '</h2>' + (why ? '<p class="pvW">' + esc(why) + '</p>' : '') +
         '<p class="pvA"><button type="button" class="pvSave">' + ic('heart') + '<span>Save</span></button><button type="button" class="pvShare">' + ic('share') + '<span>Share</span></button><a class="pvDir" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + la + ',' + lo + '" target="_blank" rel="noopener">' + ic('compass') + '<span>Directions</span></a><a class="pvGo" href="' + esc(url) + '">' + ic('book') + '<span>Open the guide</span></a></p>' +
         '<p class="pvDo">' + ic('sparkle') + '<span><b>What you do here:</b> ' + esc(WORD[c]) + '.</span></p>' +
+        '<p class="scL pvScore"><span class="scB scW"><b>…</b></span><span class="scT"><small>Checking today …</small></span></p>' +
         seasonChip(ms, mo, c) +
         (hz.length ? '<p class="pvH">' + ic('shield') + '<span><b>Know before:</b> ' + esc(hz.slice(0, 2).map(function (h) { return h[1]; }).join('; ')) + ' – <a href="/danger-zones">what to do</a></span></p>' : '') +
         rows +
@@ -124,11 +137,21 @@
       function paint() { var on = inTrip(); sv.setAttribute('aria-pressed', on ? 'true' : 'false'); sv.lastChild.textContent = on ? 'Saved' : 'Save'; }
       paint();
       sv.onclick = function () { if (W.dmTrips && !inTrip()) { W.dmTrips.add([{n: o.n, u: url, la: la, lo: lo, a: a}]); } paint(); sv.classList.add('pop'); setTimeout(function () { sv.classList.remove('pop'); }, 350); };
+      var text = 'Look at this: ' + o.n + (why ? ' – ' + why.split(/(?<=[.!?])\s/)[0] : '') + ' Shall we go?';
       b.querySelector('.pvShare').onclick = function () {
-        var text = 'Look at this: ' + o.n + (why ? ' – ' + why.split(/(?<=[.!?])\s/)[0] : '') + ' Shall we go?';
-        if (navigator.share) navigator.share({title: o.n, text: text, url: abs}).catch(function () {});
-        else W.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + abs), '_blank', 'noopener');
+        var m = box.querySelector('.pvShM'); if (m) { m.remove(); return; }
+        var wsrc = '/embed-place?lat=' + la + '&lon=' + lo + '&name=' + encodeURIComponent(o.n) + (url.charAt(0) === '/' && url.indexOf('?') < 0 ? '&u=' + encodeURIComponent(url) : '');
+        var code = '<iframe src="https://dipmapper.com' + wsrc + '" width="100%" height="560" style="border:0;max-width:520px" loading="lazy" title="' + o.n.replace(/"/g, '') + ' – DipMapper"></iframe>';
+        b.querySelector('.pvA').insertAdjacentHTML('afterend', '<div class="pvShM"><a class="pvWa" href="https://wa.me/?text=' + encodeURIComponent(text + ' ' + abs) + '" target="_blank" rel="noopener">' + ic('whatsapp') + 'WhatsApp</a><a href="mailto:?subject=' + encodeURIComponent(o.n + ' – a place for our next trip') + '&body=' + encodeURIComponent(text + '\n\n' + abs + '\n\nFound on DipMapper') + '">' + ic('mail') + 'Email</a><button type="button" class="pvCard">' + ic('camera') + 'Photo card</button><button type="button" class="pvCopy">' + ic('link') + 'Copy link</button><details class="pvWid"><summary>' + ic('map') + 'Widget for your website</summary><p>Hotels, lidos, schools and tourist offices can show this place with live season, weather score, map and photo – free, with a link back.</p><textarea readonly rows="3">' + esc(code) + '</textarea><p><a href="' + esc(wsrc) + '" target="_blank" rel="noopener">See the widget</a></p></details></div>');
+        var m2 = box.querySelector('.pvShM');
+        m2.querySelector('.pvCopy').onclick = function () { var bt = this; (navigator.clipboard ? navigator.clipboard.writeText(abs) : Promise.reject()).then(function () { bt.lastChild.textContent = 'Copied'; }).catch(function () { prompt('Copy this link', abs); }); };
+        m2.querySelector('textarea').onclick = function () { this.select(); };
+        m2.querySelector('.pvCard').onclick = function () { var bt = this; bt.disabled = true; card(o.n, a, why, box.querySelector('.pvPh img'), abs).then(function (blob) { bt.disabled = false; if (!blob) return; var f = new File([blob], 'dipmapper-place.jpg', {type: 'image/jpeg'});
+          if (navigator.canShare && navigator.canShare({files: [f]})) navigator.share({files: [f], text: text + ' ' + abs, title: o.n}).catch(function () {}); else { var l = D.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'dipmapper-place.jpg'; D.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(l.href); l.remove(); }, 1500); } }); };
+        if (navigator.share) { var nb = D.createElement('button'); nb.type = 'button'; nb.innerHTML = ic('share') + 'More apps'; nb.onclick = function () { navigator.share({title: o.n, text: text, url: abs}).catch(function () {}); }; m2.insertBefore(nb, m2.querySelector('details')); }
       };
+      if (W.dmScore) W.dmScore.forPlace({la: la, lo: lo, a: a, ms: ms}).then(function (r) { var sl = box.querySelector('.pvScore'); if (sl) sl.innerHTML = W.dmScore.html(r); });
+      else { var sc = D.createElement('script'); sc.src = '/dm-score.js?v=' + (W.DM_SCORE_V || '1'); sc.onload = function () { if (W.dmScore) W.dmScore.forPlace({la: la, lo: lo, a: a, ms: ms}).then(function (r) { var sl = box.querySelector('.pvScore'); if (sl) sl.innerHTML = W.dmScore.html(r); }); }; D.head.appendChild(sc); }
       var go = b.querySelector('.pvGo');
       if (hashEl) go.onclick = function (e) { e.preventDefault(); close(); hashEl.scrollIntoView({behavior: 'smooth', block: 'start'}); };
       photo((card && card.pn) || o.n, (card && card.pn) ? (hashEl && hashEl.getAttribute('data-la')) : la, (card && card.pn) ? (hashEl && hashEl.getAttribute('data-lo')) : lo).then(function (x) {

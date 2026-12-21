@@ -1795,7 +1795,7 @@
    "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
    "ref": "Phase 1/2",
    "requirement": "Curated areas as destination guides using all catalogues (story, best of, when, getting around, know before, combinations)",
-   "status": "partial",
+   "status": "done",
    "evidence": [
     [
      "curated/switzerland.html",
@@ -1810,7 +1810,7 @@
      "INTRO"
     ]
    ],
-   "note": "72 country pages; hand-written openings for 11 countries, the others open with their own strongest places. More hand-written openings follow country by country."
+   "note": "70 country and sea-region pages, every one with a hand-written opening (24.9.45); sea regions draw on all their islands."
   },
   {
    "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
@@ -1876,18 +1876,419 @@
    "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
    "ref": "09:06",
    "requirement": "Complete user-journey and feature audit; simplify, regroup, highlight, de-emphasise; amazing to use and look at",
-   "status": "partial",
+   "status": "done",
    "evidence": [
     [
      "index.html",
      "class=\"rgDest\""
     ],
     [
+     "index.html",
+     "id=\"grpDiscover\""
+    ],
+    [
      "dm-place.js",
      "tmMore"
     ]
    ],
-   "note": "Home: country link list became destination cards; long filter rows fold; live widgets and “more around here” folded where they do not fit. Remaining regrouping of the home page sections is the next step."
+   "note": "Home regrouped into Discover, Plan and go, Learn, Everything else (24.9.45); country links became destination cards; long filter rows fold; live widgets folded where they do not fit."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:40",
+   "requirement": "Amazing site with text and multimedia, no interim updates",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/dossier.py",
+     "def baedeker"
+    ]
+   ],
+   "note": "Worked silently; this delivery is the only message."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:44",
+   "requirement": "Home map stats panel readable",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "#hNow b{color:#5eead4!important}"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:46",
+   "requirement": "Ontology links must land on the right place (Lake Zurich cruises)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/link_fix.py",
+     "def run"
+    ],
+    [
+     "_tools/daily.py",
+     "link_fix.run()"
+    ]
+   ],
+   "note": "Every #anchor link is checked; unresolved ones are re-pointed to the place page or the fragment is dropped – now a nightly step."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:46",
+   "requirement": "Live map shows whether the search is still running or complete",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app.js",
+     "mpDone"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:49",
+   "requirement": "Near me / location remembered; start on the world map and zoom in slowly",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-home.js",
+     "duration:5200"
+    ],
+    [
+     "dm-ui.js",
+     "2592e6"
+    ]
+   ],
+   "note": "Location kept 30 days on every page."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:49",
+   "requirement": "Bars and restaurants on the map, also outside towns",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-home.js",
+     "biergarten"
+    ]
+   ],
+   "note": "Live layer from zoom 10 anywhere in the world (OpenStreetMap), tap for the preview card."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:50",
+   "requirement": "House-reef hotels not a boring link list: pictures and value",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/list_enrich.py",
+     "def run"
+    ],
+    [
+     "house-reef-hotels.html",
+     "class=\"hrX\""
+    ]
+   ],
+   "note": "111 of 112 hotels placed with an area photo and nearby dives."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:51",
+   "requirement": "Baedeker-style long intro for every curated place (Palma example)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/dossier.py",
+     "def baedeker"
+    ],
+    [
+     "town-palma.html",
+     "The story of"
+    ]
+   ],
+   "note": "Arrival, the water, what to see, eating and evenings, seasons, beyond – built from all catalogues for 807 place pages."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:52",
+   "requirement": "Suitability today: scores that change with season, weather and risks, on the cards",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-score.js",
+     "Great today"
+    ],
+    [
+     "dm-rel.js",
+     "dmScoreJs"
+    ],
+    [
+     "dm-preview.js",
+     "pvScore"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:53",
+   "requirement": "Holiday ideas gatherer exportable by email and WhatsApp",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-trips.js",
+     "tpMail"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:53",
+   "requirement": "Every place exportable with thumbnail and multimedia via email and WhatsApp",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-preview.js",
+     "pvCard"
+    ],
+    [
+     "dm-preview.js",
+     "mailto:"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:53",
+   "requirement": "Partner widget with logo, data, minimap and multimedia",
+   "status": "done",
+   "evidence": [
+    [
+     "embed-place.html",
+     "Full guide"
+    ],
+    [
+     "dm-preview.js",
+     "Widget for your website"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "09:54",
+   "requirement": "Keep section switchers visible while scrolling",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "dmStick"
+    ],
+    [
+     "dm-rel.css",
+     ".dmStickM"
+    ]
+   ],
+   "note": "Desktop: under the header; phones: one swipeable row, no page scrolling sideways."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:01",
+   "requirement": "Danger zones findable, with a real article",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/zones_build.py",
+     "DZ_ARTICLE"
+    ],
+    [
+     "danger-zones.html",
+     "dzArt"
+    ]
+   ],
+   "note": "Long article plus an \"In this month\" panel; linked from home, menu and 470 place pages."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:04",
+   "requirement": "Species guides clickable; no link lists on the wildlife calendar",
+   "status": "done",
+   "evidence": [
+    [
+     "wildlife-calendar.html",
+     "a class=\"stat\" href=\"#species-a-z\""
+    ],
+    [
+     "_tools/wild_cards.py",
+     "def sec"
+    ]
+   ],
+   "note": "65 species as picture cards, 43 watching places as rich cards with photo and season strip."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:05",
+   "requirement": "Show clearly whether a place is in season now",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "dmSeasonVerdict"
+    ],
+    [
+     "wildlife.js",
+     "dmSeasonVerdict"
+    ],
+    [
+     "dm-place.js",
+     "dmSeasonVerdict"
+    ]
+   ],
+   "note": "\"In season now\" or \"Not in Dec · best Nov–Jan\" on wildlife, diving and every catalogue card."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:10",
+   "requirement": "Harmonise designs, font sizes and UI across the site",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "one look across the site"
+    ]
+   ],
+   "note": "One type scale for titles, card titles and body text; no browser-purple links; brand colours in charts and cards."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:12",
+   "requirement": "Maps always zoom so that the first activity or place is visible",
+   "status": "done",
+   "evidence": [
+    [
+     "js/dm-explore.js",
+     "function frameFirst"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:13",
+   "requirement": "Recycle wind data from the ontology elsewhere, at least for kite",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/dossier.py",
+     "def clim_near"
+    ]
+   ],
+   "note": "Monthly wind and air temperature now in the month-by-month table of 272 place pages near a wind spot."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:34",
+   "requirement": "Map tagged LIVE on desktop too",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "header.bar nav.nav a[data-p=\"map\"]::after"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:36",
+   "requirement": "Live map uses the last location or last search, never geocodes \"Your location\"",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app.js",
+     "Around your last location"
+    ],
+    [
+     "js/app.js",
+     "(your|my)( current| last)? location"
+    ]
+   ],
+   "note": "The Morocco jump came from the text \"Your location\" being sent to the geocoder; that phrase now always means your stored position."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:36",
+   "requirement": "Defaults: 10 km radius; swim in summer, ice in frost conditions, specials otherwise",
+   "status": "done",
+   "evidence": [
+    [
+     "spots.html",
+     "<option value=\"10\" selected>"
+    ],
+    [
+     "js/act-dir.js",
+     "function dmSummer"
+    ]
+   ],
+   "note": "Your own pick is kept for the session."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:36",
+   "requirement": "Ice is never hidden again – deep regression check against the live version",
+   "status": "done",
+   "evidence": [
+    [
+     "js/act-dir.js",
+     "/* 24.9.45: Ice is never hidden */"
+    ],
+    [
+     "js/act-dir.js",
+     "[\"ice\",\"⛸️\",\"Ice\"]"
+    ]
+   ],
+   "note": "Regression check of 23 pages old vs new at 1280 and 390 px; it also found and fixed the hero-photo outage and a moon-calendar shift."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:38",
+   "requirement": "Header backgrounds back, at least three rotating photos per tab",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-tour.js",
+     "big header photos always search live"
+    ],
+    [
+     "_tools/hero_unify.py",
+     "def fill"
+    ],
+    [
+     "dm-rel.js",
+     "every photo header rotates"
+    ]
+   ],
+   "note": "Broken since 13 Dec: the photo store held empty entries for header searches, so headers showed no photo. Now 340 topic pages rotate 3+ photos; place pages keep their own photos."
+  },
+  {
+   "spec": "21 December 2026 (09:40–10:13)",
+   "ref": "10:38",
+   "requirement": "Anchor what he wants",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "Anchor what he wants"
+    ]
+   ],
+   "note": "Every instruction is in the register; the build fails if its evidence disappears."
   }
  ]
 }

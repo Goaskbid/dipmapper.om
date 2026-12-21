@@ -133,6 +133,7 @@ class Data:
         s.food = J('_tools/dossier_food.json', {'dish': {}, 'drink': {}})
         s.price = J('water/kg/price-level.json', {}) or {}
         s.wiki = J('water/kg/wiki.json', {}) or {}
+        s.full = {x['id']: x.get('w') or '' for x in (J('picks.json', []) or [])}
         s.venues = []; s.vid = {}
         for f in glob.glob(P('water/osm/*.json')):
             d = J(os.path.relpath(f, R), {}) or {}
@@ -446,6 +447,31 @@ def safety_block(la, lo, kind, notes):
     if notes: body = '<p>%s</p>' % notes + body
     return body + '<p class="dsrS"><a href="/danger-zones">All danger zones and seasons</a></p>'
 
+_CLIM = None
+def clim_near(la, lo, maxkm=40):
+    """Recycle the spot guide's NASA POWER climatology (wind, air, cloud) for any place near a sail/kite/wind/surf spot."""
+    global _CLIM
+    if _CLIM is None:
+        _CLIM = []
+        try:
+            import json as _j, os as _o
+            e = _j.load(open(_o.path.join(R, 'water/xs/guide-enrich.json'))).get('s', {})
+            names = {}
+            for k in ('sail', 'kite', 'wind', 'surf'):
+                try:
+                    for r in _j.load(open(_o.path.join(R, 'water/xs/guide-%s.json' % k))).get('p', []): names['%s:%.3f,%.3f' % (k, r[2], r[3])] = r[0]
+                except Exception: pass
+            for k, v in e.items():
+                c = (v or {}).get('clim') or {}
+                if not c.get('wind_kn'): continue
+                a, b = k.split(':', 1)[1].split(',')
+                _CLIM.append((float(a), float(b), c, names.get(k, '')))
+        except Exception: _CLIM = []
+    best = None
+    for a, b, c, n in _CLIM:
+        d = km(la, lo, a, b)
+        if d <= maxkm and (best is None or d < best[0]): best = (d, c, n)
+    return best
 def year_block(name, la, lo, months):
     tz = D.tzof(la, lo); mw = set(milky_way_months(la)); hz = [h for h in hz_for(la, lo) if len(h[3]) < 12]
     evm = {}
@@ -463,11 +489,17 @@ def year_block(name, la, lo, months):
     if mw: cols.append(('Milky Way', lambda m: ('mw', '✦') if m in mw else ('', '')))
     for h in hz[:2]: cols.append((E(h[1].split('–')[0].replace(' season', '').strip()[:18]), (lambda h: lambda m: ('hz pk', '!') if m in h[4] else ('hz', '!') if m in h[3] else ('', ''))(h)))
     if evm: cols.append(('Events', lambda m: ('ev', '★') if m in evm else ('', '')))
+    cl = clim_near(la, lo)
+    if cl:
+        wk = cl[1]['wind_kn']; ac = cl[1].get('air_c') or []
+        cols.append(('Wind', lambda m: ('wd' if (wk[m - 1] or 0) >= 12 else '', '%d kn' % round(wk[m - 1])) if wk[m - 1] is not None else ('', '')))
+        if ac: cols.append(('Air', lambda m: ('', '%d°' % round(ac[m - 1])) if ac[m - 1] is not None else ('', '')))
     head = '<tr><td></td>%s</tr>' % ''.join('<th scope="col">%s</th>' % c[0] for c in cols)
     body = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (MS[m - 1], ''.join('<td class="%s">%s</td>' % c[1](m) for c in cols)) for m in range(1, 13))
     out = [body]; th = head
     note = 'Sunset on the 21st of each month, local time%s.' % ('' if tz else ' (UTC)')
     if evm: note += ' Events within 200 km: ' + '; '.join('%s (%s)' % (', '.join(E(x) for x in v), MN[k - 1]) for k, v in sorted(evm.items())) + '.'
+    if cl: note += ' Wind and air: long-term monthly averages (NASA POWER) at %s, %s away – bold means a kiteable average of 12 knots or more.' % (E(cl[2] or 'the nearest wind spot'), fk(cl[0]))
     return '<div class="dsrY"><table><thead>%s</thead><tbody>%s</tbody></table></div><p class="dsrS">%s</p>' % (th, ''.join(out), note)
 PAIRS = {'swim': {'dive': 'snorkel the same water', 'boat': 'see the shore from the water', 'warm': 'warm up after a cold swim', 'sea': 'add wildlife to a beach day', 'nature': 'a walk to the water before the swim'},
          'dive': {'swim': 'a lazy beach afternoon after the dives', 'boat': 'a surface day between dives', 'sea': 'more marine life, from above', 'warm': 'rest the body after diving', 'nature': 'a land day without decompression worries'},
@@ -499,6 +531,103 @@ def combine_block(name, la, lo, seed, a='', months=None):
     items = json.dumps([[name, '', la, lo]] + [[p['n'], p.get('u') or '', p['la'], p['lo']] for d, p, w in pick_], ensure_ascii=False, separators=(',', ':'))
     return '<ul class="dsrL">%s</ul><p><button type="button" class="dsrTrip" data-trip-items="%s">%sSave all %d to a list</button></p>' % (''.join(li), E(items), ic('heart'), len(pick_) + 1)
 
+
+def _txt(x): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x or ''))).strip()
+def _sec(page, sid, stop=3000):
+    i = page.find('id="%s"' % sid)
+    return page[i:i + stop] if i >= 0 else ''
+def _join(xs):
+    xs = [x for x in xs if x]
+    return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1] if xs else ''
+def baedeker(o):
+    """A readable portrait in the manner of an old travel guide: arrival, the water, what to see, eating, the seasons,
+    beyond the town. Every sentence carries a fact from the page, the catalogue or open data – nothing generic."""
+    n, la, lo = o['n'], o['la'], o['lo']; pg = o.get('page') or ''; nt = o.get('notes') or {}
+    out = []
+    # 1 arrival and setting
+    lede = _txt(re.search(r'<p class="lede">(.*?)</p>', pg, re.S).group(1)) if re.search(r'<p class="lede">(.*?)</p>', pg, re.S) else ''
+    if not lede:
+        m = re.search(r'id="main".{0,4000}?<p style="margin:18px 0 0[^>]*>(.*?)</p>', pg, re.S)
+        lede = _txt(m.group(1)) if m else ''
+    water = _txt((re.search(r'<dt[^>]*>\s*Water\s*</dt>\s*<dd[^>]*>(.*?)</dd>', _sec(pg, 'glance'), re.S) or [None, ''])[1]) if pg else ''
+    if not water:
+        m = re.search(r'id="beaches".*?<b>([^<]+)</b>', pg, re.S); water = _txt(m.group(1)) if m else ''
+    ap = D.airG.near(la, lo, 400, 3)
+    arr = []
+    if ap:
+        d, a = ap[0]; big = [x for x in D.airG.near(la, lo, 400, 12) if x[1][6]]
+        if not a[6] and big and big[0][0] < d * 1.6 + 60:
+            arr.append('most travellers fly into %s (%s), %s away; %s (%s) is closer at %s' % (big[0][1][0], big[0][1][1], fk(big[0][0]), a[0], a[1], fk(d)))
+        else: arr.append('most travellers arrive through %s (%s), %s away' % (a[0], a[1], fk(d)))
+    cruise = re.search(r'Cruise port</[^>]+>\s*(.*?)</', pg, re.S)
+    ct = _txt(cruise.group(1)) if cruise else ''
+    if ct: arr.append('cruise passengers land at the port – ' + ct[0].lower() + ct[1:].rstrip('.'))
+    p1 = (o.get('w') or lede or nt.get('what') or '').strip()
+    if water: p1 += (' ' if p1 else '') + 'Its water is the %s.' % water
+    if arr: j_ = '; '.join(arr); p1 += ' ' + j_[0].upper() + j_[1:] + '.'
+    if p1: out.append(('Arrival', p1))
+    # 2 the water
+    beaches = [_txt(x) for x in re.findall(r'<li[^>]*>(.*?)</li>', re.split(r"Don(?:'|&#x27;|&#39;|’)t miss", _sec(pg, 'beaches', 2500))[0], re.S)][:5]
+    w = []
+    if beaches: w.append('The swimming runs from %s.' % (_join(beaches) if len(beaches) < 3 else '%s and %s to %s' % (beaches[0], beaches[1], _join(beaches[2:]))))
+    best = None
+    for r, ys in D.bw(la, lo):
+        d = km(la, lo, r[0], r[1])
+        if d <= 10 and (best is None or d < best[0]): best = (d, r, ys)
+    if best and best[1][5] and best[1][5][0] in CLS:
+        nm = best[1][2].title() if best[1][2].isupper() else best[1][2]
+        w.append('The nearest officially tested bathing water, %s, %s away, was rated %s in the last season%s.' % (nm, fk(best[0]), CLS[best[1][5][0]], ' and the seasons before' if len(set(best[1][5])) == 1 and len(best[1][5]) > 1 else ''))
+    pts = []; seenn = set()
+    for d, x in D.nx(la, lo, 15):
+        if x[4].lower() in n.lower() or x[4].lower() in seenn: continue
+        seenn.add(x[4].lower()); pts.append((d, x))
+    isl = [x for d, x in pts if x[1] == 'Q23442'][:2]; lh = [x for d, x in pts if x[1] == 'Q39715'][:1]; wl = [x for d, x in pts if x[1] in ('Q170321', 'Q179049', 'Q46169')][:1]; fl = [x for d, x in pts if x[1] == 'Q34038'][:1]; lk = [x for d, x in pts if x[1] in ('Q23397', 'Q131681')][:2]
+    extra = []
+    if isl: extra.append('the island%s of %s offshore' % ('s' if len(isl) > 1 else '', _join([x[4] for x in isl])))
+    if lh: extra.append('%s on the shore' % lh[0][4])
+    if wl: extra.append('the protected %s' % wl[0][4])
+    if fl: extra.append(fl[0][4] if re.search(r'(?i)fall|foss|cascad|wasserfall', fl[0][4]) else 'the waterfall %s' % fl[0][4])
+    if lk and not beaches: extra.append(_join([x[4] for x in lk]))
+    if extra: w.append('Within 15 km lie %s.' % _join(extra))
+    if nt.get('good'): w.append(nt['good'])
+    if w: out.append(('The water', ' '.join(w)))
+    # 3 what to see
+    see = [_txt(x) for x in re.findall(r'<li[^>]*>(.*?)</li>', _sec(pg, 'see', 1600).split('Eat and drink')[0], re.S)][:5]
+    see = [x for x in see if x]
+    if see: out.append(('What to see', 'Beyond the water: %s.' % _join([see[0][0].upper() + see[0][1:]] + see[1:])))
+    # 4 eating
+    eat = re.search(r'Eat and drink</[^>]+>\s*(?:<[^>]+>\s*)*([^<]{30,})', _sec(pg, 'eat', 2500))
+    night = re.search(r'Nights out</[^>]+>\s*(?:<[^>]+>\s*)*([^<]{20,})', _sec(pg, 'eat', 2500))
+    e = []
+    if eat: e.append(_txt(eat.group(1)))
+    nt_ = _txt(night.group(1)) if night else ''
+    if nt_: e.append('After dark: ' + nt_[0].lower() + nt_[1:])
+    cc = D.cc(la, lo, o.get('cc'))
+    dish = D.food['dish'].get(cc or '') or []
+    if dish and not e: e.append('The classic by the water in this country is %s.' % pick(n, dish))
+    v = D.venG.near(la, lo, 3, 3)
+    if v: e.append('On the map close by: %s.' % _join(['%s (%s)' % (x['t']['name'], (x['t'].get('cuisine') or {'fish': 'fish', 'bars': 'bar', 'food': 'food'}[x['g']]).replace('_', ' ').split(';')[0]) for d, x in v]))
+    if e: out.append(('Eating and evenings', ' '.join(e)))
+    # 5 seasons
+    se = []
+    bm = re.search(r'Best time</dt>\s*<dd[^>]*>(.*?)</dd>', _sec(pg, 'glance'), re.S)
+    if bm: se.append('The best months are %s.' % _txt(bm.group(1)).replace('Also good:', '– also good:'))
+    elif o.get('months'): se.append('The best months are %s.' % mlist(o['months']))
+    fest = [(_txt(a), _txt(b), _txt(c)) for a, b, c in re.findall(r'<li[^>]*>\s*([^<]{3,20}?)\s*<b>(.*?)</b>\s*(.*?)</li>', _sec(pg, 'fest', 2000), re.S)][:3]
+    if fest: se.append(' '.join('In %s the town celebrates %s%s.' % (a, b, (' – ' + c) if c else '') for a, b, c in fest))
+    tz = D.tzof(la, lo); su, sw = sun_times(la, lo, tz, 6), sun_times(la, lo, tz, 12)
+    if su[1] and sw[1]: se.append('Midsummer light lasts until about %s, midwinter until %s.' % ((su if la >= 0 else sw)[1], (sw if la >= 0 else su)[1]))
+    evs = [(d, x) for d, x in D.evG.near(la, lo, 150, 3) if x.get('from')]
+    if evs: se.append('%s is held %s away on %s.' % (evs[0][1]['n'], fk(evs[0][0]), dt.date.fromisoformat(evs[0][1]['from']).strftime('%-d %B %Y')))
+    hz = [h for h in hz_for(la, lo) if len(h[3]) < 12]
+    if hz: se.append('Keep an eye on the %s (%s).' % (hz[0][1][0].lower() + hz[0][1][1:] if not hz[0][1][:2].isupper() else hz[0][1], mlist(hz[0][3])))
+    if se: out.append(('Seasons', ' '.join(se)))
+    # 6 beyond
+    ns = [(d, p) for d, p in near_places(la, lo, 60, n, 6) if p.get('w')][:3]
+    if ns:
+        out.append(('Beyond', ' '.join('%s – %s, %s away: %s' % (p['n'], p['a'].lower(), fk(d), re.split(r'(?<=[.!?])\s', (D.full.get(p['id']) or p['w']).replace('…', '').strip())[0].rstrip('.') + '.') for d, p in ns)))
+    return ''.join('<p><b class="dsrLead">%s.</b> %s</p>' % (E(h), E(t)) for h, t in out)
+
 def dossier(o, full=True):
     """o: dict n, a, la, lo, cc, w, months, url, phone, email, price, address, notes{what,good,when,get,plan,local}."""
     n, la, lo, seed = o['n'], o['la'], o['lo'], o['n'] + o.get('a', '')
@@ -507,7 +636,7 @@ def dossier(o, full=True):
     nt = o.get('notes') or {}
     wh = nt.get('what')
     if wh and not wh.lower().startswith(n.lower()[:8]): wh = '%s – %s' % (n, wh[0].lower() + wh[1:] if wh[:2] != wh[:2].upper() else wh)
-    story = ' '.join(x for x in [o.get('w'), wh, story_setting(n, la, lo, o.get('a'), seed), pick(seed, WHY[g])] if x)
+    story = baedeker(o)
     when = ' '.join(x for x in [when_block(n, la, lo, o.get('months') or [], o.get('a'), seed), nt.get('when')] if x)
     gt, gbtn = getting_block(n, la, lo, o.get('address'), seed, o.get('parking'))
     if nt.get('get'): gt = E(nt['get']) + ' ' + gt
@@ -526,7 +655,7 @@ def dossier(o, full=True):
     comb = combine_block(n, la, lo, seed, o.get('a'), o.get('months'))
     wk = D.wiki.get('%s|%.3f|%.3f' % (n.lower(), la, lo)) or {}
     wq = ('<blockquote class="dsrWp" lang="en"><p>%s</p><footer>From Wikipedia, <a href="%s" target="_blank" rel="noopener">“%s”</a>, text unchanged, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer></blockquote>' % (E(wk['x']), E(wk['u']), E(wk['t']))) if wk.get('x') else ''
-    B = [('story', 'sparkle', 'The story', '<p>%s</p>%s' % (story, wq)),
+    B = [('story', 'book', 'The story of %s' % n, '%s%s' % (story, wq)),
          ('year', 'calendar', 'Month by month', year_block(n, la, lo, o.get('months') or [])),
          ('when', 'calendar', 'When to go', '<p>%s</p>' % when),
          ('get', 'compass', 'Getting there', '<p>%s</p>%s' % (gt, gbtn)),
@@ -581,7 +710,7 @@ def pick_pages():
         if notes.get('local', '').startswith('Daylight'): notes.pop('local')
         if notes.get('local'): notes['when'] = (notes.get('when', '') + ' ' + notes.pop('local')).strip()
         s = re.sub(r'<!--dsr-notes .*?-->', '', s)
-        o = {'n': name, 'a': act, 'la': la, 'lo': lo, 'cc': (cc or '').upper() or None, 'months': months, 'price': price,
+        o = {'page': s, 'n': name, 'a': act, 'la': la, 'lo': lo, 'cc': (cc or '').upper() or None, 'months': months, 'price': price,
              'url': off.group(1) if off else None, 'phone': tel.group(1) if tel else None, 'email': mail.group(1) if mail else None, 'notes': notes}
         sec = '<!--dsr-notes %s-->' % E(json.dumps(notes, ensure_ascii=False)) + dossier(o)
         anchor = re.search(r'</section>(?=\s*<section class="dmPlan88")', s) or re.search(r'(<section class="dmMini".*?</section>)', s, re.S)
@@ -653,7 +782,7 @@ def highlights():
         strip = '<span class="dmStrip"><span class="dmMs" aria-label="%s">%s</span></span> <small>%s</small>' % (E(mlist(months)), ''.join('<i%s>%s</i>' % (' class="y"' if i + 1 in months else '', MN[i][0]) for i in range(12)), E(mlist(months)))
         g = group(p['a']); title, tips, links = TIPS[g]
         lk = ''.join('<a href="%s">%s</a>' % (u2, t) for u2, t in links if os.path.exists(P(u2.strip('/') + '.html')))
-        o = {'n': p['n'], 'a': p['a'], 'la': p['la'], 'lo': p['lo'], 'cc': p.get('cc'), 'months': months}
+        o = {'n': p['n'], 'a': p['a'], 'la': p['la'], 'lo': p['lo'], 'cc': p.get('cc'), 'months': months, 'w': p.get('w')}
         body = ('<p class="crumb"><a href="/">DipMapper</a> › <a href="/highlights">Highlights</a> › %s</p><h1>%s</h1><p class="lede">%s</p>'
                 '<div class="dmRot" hidden data-name="%s" data-la="%s" data-lo="%s" data-hero="1"></div>'
                 '<section class="dmMini" data-la="%s" data-lo="%s" data-z="11" data-name="%s"><div class="dmMiniMap" role="img" aria-label="Map of %s"></div><p class="dmMiniBar"><a class="dmMiniB" href="/spots?lat=%s&amp;lon=%s&amp;name=%s">%s Live conditions here</a><a class="dmMiniB" href="https://www.google.com/maps/dir/?api=1&amp;destination=%s,%s" target="_blank" rel="noopener">%s Directions</a></p></section>'
@@ -825,7 +954,7 @@ def other_pages():
         base = os.path.basename(f)[:-5]
         act = SPA.get(base.split('-')[0], 'Beach town') if '/spot/' in f.replace(os.sep, '/') else 'Beach town'
         cc = (re.search(r'/flags/([a-z]{2})\.png', s) or [None, None])[1]
-        o = {'n': html.unescape(h.group(1)), 'a': act, 'la': float(h.group(2)), 'lo': float(h.group(3)), 'cc': cc.upper() if cc else None, 'months': []}
+        o = {'page': s, 'n': html.unescape(h.group(1)), 'a': act, 'la': float(h.group(2)), 'lo': float(h.group(3)), 'cc': cc.upper() if cc else None, 'months': []}
         if act == 'Beach town':
             ms = re.search(r'aria-label="Best months: ([^"]+)"', s)
         sec = dossier(o)

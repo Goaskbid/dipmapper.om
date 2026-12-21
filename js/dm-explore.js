@@ -297,7 +297,20 @@ function geo() {
 }
 function draw() {
   if (map && map.getSource('dx')) map.getSource('dx').setData(geo());
-  renderList(); renderCounts();
+  renderList(); renderCounts(); frameFirst();
+}
+/* 24.9.45 – the first view always shows at least the nearest place: if nothing is inside the map, widen it to the closest one */
+var FRAMED = false, MOVED = false;
+function frameFirst() {
+  if (FRAMED || MOVED || !map || !map.loaded || !map.loaded()) return;
+  var b = map.getBounds(), c = HOME ? [HOME.lo, HOME.la] : map.getCenter().toArray(), best = null, bd = 1e9, any = false;
+  Object.keys(PTS).forEach(function (id) { var p = PTS[id]; if (!p || !isFinite(p.la) || !isFinite(p.lo) || (p.c !== 'g' && !ON[p.c])) return;
+    if (b.contains([p.lo, p.la])) any = true; var d = km(c[1], c[0], p.la, p.lo); if (d < bd) { bd = d; best = p; } });
+  if (any) { FRAMED = true; return; }
+  if (!best) return;
+  FRAMED = true;
+  var bb = new maplibregl.LngLatBounds(c, c); bb.extend([best.lo, best.la]);
+  map.fitBounds(bb, {padding: 70, maxZoom: 12, duration: 1400});
 }
 function renderCounts() {
   var n = {}; Object.keys(PTS).forEach(function (id) { var c = PTS[id].c; n[c] = (n[c] || 0) + 1; });
@@ -424,6 +437,7 @@ function startMap() {
   else if (HOME) { view = {center: [HOME.lo, HOME.la], zoom: zNear}; }
   map = new maplibregl.Map({container: root, style: 'https://tiles.openfreemap.org/styles/liberty', center: view.center, zoom: view.zoom, attributionControl: {compact: true}, cooperativeGestures: true});
   map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+  map.on('dragstart', function () { MOVED = true; }); map.on('idle', function () { if (!FRAMED) frameFirst(); });
   map.on('load', function () {
     var w = root.querySelector('.wgWait'); if (w) w.remove();
     if (KIND === 'dark') {

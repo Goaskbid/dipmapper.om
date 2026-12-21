@@ -291,6 +291,13 @@ try:  # 24.9.38 graph blocks must sit inside <main>, below the hero (24.9.36 put
         _h = open(_f, encoding='utf8', errors='ignore').read(); _i = _h.find('class="kgT"')
         if _i >= 0 and not (0 <= _h.find('<main') < _i): fail['graph block above the page hero'].append(os.path.basename(_f))
 except Exception as _e: warn['graph block placement check could not run'].append(str(_e)[:80])
+try:  # 24.9.45 ontology links: every #anchor link must land on its target
+    import subprocess as _sp0
+    _r0 = _sp0.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'link_fix.py'), '--check'], capture_output=True, text=True, cwd=ROOT)
+    _m0 = re.search(r'links: (\d+) anchors unresolved', _r0.stdout or '')
+    if not _m0: warn['anchor link check could not run'].append((_r0.stderr or '')[-80:])
+    elif int(_m0.group(1)): fail['links with a #anchor that lands on the wrong place'].append('%s unresolved – run _tools/link_fix.py' % _m0.group(1))
+except Exception as _e: warn['anchor link check could not run'].append(str(_e)[:80])
 try:  # 24.9.31 instruction gate: every owner instruction is done (with evidence that still exists) or on the open list
     import subprocess as _sp
     _r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'instruction_check.py'), ROOT], capture_output=True, text=True)

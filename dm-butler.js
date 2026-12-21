@@ -9,7 +9,7 @@
   function tm(t, tz) { try { return new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz || undefined }); } catch (e) { return new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); } }
   function day(t, tz) { try { return new Date(t).toLocaleDateString('en-GB', { weekday: 'long', timeZone: tz || undefined }); } catch (e) { return ''; } }
   function ymd(t, tz) { try { return new Date(t).toLocaleDateString('en-CA', { timeZone: tz || undefined }); } catch (e) { return new Date(t).toISOString().slice(0, 10); } }
-  function getLoc() { try { var c = JSON.parse(localStorage.getItem('dm_loc') || 'null'); if (c && typeof c.la === 'number' && typeof c.lo === 'number' && isFinite(c.la) && isFinite(c.lo) && Math.abs(c.la) <= 90 && Math.abs(c.lo) <= 180 && typeof c.t === 'number' && c.t <= Date.now() + 6e4 && Date.now() - c.t < 432e5) return c; } catch (e) {} return null; }
+  function getLoc() { try { var c = JSON.parse(localStorage.getItem('dm_loc') || 'null'); if (c && typeof c.la === 'number' && typeof c.lo === 'number' && isFinite(c.la) && isFinite(c.lo) && Math.abs(c.la) <= 90 && Math.abs(c.lo) <= 180 && typeof c.t === 'number' && c.t <= Date.now() + 6e4 && Date.now() - c.t < 2592e6) return c; } catch (e) {} return null; }
   function fcOk(j) {
     var p=j&&j.properties,m=p&&p.meta,u=m&&m.units,ts=p&&p.timeseries,t=m&&Date.parse(m.updated_at);
     if(!u||u.air_temperature!=='celsius'||u.wind_speed!=='m/s'||u.precipitation_amount!=='mm'||!Number.isFinite(t)||t>Date.now()+600000||Date.now()-t>24*H||!Array.isArray(ts)||!ts.length)return false;

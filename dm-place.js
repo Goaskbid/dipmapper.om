@@ -525,6 +525,7 @@
           (p.g || p.ar ? '<span class="dmRpW"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-pin"/></svg>' + esc(p.g || (p.ar + ', ' + p.c)) + '</span>' : '') +
           (sc ? '<span class="dmRpS" title="DipMapper score: how strongly sources and our checks back this experience"><b>' + sc + '</b>/100</span>' : '') +
           (ms ? '<span class="dmRpC" role="img" aria-label="Season: ' + esc(p.se) + '">' + MN.map(function (m, i) { return '<i class="' + (ms.indexOf(i) >= 0 ? 'on' : '') + (i === now ? ' now' : '') + '">' + m.charAt(0) + '</i>'; }).join('') + '</span>' : '');
+        if (ms && W.dmSeasonVerdict) meta.insertAdjacentHTML('beforeend', W.dmSeasonVerdict(ms, now));
         var h = c.querySelector('h2,h3'); h.parentNode.insertBefore(meta, h.nextSibling);
         withPre(function () { W.dmPre(W.dmPreKey(p.n, p.la, p.lo)).then(function (list) {
           var x = (list || []).filter(function (y) { return !y.t || relT(c.dataset.pn, y.t); })[0]; if (!x || !/^https:\/\/upload\.wikimedia\.org\//.test(x.s || '') || !x.a || !x.l || c.querySelector('.dmRpF')) return;

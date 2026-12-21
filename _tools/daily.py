@@ -92,7 +92,9 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     except Exception as e: print('wiki: skipped tonight -', str(e)[:80])
     import region_build; region_build.run(); add('curated', 'index.html', 'sx', *_g.glob('water-experiences-*.html'))  # 24.9.44: destination guides
     import dossier; dossier.run(); add('highlights.html', 'curated', 'pick', 'hl', 'spot', 'home-index.json', 'fish-restaurants.html', *(_g.glob('pick-*.html') + _g.glob('town-*.html')))  # 24.9.43: Plan-your-visit dossiers
-    _hu.run(); _hu.dedupe(); add('hl', 'danger-zones.html', 'night-sky.html', 'trips.html')  # new guide pages get the shared hero and their own photo search
+    import list_enrich, link_fix; list_enrich.run(); link_fix.run(); add('house-reef-hotels.html', 'home-index.json')  # 24.9.45
+    import subprocess as _sp9; _sp9.run([sys.executable, '_tools/wild_cards.py', '.'], check=False); add('wildlife-calendar.html')  # 24.9.45 wildlife picture cards
+    _hu.run(); _hu.fill(); _hu.dedupe(); add('hl', 'danger-zones.html', 'night-sky.html', 'trips.html')  # new guide pages get the shared hero and their own photo search
     add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%d places on %d pages; graph %d instances, %d links' % (cu['places'], len(cu['pages']), kg['instances'], kg['links']))
 except Exception as e: stage('curated-places', False, e)
 try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)

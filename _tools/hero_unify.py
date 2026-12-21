@@ -7,7 +7,7 @@ R = sys.argv[1] if len(sys.argv) > 1 else '.'
 SEC = [(r'^spot/', 'Water sports spot guide'), (r'^waters/', 'Fishing water'), (r'^fish/', 'Fish species'), (r'^guides/', 'Guide'), (r'^p/', 'Water experience'),
        (r'kite', 'Kitesurfing'), (r'windsurf', 'Windsurfing'), (r'surf', 'Surfing'), (r'sail', 'Sailing'), (r'dark-sky', 'Dark skies'), (r'wetland', 'Wetlands'),
        (r'whale|wildlife', 'Sea life'), (r'aquarium', 'Aquariums'), (r'scuba|snorkel|dive', 'Diving'), (r'water-experiences-', 'Water experiences'), (r'', 'DipMapper')]
-QUERY = {'Surfing': 'surfer riding wave|surfing hossegor|river surfing eisbach', 'Kitesurfing': 'kitesurfing|kitesurfer tarifa|kiteboarding jump', 'Windsurfing': 'windsurfing|windsurfer sylt|windsurfing fuerteventura', 'Sailing': 'sailing yacht', 'Dark skies': 'milky way lake',
+QUERY = {'Surfing': 'surfer riding wave|surfing hossegor|river surfing eisbach', 'Kitesurfing': 'kitesurfing|kitesurfer tarifa|kiteboarding jump', 'Windsurfing': 'windsurfing|windsurfer sylt|windsurfing fuerteventura', 'Sailing': 'sailing yacht|sailing regatta lake|catamaran sailing turquoise|sailboat sunset harbour', 'Dark skies': 'milky way lake|night sky stars mountain lake|bioluminescence beach night',
          'Wetlands': 'wetland birds', 'Sea life': 'humpback whale', 'Aquariums': 'aquarium tunnel', 'Diving': 'coral reef diver'}
 def run():
     n = 0
@@ -48,6 +48,21 @@ FIX = [(r'^danger-zones\.html$', 'storm waves lighthouse|tsunami evacuation sign
        (r'^whale-watch\.html$', 'humpback whale breaching|whale watching boat'), (r'^wildlife-guide\.html$', 'sea turtle|harbour seal|puffin'),
        (r'^wildlife-calendar-legacy\.html$', 'dolphins|orca'), (r'^aquariums-in-shopping-malls\.html$', 'aquarium shopping mall|aquarium tank fish'),
        (r'^press-coverage\.html$', 'lake swimming|beach aerial')]
+POOL = [(r'aquarium', ['aquarium tunnel sharks', 'jellyfish aquarium', 'coral reef fish']),
+        (r'kayak|paddle|canoe|sup', ['sea kayak coast', 'canoe lake mountains', 'stand up paddle lake']),
+        (r'raft|canyon', ['white water rafting', 'canyoning waterfall', 'river gorge turquoise']),
+        (r'ferry|boat', ['ferry boat fjord', 'lake steamer switzerland', 'boat trip turquoise bay']),
+        (r'dive|diving|snorkel|reef', ['scuba diver coral reef', 'snorkeling turtle', 'manta ray']),
+        (r'kite', ['kitesurfing', 'kitesurfer tarifa', 'kiteboarding jump']),
+        (r'surf', ['surfer riding wave', 'surfing hossegor', 'river surfing eisbach']),
+        (r'sail|regatta', ['sailing yacht', 'sailing regatta lake', 'catamaran sailing turquoise']),
+        (r'sky|night|star', ['milky way lake', 'night sky stars mountain lake', 'bioluminescence beach night']),
+        (r'whale|wildlife|sea life|dolphin|seal', ['humpback whale breaching', 'dolphins jumping', 'grey seal']),
+        (r'thermal|spa|sauna|bath', ['thermal bath steam winter', 'hot spring pool mountains', 'sauna lake finland']),
+        (r'ice|skat|winter', ['ice skating frozen lake', 'natural ice rink alps', 'frozen lake skating']),
+        (r'fish', ['fly fishing river', 'fishing boat sunrise', 'angler lake']),
+        (r'lake|zurich|meilen|switzerland', ['alpine lake swimming', 'lake zurich swimming', 'mountain lake turquoise']),
+        (r'', ['turquoise sea beach aerial', 'alpine lake swimming', 'mediterranean harbour town'])]
 def dedupe():
     n = 0
     for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html'))):
@@ -66,7 +81,33 @@ def dedupe():
             if b.startswith('fish-food-') and 'seafood' not in cur: new = '%s seafood restaurant|%s fish market|%s harbour' % (cur, cur, cur)
             elif b.startswith('water-bar-') and 'bar' not in cur: new = '%s beach bar|%s sunset beach|%s waterfront' % (cur, cur, cur)
             elif re.match(r'^[a-z-]+$', b) and '-' not in b.replace('south-africa', 'x').replace('new-zealand', 'x') and '|' not in cur and 'coast' not in cur: new = '%s coast|%s lake|%s beach' % (cur, cur, cur)
+        # 24.9.45: every header rotates through at least three photos
+        base = new or cur; parts = [x for x in base.split('|') if x.strip()]
+        if len(parts) < 3:
+            pool = POOL[-1][1]
+            for pat, q in POOL:
+                if re.search(pat, rel + ' ' + base.lower()): pool = q; break
+            for q in pool:
+                if len(parts) >= 3: break
+                if q not in parts: parts.append(q)
+            new = '|'.join(parts)
         if new and new != cur:
             s = s[:m.start(1)] + html.escape(new, quote=True) + s[m.end(1):]; open(f, 'w', encoding='utf8').write(s); n += 1
     print('hero photos: %d pages given their own photo search' % n); return n
-if __name__ == '__main__': run(); dedupe()
+def fill():
+    """24.9.45: every photo header (thero) gets a photo search with at least three rotating photos."""
+    n = 0
+    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html'))):
+        rel = os.path.relpath(f, R).replace(os.sep, '/')
+        if rel.startswith(('_tools/', 'embed-', 'pick-', 'town-', 'hl/', 'spot/', 'p/', 'curated/', 'waters/', 'fish/', 'guides/', 'wildlife-species-', 'atlas/', 'pick/')) or rel in ('404.html', 'index.html'): continue  # place pages keep their own photos
+        s = open(f, encoding='utf8').read()
+        m = re.search(r'<section class="([^"]*\bthero\b[^"]*)"(?![^>]*data-heroph)([^>]*)>', s)
+        if not m or 'data-heroph' in s: continue
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S); t = re.sub(r'<[^>]+>', ' ', h1.group(1)).lower() if h1 else ''
+        pool = POOL[-1][1]
+        for pat, q in POOL:
+            if re.search(pat, rel + ' ' + t): pool = q; break
+        s = s[:m.end(2)] + ' data-heroph="%s"' % html.escape('|'.join(pool), quote=True) + s[m.end(2):]
+        open(f, 'w', encoding='utf8').write(s); n += 1
+    print('hero photos: %d plain headers given rotating photos' % n); return n
+if __name__ == '__main__': run(); fill(); dedupe()

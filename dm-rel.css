@@ -2442,3 +2442,71 @@ details.dsrLive>:not(summary),details.dsrMore>:not(summary){margin-left:14px;mar
 .tpSt{display:inline-block;margin:8px 0 0!important;padding:4px 10px;border-radius:10px 3px 10px 3px;font:800 12px Manrope,system-ui,sans-serif!important}
 .tpSt-on{background:#e5f4ef;color:#0b6b4f!important}.tpSt-near{background:#fdf3e2;color:#8a5a00!important}.tpSt-off{background:#f1f3f4;color:#46555a!important}
 .dmTripsOn .svB{display:none!important}
+.hGrp{padding:34px 0 4px}
+.hGrpK{margin:0;font:800 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a35a14}
+.hGrpT{margin:6px 0 0;font:600 20px/1.4 Manrope,system-ui,sans-serif;color:#06343c;max-width:760px}
+#hNow b{color:#5eead4!important}#hNow span{color:#e6f7f7!important}
+.dmMP.mpDone{display:inline-flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 12px!important;border-radius:12px 3px 12px 3px;background:#e5f4ef!important;border:1px solid #b7e0d2}
+.dmMP.mpDone b{display:inline-flex;align-items:center;gap:6px;color:#0b6b4f;font:800 13px Manrope,system-ui,sans-serif}.dmMP.mpDone .ic{width:16px;height:16px}
+.dmMP.mpDone small{font:600 12px Manrope,system-ui,sans-serif;color:#24393d}
+.hEatH{position:absolute;left:10px;bottom:34px;z-index:4;margin:0;padding:6px 10px;border-radius:10px 3px 10px 3px;background:rgba(255,255,255,.95);font:700 12px Manrope,system-ui,sans-serif;color:#06343c;box-shadow:0 4px 12px rgba(0,0,0,.15);max-width:calc(100% - 80px)}
+.dsrLead{color:#06343c;font-weight:800}.dsr-story p{margin:0 0 12px!important}
+.dmStick{position:sticky!important;top:var(--dmHeadH,60px);z-index:40;padding:6px 0!important;margin-top:6px!important;background:rgba(250,247,240,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 16px -12px rgba(6,52,60,.35)}
+.pvShM{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0 0 10px}
+.pvShM a,.pvShM button{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #cfe5e1;border-radius:12px 3px 12px 3px;background:#fff;color:#06343c;font:800 13px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.pvShM .ic{width:18px;height:18px;color:#0b6e7f}.pvShM .pvWa{background:#128c7e;color:#fff;border-color:#128c7e}.pvShM .pvWa .ic{color:#fff}
+.pvWid{grid-column:1/-1;border:1px solid #cfe5e1;border-radius:12px 3px 12px 3px;padding:8px 10px}
+.pvWid summary{display:flex;align-items:center;gap:8px;cursor:pointer;font:800 13px Manrope,system-ui,sans-serif;color:#06343c}.pvWid summary .ic{width:18px;height:18px;color:#0b6e7f}
+.pvWid p{font:500 13px/1.5 Manrope,system-ui,sans-serif;color:#24393d;margin:6px 0}.pvWid textarea{width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,monospace;border:1px solid #cfe5e1;border-radius:8px;padding:6px}
+/* today score */
+.scL{display:flex;align-items:center;gap:10px;margin:8px 0!important}
+.scB{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sc,#0b6e7f) calc(var(--s,0)*1%),#e6efee 0);position:relative}
+.scB::before{content:'';position:absolute;inset:5px;border-radius:50%;background:#fff}
+.scB b{position:relative;font:800 15px Manrope,system-ui,sans-serif;color:#06343c}
+.scB{--sc:#b4231a}.scB[style*="--s:4"],.scB[style*="--s:5"]{--sc:#a35a14}.scB[style*="--s:6"]{--sc:#0b6e7f}.scB[style*="--s:7"],.scB[style*="--s:8"],.scB[style*="--s:9"]{--sc:#15803d}
+.scW{--s:0}
+.scT{display:flex;flex-direction:column;min-width:0}.scT b{font:800 14px Manrope,system-ui,sans-serif;color:#06343c}.scT small{font:600 12px/1.4 Manrope,system-ui,sans-serif;color:#3d5d63}
+.dmSv{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:5px 11px;border-radius:12px 3px 12px 3px;font:800 13px/1.2 Manrope,system-ui,sans-serif}
+.dmSv .ic{width:16px;height:16px}.dmSv.on{background:#dcfce7;color:#14532d;border:1px solid #86efac}.dmSv.off{background:#f4f1ea;color:#5b4a2e;border:1px solid #e3d9c4}
+.dzArt{max-width:760px}.dzArt h3{margin:22px 0 6px;font:800 19px/1.3 Manrope,system-ui,sans-serif;color:#06343c}.dzArt p{font:500 16px/1.7 Manrope,system-ui,sans-serif;color:#24393d;margin:0 0 10px}
+.dzArt>h3:first-of-type::first-letter{color:#0b6e7f}
+.dzNow{float:right;width:260px;margin:4px 0 14px 22px;padding:14px 16px;border-radius:18px 4px 18px 4px;background:linear-gradient(160deg,#053b46,#0b6e7f);color:#e6f7f7}
+.dzNow h3{display:flex;gap:8px;align-items:center;margin:0 0 6px!important;color:#fff!important;font:800 16px Manrope,system-ui,sans-serif!important}.dzNow h3 .ic{width:18px;height:18px;color:#5eead4}
+.dzNow p{color:#cdeff0!important;font:500 13px/1.5 Manrope,system-ui,sans-serif!important}.dzNow ul{list-style:none;margin:0;padding:0}.dzNow li{padding:5px 0;border-top:1px solid rgba(255,255,255,.14);font:500 13px/1.4 Manrope,system-ui,sans-serif}.dzNow li b{display:block;color:#fff}
+@media(max-width:760px){.dzNow{float:none;width:auto;margin:0 0 14px}}
+/* wildlife picture cards */
+.wsLead{font:500 15px/1.6 Manrope,system-ui,sans-serif;color:#24393d;max-width:760px}
+.wsG{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.wsC .dmBd i{font-style:italic;font-weight:500}.wsC .wsN{display:block;font:600 12px Manrope,system-ui,sans-serif;color:#4a5e63;margin-top:4px}
+.wpG{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:8px 0 18px}
+.wpC{background:#fff;border:1px solid #dcebe8;border-radius:20px 6px 20px 6px;padding:14px 16px;box-shadow:0 6px 18px -12px rgba(6,52,60,.3);min-width:0}
+.wpC h3{margin:0 0 4px;font:800 17px/1.3 Manrope,system-ui,sans-serif}.wpC h3 a{color:#06343c;text-decoration:none}.wpC p{font:500 14px/1.55 Manrope,system-ui,sans-serif;color:#24393d;margin:6px 0}.wpC .wpS{font:600 12px Manrope,system-ui,sans-serif;color:#4a5e63}
+a.stat{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s}a.stat:hover{transform:translateY(-2px)}a.stat span{text-decoration:underline;text-underline-offset:3px}
+/* ===== 24.9.45 – one look across the site: type scale, link colours, cards, charts ===== */
+html body main h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.01em;color:#06343c}
+html body main h2{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:#06343c}
+html body main article h3,html body main .dmCard b,html body main .wild-card h3,html body main .dSee h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:17px;line-height:1.3}
+html body main article p,html body main .wild-card p,html body main .dSee p{font-size:14.5px;line-height:1.6}
+html body main a:not([class]){color:#08746f;text-underline-offset:3px}
+html body main a:not([class]):visited{color:#08746f}
+html body main h2 a,html body main h3 a,html body main h2 a:visited,html body main h3 a:visited,html body main .wild-card h3,html body main .wild-card h3 a{color:#06343c;text-decoration:none}
+html body main h2 a:hover,html body main h3 a:hover{text-decoration:underline;text-decoration-color:#5eead4;text-decoration-thickness:2px}
+html body main .wild-card,html body main .dSee{border-radius:20px 6px 20px 6px}
+html body main .dSee{border-left-width:1px}
+html body .onG a{border-radius:14px 4px 14px 4px}
+html body .onG a b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14px;color:#06343c}
+html body .clG i{background:#cfe6e2}
+html body .clG span.best i{background:linear-gradient(#0f9d8a,#08746f)}
+html body .clG span.cur b{color:#db2777}
+html body main .dxSrc{font-size:11px;letter-spacing:.02em}
+html body main small{font-size:12.5px}
+.dmStickM{flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:0!important;margin-right:0!important;max-width:100%}
+.dmStickM::-webkit-scrollbar{display:none}.dmStickM a,.dmStickM>*{flex:0 0 auto}
+html body .dmPlSw.dmStickM{display:flex!important;grid-template-columns:none!important;gap:6px!important}
+html body .dmPlSw.dmStickM>a{width:78px;min-height:58px}
+.dsrY td.wd{font-weight:800;color:#08746f;background:#e6f6f2}
+/* LIVE tag on the map entry also on desktop */
+header.bar nav.nav a[data-p="map"]{position:relative}
+header.bar nav.nav a[data-p="map"]::after{content:"LIVE";position:absolute;top:-5px;right:-8px;font:800 9px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:var(--coral,#e2694a);border-radius:6px;padding:2px 4px;pointer-events:none;box-shadow:0 0 0 2px #f8f5ef}
+@keyframes dmLivePulse{0%,100%{opacity:1}50%{opacity:.6}}
+@media (prefers-reduced-motion:no-preference){header.bar nav.nav a[data-p="map"]::after{animation:dmLivePulse 2.4s ease-in-out infinite}}
