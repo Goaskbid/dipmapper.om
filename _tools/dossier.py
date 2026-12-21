@@ -612,7 +612,7 @@ def baedeker(o):
     se = []
     bm = re.search(r'Best time</dt>\s*<dd[^>]*>(.*?)</dd>', _sec(pg, 'glance'), re.S)
     if bm: se.append('The best months are %s.' % _txt(bm.group(1)).replace('Also good:', '– also good:'))
-    elif o.get('months'): se.append('The best months are %s.' % mlist(o['months']))
+    elif o.get('months'): se.append(('It works in every month of the year.' if len(set(o['months'])) == 12 else 'The best months are %s.' % mlist(o['months'])))
     fest = [(_txt(a), _txt(b), _txt(c)) for a, b, c in re.findall(r'<li[^>]*>\s*([^<]{3,20}?)\s*<b>(.*?)</b>\s*(.*?)</li>', _sec(pg, 'fest', 2000), re.S)][:3]
     if fest: se.append(' '.join('In %s the town celebrates %s%s.' % (a, b, (' – ' + c) if c else '') for a, b, c in fest))
     tz = D.tzof(la, lo); su, sw = sun_times(la, lo, tz, 6), sun_times(la, lo, tz, 12)
@@ -626,7 +626,18 @@ def baedeker(o):
     ns = [(d, p) for d, p in near_places(la, lo, 60, n, 6) if p.get('w')][:3]
     if ns:
         out.append(('Beyond', ' '.join('%s – %s, %s away: %s' % (p['n'], p['a'].lower(), fk(d), re.split(r'(?<=[.!?])\s', (D.full.get(p['id']) or p['w']).replace('…', '').strip())[0].rstrip('.') + '.') for d, p in ns)))
-    return ''.join('<p><b class="dsrLead">%s.</b> %s</p>' % (E(h), E(t)) for h, t in out)
+    base = ''.join('<p><b class="dsrLead">%s.</b> %s</p>' % (E(h), E(t)) for h, t in out)
+    try:   # 24.9.46: the Baedeker of water – activities, wildlife, risks and a day here, every name linked to its page
+        import story_all as SA
+        SA.DS = sys.modules[__name__]
+        global _ONTO
+        if '_ONTO' not in globals() or _ONTO is None: _ONTO = SA.Onto()
+        pts = [(la, lo)]; seed = n + (o.get('a') or '')
+        ex = [('A day here', SA.p_day(_ONTO, pts, o.get('cc'), seed)), ('Activities', SA.p_activities(_ONTO, pts, seed, {o.get('url'), o.get('u'), n})), ('Wildlife', SA.p_wildlife(_ONTO, pts, seed)), ('Fishing', SA.p_fishwaters(_ONTO, pts, seed)), ('Risks', SA.p_risks(_ONTO, pts, seed))]
+        base += ''.join('<p><b class="dsrLead">%s.</b> %s</p>' % (E(h), t) for h, t in ex if t)
+    except Exception as e: print('baedeker extras:', str(e)[:80])
+    return base
+_ONTO = None
 
 def dossier(o, full=True):
     """o: dict n, a, la, lo, cc, w, months, url, phone, email, price, address, notes{what,good,when,get,plan,local}."""
@@ -842,7 +853,8 @@ def venue_rows(v, cc, town):
     if v['g'] == 'bars' and drink: rows.append(('glass', 'What to order', 'Locally the order of the hour is %s.' % E(drink)))
     elif dish:
         cu = (t.get('cuisine') or '').replace('_', ' ').replace(';', ', ')
-        rows.append(('bowl', 'What to order', ('The kitchen lists %s. ' % E(cu) if cu else '') + 'A national classic by the water: %s – ask whether it is on today.' % E(pick(seed, dish))))
+        cg = _cuisine(t)
+        rows.append(('bowl', 'What to order', ('The kitchen is %s. ' % E(_join(cg)) if cg else '') + 'A national classic by the water: %s – ask whether it is on today.' % E(pick(seed, dish))))
     bk = []
     if t.get('reservation') in ('required', 'yes', 'recommended'): bk.append({'required': 'Reservations are required.', 'yes': 'Takes reservations.', 'recommended': 'Booking is recommended.'}[t['reservation']])
     elif t.get('reservation') == 'no': bk.append('No reservations – just turn up.')
@@ -895,16 +907,51 @@ def place_rows(r):
     dk = D.darkG.near(la, lo, 150, 1)
     if dk: rows.append(('moon', 'Night sky', 'Certified dark sky at %s, %s away – best around new moon (<a href="/night-sky">dates</a>).' % (E(dk[0][1][1]), fk(dk[0][0]))))
     return rows
+GENCU = {'pizza', 'burger', 'ice cream', 'coffee shop', 'sandwich', 'kebab', 'friture', 'fast food', 'chicken', 'international', 'american', 'cake', 'breakfast', 'local'}
+def _cuisine(t):
+    cs = [c.strip().replace('_', ' ') for c in re.split(r'[;,]', t.get('cuisine') or '') if c.strip()]
+    good = [c for c in cs if c.lower() not in GENCU]
+    return good[:3]
 def venue_teaser(v, town):
-    t = v['t']; seed = v['k']; cu = (t.get('cuisine') or '').replace('_', ' ').replace(';', ', ')
-    cuw = cu if cu else {'fish': 'fish and seafood', 'food': 'food', 'bars': 'drinks'}[v['g']]
+    """24.9.46: a Baedeker-style portrait of the venue – where it sits, what the water and the town around it are,
+    what to order and when the light is best; every named place links to its page."""
+    t = v['t']; seed = v['k']; la, lo = v['la'], v['lo']; nm = E(t['name'])
+    cc = D.cc(la, lo)
+    tw = None
+    try:
+        import story_all as SA
+        SA.DS = sys.modules[__name__]
+        global _ONTO
+        if _ONTO is None: _ONTO = SA.Onto()
+        tt = _ONTO.town_near(la, lo, 15)
+        if tt: tw = '<a href="/%s">%s</a>' % (tt[1][0], E(tt[1][1]))
+    except Exception: pass
+    twn = tw or E(town or 'the area')
+    water = None
+    for d, x in D.nx(la, lo, 1.5):
+        if x[1] in ('Q23397', 'Q40080', 'Q131681', 'Q46831', 'Q283202', 'Q4022') and x[4]: water = (d, x[4]); break
     by = WHYV.get(t.get('dm:water'), ' by the water')
-    s = pick(seed, TEASE[v['g']]).format(n=E(t['name']), town=E(town or 'the area'), cu=(' – %s' % E(cu)) if cu else '', cuw=E(cuw), by=by)
+    cu = _cuisine(t)
+    kind = {'fish': 'fish restaurant', 'food': 'restaurant', 'bars': 'bar'}[v['g']]
+    out = []
+    if water: out.append(pick(seed, ['%s is a %s in %s, %s from %s.', 'In %s%s, %s sits %s from %s.'][:1]) % (nm, kind, twn, fk(water[0]), E(water[1])))
+    else: out.append(pick(seed, ['%s is a %s%s in %s.', 'In %s, %s is a %s%s.'][:1]) % (nm, kind, by, twn))
+    if cu: out.append(pick(seed, ['The kitchen is %s.', 'On the menu: %s cooking.', 'Expect %s cooking.']) % E(_join(cu)))
+    dish = (D.food['dish'].get(cc or '') or [])
+    drink = D.food['drink'].get(cc or '') or ''
+    if isinstance(drink, list): drink = pick(seed, drink)
+    if v['g'] == 'bars' and drink: out.append('The local order of the evening is %s.' % E(drink))
+    elif dish and v['g'] != 'bars': out.append(pick(seed, ['Ask whether they have %s today – the classic of this coast.', 'If it is on the board, order %s.', 'The dish this country does best by the water is %s; ask for it.']) % E(pick(seed, dish)))
+    if t.get('outdoor_seating') == 'yes': out.append(pick(seed, ['There are tables outside.', 'You can sit outdoors.', 'In good weather the tables are outside.']))
+    ns = [(d, p) for d, p in D.plG.near(la, lo, 8, 3) if d > 0.05][:1]
+    if ns: out.append('From here it is %s to %s.' % (fk(ns[0][0]), '<a href="%s">%s</a>' % (E(ns[0][1].get('u') or '#'), E(ns[0][1]['n'])) if ns[0][1].get('u') else E(ns[0][1]['n'])))
     if t.get('description'):
-        dsc = t['description'][:300]
+        dsc = t['description'].strip()
+        if dsc.isupper(): dsc = dsc.capitalize()
+        dsc = dsc[:300]
         if len(t['description']) > 300: dsc = dsc[:dsc.rfind('.') + 1] if '.' in dsc else ''
-        if dsc: s += ' ' + E(dsc)
-    return s
+        if dsc: out.append('In its own words: “%s”' % E(dsc.rstrip()))
+    return ' '.join(out)
 GENERIC = []
 try:
     sys.path.insert(0, os.path.join(R, '_tools')); import curate_osm as _co

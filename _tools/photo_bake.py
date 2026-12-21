@@ -11,7 +11,7 @@ UA = 'DipMapperPhotos/1.0 (https://dipmapper.com; info@dipmapper.com) python-url
 API = 'https://commons.wikimedia.org/w/api.php'
 FEAT, QI = 'incategory:Featured_pictures_on_Wikimedia_Commons', 'incategory:Quality_images'
 LIC = re.compile(r'^(CC0( 1\.0)?|CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)|Public domain( mark)?|PDM( 1\.0)?)$', re.I)  # 24.9.39: no NC/ND, no unclear licences
-BAD = re.compile(r'\b(map|karte|carte|mapa|logo|icon|flag|coat of arms|wappen|diagram|chart|stamp|coin|banknote|screenshot|poster|portrait|selfie|wedding|nude|naked|bikini|people|crowd|protest|accident|grave|tomb|document|scan|drawing)\b', re.I)
+BAD = re.compile(r'\b(page|book|pilot|norie|table|index|text|scan|plate|engraving|drawing|lithograph|illustration|manuscript|newspaper|pdf|djvu|1[0-8]\d\d|map|karte|carte|mapa|logo|icon|flag|coat of arms|wappen|diagram|chart|stamp|coin|banknote|screenshot|poster|portrait|selfie|wedding|nude|naked|bikini|people|crowd|protest|accident|grave|tomb|document|scan|drawing)\b', re.I)
 def key(n, la, lo):
     n = str(n or '').strip().lower()
     return '%s|%s|%s' % (n, '-' if la is None else '%.2f' % la, '-' if lo is None else '%.2f' % lo)
@@ -118,7 +118,7 @@ def main(minutes=20):
         e = load(bucket(t[1], t[2], key(t[0], t[1], t[2]))).get(key(t[0], t[1], t[2]))
         if not e or e.get('v') not in (3, 4): return (0 if not e else 1, e.get('at', '') if e else '')  # v3: up to four photos – older entries are refreshed
         age = (time.time() - time.mktime(time.strptime(e['at'], '%Y-%m-%d'))) / 864e2
-        if (e.get('r') and age > 365) or (not e.get('r') and age > 60): return (1, e['at'])
+        if (e.get('r') and age > 365) or (not e.get('r') and age > 7) or len(e.get('r') or []) < 3 and age > 14: return (1, e['at'])
         return None
     todo = [t for t in hero + card if due(t) is not None]
     todo.sort(key=lambda t: (t[3] != 1920, due(t)))

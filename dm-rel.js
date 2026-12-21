@@ -1,4 +1,6 @@
 /*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
+/* 24.9.46 – in Google's translation view (dipmapper-com.translate.goog) data files load straight from dipmapper.com (GitHub Pages allows it) */
+(function(W){try{if(!/\.translate\.goog$/i.test(location.hostname)||!W.fetch||W.__dmProxyFetch)return;W.__dmProxyFetch=1;var F=W.fetch.bind(W),HOME='https://dipmapper.com';W.fetch=function(u,o){try{var s=typeof u==='string'?u:(u&&u.url)||'';if(s&&!/^(data|blob):/i.test(s)){var a=new URL(s,location.href);if(/\.translate\.goog$/i.test(a.hostname)&&/\.(json|geojson|js|svg|txt|csv|webp|png|jpg)$/i.test(a.pathname)){var q=a.search.replace(/[?&]_x_tr_[a-z]+=[^&]*/g,'').replace(/^&/,'?');return F(HOME+a.pathname+(q&&q!=='?'?q:''),Object.assign({},o||{},{mode:'cors',credentials:'omit'}))}}}catch(e){}return F(u,o)}}catch(e){}})(window);
 /* DipMapper release layer – always fetched fresh */
 /* Navigation is immediately usable; no forced launch interstitial. */
 
@@ -176,7 +178,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',m);else m();ne
 (function(W,D){function fit(){var h=D.querySelector('header.bar,header.site,header.top,.dmHead,body>header');var hh=h?Math.round(h.getBoundingClientRect().height):60;if(h&&getComputedStyle(h).position!=='sticky'&&getComputedStyle(h).position!=='fixed')hh=0;D.documentElement.style.setProperty('--dmHeadH',hh+'px');var st=null;[].forEach.call(D.querySelectorAll('.dmPlSw'),function(n){n.classList.remove('dmStick','dmStickM');if(!st&&(W.innerWidth<700||n.getBoundingClientRect().height<=150)){n.classList.add('dmStick');if(W.innerWidth<700)n.classList.add('dmStickM');st=n}});var sh=st?st.getBoundingClientRect().height:0;[].forEach.call(D.querySelectorAll('.dmTabs,.dmTabRow'),function(t){t.style.top=st?(hh+sh)+'px':''})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',fit);else fit();W.addEventListener('resize',function(){clearTimeout(W._dmSt);W._dmSt=setTimeout(fit,200)})})(window,document);
 /* 24.9.45 – “Today” score on place cards (season, weather now, daylight, hazard seasons) */
-(function(W,D){W.DM_SCORE_V='8ca4099442b0';if(D.getElementById('dmScoreJs'))return;var s=D.createElement('script');s.id='dmScoreJs';s.defer=true;s.src='/dm-score.js?v=8ca4099442b0';(D.head||D.documentElement).appendChild(s);})(window,document);
+(function(W,D){W.DM_SCORE_V='03196a4f2d79';if(D.getElementById('dmScoreJs'))return;var s=D.createElement('script');s.id='dmScoreJs';s.defer=true;s.src='/dm-score.js?v=03196a4f2d79';(D.head||D.documentElement).appendChild(s);})(window,document);
 /* 24.9.45 – one clear season verdict for every card with a month strip: "In season now" or "Not now · best Nov–Jan" */
 (function(W){var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function ranges(ms){var on=[];for(var i=0;i<12;i++)on[i]=ms.indexOf(i)>=0;if(on.every(Boolean))return'all year';var st=0;while(on[st])st=(st+1)%12;var out=[],i2=0,k=st;for(var c=0;c<12;c++){var j=(st+c)%12;if(on[j]&&!on[(j+11)%12])k=j;if(on[j]&&!on[(j+1)%12])out.push(k===j?MN[k]:MN[k]+'–'+MN[j])}return out.join(', ')}
@@ -185,3 +187,8 @@ W.dmSeasonVerdict=function(ms,now){if(!ms||!ms.length)return'';if(now==null)now=
 (function(W,D){function go(){[].forEach.call(D.querySelectorAll('[data-svm]'),function(el){if(el.__sv)return;el.__sv=1;var ms=(el.getAttribute('data-svm')||'').split(',').filter(function(x){return x!==''}).map(Number),t=el.querySelector('.wsV');if(t&&W.dmSeasonVerdict)t.innerHTML=W.dmSeasonVerdict(ms)})}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
 /* 24.9.45 – every photo header rotates its photos, also on pages without the water script */
 (function(W,D){function go(){if(!D.querySelector('[data-heroph]')||D.querySelector('script[src*="/dm-water.js"]'))return;var s=D.createElement('script');s.src='/dm-water.js?v=c1329092cf86';s.defer=true;D.head.appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
+/* 24.9.46 – three photos on every card */
+window.DM_TOUR_V='336069d04883';
+(function(W,D){function go(){if(D.getElementById('dmGal3Js'))return;var s=D.createElement('script');s.id='dmGal3Js';s.defer=true;s.src='/dm-gal3.js?v=76633dd0c225';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
+/* 24.9.46 – languages like nestlyzer.com: globe in the header */
+(function(W,D){function go(){if(D.getElementById('dmLangJs'))return;var s=D.createElement('script');s.id='dmLangJs';s.defer=true;s.src='/dm-lang.js?v=e889aa50c99d';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);

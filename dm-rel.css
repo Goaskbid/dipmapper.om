@@ -2510,3 +2510,29 @@ header.bar nav.nav a[data-p="map"]{position:relative}
 header.bar nav.nav a[data-p="map"]::after{content:"LIVE";position:absolute;top:-5px;right:-8px;font:800 9px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:var(--coral,#e2694a);border-radius:6px;padding:2px 4px;pointer-events:none;box-shadow:0 0 0 2px #f8f5ef}
 @keyframes dmLivePulse{0%,100%{opacity:1}50%{opacity:.6}}
 @media (prefers-reduced-motion:no-preference){header.bar nav.nav a[data-p="map"]::after{animation:dmLivePulse 2.4s ease-in-out infinite}}
+/* 24.9.46 – the story section reads the same on every page type */
+html body .dsrSt{background:#fff!important;color:#24393d!important;padding-top:18px!important}
+html body .dsrSt h2{margin-top:0!important;color:#06343c!important}
+html body .dsrSt .dsr-story p{color:#24393d!important;font:500 15.5px/1.7 Manrope,system-ui,sans-serif!important;margin:0 0 12px!important}
+html body .dsrSt .dsr-story p b.dsrLead{color:#06343c!important}
+html body .dsrSt .dsr-story a{color:#08746f!important;text-decoration:underline;text-underline-offset:3px}
+html body .dsrSt .dsrSrc{color:#4a5e63!important;font-size:12.5px!important}
+html body .bwG{background:#23704a}html body .bwN{background:#56686c}
+/* 24.9.46 – three photos per card */
+.g3{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;margin:0 0 10px;border-radius:16px 4px 16px 4px;overflow:hidden;aspect-ratio:16/9;max-width:100%}
+.g3 figure{position:relative;margin:0;min-width:0;min-height:0;background:#d8ecea}
+.g3 figure:first-child{grid-row:1/3}
+.g3.g3n1{grid-template-columns:1fr;grid-template-rows:1fr}.g3.g3n1 figure:first-child{grid-row:auto}
+.g3.g3n2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.g3.g3n2 figure:first-child{grid-row:auto}
+.g3 img{width:100%;height:100%;object-fit:cover;display:block}
+.g3 figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:6px;padding:10px 6px 3px;background:linear-gradient(transparent,rgba(0,0,0,.55));font:500 9px/1.2 Manrope,system-ui,sans-serif;color:#fff}
+.g3 figcaption span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.g3 figcaption a{color:#fff!important;text-decoration:none!important;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.rkN{display:inline-grid;place-items:center;min-width:30px;height:24px;margin-right:8px;padding:0 6px;border-radius:10px 3px 10px 3px;background:#06343c;color:#5eead4;font:800 13px/1 Manrope,system-ui,sans-serif;vertical-align:2px}
+.rkNote{font:500 13.5px/1.55 Manrope,system-ui,sans-serif;color:#3d5d63;margin:6px 0 14px;max-width:760px}
+.g3 figure.g3M svg{width:100%;height:100%;display:block}
+.g3 figure.g3A .g3Art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:8px;text-align:center;background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--c) 55%,#5eead4),var(--c) 55%,#06343c);color:#fff}
+.g3 figure.g3A .ic{width:34%;max-width:56px;height:auto;aspect-ratio:1;opacity:.95}
+.g3 figure.g3A b{font:800 13px/1.25 Manrope,system-ui,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:92%}
+.g3 figure.g3A img{width:auto;height:14px;opacity:.85;filter:brightness(0) invert(1)}
+.g3 figure:not(:first-child).g3A b{font-size:11px}

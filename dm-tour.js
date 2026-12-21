@@ -36,17 +36,18 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
     var fold = function (t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' '); };
     var qt = fold(q).split(' ').filter(function (w) { return w.length >= 4 && !GENW.test(w); });
     var relT = function (title) { if (!qt.length) { var all = fold(q).split(' ').filter(function (w) { return w.length >= 4 && !/^(aerial|view|photo)$/.test(w); }); var tt = fold(title); return !all.length || all.filter(function (w) { return tt.indexOf(w) >= 0; }).length >= Math.min(2, all.length); } var t = fold(title); return qt.some(function (w) { return t.indexOf(w) >= 0 || (w.length > 6 && t.indexOf(w.slice(0, 6)) >= 0); }); };
+    var SCAN = /(\bpage\b|\bbook\b|pilot|norie|\bchart\b|\btable\b|\bindex\b|\btext\b|\bscan|\bmap\b|\bplate\b|engraving|drawing|lithograph|illustration|manuscript|newspaper|poster|stamp|\bcoin\b|logo|diagram|\bpdf\b|\bdjvu\b|\b1[0-8]\d\d\b)/i;
     var LICOK = function (l) { return /^(CC0|CC BY(-SA)? \d|Public domain|PDM)/i.test(String(l || '').trim()) && !/NC|ND/.test(l); };
     var minW = wd <= 800 ? 800 : 1600, ratio = wd <= 800 ? 1.1 : 1.2;
-    var key = 'dm_tour3_' + wd + '_' + q, c = null;
+    var key = 'dm_tour4_' + wd + '_' + q, c = null;
     try { c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t > 30 * 864e5) c = null; } catch (e) {}
     if (c) return Promise.resolve(c.v);
     /* 24.1: a photo checked in advance by the weekly job comes first */
     if (W.dmPreKey) {
       var g0 = ll && /^-?[\d.]+\|-?[\d.]+$/.test(ll) ? ll.split('|') : null, pk = W.dmPreKey(q, g0 ? g0[0] : null, g0 ? g0[1] : null);
       if (pk) return W.dmPre(pk).then(function (list) {
-        if (list === null && wd < 1280) return null;   /* 24.6.2: checked in advance, no free photo – no slow search on every visit; 24.9.45: big header photos always search live */
-        var x = (list || []).filter(function (y) { return !y.t || relT(y.t); })[0];
+        /* 24.9.46: an empty advance check never means no photo – search live (cached for 30 days) */
+        var x = (list || []).filter(function (y) { return (!y.t || relT(y.t)) && !SCAN.test(y.t || ''); })[0];
         if (x && x.s) { var src = wd <= 800 ? x.s.replace(/\/1280px-/, '/800px-') : x.s; return { src: src, page: x.p, by: x.a || 'Wikimedia Commons', lic: x.l }; }
         return net();
       });
@@ -66,7 +67,7 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
         for (var n = 0; n < ps.length; n++) {
           var ii = ps[n].imageinfo && ps[n].imageinfo[0]; if (!ii) continue;
           var md = ii.extmetadata || {}, lic = (md.LicenseShortName && md.LicenseShortName.value) || '';
-          if ((W.dmBadPhoto && W.dmBadPhoto(ii.url)) || ii.width < minW || ii.width < ii.height * ratio || !LICOK(lic) || !relT(ps[n].title)) continue;
+          if ((W.dmBadPhoto && W.dmBadPhoto(ii.url)) || ii.width < minW || ii.width < ii.height * ratio || !LICOK(lic) || !relT(ps[n].title) || SCAN.test(ps[n].title)) continue;
           var tmp = D.createElement('div'); tmp.innerHTML = (md.Artist && md.Artist.value) || ''; var by = (tmp.textContent || '').trim().slice(0, 60) || 'Wikimedia Commons';
           var v = { src: ii.thumburl || ii.url, page: ii.descriptionurl, by: by, lic: lic };
           try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}

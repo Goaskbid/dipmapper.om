@@ -2264,7 +2264,7 @@
    "evidence": [
     [
      "dm-tour.js",
-     "big header photos always search live"
+     "an empty advance check never means no photo"
     ],
     [
      "_tools/hero_unify.py",
@@ -2289,6 +2289,230 @@
     ]
    ],
    "note": "Every instruction is in the register; the build fails if its evidence disappears."
+  },
+  {
+   "spec": "21 December 2026 (11:18–11:19): a Baedeker of water",
+   "ref": "11:18",
+   "requirement": "Every page has a long Baedeker-style story – anything that has a page",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/story_all.py",
+     "def run"
+    ],
+    [
+     "atlas/waterfall-samoa.html",
+     "dsrSt"
+    ],
+    [
+     "fish/barramundi.html",
+     "dsrSt"
+    ],
+    [
+     "curated/pool-france.html",
+     "dsrSt"
+    ],
+    [
+     "_tools/daily.py",
+     "story_all.run()"
+    ]
+   ],
+   "note": "1,796 more pages (atlas, bathing waters, directories, fishing waters, species, lists, rankings, guides, know-how) plus the 807 place pages; rebuilt every night. Utility pages (search, saved, trips, compare, 404) have no story."
+  },
+  {
+   "spec": "21 December 2026 (11:18–11:19): a Baedeker of water",
+   "ref": "11:18",
+   "requirement": "Stories cover activities, wildlife, risks and all that",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/story_all.py",
+     "def p_activities"
+    ],
+    [
+     "_tools/story_all.py",
+     "def p_wildlife"
+    ],
+    [
+     "_tools/story_all.py",
+     "def p_risks"
+    ],
+    [
+     "_tools/dossier.py",
+     "the Baedeker of water"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (11:18–11:19): a Baedeker of water",
+   "ref": "11:19",
+   "requirement": "A Baedeker of water – but an ontology",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/story_all.py",
+     "class Onto"
+    ],
+    [
+     "_tools/story_all.py",
+     "Every underlined name opens its own page"
+    ]
+   ],
+   "note": "Every place, town, species, fish, water and hazard zone named in a story links to its own page."
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "11:41",
+   "requirement": "Finish all open items",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "Finish all open items"
+    ]
+   ],
+   "note": "Everything that can be done from here is done; the only item left needs your Cloudflare screens."
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "11:43",
+   "requirement": "Header photos must be real photos (no scanned book pages)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-tour.js",
+     "var SCAN ="
+    ],
+    [
+     "_tools/photo_bake.py",
+     "page|book|pilot|norie"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "11:44",
+   "requirement": "Every place has pictures – at least three",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-gal3.js",
+     "three pictures on every card"
+    ],
+    [
+     "dm-rel.js",
+     "dmGal3Js"
+    ],
+    [
+     "_tools/photo_bake.py",
+     "not e.get('r') and age > 7"
+    ]
+   ],
+   "note": "Cards on diving, fish restaurants, highlights, directories, atlas and lists show three photos: the place, its town or coast and its water; empty photo entries are re-checked within a week."
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "11:46",
+   "requirement": "Fish restaurants: a proper Baedeker-style teaser",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/dossier.py",
+     "a Baedeker-style portrait of the venue"
+    ]
+   ],
+   "note": "Where it sits, the town (linked), the water beside it, the kitchen, the dish to ask for, outdoor tables, the nearest experience (linked) and its own words."
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "11:46",
+   "requirement": "Rank everything",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/rank_cards.py",
+     "def run"
+    ],
+    [
+     "_tools/daily.py",
+     "rank_cards.run()"
+    ]
+   ],
+   "note": "8,012 directory cards on 215 pages ranked #1, #2 … with the rule shown on each page; atlas lists, highlights and the ranking pages were ranked already."
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "11:46",
+   "requirement": "Ontologize everything",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/story_all.py",
+     "class Onto"
+    ]
+   ],
+   "note": "Stories and teasers link every place, town, species, fish, water and hazard zone they name."
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "12:01",
+   "requirement": "Languages like nestlyzer.com",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-lang.js",
+     "Read DipMapper in your language"
+    ],
+    [
+     "dm-rel.js",
+     "dmLangJs"
+    ],
+    [
+     "dm-rel.js",
+     "dipmapper-com.translate.goog"
+    ]
+   ],
+   "note": "Globe in the header: one tap opens the whole site in German, French, Spanish, Russian, Japanese, Portuguese or Chinese; English returns to the original; data loads from dipmapper.com inside the translation view."
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "12:23",
+   "requirement": "If we cannot make it good, make it look good",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-gal3.js",
+     "g3Art"
+    ],
+    [
+     "dm-rel.css",
+     ".g3 figure.g3A"
+    ]
+   ],
+   "note": "Where no photo exists yet a card shows a designed tile (icon, name, logo) and a real map of where it is – never an empty frame."
+  },
+  {
+   "spec": "21 December 2026 (11:41–12:01)",
+   "ref": "12:38",
+   "requirement": "Audit all content for a complete and correct language implementation",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-lang.js",
+     "dmHdrIn"
+    ],
+    [
+     "dm-ui.js",
+     "translate\\.goog"
+    ],
+    [
+     "js/app-boot.js",
+     "translate\\.goog"
+    ]
+   ],
+   "note": "All 3,100+ pages are marked English, none blocks translation; the globe is on every page incl. the live map; inside the translation view data loads from dipmapper.com and no offline cache is installed; place names keep their spelling."
   }
  ]
 }

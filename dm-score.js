@@ -58,9 +58,9 @@
   function card(el) {
     if (el.__sc) return; el.__sc = 1;
     var la = +el.getAttribute('data-la'), lo = +el.getAttribute('data-lo'); if (!isFinite(la) || !isFinite(lo) || !el.getAttribute('data-la')) return;
-    var a = (el.querySelector('.hlH small, .kind, .kick .pill, .evH small, small') || {}).textContent || '';
+    var a = (el.querySelector('.hlH small, .kind, .kick .pill, .evH small') || {}).textContent || '';
     var box = D.createElement('p'); box.className = 'scL'; box.innerHTML = '<span class="scB scW"><b>…</b></span><span class="scT"><small>Checking today …</small></span>';
-    var anchor = el.querySelector('.hlM, .evM, .months, .kind, h3, h2'); if (anchor) anchor.insertAdjacentElement('afterend', box); else el.appendChild(box);
+    var anchor = null; ['.hlM', '.evM', '.months', '.kind', '.dmRpM', 'h3', 'h2'].some(function (q) { anchor = el.querySelector(q); return !!anchor; }); if (anchor) anchor.insertAdjacentElement('afterend', box); else el.appendChild(box);
     var it = {o: {la: la, lo: lo, a: a, ms: months(el)}, box: box};
     if ('IntersectionObserver' in W) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); Q.push(it); pump(); } }); }, {rootMargin: '300px'}); io.observe(el); }
     else { Q.push(it); pump(); }
