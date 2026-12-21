@@ -1,0 +1,142 @@
+/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
+/*! DipMapper 24.9.44 – map preview card. A tap on a map marker opens a card instead of a tooltip: photo, why it is worth it,
+   what you do there, its season this month (and what kind of season), one safety line, places that combine with it – each with
+   the reason – and Save, Share, Directions, Open the guide. Bottom sheet on phones, side card on wide screens. */
+(function (W, D) {
+  'use strict';
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var CAT = {warm: ['Thermal bath', 'Hot spring', 'Sauna & swim', 'Geysers'], nature: ['Waterfall', 'Lagoon', 'Fjord', 'Cave swimming', 'Glow-worm boat', 'Mountain lake', 'Ice trek', 'Fountains'],
+    boat: ['Kayaking', 'Rafting', 'Scenic cruise', 'Ferry', 'Boat trip', 'Island boat trip', 'Boat rental', 'Kayak rental', 'Jet ski', 'Wind sports', 'Culinary cruise', 'Conservation paddle', 'River tubing'],
+    swim: ['Beach', 'Drive-on beach', 'Swimming', 'Pool', 'Water park', 'Surf park', 'Surfing'],
+    dive: ['Diving', 'Snorkelling', 'Snorkelling trip', 'Wreck dive', 'Snorkel trail', 'Underwater art', 'Glass-bottom boat', 'Underwater heritage', 'Submarine'],
+    sea: ['Whale watching', 'Seal watching', 'Dolphin watching', 'Seabirds', 'Marine wildlife', 'Wildlife boat trip', 'Turtle watching', 'Shore wildlife', 'Shark watch', 'Seal centre', 'Bioluminescence', 'Salmon leap', 'Aquarium', 'Penguin watching', 'Polar bear watching', 'Flamingos']};
+  var ICO = {warm: 'spa', nature: 'leaf', boat: 'boat', swim: 'wave', dive: 'mask', sea: 'whale', other: 'pin'};
+  var WORD = {warm: 'warm water to soak in', nature: 'water landscape to walk to and look at', boat: 'time on the water by boat or paddle', swim: 'a place to swim', dive: 'snorkelling or diving under the surface', sea: 'wildlife from the shore or a boat', other: 'a water experience'};
+  var PAIR = {swim: {dive: 'snorkel the same water', boat: 'see the shore from the water', warm: 'warm up after a cold swim', sea: 'add wildlife to a beach day', nature: 'a walk to the water before the swim'},
+    dive: {swim: 'a lazy beach afternoon after the dives', boat: 'a surface day between dives', sea: 'more marine life, from above', warm: 'rest the body after diving', nature: 'a land day without decompression worries'},
+    boat: {swim: 'a swim stop on the way', dive: 'look under the water you sailed on', warm: 'warm up after the wind', sea: 'wildlife on the same water', nature: 'the same landscape from land'},
+    warm: {swim: 'a cold dip before the warm one', boat: 'a day on the water, an evening in warm water', nature: 'a walk, then a soak', dive: 'a soak after diving days', sea: 'wildlife by day, warm water by night'},
+    sea: {swim: 'a swim after the boat trip', boat: 'more time on the same water', dive: 'meet the animals under water too', warm: 'warm up after a cold boat ride', nature: 'the landscape the animals live in'},
+    nature: {swim: 'a swim near the walk', boat: 'the same water from a boat', warm: 'a soak after the walk', dive: 'the coast from below', sea: 'animals in the same landscape'}};
+  function cat(a) { for (var k in CAT) if (CAT[k].indexOf(a) >= 0) return k; var s = String(a || '').toLowerCase(); return /swim|beach|lido|pool|bath/.test(s) ? 'swim' : /dive|snork/.test(s) ? 'dive' : /boat|ferry|cruise|marina|kayak|paddle|sail|kite|surf|wind/.test(s) ? 'boat' : /thermal|spring|spa|sauna/.test(s) ? 'warm' : /whale|seal|bird|dolphin|wildlife|turtle/.test(s) ? 'sea' : /fall|lake|lagoon|fjord|island|wetland|reserve/.test(s) ? 'nature' : 'other'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function ic(n) { return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + n + '"/></svg>'; }
+  function km(a, b, c, d) { var p = Math.PI / 180, x = Math.sin((c - a) * p / 2), y = Math.sin((d - b) * p / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * p) * Math.cos(c * p) * y * y)); }
+  function fk(d) { return d < 1 ? Math.round(d * 1000) + ' m' : d < 10 ? d.toFixed(1) + ' km' : Math.round(d) + ' km'; }
+  function months(mask) { var o = []; for (var i = 0; i < 12; i++) if (mask >> i & 1) o.push(i + 1); return o; }
+  function mlist(ms) {
+    if (!ms.length) return ''; if (ms.length === 12) return 'all year';
+    var r = [], c = [ms[0]]; for (var i = 1; i < ms.length; i++) { if (ms[i] === c[c.length - 1] + 1) c.push(ms[i]); else { r.push(c); c = [ms[i]]; } } r.push(c);
+    if (r.length > 1 && r[0][0] === 1 && r[r.length - 1][r[r.length - 1].length - 1] === 12) { r[0] = r.pop().concat(r[0]); }
+    return r.map(function (x) { return x.length === 1 ? MN[x[0] - 1] : MN[x[0] - 1].slice(0, 3) + '–' + MN[x[x.length - 1] - 1].slice(0, 3); }).join(', ');
+  }
+  function kindOfSeason(c) { return c === 'sea' ? 'natural season – sightings are likely, never guaranteed' : (c === 'boat' || c === 'dive') ? 'operator season – boats and centres run in these months' : c === 'warm' ? 'open all year at most places' : 'best conditions'; }
+  function seasonChip(ms, mo, c) {
+    if (!ms.length) return '';
+    var on = ms.indexOf(mo) >= 0, near = ms.indexOf(mo % 12 + 1) >= 0 || ms.indexOf((mo + 10) % 12 + 1) >= 0;
+    var cls = on ? 'on' : near ? 'near' : 'off', lab = on ? (ms.length === 12 ? 'Good all year' : 'In season in ' + MN[mo - 1]) : near ? 'Edge of the season in ' + MN[mo - 1] : 'Off season in ' + MN[mo - 1];
+    return '<p class="pvS pvS-' + cls + '"><b>' + esc(lab) + '</b><small>Best: ' + esc(mlist(ms)) + ' · ' + esc(kindOfSeason(c)) + '</small></p>' +
+      '<span class="pvM" aria-hidden="true">' + MN.map(function (m, i) { return '<i class="' + (ms.indexOf(i + 1) >= 0 ? 'y' : '') + (i + 1 === mo ? ' now' : '') + '">' + m[0] + '</i>'; }).join('') + '</span>';
+  }
+  var IX = null, HZ = null;
+  function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function index() { return IX || (IX = get('/home-index.json').then(function (j) { return (j && j.p) || []; })); }
+  function hazards() { return HZ || (HZ = get('/water/kg/hazards.json').then(function (j) { return (j && j.r) || []; })); }
+  function photo(n, la, lo) {
+    function go() {
+      if (!W.dmPre || !W.dmPreKey) return Promise.resolve(null);
+      var k = W.dmPreKey(n, la, lo); if (!k) return Promise.resolve(null);
+      return W.dmPre(k).then(function (L) {
+        var x = (L || []).filter(function (y) { return y && y.s && /^https:\/\/upload\.wikimedia\.org\//.test(y.s) && y.a && y.l && (!y.t || !W.dmPhotoRel || W.dmPhotoRel({title: y.t}, {dataset: {name: n}})); })[0];
+        return x || null;
+      }).catch(function () { return null; });
+    }
+    if (W.dmPre) return go();
+    return new Promise(function (res) {
+      var s = D.createElement('script'); s.src = '/dm-photos.js?v=' + (W.DM_PHOTOS_V || '24944'); s.onload = function () { go().then(res); }; s.onerror = function () { res(null); }; D.head.appendChild(s);
+    });
+  }
+  var box = null, last = null;
+  function close() { if (!box) return; box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); setTimeout(function () { if (box && !box.classList.contains('on')) box.hidden = true; }, 220); if (last && last.focus) try { last.focus(); } catch (e) {} }
+  function shell() {
+    if (box) return box;
+    box = D.createElement('aside'); box.id = 'dmPv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Place preview'); box.hidden = true;
+    D.body.appendChild(box);
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && box.classList.contains('on')) close(); });
+    var y0 = null; box.addEventListener('touchstart', function (e) { if (e.target.closest('.pvGrip')) y0 = e.touches[0].clientY; }, {passive: true});
+    box.addEventListener('touchend', function (e) { if (y0 == null) return; var dy = e.changedTouches[0].clientY - y0; if (dy > 60) close(); else if (dy < -40) box.classList.add('tall'); y0 = null; }, {passive: true});
+    return box;
+  }
+  function fromCard(el) {
+    if (!el) return null;
+    var h = el.querySelector('h2,h3'), kind = el.querySelector('.kind, .hlH small, .evH small'), p = el.querySelector('.dsrT') || el.querySelector(':scope > p:not(.src):not(.hlL):not(.evL)');
+    var rows = [].slice.call(el.querySelectorAll('.dsrV dt')).filter(function (dt) { return !/combine/i.test(dt.textContent); }).slice(0, 4).map(function (dt) { return [dt.textContent.trim(), dt.nextElementSibling ? dt.nextElementSibling.innerHTML : '']; });
+    var ms = [].slice.call(el.querySelectorAll('.hlM i, .evM i')).map(function (i, k) { return i.classList.contains('on') ? k + 1 : 0; }).filter(Boolean);
+    return {title: h ? h.textContent.trim() : '', kind: kind ? kind.textContent.trim() : '', desc: p ? p.textContent.trim() : '', rows: rows, ms: ms, pn: el.getAttribute('data-pn')};
+  }
+  function open(o) {
+    last = D.activeElement; shell();
+    var mo = +(o.mo || (W.dmMapMonth || 0)) || (new Date().getMonth() + 1);
+    var hp = String(o.u || '').split('#'), here = location.pathname.replace(/\.html$/, '');
+    var hashEl = hp.length > 1 && (hp[0] === '' || hp[0].replace(/\.html$/, '') === here) ? D.getElementById(hp[1]) : null;
+    if (hashEl) o.u = '#' + hp[1];
+    var card = fromCard(hashEl);
+    box.hidden = false; box.classList.remove('tall');
+    box.innerHTML = '<div class="pvGrip" aria-hidden="true"></div><button type="button" class="pvX" aria-label="Close">' + ic('x') + '</button><figure class="pvPh pvLoad"></figure><div class="pvB"><p class="pvK"></p><h2 class="pvT">' + esc(o.n) + '</h2><p class="pvW pvLoad">Loading what we know about it …</p></div>';
+    requestAnimationFrame(function () { box.classList.add('on'); box.setAttribute('aria-hidden', 'false'); });
+    box.querySelector('.pvX').onclick = close; box.querySelector('.pvX').focus({preventScroll: true});
+    Promise.all([index(), hazards()]).then(function (r) {
+      var L = r[0], H = r[1], me = null;
+      if (o.u && o.u.charAt(0) === '/') me = L.filter(function (p) { return p.u === o.u; })[0];
+      if (!me) me = L.filter(function (p) { return p.n === o.n && Math.abs(p.la - o.la) < 0.05 && Math.abs(p.lo - o.lo) < 0.05; })[0];
+      var a = (me && me.a) || o.a || (card && card.kind.split('·')[0].trim()) || '', c = cat(a), la = +o.la, lo = +o.lo;
+      var ms = me && me.m ? months(me.m) : (card && card.ms.length ? card.ms : (o.m || []));
+      var why = (me && me.w) || (card && card.desc) || o.s || '';
+      var cut = /…$/.test(why); var sn = why.replace(/…$/, '').split(/(?<=[.!?])\s/); if (cut && sn.length > 1) sn.pop(); why = sn.slice(0, 2).join(' ') + (cut && sn.length === 1 && !/[.!?]$/.test(sn[0]) ? ' …' : '');
+      var where = (me && me.sub) || (card && card.kind.split('·').slice(1).join('·').trim()) || '';
+      var hz = H.filter(function (h) { return h[2].some(function (b) { return la >= b[0] && la <= b[2] && lo >= b[1] && lo <= b[3]; }) && (h[3].length === 12 || h[3].indexOf(mo) >= 0); });
+      var near = [];
+      L.forEach(function (p) { if (p === me || p.la == null || p.n === o.n) return; var d = km(la, lo, p.la, p.lo); if (d < 60 && d > 0.05) near.push({d: d, p: p}); });
+      near.sort(function (x, y) { return x.d - y.d; });
+      var comp = [], alt = [];
+      near.forEach(function (x) { var cc = cat(x.p.a); if (cc === c) { if (alt.length < 1) alt.push(x); } else if (comp.length < 2 && !comp.some(function (y) { return cat(y.p.a) === cc; })) comp.push(x); });
+      var rel = comp.concat(alt).slice(0, 3).map(function (x) {
+        var cc = cat(x.p.a), pm = x.p.m ? months(x.p.m) : [], both = ms.length && pm.length && ms.filter(function (m) { return pm.indexOf(m) >= 0; });
+        var an = String(x.p.a).toLowerCase(); an = /ing$/.test(an) ? an + ' spot' : an; var reason = cc === c ? 'Alternative – another ' + an : 'Pairs well – ' + ((PAIR[c] || {})[cc] || 'a different side of the same trip');
+        if (both && both.length && both.length < 12) reason += '; in season together ' + mlist(both);
+        return '<li><a href="' + esc(x.p.u || '/spots?lat=' + x.p.la + '&lon=' + x.p.lo) + '">' + esc(x.p.n) + '</a><small>' + esc(reason) + ' · ' + fk(x.d) + ' (straight line)</small></li>';
+      }).join('');
+      var url = o.u && o.u.charAt(0) === '/' ? o.u : (o.u && o.u.charAt(0) === '#' ? location.pathname.replace(/\.html$/, '') + o.u : '/spots?lat=' + la + '&lon=' + lo + '&name=' + encodeURIComponent(o.n));
+      var abs = 'https://dipmapper.com' + url;
+      var rows = card && card.rows.length ? '<dl class="pvR">' + card.rows.map(function (r2) { return '<dt>' + esc(r2[0]) + '</dt><dd>' + r2[1] + '</dd>'; }).join('') + '</dl>' : '';
+      var b = box.querySelector('.pvB');
+      b.innerHTML = '<p class="pvK" style="--c:' + esc((W.dmKindCol && W.dmKindCol(a)) || '#0b6e7f') + '">' + ic(ICO[c] || 'pin') + '<span>' + esc(a || 'Water place') + (where ? ' · ' + esc(where) : '') + '</span></p>' +
+        '<h2 class="pvT">' + esc(o.n) + '</h2>' + (why ? '<p class="pvW">' + esc(why) + '</p>' : '') +
+        '<p class="pvA"><button type="button" class="pvSave">' + ic('heart') + '<span>Save</span></button><button type="button" class="pvShare">' + ic('share') + '<span>Share</span></button><a class="pvDir" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + la + ',' + lo + '" target="_blank" rel="noopener">' + ic('compass') + '<span>Directions</span></a><a class="pvGo" href="' + esc(url) + '">' + ic('book') + '<span>Open the guide</span></a></p>' +
+        '<p class="pvDo">' + ic('sparkle') + '<span><b>What you do here:</b> ' + esc(WORD[c]) + '.</span></p>' +
+        seasonChip(ms, mo, c) +
+        (hz.length ? '<p class="pvH">' + ic('shield') + '<span><b>Know before:</b> ' + esc(hz.slice(0, 2).map(function (h) { return h[1]; }).join('; ')) + ' – <a href="/danger-zones">what to do</a></span></p>' : '') +
+        rows +
+        (rel ? '<h3 class="pvC">' + ic('pin') + ' Combine it with</h3><ul class="pvL">' + rel + '</ul>' : '') +
+'';
+      var sv = b.querySelector('.pvSave');
+      function inTrip() { try { var s = JSON.parse(localStorage.getItem('dm_trips') || 'null'); return !!(s && s.t && s.t.some(function (t) { return t.items.some(function (x) { return x.n === o.n; }); })); } catch (e) { return false; } }
+      function paint() { var on = inTrip(); sv.setAttribute('aria-pressed', on ? 'true' : 'false'); sv.lastChild.textContent = on ? 'Saved' : 'Save'; }
+      paint();
+      sv.onclick = function () { if (W.dmTrips && !inTrip()) { W.dmTrips.add([{n: o.n, u: url, la: la, lo: lo, a: a}]); } paint(); sv.classList.add('pop'); setTimeout(function () { sv.classList.remove('pop'); }, 350); };
+      b.querySelector('.pvShare').onclick = function () {
+        var text = 'Look at this: ' + o.n + (why ? ' – ' + why.split(/(?<=[.!?])\s/)[0] : '') + ' Shall we go?';
+        if (navigator.share) navigator.share({title: o.n, text: text, url: abs}).catch(function () {});
+        else W.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + abs), '_blank', 'noopener');
+      };
+      var go = b.querySelector('.pvGo');
+      if (hashEl) go.onclick = function (e) { e.preventDefault(); close(); hashEl.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+      photo((card && card.pn) || o.n, (card && card.pn) ? (hashEl && hashEl.getAttribute('data-la')) : la, (card && card.pn) ? (hashEl && hashEl.getAttribute('data-lo')) : lo).then(function (x) {
+        var f = box.querySelector('.pvPh'); if (!f) return;
+        if (!x) { f.classList.remove('pvLoad'); f.classList.add('pvNo'); f.style.setProperty('--c', (W.dmKindCol && W.dmKindCol(a)) || '#0b6e7f'); f.innerHTML = ic(ICO[c] || 'pin'); return; }
+        f.classList.remove('pvLoad'); f.innerHTML = '<img src="' + esc(x.s) + '" alt="' + esc(o.n) + '" referrerpolicy="no-referrer"><figcaption>' + esc(x.a) + ' · ' + esc(x.l) + ' · <a href="' + esc(x.p) + '" target="_blank" rel="noopener">Commons</a></figcaption>';
+      });
+    });
+  }
+  W.dmPreview = {open: open, close: close};
+})(window, document);

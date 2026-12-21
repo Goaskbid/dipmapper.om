@@ -2285,6 +2285,305 @@
      "data-cp=\"1\""
     ]
    ]
+  },
+  {
+   "id": "plan-your-visit-dossiers",
+   "name": "Plan-your-visit dossier on every place, town and spot page: story, month by month, when to go, getting there (airports, transit, town), tickets and cost, eat nearby, water and nature around, night sky, safety zones, combine with (24.9.43)",
+   "checks": [
+    [
+     "contains",
+     "pick-park-alpamare.html",
+     "class=\"dsr\""
+    ],
+    [
+     "contains",
+     "pick/wf-haifoss.html",
+     "class=\"dsr\""
+    ],
+    [
+     "contains",
+     "town-palma.html",
+     "class=\"dsr\""
+    ],
+    [
+     "contains",
+     "spot/kite-brouwersdam.html",
+     "class=\"dsr\""
+    ],
+    [
+     "contains",
+     "pick-park-alpamare.html",
+     "class=\"dsrY\""
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "dossier.run()"
+    ]
+   ]
+  },
+  {
+   "id": "highlight-guides",
+   "name": "Own guide page for every world highlight (/hl/…) with map, facts and full dossier (24.9.43)",
+   "checks": [
+    [
+     "exists",
+     "hl/caumasee.html"
+    ],
+    [
+     "contains",
+     "hl/caumasee.html",
+     "Plan your visit"
+    ],
+    [
+     "contains",
+     "highlights.html",
+     "dsrHL"
+    ]
+   ]
+  },
+  {
+   "id": "venue-dossiers",
+   "name": "Restaurants and bars: teaser, when to go (hours vs sunset), what to order, booking, cost, getting there (24.9.43)",
+   "checks": [
+    [
+     "contains",
+     "curated/fish-food-spain.html",
+     "class=\"dsrV\""
+    ],
+    [
+     "contains",
+     "fish-restaurants.html",
+     "class=\"ehTx\""
+    ]
+   ]
+  },
+  {
+   "id": "danger-zones-page",
+   "name": "Danger zones page: storm, tsunami, shark, algae and crocodile zones with seasons, sources, places inside and live alerts (24.9.43)",
+   "checks": [
+    [
+     "exists",
+     "danger-zones.html"
+    ],
+    [
+     "contains",
+     "danger-zones.html",
+     "Tsunami coasts"
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "zones_build.run()"
+    ]
+   ]
+  },
+  {
+   "id": "night-sky-page",
+   "name": "Night sky page: dark-sky places, Milky Way months, new moons, auroras, water that glows (24.9.43)",
+   "checks": [
+    [
+     "exists",
+     "night-sky.html"
+    ],
+    [
+     "contains",
+     "night-sky.html",
+     "Water that glows"
+    ]
+   ]
+  },
+  {
+   "id": "trips",
+   "name": "Trip lists: Add to trip everywhere, several trips, map, route order, months for all, notes, WhatsApp text, photo card, share link (24.9.43)",
+   "checks": [
+    [
+     "exists",
+     "dm-trips.js"
+    ],
+    [
+     "contains",
+     "trips.html",
+     "id=\"dmTrips\""
+    ],
+    [
+     "contains",
+     "dm-rel.js",
+     "dmTripsJs"
+    ],
+    [
+     "contains",
+     "dm-trips.js",
+     "wa.me"
+    ],
+    [
+     "contains",
+     "dm-trips.js",
+     "function collage"
+    ]
+   ]
+  },
+  {
+   "id": "photo-relevance",
+   "name": "Photos must carry a distinctive word of the place in the file name; no NC/ND licences; Wikipedia article images first (24.9.43)",
+   "checks": [
+    [
+     "contains",
+     "dm-photos.js",
+     "relOk"
+    ],
+    [
+     "contains",
+     "dm-tour.js",
+     "relT"
+    ],
+    [
+     "contains",
+     "_tools/photo_bake.py",
+     "def rel("
+    ],
+    [
+     "contains",
+     "dm-place.js",
+     "function relT"
+    ]
+   ]
+  },
+  {
+   "id": "wiki-stories",
+   "name": "Wikipedia story of each place (geotagged and name-matched, unchanged, CC BY-SA) baked nightly with live fallback (24.9.43)",
+   "checks": [
+    [
+     "exists",
+     "_tools/wiki_bake.py"
+    ],
+    [
+     "contains",
+     "dm-place.js",
+     "function wikiStory"
+    ]
+   ]
+  },
+  {
+   "id": "transit-and-prices",
+   "name": "Nearest public-transport stop (OSM) and country price level (World Bank) for dossiers, nightly (24.9.43)",
+   "checks": [
+    [
+     "exists",
+     "_tools/transit_bake.py"
+    ],
+    [
+     "exists",
+     "_tools/price_level.py"
+    ],
+    [
+     "exists",
+     "water/kg/airports.json"
+    ]
+   ]
+  },
+  {
+   "id": "map-preview-card",
+   "name": "Map marker preview card (home and page maps): photo, why, what you do, season with its kind, safety, combine with reasons, Save, Share, Directions, Open (24.9.44)",
+   "checks": [
+    [
+     "exists",
+     "dm-preview.js"
+    ],
+    [
+     "contains",
+     "dm-home.js",
+     "dmPreviewOpen"
+    ],
+    [
+     "contains",
+     "dm-place.js",
+     "dmPreviewOpen"
+    ],
+    [
+     "contains",
+     "dm-rel.js",
+     "dmPreviewOpen"
+    ],
+    [
+     "contains",
+     "dm-preview.js",
+     "Pairs well"
+    ]
+   ]
+  },
+  {
+   "id": "destination-guides",
+   "name": "Destination guide on every country page: story, best of by theme from all catalogues, when to go, getting around, know before, ready-made combinations (24.9.44)",
+   "checks": [
+    [
+     "contains",
+     "curated/switzerland.html",
+     "class=\"rgG\""
+    ],
+    [
+     "contains",
+     "water-experiences-switzerland.html",
+     "class=\"rgG\""
+    ],
+    [
+     "contains",
+     "index.html",
+     "class=\"rgDest\""
+    ],
+    [
+     "contains",
+     "_tools/daily.py",
+     "region_build.run()"
+    ]
+   ]
+  },
+  {
+   "id": "one-page-flow",
+   "name": "Entity pages: one save action, live widgets grouped (open only where relevant), one 'more around here', typed combine-with reasons (24.9.44)",
+   "checks": [
+    [
+     "contains",
+     "pick-whale-kaikoura.html",
+     "class=\"dsrLive\""
+    ],
+    [
+     "contains",
+     "pick-whale-kaikoura.html",
+     "class=\"dsrMore\""
+    ],
+    [
+     "contains",
+     "pick-whale-kaikoura.html",
+     "class=\"dsrWhy\""
+    ],
+    [
+     "contains",
+     "dm-trips.js",
+     "sv.remove()"
+    ]
+   ]
+  },
+  {
+   "id": "trip-month",
+   "name": "Trips: travel month with per-stop season status; saved places migrated into lists (24.9.44)",
+   "checks": [
+    [
+     "contains",
+     "dm-trips.js",
+     "tpMonth"
+    ],
+    [
+     "contains",
+     "dm-trips.js",
+     "dm_trips_mig"
+    ],
+    [
+     "contains",
+     "saved.html",
+     "id=\"dmTrips\""
+    ]
+   ]
   }
  ]
 }

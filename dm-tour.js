@@ -31,8 +31,14 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
   };
   function photo(q, wd, ll) {
     wd = wd || 1920;
+    /* 24.9.43: only clearly free licences (no NC/ND), and the file name must carry a distinctive word of what we asked for */
+    var GENW = /^(the|and|with|from|aerial|view|photo|beach|beaches|lake|lakes|river|sea|water|bay|coast|island|park|tour|trip|boat|summer|winter|swimming|swim|town|harbour|harbor|turquoise|blue|green|white|small|great|little|north|south|east|west)$/;
+    var fold = function (t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' '); };
+    var qt = fold(q).split(' ').filter(function (w) { return w.length >= 4 && !GENW.test(w); });
+    var relT = function (title) { if (!qt.length) { var all = fold(q).split(' ').filter(function (w) { return w.length >= 4 && !/^(aerial|view|photo)$/.test(w); }); var tt = fold(title); return !all.length || all.filter(function (w) { return tt.indexOf(w) >= 0; }).length >= Math.min(2, all.length); } var t = fold(title); return qt.some(function (w) { return t.indexOf(w) >= 0 || (w.length > 6 && t.indexOf(w.slice(0, 6)) >= 0); }); };
+    var LICOK = function (l) { return /^(CC0|CC BY(-SA)? \d|Public domain|PDM)/i.test(String(l || '').trim()) && !/NC|ND/.test(l); };
     var minW = wd <= 800 ? 800 : 1600, ratio = wd <= 800 ? 1.1 : 1.2;
-    var key = 'dm_tour2_' + wd + '_' + q, c = null;
+    var key = 'dm_tour3_' + wd + '_' + q, c = null;
     try { c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t > 30 * 864e5) c = null; } catch (e) {}
     if (c) return Promise.resolve(c.v);
     /* 24.1: a photo checked in advance by the weekly job comes first */
@@ -40,7 +46,7 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
       var g0 = ll && /^-?[\d.]+\|-?[\d.]+$/.test(ll) ? ll.split('|') : null, pk = W.dmPreKey(q, g0 ? g0[0] : null, g0 ? g0[1] : null);
       if (pk) return W.dmPre(pk).then(function (list) {
         if (list === null) return null;   /* 24.6.2: checked in advance, no free photo – no slow search on every visit */
-        var x = (list || [])[0];
+        var x = (list || []).filter(function (y) { return !y.t || relT(y.t); })[0];
         if (x && x.s) { var src = wd <= 800 ? x.s.replace(/\/1280px-/, '/800px-') : x.s; return { src: src, page: x.p, by: x.a || 'Wikimedia Commons', lic: x.l }; }
         return net();
       });
@@ -53,14 +59,14 @@ if(!W.dmPre){var PRE={};W.dmPreKey=function(n,la,lo){n=String(n||'').trim().toLo
     function one(i) {
       if (i >= tries.length) return Promise.resolve(null);
       var u = tries[i].charAt(0) === '@'
-        ? 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius=10000&ggscoord=' + encodeURIComponent(tries[i].slice(1)) + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=' + wd
+        ? 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius=3000&ggscoord=' + encodeURIComponent(tries[i].slice(1)) + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=' + wd
         : 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' + encodeURIComponent(tries[i] + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=' + wd;
       return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
         var ps = j.query && j.query.pages ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); }) : [];
         for (var n = 0; n < ps.length; n++) {
           var ii = ps[n].imageinfo && ps[n].imageinfo[0]; if (!ii) continue;
           var md = ii.extmetadata || {}, lic = (md.LicenseShortName && md.LicenseShortName.value) || '';
-          if ((W.dmBadPhoto && W.dmBadPhoto(ii.url)) || ii.width < minW || ii.width < ii.height * ratio || !/CC|Public domain|PD/i.test(lic)) continue;
+          if ((W.dmBadPhoto && W.dmBadPhoto(ii.url)) || ii.width < minW || ii.width < ii.height * ratio || !LICOK(lic) || !relT(ps[n].title)) continue;
           var tmp = D.createElement('div'); tmp.innerHTML = (md.Artist && md.Artist.value) || ''; var by = (tmp.textContent || '').trim().slice(0, 60) || 'Wikimedia Commons';
           var v = { src: ii.thumburl || ii.url, page: ii.descriptionurl, by: by, lic: lic };
           try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}

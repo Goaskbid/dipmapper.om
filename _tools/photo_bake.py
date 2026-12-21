@@ -32,6 +32,9 @@ def targets():
         for m in re.finditer(r'<div class="dmRot"[^>]*\bdata-name="([^"]+)"[^>]*data-la="(-?[\d.]+)" data-lo="(-?[\d.]+)"', s):
             q = html.unescape(m.group(1)); la, lo = float(m.group(2)), float(m.group(3)); k = key(q, la, lo)
             if k not in seen: seen.add(k); hero.append((q, la, lo, 1280))
+        for m in re.finditer(r'\bdata-pn="([^"]+)" data-la="(-?[\d.]+)" data-lo="(-?[\d.]+)"', s):   # 24.9.43: card photos (highlights, night sky, venue towns)
+            q = html.unescape(m.group(1)); la, lo = float(m.group(2)), float(m.group(3)); k = key(q, la, lo)
+            if k not in seen: seen.add(k); card.append((q, la, lo, 800))
         for m in re.finditer(r'<[^>]*\bdata-q="([^"]+)"[^>]*>', s):
             q = html.unescape(m.group(1)); ll = re.search(r'data-ll="(-?[\d.]+)\|(-?[\d.]+)"', m.group(0))
             la, lo = (float(ll.group(1)), float(ll.group(2))) if ll else (None, None)
@@ -67,6 +70,18 @@ def get(params):
     j = json.load(urllib.request.urlopen(r, timeout=40))
     if 'error' in j: raise RuntimeError(j['error'].get('code', 'error'))
     ps = list((j.get('query') or {}).get('pages', {}).values()); ps.sort(key=lambda p: p.get('index', 0)); return ps
+GEN = set('the and with from near over under park parks water waters beach beaches lake lakes river rivers sea bay island islands indoor outdoor national nature natural reserve spring springs thermal bath baths baden pool pools falls fall waterfall cave caves coast harbour harbor port marina boat boats trip tour tours cruise cruises ferry ferries centre center aquarium museum world sealife life resort hotel club grand great little small blue green white black north south east west upper lower saint santa playa plage praia strand spiaggia lago laguna lagoon see lac swim swimming diving snorkelling snorkeling kayak kayaking rafting whale watching dolphin bar restaurant lido place area town city old new spot site view point aerial summer winter turquoise photo'.split())
+def fold(s):
+    import unicodedata
+    return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', s or '').encode('ascii', 'ignore').decode().lower())
+def toks(q): return [w for w in fold(q.split('|')[0]).split() if len(w) >= 4 and w not in GEN]
+def rel(q, title):
+    """24.9.43: the file name must carry a distinctive word of the place or topic – no generic 'water park' or 'beach' matches."""
+    t = toks(q); ti = fold(title)
+    if not t:   # only generic words ("blue lagoon", "lake beach"): every word must be in the file name
+        a = [w for w in fold(q.split('|')[0]).split() if len(w) >= 4]
+        return bool(a) and all(w in ti or (len(w) > 5 and w[:5] in ti) for w in a)
+    return any(w in ti or (len(w) > 6 and w[:6] in ti) for w in t)
 def plain(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
 def find(q, la, lo, wd):
     minw, ratio = (800, 1.1) if wd <= 800 else (1600, 1.2)
@@ -74,14 +89,14 @@ def find(q, la, lo, wd):
     if la is not None: tries.append('@%s|%s' % (la, lo))
     out = []
     for t in tries:
-        if t.startswith('@'): ps = get({'generator': 'geosearch', 'ggsnamespace': '6', 'ggslimit': '30', 'ggsradius': '10000', 'ggscoord': t[1:]})
+        if t.startswith('@'): ps = get({'generator': 'geosearch', 'ggsnamespace': '6', 'ggslimit': '30', 'ggsradius': '3000', 'ggscoord': t[1:]})
         else: ps = get({'generator': 'search', 'gsrnamespace': '6', 'gsrlimit': '12', 'gsrsearch': t + ' filetype:bitmap'})
         time.sleep(0.5)
         for p in ps:
             ii = (p.get('imageinfo') or [{}])[0]; md = ii.get('extmetadata') or {}
             lic = plain((md.get('LicenseShortName') or {}).get('value'))
             w, h = ii.get('width') or 0, ii.get('height') or 1
-            if w < minw or w < h * ratio or not LIC.search(lic) or BAD.search(p.get('title', '')): continue
+            if w < minw or w < h * ratio or not LIC.search(lic) or BAD.search(p.get('title', '')) or not rel(q, p.get('title', '')): continue
             src = ii.get('thumburl') or ii.get('url')
             if not src or 'upload.wikimedia.org' not in src: continue
             au = plain((md.get('Artist') or {}).get('value'))[:60]
@@ -101,7 +116,7 @@ def main(minutes=20):
     hero, card = targets(); today = time.strftime('%Y-%m-%d')
     def due(t):
         e = load(bucket(t[1], t[2], key(t[0], t[1], t[2]))).get(key(t[0], t[1], t[2]))
-        if not e or e.get('v') != 3: return (0 if not e else 1, e.get('at', '') if e else '')  # v3: up to four photos – older entries are refreshed
+        if not e or e.get('v') not in (3, 4): return (0 if not e else 1, e.get('at', '') if e else '')  # v3: up to four photos – older entries are refreshed
         age = (time.time() - time.mktime(time.strptime(e['at'], '%Y-%m-%d'))) / 864e2
         if (e.get('r') and age > 365) or (not e.get('r') and age > 60): return (1, e['at'])
         return None

@@ -111,11 +111,15 @@
       var pts = j.pts || [], on = {}, cats = (j.cats || []).filter(function (c) { return pts.some(function (p) { return p[4] === c[0]; }); });
       cats.forEach(function (c) { on[c[0]] = true; });
       el.innerHTML = tmSvg(box, j);
-      el.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.tmSvg circle'); if (c) location.href = c.getAttribute('data-u'); });
+      el.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.tmSvg circle'); if (!c) return; var pt = pts.filter(function (p) { return p[3] === c.getAttribute('data-u'); })[0]; if (W.dmPreviewOpen && pt) W.dmPreviewOpen({ n: pt[0], u: pt[3], a: pt[5], la: pt[1], lo: pt[2], m: pt[6] }); else location.href = c.getAttribute('data-u'); });
       if (bar) {
         bar.innerHTML = (cats.length > 1 ? cats.map(function (c) { var n = pts.filter(function (p) { return p[4] === c[0]; }).length; return '<button type="button" class="on" aria-pressed="true" data-c="' + c[0] + '"><i style="background:' + c[2] + '"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + (c[3] || j.ic || 'pin') + '"/></svg></i>' + c[1] + ' <small>' + n + '</small></button>'; }).join('') : '') +
           (pts.some(inS) ? '<span class="tmInsK"><i aria-hidden="true"></i> In season now (' + MNS[MO - 1] + ') <small>' + pts.filter(inS).length + '</small></span>' : '') +
           '<button type="button" class="tmNear"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-locate"/></svg> Near me</button>';
+        /* 24.9.44: long filter rows fold after five kinds, so the map and the guide below stay in view */
+        var kb = bar.querySelectorAll('button[data-c]');
+        if (kb.length > 6) { [].slice.call(kb).sort(function (a, b) { return (+b.querySelector('small').textContent) - (+a.querySelector('small').textContent); }).slice(5).forEach(function (x) { x.classList.add('tmX'); });
+          var mb = D.createElement('button'); mb.type = 'button'; mb.className = 'tmMore'; mb.textContent = '+ ' + (kb.length - 5) + ' more kinds'; mb.onclick = function () { bar.classList.add('tmAll'); mb.remove(); }; bar.insertBefore(mb, bar.querySelector('.tmNear')); }
       }
       var map = null, src = null;
       function gj() { return { type: 'FeatureCollection', features: pts.filter(function (p) { return !p[4] || on[p[4]] !== false; }).map(function (p) { return { type: 'Feature', geometry: { type: 'Point', coordinates: [p[2], p[1]] }, properties: { n: p[0], u: p[3], c: p[4] || '', s: p[5] || '', ins: inS(p) ? 1 : 0 } }; }) }; }
@@ -169,6 +173,7 @@
             map.on('mouseleave', 'tm', function () { map.getCanvas().style.cursor = ''; });
             map.on('click', 'tm', function (e) {
               var f = e.features && e.features[0]; if (!f) return; var q = f.properties;
+              if (W.dmPreviewOpen) { W.dmPreviewOpen({ n: q.n, u: q.u, a: q.s, la: f.geometry.coordinates[1], lo: f.geometry.coordinates[0] }); return; }
               new maplibregl.Popup({ offset: 10, maxWidth: '260px' }).setLngLat(f.geometry.coordinates).setHTML('<b class="tmPn">' + String(q.n).replace(/</g, '&lt;') + '</b>' + (q.s ? '<small class="tmPs">' + String(q.s).replace(/</g, '&lt;') + '</small>' : '') + (q.ins == 1 ? '<small class="tmPin">In season now</small>' : '') + '<a class="tmPa" href="' + q.u + '">Open the guide →</a>').addTo(map);
             });
             el.classList.add('gl');
@@ -177,6 +182,7 @@
       });
     }).catch(function () { box.classList.add('nomap'); });
   }
+  W.dmTabMapNow = function (b) { tabMap(b); };
   function tabMaps() { each('.dmTabMap', function (b) { if (seen(b, 'tm')) return; lazy(b, function () { tabMap(b); }, '300px'); }); }
   function minis() { each('.dmMini', function (b) { if (seen(b, 'mm')) return; lazy(b, function () { mini(b); }, '500px'); }); }
 
@@ -521,7 +527,7 @@
           (ms ? '<span class="dmRpC" role="img" aria-label="Season: ' + esc(p.se) + '">' + MN.map(function (m, i) { return '<i class="' + (ms.indexOf(i) >= 0 ? 'on' : '') + (i === now ? ' now' : '') + '">' + m.charAt(0) + '</i>'; }).join('') + '</span>' : '');
         var h = c.querySelector('h2,h3'); h.parentNode.insertBefore(meta, h.nextSibling);
         withPre(function () { W.dmPre(W.dmPreKey(p.n, p.la, p.lo)).then(function (list) {
-          var x = (list || [])[0]; if (!x || !/^https:\/\/upload\.wikimedia\.org\//.test(x.s || '') || !x.a || !x.l || c.querySelector('.dmRpF')) return;
+          var x = (list || []).filter(function (y) { return !y.t || relT(c.dataset.pn, y.t); })[0]; if (!x || !/^https:\/\/upload\.wikimedia\.org\//.test(x.s || '') || !x.a || !x.l || c.querySelector('.dmRpF')) return;
           var f = D.createElement('figure'); f.className = 'dmRpF';
           f.innerHTML = '<img src="' + esc(x.s) + '" alt="' + esc(p.n) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption class="dmCred">' + esc(x.a) + ' · ' + esc(x.l) + ' · <a href="' + esc(x.p) + '" target="_blank" rel="noopener">Commons</a></figcaption>';
           var strip = c.querySelector('.dmCv'); if (strip) strip.remove();
@@ -532,11 +538,45 @@
     }).catch(function () {});
   }
   /* 24.9.39 – any card that names its place (data-pn + coordinates) gets the photo found in advance for it */
+  /* 24.9.43: a card photo must carry a distinctive word of the place name in its file name */
+  function relT(name, title) {
+    var GEN = /^(the|and|with|from|park|water|beach|lake|river|sea|bay|island|indoor|outdoor|national|nature|reserve|spring|springs|thermal|bath|baths|pool|falls|waterfall|cave|coast|harbour|harbor|port|marina|boat|trip|tour|tours|cruise|ferry|centre|center|aquarium|museum|world|resort|hotel|club|grand|great|little|small|blue|green|white|black|north|south|east|west|saint|santa|playa|plage|praia|strand|lago|laguna|lagoon|see|lac|swim|swimming|diving|snorkelling|kayaking|rafting|whale|watching|dolphin|place|town|city|old|new|spot|view|point)$/;
+    var f = function (t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' '); };
+    var w = f(name).split(' ').filter(function (x) { return x.length >= 4 && !GEN.test(x); }), t = f(title);
+    if (!w.length) { var a = f(name).split(' ').filter(function (x) { return x.length >= 4; }); return a.length > 0 && a.every(function (x) { return t.indexOf(x) >= 0; }); }
+    return w.some(function (x) { return t.indexOf(x) >= 0 || (x.length > 6 && t.indexOf(x.slice(0, 6)) >= 0); });
+  }
+
+  /* 24.9.43 – the Wikipedia story of a place, when the nightly run has not baked it yet: a geotagged article within 10 km
+     that carries a distinctive word of the place name; the intro is shown unchanged, marked and licensed (CC BY-SA 4.0). */
+  function wikiStory() {
+    each('section.dsr[data-n][data-la]', function (sec) {
+      if (seen(sec, 'wk') || sec.querySelector('.dsrWp')) return;
+      var st = sec.querySelector('.dsr-story'); if (!st) return;
+      lazy(sec, function () {
+        var nm = sec.getAttribute('data-n').split(/,| in | at | near /)[0], la = sec.getAttribute('data-la'), lo = sec.getAttribute('data-lo');
+        var GEN = /^(the|and|with|from|near|park|parks|water|beach|beaches|lake|lakes|river|sea|bay|island|islands|indoor|outdoor|national|nature|reserve|spring|springs|thermal|bath|baths|pool|falls|waterfall|cave|caves|coast|harbour|harbor|port|marina|boat|boats|trip|tour|tours|cruise|cruises|ferry|centre|center|aquarium|museum|world|resort|hotel|club|grand|great|little|small|blue|green|white|black|north|south|east|west|saint|santa|playa|plage|praia|strand|lago|laguna|lagoon|see|lac|swim|swimming|diving|snorkelling|snorkeling|kayak|kayaking|rafting|whale|watching|dolphin|place|area|town|city|old|new|spot|site|view|point)$/;
+        var f = function (t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' '); };
+        var tk = f(nm).split(' ').filter(function (w) { return w.length >= 4 && !GEN.test(w); }); if (!tk.length) return;
+        var A = 'https://en.wikipedia.org/w/api.php?format=json&origin=*&';
+        fetch(A + 'action=query&list=geosearch&gsradius=10000&gslimit=30&gscoord=' + la + '|' + lo).then(function (r) { return r.json(); }).then(function (j) {
+          var best = null;
+          ((j.query && j.query.geosearch) || []).forEach(function (c) { var t = ' ' + f(c.title) + ' ', h = tk.filter(function (w) { return t.indexOf(' ' + w + ' ') >= 0 || (w.length > 6 && t.indexOf(w.slice(0, 6)) >= 0); }).length; if (h && (!best || h > best.h || (h === best.h && c.dist < best.d))) best = {h: h, d: c.dist, t: c.title}; });
+          if (!best) return null;
+          return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(best.t.replace(/ /g, '_'))).then(function (r) { return r.ok ? r.json() : null; });
+        }).then(function (x) {
+          if (!x || !x.extract || x.extract.length < 120 || sec.querySelector('.dsrWp')) return;
+          var u = (x.content_urls && x.content_urls.desktop && x.content_urls.desktop.page) || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(x.title));
+          st.insertAdjacentHTML('beforeend', '<blockquote class="dsrWp" lang="en"><p>' + esc(x.extract) + '</p><footer>From Wikipedia, <a href="' + esc(u) + '" target="_blank" rel="noopener">“' + esc(x.title) + '”</a>, text unchanged, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer></blockquote>');
+        }).catch(function () {});
+      }, '600px');
+    });
+  }
   function prePhotoCards() {
     [].forEach.call(D.querySelectorAll('main [data-pn][data-la][data-lo]:not([data-pp])'), function (c) {
       c.dataset.pp = '1';
       withPre(function () { W.dmPre(W.dmPreKey(c.dataset.pn, +c.dataset.la, +c.dataset.lo)).then(function (list) {
-        var x = (list || [])[0]; if (!x || !/^https:\/\/upload\.wikimedia\.org\//.test(x.s || '') || !x.a || !x.l || c.querySelector('.dmRpF')) return;
+        var x = (list || []).filter(function (y) { return !y.t || relT(c.dataset.pn, y.t); })[0]; if (!x || !/^https:\/\/upload\.wikimedia\.org\//.test(x.s || '') || !x.a || !x.l || c.querySelector('.dmRpF')) return;
         var f = D.createElement('figure'); f.className = 'dmRpF';
         f.innerHTML = '<img src="' + esc(x.s) + '" alt="' + esc(c.dataset.pn) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption class="dmCred">' + esc(x.a) + ' · ' + esc(x.l) + (c.tagName === 'A' ? ' · Wikimedia Commons' : ' · <a href="' + esc(x.p) + '" target="_blank" rel="noopener">Commons</a>') + '</figcaption>';
         var strip = c.querySelector('.dmCv'); if (strip) strip.remove(); c.insertBefore(f, c.firstChild);
@@ -577,7 +617,7 @@
     var lab = D.getElementById('eatOrd'); if (lab) lab.textContent = secs[0]._d != null ? 'Countries closest to you come first.' : 'Countries with towns at their best this month come first.';
     var toc = D.querySelector('.dmIdToc'); if (toc) ord.forEach(function (sc) { var h = sc.querySelector('h3'); var l = h && toc.querySelector('a[href="#' + h.id + '"]'); if (l) toc.appendChild(l); });
   }
-  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { eatTowns(); richPicks(); prePhotoCards(); vizCards(); vizTables(); vizLists(); } catch (e) {} }
+  function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { eatTowns(); richPicks(); wikiStory(); prePhotoCards(); vizCards(); vizTables(); vizLists(); } catch (e) {} }
   W.addEventListener('load', function () { setTimeout(function () { try { vizCards(); } catch (e) {} }, 6000); });
   /* 24.9.37: every experience page links into the knowledge graph */
   (function () { var m = /^\/pick\/([a-z0-9-]+)/.exec(location.pathname), main = D.querySelector('main'); if (!m || !main || D.querySelector('.kgGx')) return;

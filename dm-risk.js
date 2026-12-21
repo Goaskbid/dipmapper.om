@@ -10,7 +10,7 @@
   // [kind, name, boxes [s,w,n,e], months, peak, what, source name, source url]
   var R = [
     ['storm', 'Atlantic hurricane season', [[8, -98, 46, -10]], [6, 7, 8, 9, 10, 11], [8, 9, 10], 'Hurricanes bring dangerous surf, rip currents, storm surge and beach closures. Season 1 June – 30 November, peak August–October.', 'NOAA National Hurricane Center', 'https://www.nhc.noaa.gov/climo/'],
-    ['storm', 'Eastern Pacific hurricane season', [[5, -120, 30, -85]], [5, 6, 7, 8, 9, 10, 11], [7, 8, 9], 'Hurricanes off Mexico and Central America, 15 May – 30 November.', 'NOAA National Hurricane Center', 'https://www.nhc.noaa.gov/climo/'],
+    ['storm', 'Eastern Pacific hurricane season', [[5, -120, 30, -92], [5, -92, 15.5, -86]], [5, 6, 7, 8, 9, 10, 11], [7, 8, 9], 'Hurricanes off Mexico and Central America, 15 May – 30 November.', 'NOAA National Hurricane Center', 'https://www.nhc.noaa.gov/climo/'],
     ['storm', 'Typhoon season (north-west Pacific)', [[5, 105, 40, 160]], [5, 6, 7, 8, 9, 10, 11], [8, 9], 'Typhoons can strike the Philippines, Taiwan, southern China, Japan and Korea in any month, most from July to October.', 'Japan Meteorological Agency', 'https://www.jma.go.jp/jma/indexe.html'],
     ['storm', 'Australian cyclone season', [[-26, 110, -9, 155]], [11, 12, 1, 2, 3, 4], [1, 2, 3], 'Cyclones affect northern Australia from November to April: rough seas, closures, cancelled reef trips.', 'Bureau of Meteorology', 'http://www.bom.gov.au/cyclone/'],
     ['storm', 'South Pacific cyclone season', [[-25, 160, -8, 180], [-25, -180, -8, -150]], [11, 12, 1, 2, 3, 4], [1, 2], 'Fiji, Vanuatu, Tonga, Samoa and New Caledonia: cyclones from November to April.', 'Fiji Meteorological Service', 'https://www.met.gov.fj/'],

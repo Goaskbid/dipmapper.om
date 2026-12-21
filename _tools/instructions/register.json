@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19",
+ "built": "2026-12-21",
  "scope": "DipMapper only – the other four sites are handled in their own threads",
  "items": [
   {
@@ -1558,6 +1558,336 @@
     ]
    ],
    "note": ""
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:34",
+   "requirement": "Descriptions far longer with real context and story, for every place and activity",
+   "status": "partial",
+   "evidence": [
+    [
+     "pick-park-alpamare.html",
+     "class=\"dsr\""
+    ],
+    [
+     "town-palma.html",
+     "class=\"dsr\""
+    ],
+    [
+     "_tools/dossier.py",
+     "def year_block"
+    ],
+    [
+     "_tools/wiki_bake.py",
+     "def match"
+    ]
+   ],
+   "note": "Every place, town, spot and highlight page now carries a Plan-your-visit dossier of eight to ten blocks built only from facts (about 400–700 words more per page) plus the Wikipedia story where one exists. Not five times everywhere yet: atlas and directory cards still rest on open-data facts; the Wikipedia stories bake over about four nights."
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:34",
+   "requirement": "Night sky and danger zones back – as an info element on places and activities and as separate crawlable pages",
+   "status": "done",
+   "evidence": [
+    [
+     "night-sky.html",
+     "Water that glows"
+    ],
+    [
+     "danger-zones.html",
+     "Tsunami coasts"
+    ],
+    [
+     "pick-park-alpamare.html",
+     "dsr-sky"
+    ],
+    [
+     "pick-park-alpamare.html",
+     "dsr-safe"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:34",
+   "requirement": "Bars and restaurants: teaser, when and why to go, signature dish, reservation, cost, pictures, how to get there",
+   "status": "partial",
+   "evidence": [
+    [
+     "curated/fish-food-spain.html",
+     "class=\"dsrV\""
+    ],
+    [
+     "fish-restaurants.html",
+     "class=\"ehTx\""
+    ]
+   ],
+   "note": "Done for all 748 mapped venues from their own open data: teaser, hours against sunset, booking (phone, website, reservation tag), menu link and payment, nearest airport, parking and the transit stop (filled nightly). What-to-order names the country’s classic dish by the water – no restaurant’s own signature dish is invented. Photos show the town around a venue, because free photos of single restaurants rarely exist; the World Bank price level fills in after the first nightly run."
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:34",
+   "requirement": "Find many more curate-able places – the site is too thin",
+   "status": "partial",
+   "evidence": [
+    [
+     "home-index.json",
+     "Rhine swim in Basel"
+    ],
+    [
+     "home-index.json",
+     "Great Blue Hole"
+    ]
+   ],
+   "note": "+112 hand-written places (Swiss rivers and lakes, Alps, Mediterranean, Black Sea, Russia, Belize, Asia, Americas, Oceania): 1,339 in the catalogue, 290 highlights with their own guide pages. It keeps growing every night."
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:36",
+   "requirement": "Catalogue look with nice and correct pictures (no unrelated photos like at Alpamare)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-photos.js",
+     "relOk"
+    ],
+    [
+     "dm-tour.js",
+     "relT"
+    ],
+    [
+     "_tools/photo_bake.py",
+     "def rel("
+    ],
+    [
+     "dm-rel.css",
+     ".hlC .dmRpF img{aspect-ratio:4/3}"
+    ]
+   ],
+   "note": "Every photo must carry a distinctive word of the place in its file name; Wikipedia article images come first; 9 stored photos with unrelated file names removed; 196 older stored photos without a file name on record are re-checked tonight under the strict rule."
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:36",
+   "requirement": "Holiday list builder: mark places for the next holiday, several trips",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-trips.js",
+     "function page"
+    ],
+    [
+     "trips.html",
+     "id=\"dmTrips\""
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:36",
+   "requirement": "Combine experiences in one trip",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-trips.js",
+     "function order"
+    ],
+    [
+     "pick-park-alpamare.html",
+     "dsrTrip"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:36",
+   "requirement": "Send by WhatsApp with a great teaser and multimedia",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-trips.js",
+     "wa.me"
+    ],
+    [
+     "dm-trips.js",
+     "function collage"
+    ]
+   ],
+   "note": "WhatsApp text with places, best months and route; Share with photos makes a 1080×1350 photo card and opens the phone’s share sheet; the link opens the same trip with photos and map."
+  },
+  {
+   "spec": "21 December 2026 (07:34–07:43)",
+   "ref": "21 Dec 07:43",
+   "requirement": "Deep audit and improvements: UI, design of every element, content, crawling",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/site_gate.py",
+     "D4"
+    ],
+    [
+     "_tools/sitemap.py",
+     "'hl'"
+    ]
+   ],
+   "note": "Gates, page checks, layout and contrast audits pass (see the test table); 290 new guide pages and two new topic pages in the sitemap."
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "21 Dec 08:55",
+   "requirement": "Deep forensic audit before building: DIPMAPPER PRODUCT EXPERIENCE AUDIT AND TRANSFORMATION PLAN",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/CHANGELOG.md",
+     "24.9.44"
+    ]
+   ],
+   "note": "Delivered as .docx and .pdf (14 pages, 13 sections, real records and screenshots); owner said build (09:01)."
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "Phase 1",
+   "requirement": "Map marker preview card instead of tooltip (bottom sheet on phones, side card on desktop)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-preview.js",
+     "Pairs well"
+    ],
+    [
+     "dm-home.js",
+     "dmPreviewOpen"
+    ],
+    [
+     "dm-place.js",
+     "dmPreviewOpen"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "Phase 1",
+   "requirement": "Consistent entity pages: one save action, grouped live widgets by type, one nearby block",
+   "status": "done",
+   "evidence": [
+    [
+     "pick-whale-kaikoura.html",
+     "class=\"dsrLive\""
+    ],
+    [
+     "pick-whale-kaikoura.html",
+     "class=\"dsrMore\""
+    ],
+    [
+     "dm-trips.js",
+     "sv.remove()"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "Phase 1/2",
+   "requirement": "Curated areas as destination guides using all catalogues (story, best of, when, getting around, know before, combinations)",
+   "status": "partial",
+   "evidence": [
+    [
+     "curated/switzerland.html",
+     "class=\"rgG\""
+    ],
+    [
+     "water-experiences-switzerland.html",
+     "class=\"rgG\""
+    ],
+    [
+     "_tools/region_build.py",
+     "INTRO"
+    ]
+   ],
+   "note": "72 country pages; hand-written openings for 11 countries, the others open with their own strongest places. More hand-written openings follow country by country."
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "Phase 2",
+   "requirement": "Recommendations with reasons: complements vs alternatives, in season together, straight-line distances labelled",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/dossier.py",
+     "Pairs well"
+    ],
+    [
+     "dm-preview.js",
+     "straight line"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "Phase 2",
+   "requirement": "Season meaning: natural season vs operator season, in / edge / off for the chosen month, never a guarantee",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-preview.js",
+     "never guaranteed"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "Phase 3",
+   "requirement": "Save, lists and sharing: one heart, lists = trips, saved places migrated, share entity and list, own photo in link previews",
+   "status": "partial",
+   "evidence": [
+    [
+     "dm-trips.js",
+     "dm_trips_mig"
+    ],
+    [
+     "_tools/dossier.py",
+     "def og_pages"
+    ]
+   ],
+   "note": "Own photo in shared links where a name-matched photo is on record (13 pages tonight, growing nightly as photos are re-checked)."
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "Phase 4",
+   "requirement": "Trip planning by month on any list (not only beach towns)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-trips.js",
+     "tpMonth"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "21 December 2026 (08:55–09:06): product transformation master instruction",
+   "ref": "09:06",
+   "requirement": "Complete user-journey and feature audit; simplify, regroup, highlight, de-emphasise; amazing to use and look at",
+   "status": "partial",
+   "evidence": [
+    [
+     "index.html",
+     "class=\"rgDest\""
+    ],
+    [
+     "dm-place.js",
+     "tmMore"
+    ]
+   ],
+   "note": "Home: country link list became destination cards; long filter rows fold; live widgets and “more around here” folded where they do not fit. Remaining regrouping of the home page sections is the next step."
   }
  ]
 }

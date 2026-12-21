@@ -1,9 +1,9 @@
-/* DIPMAPPER_SW_V38 (24.9.42) DIPMAPPER_SW_V37 (24.9.41) DIPMAPPER_SW_V36 (24.9.40) DIPMAPPER_SW_V35 (24.9.39) DIPMAPPER_SW_V34 (24.9.38) DIPMAPPER_SW_V33 (24.9.37) DIPMAPPER_SW_V32 (24.9.36) DIPMAPPER_SW_V31 (24.9.35) DIPMAPPER_SW_V30 (24.9.34) DIPMAPPER_SW_V29 (24.9.33) DIPMAPPER_SW_V28 (24.9.32) DIPMAPPER_SW_V27 (24.9.31: rebuilt flags and sources) DIPMAPPER_SW_V26 (24.9.30: new cache names for the new credit guard and styles) DIPMAPPER_SW_V25 (24.9.29: new cache names so every visitor fetches the new site-wide styles and scripts once)  DIPMAPPER_SW_V24 (23.46 images instant; supersedes DIPMAPPER_SW_V23 and V22) — always the latest site, offline copy of what you opened or saved.
+/* DIPMAPPER_SW_V40 (24.9.44) DIPMAPPER_SW_V39 (24.9.43) DIPMAPPER_SW_V38 (24.9.42) DIPMAPPER_SW_V37 (24.9.41) DIPMAPPER_SW_V36 (24.9.40) DIPMAPPER_SW_V35 (24.9.39) DIPMAPPER_SW_V34 (24.9.38) DIPMAPPER_SW_V33 (24.9.37) DIPMAPPER_SW_V32 (24.9.36) DIPMAPPER_SW_V31 (24.9.35) DIPMAPPER_SW_V30 (24.9.34) DIPMAPPER_SW_V29 (24.9.33) DIPMAPPER_SW_V28 (24.9.32) DIPMAPPER_SW_V27 (24.9.31: rebuilt flags and sources) DIPMAPPER_SW_V26 (24.9.30: new cache names for the new credit guard and styles) DIPMAPPER_SW_V25 (24.9.29: new cache names so every visitor fetches the new site-wide styles and scripts once)  DIPMAPPER_SW_V24 (23.46 images instant; supersedes DIPMAPPER_SW_V23 and V22) — always the latest site, offline copy of what you opened or saved.
    Pages and data: always asked fresh from the server (no 10-minute browser cache); the saved copy is used only when offline.
    Versioned scripts and styles (?v=…): served from cache – a new release changes the version, so they can never be stale.
    Never touches other websites: map tiles, photos, weather and ads always go straight to the network. */
-const SHELL_CACHE = 'dipmapper-v38-shell';
-const ASSET_CACHE = 'dipmapper-v38-assets';
+const SHELL_CACHE = 'dipmapper-v40-shell';
+const ASSET_CACHE = 'dipmapper-v40-assets';
 const PAGE_CACHE = 'dipmapper-pages'; // also filled by the Save button (saved places work offline)
 const KEEP = [SHELL_CACHE, ASSET_CACHE, PAGE_CACHE];
 const SHELL = ['/', '/spots', '/saved.html', '/offline.html', '/ds2.css', '/fonts.css', '/icons.svg', '/icon-192.png'];

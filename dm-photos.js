@@ -48,6 +48,13 @@ function show(box,photos){
  if(verified&&box.dataset.hero){var hero=D.querySelector('.dmSpHero');if(hero)hero.hidden=true;}
 }
 function ph(box,state){if(state!=='load'){box.hidden=true;box.replaceChildren();return;}var ic=box.dataset.q?'fish':'wave';box.hidden=false;box.classList.remove('on');box.classList.add('dmPh0');box.innerHTML='<div class="dmPhB"><span class="dmPhI"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+ic+'"/></svg></span><img class="dmPhL" src="/img/logo25-a5bb62b7bc.webp" alt="DipMapper" width="150" height="37"><span class="dmPhT">'+(state==='load'?'Loading photos…':'No free photo of '+(box.dataset.name?esc(box.dataset.name):'this place')+' yet')+'</span></div>';}
+
+/* 24.9.43: a photo must belong to the place – its file name has to carry a distinctive word of the place name (or of the topic for topic pages). Generic words such as "water park", "beach" or "lake" never count on their own. */
+var GEN=/^(the|and|with|from|near|over|under|park|parks|water|waters|beach|beaches|lake|lakes|river|rivers|sea|bay|island|islands|indoor|outdoor|national|nature|natural|reserve|spring|springs|thermal|bath|baths|baden|pool|pools|falls|fall|waterfall|cave|caves|coast|harbour|harbor|port|marina|boat|boats|trip|tour|tours|cruise|cruises|ferry|ferries|centre|center|aquarium|museum|world|sealife|life|resort|hotel|club|grand|great|little|small|blue|green|white|black|north|south|east|west|upper|lower|saint|santa|playa|plage|praia|strand|spiaggia|lago|laguna|lagoon|see|lac|tour|swim|swimming|diving|snorkelling|snorkeling|kayak|kayaking|rafting|whale|watching|dolphin|beach|bar|restaurant|lido|place|area|town|city|old|new|spot|site|view|point)$/;
+function fold(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ')}
+function toks(s){return fold(s).split(' ').filter(function(w){return w.length>=4&&!GEN.test(w)})}
+function relOk(p,box){var nm=box.dataset.q||box.dataset.name||'';var t=toks(nm.split('|')[0]);var ti=fold((p.title||'')+' '+(p.alt||''));if(!t.length){var all=fold(nm.split('|')[0]).split(' ').filter(function(w){return w.length>=4});return all.length>0&&all.every(function(w){return ti.indexOf(w)>=0||(w.length>5&&ti.indexOf(w.slice(0,5))>=0)})}for(var i=0;i<t.length;i++){if(ti.indexOf(t[i])>=0||(t[i].length>6&&ti.indexOf(t[i].slice(0,6))>=0))return true}return false}
+W.dmPhotoRel=relOk;
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function path(){return location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/'}
 function load(box){
@@ -56,24 +63,26 @@ function load(box){
  var rawA=box.dataset.la,rawB=box.dataset.lo,a=Number(rawA),b=Number(rawB),q=box.dataset.q,request;
  /* 24.0: several searches in turn – exact name, then photos taken at the place, then the plain name – until there are three photos */
  var S=function(x){return API+'&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch='+encodeURIComponent('filetype:bitmap '+x)},nm=(box.dataset.name||'').trim(),geo=rawA&&rawB&&Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180,reqs=[];
+ var wpEl=box.dataset.hero&&D.querySelector('[data-wp]'),wp=wpEl&&wpEl.getAttribute('data-wp');if(wp&&!q)reqs.push({wk:1,u:'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&titles='+encodeURIComponent(wp)+'&generator=images&gimlimit=30&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280'});
  if(q){reqs.push(S('"'+q+'"'),S(q));}
- else{if(nm)reqs.push(S('"'+nm+'"'));if(geo)reqs.push(API+'&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius=3000&ggscoord='+a+'|'+b);if(nm)reqs.push(S(nm));if(geo)reqs.push(API+'&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius=10000&ggscoord='+a+'|'+b);}
+ else{if(nm)reqs.push(S('"'+nm+'"'));if(geo)reqs.push(API+'&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius=3000&ggscoord='+a+'|'+b);if(nm)reqs.push(S(nm));}
  if(!reqs.length){box.hidden=true;return;}
  request=reqs[0];
- var key='dm_refphotos_v2_'+(q||a.toFixed(3)+','+b.toFixed(3));
+ var key='dm_refphotos_v3_'+(q||a.toFixed(3)+','+b.toFixed(3));
  try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&typeof c.at==='number'&&c.at<=Date.now()&&Date.now()-c.at<TTL){var cached=rows(c.rows,false);if(cached.length){show(box,cached);return;}}}catch(e){}
  ph(box,'load');
  var got=[];
  /* 24.1: photos checked in advance by the weekly job (licence, size, distance to the place, name) come first */
  var pk=W.dmPreKey&&W.dmPreKey(q||nm,geo?a:null,geo?b:null);
- if(pk){W.dmPre(pk).then(function(list){var pr=rows((list||[]).map(function(x){return {src:x.s,page:x.p,author:x.a,licence:x.l,licence_url:x.u,title:x.t,alt:x.t?x.t.replace(/^File:|\.jpe?g$/gi,'').replace(/_/g,' '):'',pre:true}}),false);if(pr.length>=2){show(box,pr);return}got=pr;one(0)});return;}
+ if(pk){W.dmPre(pk).then(function(list){var pr=rows((list||[]).map(function(x){return {src:x.s,page:x.p,author:x.a,licence:x.l,licence_url:x.u,title:x.t,alt:x.t?x.t.replace(/^File:|\.jpe?g$/gi,'').replace(/_/g,' '):'',pre:true}}),false);pr=pr.filter(function(x){return !x.title||relOk(x,box)});if(pr.length>=2){show(box,pr);return}got=pr;one(0)});return;}
  function one(i){
   if(i>=reqs.length||got.length>=3){var photos=rows(got,false);if(photos.length){try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),rows:photos}))}catch(e){}}show(box,photos);return;}
   var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},8000);
-  fetch(reqs[i],{signal:controller.signal,credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Photo service unavailable');return r.json()}).then(function(j){if(j.error)throw Error('Photo query rejected');var bad=W.dmBadPhoto;pick(j.query&&j.query.pages).forEach(function(p){if(!(bad&&bad(p.src))&&!got.some(function(g){return g.src===p.src}))got.push(p)})}).catch(function(){}).then(function(){clearTimeout(timer);one(i+1)});
+  var rq=reqs[i],wk=rq&&rq.wk;fetch(wk?rq.u:rq,{signal:controller.signal,credentials:'omit'}).then(function(r){if(!r.ok)throw Error('Photo service unavailable');return r.json()}).then(function(j){if(j.error)throw Error('Photo query rejected');var bad=W.dmBadPhoto;pick(j.query&&j.query.pages).forEach(function(p){if(!(bad&&bad(p.src))&&(wk||relOk(p,box))&&!got.some(function(g){return g.src===p.src}))got.push(p)})}).catch(function(){}).then(function(){clearTimeout(timer);one(i+1)});
  }
  one(0);
 }
+W.dmPhotosInit=function(){init()};
 function init(){D.querySelectorAll('.dmRot:not(.done)').forEach(function(b){b.classList.add('done');load(b)})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
 })(window,document);

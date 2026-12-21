@@ -600,6 +600,62 @@
    "attribution": "Not required; noted in img/land-110m.svg",
    "share_alike": "none",
    "status": "APPROVED"
+  },
+  {
+   "id": "ourairports",
+   "name": "OurAirports airport list (nearest airport in the dossiers)",
+   "holder": "OurAirports / David Megginson and contributors",
+   "hosts": [
+    "raw.githubusercontent.com"
+   ],
+   "type": "data",
+   "licence": "Public domain (The Unlicense)",
+   "licence_url": "https://ourairports.com/data/",
+   "commercial": true,
+   "attribution": "Named in the dossier source line",
+   "status": "APPROVED"
+  },
+  {
+   "id": "worldbank-price-level",
+   "name": "World Bank price level ratio (PA.NUS.PPPC.RF)",
+   "holder": "The World Bank",
+   "hosts": [
+    "api.worldbank.org"
+   ],
+   "type": "data",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "commercial": true,
+   "attribution": "'World Bank, <year>, CC BY 4.0' next to every figure",
+   "status": "APPROVED_WITH_CONDITIONS"
+  },
+  {
+   "id": "osm-transit",
+   "name": "OpenStreetMap public-transport stops via Overpass (nearest stop in the dossiers)",
+   "holder": "OpenStreetMap contributors",
+   "hosts": [
+    "overpass-api.de",
+    "overpass.kumi.systems",
+    "overpass.private.coffee"
+   ],
+   "type": "data",
+   "licence": "ODbL 1.0",
+   "licence_url": "https://www.openstreetmap.org/copyright",
+   "commercial": true,
+   "attribution": "OpenStreetMap contributors (ODbL) in the dossier source line",
+   "status": "APPROVED_WITH_CONDITIONS"
+  },
+  {
+   "id": "timezone-boundaries",
+   "name": "Time-zone boundaries (timezonefinder, built at release time)",
+   "holder": "evansiroky/timezone-boundary-builder contributors",
+   "hosts": [],
+   "type": "data",
+   "licence": "ODbL 1.0 (boundary data), MIT (library)",
+   "licence_url": "https://github.com/evansiroky/timezone-boundary-builder",
+   "commercial": true,
+   "attribution": "Only time-zone names are stored (water/kg/tz.json); used to show local sunset times",
+   "status": "APPROVED"
   }
  ],
  "aggregator_only_cap": 0

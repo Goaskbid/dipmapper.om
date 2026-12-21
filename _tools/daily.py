@@ -74,12 +74,25 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import eat_hub; eat_hub.run(); add('fish-restaurants.html')  # 24.9.39
     import events_build; events_build.run(); add('events.html', 'water/events.json', 'water/events-check.json', 'sx')  # 24.9.39: water events register
     import highlights_build; highlights_build.run(); add('highlights.html')  # 24.9.39
+    import zones_build; zones_build.run(); add('danger-zones.html', 'night-sky.html', 'trips.html', 'sx')  # 24.9.43: danger zones, night sky, trips page
     import hero_unify; hero_unify.run()  # 24.9.39: one hero design everywhere
     import hero_gallery; hero_gallery.run(); add('atlas', 'spot', 'curated')  # 24.9.39: hero photo + 3 rotating photos
     import knowledge_graph, glob as _g
     kg = knowledge_graph.run(); add('water/kg', 'water/cur', 'water-ontology.html', 'destinations.html', 'graph.html', *_g.glob('town-*.html'))
     import hero_unify as _hu; _hu.run()  # pages rebuilt by the graph keep the shared hero and width
     import card_prose; card_prose.run()  # 24.9.41: second paragraph on experience cards
+    try:  # 24.9.43: nearest public transport and price levels feed the dossiers
+        import transit_bake; transit_bake.run(240, 12); add('water/kg/transit.json')
+    except Exception as e: print('transit: skipped tonight -', str(e)[:80])
+    try:
+        import price_level; price_level.run(); add('water/kg/price-level.json')
+    except Exception as e: print('price level: skipped tonight -', str(e)[:80])
+    try:
+        import wiki_bake; wiki_bake.run(600, 14); add('water/kg/wiki.json')
+    except Exception as e: print('wiki: skipped tonight -', str(e)[:80])
+    import region_build; region_build.run(); add('curated', 'index.html', 'sx', *_g.glob('water-experiences-*.html'))  # 24.9.44: destination guides
+    import dossier; dossier.run(); add('highlights.html', 'curated', 'pick', 'hl', 'spot', 'home-index.json', 'fish-restaurants.html', *(_g.glob('pick-*.html') + _g.glob('town-*.html')))  # 24.9.43: Plan-your-visit dossiers
+    _hu.run(); _hu.dedupe(); add('hl', 'danger-zones.html', 'night-sky.html', 'trips.html')  # new guide pages get the shared hero and their own photo search
     add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%d places on %d pages; graph %d instances, %d links' % (cu['places'], len(cu['pages']), kg['instances'], kg['links']))
 except Exception as e: stage('curated-places', False, e)
 try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)

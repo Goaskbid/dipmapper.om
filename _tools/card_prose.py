@@ -85,6 +85,7 @@ def run():
             nonlocal cards
             art = m.group(0)
             if 'data-cp="1"' in art: return art
+            if 'dsrV' in art or 'class="dsr' in art or re.match(r'<article class="(spot cuS|hlC|ehC|evC|tpC)', art): return art   # 24.9.43: links in plan rows are not the card's own experience
             mm = re.search(r'href="/(?:p/)?pick-([a-z0-9-]+)"', art)
             p = P.get(mm.group(1)) if mm else None
             if not p: return art

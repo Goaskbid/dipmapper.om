@@ -1,0 +1,373 @@
+{
+ "_note": "Well-known regional water-side dishes and drinks per country. Used as 'what this coast is known for' – never as a claim about a single restaurant's menu.",
+ "dish": {
+  "BR": [
+   "moqueca – the Bahian version with dendê oil and coconut milk, the Espírito Santo one (moqueca capixaba) cooked in a black clay pot without either",
+   "casquinha de siri, crab meat baked in its shell",
+   "a whole grilled fish with farofa, rice and vinaigrette salad, made for sharing"
+  ],
+  "AU": [
+   "barramundi, grilled or battered",
+   "Moreton Bay bugs in Queensland – a flat slipper lobster, sweet and meaty",
+   "Sydney rock oysters, smaller and more mineral than the Pacific kind",
+   "fish and chips eaten out of the paper on the sea wall"
+  ],
+  "TH": [
+   "pla pao – a whole fish packed in salt and grilled over charcoal, eaten with herbs and a sharp chilli-lime dip",
+   "pla neung manao, steamed fish in lime, garlic and chilli",
+   "tom yum goong, the hot-sour prawn soup",
+   "kung pao, river or sea prawns grilled in their shells"
+  ],
+  "MU": [
+   "cari ourite – octopus curry, the island classic",
+   "vindaye poisson, fish fried then sealed in mustard, turmeric and vinegar",
+   "a plate of gajak – small fried snacks – with a cold Phoenix beer"
+  ],
+  "ES": [
+   "espetos – sardines skewered on cane and grilled by the open fire on the beach, a Málaga tradition",
+   "arroz a banda or a seafood paella, ordered for two and served in the pan",
+   "pulpo a la gallega with paprika and olive oil",
+   "caldereta de langosta, the Menorcan lobster stew",
+   "gambas al ajillo, prawns sizzling in garlic oil"
+  ],
+  "EC": [
+   "ceviche de camarón – prawns in lime with tomato and onion, served with toasted corn",
+   "encocado, fish in coconut sauce from Esmeraldas",
+   "encebollado, the fish-and-onion soup locals swear by after a long night"
+  ],
+  "DE": [
+   "a Fischbrötchen with Matjes or Bismarck herring on the North Sea and Baltic coast",
+   "Felchen or Renke – whitefish from Lake Constance and the Bavarian lakes, pan-fried in butter",
+   "Steckerlfisch, mackerel grilled on a stick in Bavarian beer gardens"
+  ],
+  "TO": [
+   "ʻota ʻika – raw fish cured in lime and folded into coconut cream",
+   "lobster and reef fish cooked in an ʻumu, the earth oven"
+  ],
+  "ZA": [
+   "Cape Malay pickled fish, eaten cold, traditionally at Easter",
+   "snoek on the braai with apricot glaze",
+   "the day's line fish – yellowtail, kob or kingklip – grilled simply"
+  ],
+  "MV": [
+   "garudhiya, a clear tuna broth eaten with rice, lime and chilli",
+   "mas huni – shredded tuna with coconut and onion, the classic breakfast"
+  ],
+  "IT": [
+   "spaghetti alle vongole",
+   "frittura di paranza – a paper cone of small fried fish",
+   "crudo, raw red prawns and fish with good olive oil",
+   "lake fish such as perch fillets (filetti di pesce persico) on the northern lakes"
+  ],
+  "GR": [
+   "grilled octopus hung to dry in the sun before it meets the coals",
+   "kakavia, the fishermen's soup",
+   "small fried fish (marides) with a glass of ouzo"
+  ],
+  "PT": [
+   "grilled sardines in June, at the height of the season",
+   "cataplana – seafood steamed in a hinged copper pan in the Algarve",
+   "arroz de marisco, a soupy seafood rice",
+   "bacalhau in one of its countless versions"
+  ],
+  "FR": [
+   "moules-frites on the Channel and Atlantic coast",
+   "bouillabaisse in Marseille, served in two courses",
+   "oysters from Arcachon, Marennes-Oléron or Brittany with a glass of white",
+   "a plateau de fruits de mer for the table"
+  ],
+  "HR": [
+   "crni rižot – black risotto with cuttlefish ink",
+   "buzara, mussels or scampi in white wine, garlic and breadcrumbs",
+   "grilled fish with blitva, chard and potatoes"
+  ],
+  "ME": [
+   "crni rižot – black risotto with cuttlefish ink",
+   "mussels buzara from the Bay of Kotor"
+  ],
+  "TR": [
+   "balık ekmek – grilled fish in bread straight from the boats",
+   "hamsi, Black Sea anchovies, fried or baked with rice",
+   "a meze table with grilled octopus and a glass of rakı"
+  ],
+  "CH": [
+   "Egli – perch fillets from the lake, pan-fried in butter",
+   "Felchen, whitefish from Lake Constance, Lucerne or Neuchâtel"
+  ],
+  "AT": [
+   "Reinanke and Saibling – whitefish and char from the Salzkammergut lakes, often smoked on the shore"
+  ],
+  "NO": [
+   "fiskesuppe, creamy fish soup",
+   "fresh prawns bought from the boat and eaten on the quay with bread and mayonnaise",
+   "klippfisk – dried salted cod – in bacalao"
+  ],
+  "SE": [
+   "gravlax with mustard-dill sauce",
+   "pickled herring (sill) with new potatoes",
+   "crayfish parties in August"
+  ],
+  "FI": [
+   "lohikeitto, creamy salmon soup",
+   "muikku – small vendace from the lakes, fried crisp",
+   "smoked fish from a lakeside smokehouse"
+  ],
+  "DK": [
+   "smørrebrød with herring",
+   "fiskefrikadeller – fish cakes with remoulade",
+   "smoked herring from Bornholm"
+  ],
+  "GB": [
+   "fish and chips",
+   "Cromer or Cornish crab",
+   "oysters in Whitstable"
+  ],
+  "IE": [
+   "seafood chowder with brown soda bread",
+   "Galway Bay oysters"
+  ],
+  "IS": [
+   "plokkfiskur, mashed fish with potatoes and onion",
+   "langoustine soup on the south coast"
+  ],
+  "US": [
+   "a lobster roll in Maine",
+   "clam chowder in New England",
+   "stone crab claws in Florida",
+   "Dungeness crab on the Pacific coast",
+   "poke in Hawaiʻi"
+  ],
+  "MX": [
+   "pescado zarandeado – a whole butterflied fish grilled over coals on the Pacific coast",
+   "fish tacos in Baja California",
+   "ceviche and aguachile"
+  ],
+  "JP": [
+   "kaisendon, a bowl of raw seafood on rice",
+   "sashimi of the morning's catch",
+   "grilled scallops and squid at harbour stalls"
+  ],
+  "PH": [
+   "kinilaw – raw fish cured in vinegar and citrus",
+   "grilled tuna jaw (panga)",
+   "fresh seafood chosen at a market and cooked next door"
+  ],
+  "ID": [
+   "ikan bakar, fish grilled over coconut husks – Jimbaran Bay in Bali is famous for it",
+   "sambal-rich seafood with rice"
+  ],
+  "MY": [
+   "ikan bakar, spice-pasted fish grilled in banana leaf",
+   "laksa – the coconut or sour version depends on the region"
+  ],
+  "VN": [
+   "grilled seafood on the beach – squid, clams and prawns",
+   "bánh xèo, crisp pancakes with prawns"
+  ],
+  "LK": [
+   "ambul thiyal, sour fish curry from the south coast",
+   "devilled prawns"
+  ],
+  "IN": [
+   "Goan fish curry with rice",
+   "karimeen pollichathu – pearl spot fish baked in banana leaf in Kerala"
+  ],
+  "NZ": [
+   "whitebait fritters",
+   "green-lipped mussels",
+   "crayfish (rock lobster) – Kaikōura means 'meal of crayfish'"
+  ],
+  "FJ": [
+   "kokoda – raw fish in lime and coconut cream"
+  ],
+  "EG": [
+   "sayadeya – fish with spiced, caramelised rice",
+   "grilled fish chosen by weight at the counter"
+  ],
+  "MA": [
+   "grilled sardines in Essaouira's harbour",
+   "fish tagine with preserved lemon"
+  ],
+  "AL": [
+   "grilled fish and seafood from the Ionian coast"
+  ],
+  "BG": [
+   "tsatsa – crisp fried sprats with a cold beer",
+   "Black Sea mussels"
+  ],
+  "RO": [
+   "saramură – fish grilled and soaked in brine in the Danube Delta",
+   "ciorbă de pește, sour fish soup"
+  ],
+  "RU": [
+   "ukha, clear fish soup",
+   "omul from Lake Baikal, smoked or salted",
+   "fried Black Sea fish in Sochi"
+  ],
+  "CU": [
+   "camarones enchilados – prawns in a tomato sauce",
+   "lobster where it is legally sold"
+  ],
+  "JM": [
+   "escovitch fish – fried fish with a pickled pepper topping",
+   "ackee and saltfish"
+  ],
+  "BS": [
+   "conch salad, chopped to order at the stalls",
+   "cracked conch"
+  ],
+  "BZ": [
+   "conch fritters",
+   "Caribbean lobster in season, from mid-June to mid-February"
+  ],
+  "CR": [
+   "ceviche and casado with fish"
+  ],
+  "PA": [
+   "ceviche de corvina"
+  ],
+  "CL": [
+   "chupe de jaibas, a crab gratin",
+   "machas a la parmesana – razor clams with cheese",
+   "curanto on Chiloé"
+  ],
+  "PE": [
+   "ceviche with leche de tigre"
+  ],
+  "CA": [
+   "lobster on the Atlantic coast",
+   "PEI mussels",
+   "wild salmon in British Columbia"
+  ],
+  "KE": [
+   "samaki wa kupaka – grilled fish in coconut sauce on the Swahili coast"
+  ],
+  "TZ": [
+   "octopus curry and the evening grill stalls of Forodhani in Zanzibar"
+  ],
+  "SC": [
+   "grilled fish with creole sauce",
+   "octopus curry"
+  ],
+  "AE": [
+   "machboos samak, spiced fish with rice"
+  ],
+  "CY": [
+   "fish meze – a long parade of small plates"
+  ],
+  "MT": [
+   "lampuki pie in autumn",
+   "aljotta, garlic fish soup"
+  ],
+  "NL": [
+   "raw herring (haring) with onion",
+   "kibbeling, fried fish bites"
+  ],
+  "BE": [
+   "moules-frites",
+   "grey North Sea shrimp croquettes"
+  ],
+  "PL": [
+   "fried flounder and smoked fish on the Baltic coast"
+  ],
+  "EE": [
+   "smoked fish from coastal smokehouses"
+  ],
+  "LV": [
+   "smoked fish from coastal smokehouses"
+  ],
+  "LT": [
+   "smoked fish on the Curonian Spit"
+  ],
+  "SI": [
+   "grilled fish in Piran"
+  ],
+  "DO": [
+   "pescado con coco in Samaná"
+  ],
+  "PR": [
+   "mofongo with seafood"
+  ],
+  "TW": [
+   "seafood at the harbour markets"
+  ],
+  "KR": [
+   "hoe – raw fish – at harbour markets"
+  ],
+  "CN": [
+   "seafood chosen from tanks and cooked to order"
+  ],
+  "AR": [
+   "grilled fish on the Atlantic coast"
+  ],
+  "UY": [
+   "grilled fish and mussels"
+  ],
+  "CO": [
+   "fried fish with coconut rice and patacones on the Caribbean coast"
+  ],
+  "VE": [
+   "fried fish with tostones"
+  ],
+  "SN": [
+   "thieboudienne – fish with rice, the national dish"
+  ],
+  "GH": [
+   "fried fish with banku and pepper sauce"
+  ],
+  "OM": [
+   "grilled kingfish"
+  ],
+  "JO": [
+   "sayadieh in Aqaba"
+  ],
+  "IL": [
+   "grilled fish in Jaffa"
+  ],
+  "TN": [
+   "grilled fish and couscous au poisson"
+  ]
+ },
+ "drink": {
+  "BR": "a caipirinha or an ice-cold beer from the bucket",
+  "AU": "a cold beer or a glass of Australian white",
+  "TH": "a Chang or Singha beer, or fresh coconut",
+  "MU": "Phoenix beer or a rum from the island's distilleries",
+  "ES": "vermut, tinto de verano or a cold caña",
+  "EC": "a cold Pilsener and fresh fruit juice",
+  "DE": "a Radler or a local Pils",
+  "TO": "fresh coconut, and kava where it is offered",
+  "ZA": "a Cape white or a craft beer",
+  "MV": "fresh juice – alcohol is served only on resort islands",
+  "IT": "a Spritz at aperitivo time",
+  "GR": "ouzo with meze",
+  "PT": "vinho verde",
+  "FR": "a glass of Muscadet or Picpoul with the oysters",
+  "HR": "a glass of Malvazija or Pošip",
+  "TR": "rakı or a cold Efes",
+  "CH": "a glass of lakeside Chasselas",
+  "AT": "a Spritzer",
+  "NO": "a local beer",
+  "SE": "a local beer or snaps at crayfish time",
+  "FI": "a lonkero, the Finnish gin long drink",
+  "DK": "a local beer",
+  "GB": "a pint at the harbour pub",
+  "IE": "a pint of stout",
+  "US": "a local craft beer",
+  "MX": "a michelada or a fresh agua fresca",
+  "JP": "a cold beer or sake",
+  "ID": "a Bintang",
+  "VN": "a cold local beer",
+  "NZ": "a Marlborough Sauvignon Blanc",
+  "CU": "a mojito",
+  "JM": "rum punch",
+  "BS": "a Kalik",
+  "BZ": "a Belikin",
+  "CR": "an Imperial",
+  "MA": "mint tea",
+  "EG": "fresh juice or karkadeh",
+  "RU": "kvass or a local beer",
+  "BG": "a cold beer with the sprats",
+  "RO": "țuică before the soup"
+ }
+}

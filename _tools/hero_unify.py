@@ -27,13 +27,13 @@ def run():
         s = s[:m.start()] + new + s[m.end():]
         open(f, 'w', encoding='utf8').write(s); n += 1
     # 24.9.39: pages built on the narrow 820 px shell (directory, events, highlights, hub pages) get the same hero and width as Fishing
-    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'curated', '*.html'))):
+    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'curated', '*.html')) + glob.glob(os.path.join(R, 'hl', '*.html'))):
         s = open(f, encoding='utf8').read()
         m = re.search(r'<main id="main"><div class="wrap">\s*(?:<p class="crumb">(.*?)</p>|<header><nav>(.*?)</nav></header>)?\s*(<h1[^>]*>.*?</h1>)(\s*<p class="lede">.*?</p>)?', s, re.S)
         if not m: continue
         crumb = m.group(1) or m.group(2) or '<a href="/">DipMapper</a>'; h1 = m.group(3); lede = (m.group(4) or '').strip()
         rel = os.path.relpath(f, R).replace(os.sep, '/')
-        sec = 'Water places' if rel.startswith('curated/') else 'Water events' if 'events' in rel else 'Highlights' if 'highlights' in rel else next(lbl for pat, lbl in SEC if re.search(pat, rel))
+        sec = 'Water places' if rel.startswith('curated/') else 'Water events' if 'events' in rel else 'Highlights' if ('highlights' in rel or rel.startswith('hl/')) else next(lbl for pat, lbl in SEC if re.search(pat, rel))
         title = html.unescape(re.sub(r'<[^>]+>', '', h1)).strip()
         q = re.sub(r'(?i)^(fish and seafood by the water|beach, lake and harbour bars|water places) in ', '', title)
         hero = ('<section class="thero dmPH dmPHx" data-heroph="%s"><div class="wrap"><nav class="dmCrumb" aria-label="Breadcrumb">%s</nav><p class="eyebrow">%s</p>%s%s</div></section>' % (
@@ -42,7 +42,7 @@ def run():
         open(f, 'w', encoding='utf8').write(s); n += 1
     print('hero unify: %d pages moved to the shared photo hero and width' % n); dedupe(); return n
 # 24.9.41: every page gets its own header photo – no two pages share the same photo search
-FIX = [(r'^kitesurfing-explorer\.html$', 'kitesurfing|kitesurfer tarifa|kiteboarding jump'), (r'^windsurfing-explorer\.html$', 'windsurfing|windsurfer sylt|windsurfing fuerteventura'),
+FIX = [(r'^danger-zones\.html$', 'storm waves lighthouse|tsunami evacuation sign|stormy sea coast'), (r'^night-sky\.html$', 'milky way lake|milky way beach|starry sky reflection lake'), (r'^trips\.html$', 'tropical beach turquoise water|lake boat summer|coastal village harbour'), (r'^kitesurfing-explorer\.html$', 'kitesurfing|kitesurfer tarifa|kiteboarding jump'), (r'^windsurfing-explorer\.html$', 'windsurfing|windsurfer sylt|windsurfing fuerteventura'),
        (r'^surfing-explorer\.html$', 'surfer riding wave|surfing hossegor|river surfing eisbach'), (r'^snorkel\.html$', 'snorkeling coral reef|snorkeler tropical fish'),
        (r'^scuba\.html$', 'scuba diver coral reef|scuba diving wreck'), (r'^snorkel-excursion\.html$', 'snorkeling boat trip|snorkel excursion lagoon'),
        (r'^whale-watch\.html$', 'humpback whale breaching|whale watching boat'), (r'^wildlife-guide\.html$', 'sea turtle|harbour seal|puffin'),
