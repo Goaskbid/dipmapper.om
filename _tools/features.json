@@ -2269,6 +2269,22 @@
      "data-cp=\"1\""
     ]
    ]
+  },
+  {
+   "id": "ranking-teasers",
+   "name": "Ranking bars name the best places of that kind in each country; country cards carry a second paragraph",
+   "checks": [
+    [
+     "contains",
+     "ranking-thermal-bath-countries.html",
+     "class=\"rkX\""
+    ],
+    [
+     "contains",
+     "water-experiences-italy.html",
+     "data-cp=\"1\""
+    ]
+   ]
   }
  ]
 }

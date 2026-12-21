@@ -61,9 +61,18 @@ def story(p):
     if where: out.append(['You will find it in %s.' % where, 'It lies in %s.' % where][(k >> 4) % 2])
     if L:
         k2 = h(p['id'][::-1] + str(p.get('la'))); a = k2 % len(L); b = (a + 1 + (k2 >> 9) % max(1, len(L) - 1)) % len(L)
-        out.append(L[a]);
+        W = lambda t: set(re.findall(r'[a-z]{5,}', t.lower()))
+        for i in range(len(L)):
+            c = (b + i) % len(L)
+            if c != a and len(W(L[a]) & W(L[c])) < 2: b = c; break
+        out.append(L[a])
         if b != a: out.append(L[b])
     return ' '.join(out)
+RANKF = {'ranking-thermal-bath-countries': lambda a: any(w in a.lower() for w in ('thermal', 'sauna', 'hot spring', 'onsen')),
+         'ranking-aquarium-countries': lambda a: 'aquarium' in a.lower(),
+         'ranking-wildlife-trip-countries': lambda a: any(w in a.lower() for w in ('whale', 'seal', 'dolphin', 'bird', 'wildlife', 'turtle', 'shark', 'salmon')),
+         'ranking-water-nature-by-country': lambda a: any(w in a.lower() for w in ('waterfall', 'lagoon', 'fjord', 'lake', 'cave')),
+         'ranking-countries-most-water-experiences': lambda a: True}
 def run():
     P = {p['id']: p for p in json.load(open(os.path.join(R, 'picks.json'), encoding='utf8')) if p.get('id')}
     pages = cards = 0
@@ -71,7 +80,7 @@ def run():
         rel = os.path.relpath(f, R)
         if rel.startswith(('_tools', 'sx', 'vendor', 'pick', 'p' + os.sep)): continue
         s0 = s = open(f, encoding='utf8').read()
-        if '/pick-' not in s: continue
+        if '/pick-' not in s and not os.path.basename(rel).startswith('ranking-'): continue
         def sub(m):
             nonlocal cards
             art = m.group(0)
@@ -84,6 +93,32 @@ def run():
             cards += 1
             return art[:-10] + '<p class="dmMore" data-cp="1">%s</p></article>' % E(t)
         s = re.sub(r'<article\b(?:(?!</article>).)*?href="/(?:p/)?pick-[a-z0-9-]+"(?:(?!</article>).)*</article>', sub, s, flags=re.S)
+        def sub_li(m):   # country pages: <li class="card"> – the paragraph goes right after the short "why" line
+            nonlocal cards
+            li = m.group(0)
+            if 'data-cp="1"' in li: return li
+            mm = re.search(r'href="/(?:p/)?pick-([a-z0-9-]+)"', li); p = P.get(mm.group(1)) if mm else None
+            if not p: return li
+            t = story(p); k = li.find('</p>', li.find('class="why"'))
+            if not t or k < 0: return li
+            cards += 1
+            return li[:k + 4] + '<p class="dmMore" data-cp="1">%s</p>' % E(t) + li[k + 4:]
+        s = re.sub(r'<li class="card"(?:(?!</li>).)*?</li>', sub_li, s, flags=re.S)
+        # ranking pages: each country bar names its best places of that kind
+        if os.path.basename(rel).startswith('ranking-'):
+            flt = RANKF.get(os.path.basename(rel)[:-5])
+            if flt:
+                byc = {}
+                for q in sorted(P.values(), key=lambda q: -(q.get('s') or 0)):
+                    if flt(q.get('a', '')): byc.setdefault(q.get('c', ''), []).append(q)
+                s = re.sub(r'<small class="rkX">.*?</small>', '', s)
+                def bar(m):
+                    nonlocal cards
+                    L = byc.get(html.unescape(m.group(2)), [])[:3]
+                    if not L: return m.group(0)
+                    cards += 1
+                    return m.group(1) + m.group(2) + '<small class="rkX">%s</small>' % E(', '.join(q['n'] for q in L))
+                s = re.sub(r'(<span class="rkL"><img class="rkF"[^>]*>)([^<]+)', bar, s)
         if s != s0: open(f, 'w', encoding='utf8').write(s); pages += 1
     print('card prose: %d cards on %d pages got a second paragraph' % (cards, pages)); return cards
 if __name__ == '__main__': run()

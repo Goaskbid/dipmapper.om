@@ -2146,3 +2146,6 @@ html body #dmBackTop,html body .dmBackTop{bottom:calc(16px + var(--dmAnchorB))!i
 html body .dmCv .dmRealMini,html body svg.dmRealMini{width:132px;height:88px;flex:0 0 132px}
 .eatT .eatY{display:block;margin:6px 0 4px;font:500 13px/1.5 Manrope,system-ui,sans-serif;color:#2c4d53}
 html body .dmRpF .dmCred,html body .dmRpF figcaption{opacity:1!important;color:#4a5e63!important}
+.rkL .rkX{display:block;margin-top:2px;font:500 12px/1.35 Manrope,system-ui,sans-serif;color:#3d5d63;white-space:normal}
+.card .dmMore,article .dmMore{margin:8px 0;font:500 14px/1.55 Manrope,system-ui,sans-serif;color:#24393d}
+html body .dmLCt small{color:#4a5e63!important;opacity:1!important}

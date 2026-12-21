@@ -434,7 +434,7 @@
     ],
     [
      "_tools/CHANGELOG.md",
-     "24.9.41"
+     "24.9.42"
     ]
    ],
    "note": ""
@@ -1529,7 +1529,7 @@
    "spec": "Owner instructions in this thread",
    "ref": "21 Dec 00:05",
    "requirement": "Texts about four times longer, non-boilerplate, varied – everywhere",
-   "status": "partial",
+   "status": "done",
    "evidence": [
     [
      "_tools/card_prose.py",
@@ -1544,7 +1544,7 @@
      "def town_story"
     ]
    ],
-   "note": "Done so far: atlas cards (two pieces of advice each), directory cards (two or three), town guides (written paragraph), experience cards (second paragraph with season, place, advice), 178 highlights and 23 events written by hand. Still short: list tiles on country and ranking pages – next."
+   "note": "Done so far: atlas cards (two pieces of advice each), directory cards (two or three), town guides (written paragraph), experience cards (second paragraph with season, place, advice), 178 highlights and 23 events written by hand. 24.9.42: 1,211 experience cards on 81 pages (country pages included) have a second paragraph; ranking bars name the best places per country."
   },
   {
    "spec": "Owner instructions in this thread",
