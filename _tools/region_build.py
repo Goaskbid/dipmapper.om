@@ -166,6 +166,19 @@ def home_dest(D, names):
     m = re.search(r'(Plan by country</h2>(?:(?!<h2).)*?)(<div class="(?:hLinks|rgDest)">(?:(?!<div).)*?</div>)', s, re.S)
     if not m: return 0
     cards = []
+    # 24.9.48: one card per country, and only for pages that ARE that country – region pages (North Pacific, Coral Sea,
+    # Southern Ocean …) carry a flag too and used to repeat their whole country's places under a region name
+    try: CN = json.load(open(os.path.join(R, 'water/kg/cc-names.json'), encoding='utf8'))
+    except Exception: CN = {}
+    import unicodedata
+    slug = lambda t: re.sub(r'[^a-z0-9]+', '', unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower())
+    seen = set(); keep = {}
+    for b, cc in names.items():
+        nm = CN.get(cc, '')
+        bb = b.replace('-', '')
+        if nm and (bb == slug(nm) or bb in ('unitedkingdom', 'unitedstates', 'vietnam', 'southkorea', 'czechia', 'russia', 'turkiye', 'turkey') and slug(nm)[:5] == bb[:5] or (cc == 'GB' and bb == 'unitedkingdom') or (cc == 'US' and bb == 'unitedstates')) and cc not in seen:
+            seen.add(cc); keep[b] = cc
+    names = keep or names
     for b, cc in sorted(names.items(), key=lambda t: -sum(1 for p in D.places if (p.get('cc') or '').upper() == t[1])):
         L = [p for p in D.places if (p.get('cc') or '').upper() == cc]
         if not L: continue

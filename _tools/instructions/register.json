@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21",
+ "built": "2026-12-22",
  "scope": "DipMapper only – the other four sites are handled in their own threads",
  "items": [
   {
@@ -2552,6 +2552,304 @@
     ]
    ],
    "note": ""
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Structured audit of every page type with root causes, then architecture, then build, then tests",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/map_clean.py",
+     "data validation for every page map"
+    ],
+    [
+     "_tools/count_sync.py",
+     "count reconciliation"
+    ]
+   ],
+   "note": "Audit document DipMapper-24.9.48-audit.docx: 48 page types measured at desktop and mobile, findings, root causes, redesign and priority."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Map and results as one system on every map page (split view on desktop, synced on mobile)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-disco.js",
+     "dm:tm-ready"
+    ],
+    [
+     "dm-place.js",
+     "dm:tm-ready"
+    ],
+    [
+     "dm-rel.js",
+     "dm-disco.js"
+    ]
+   ],
+   "note": "1,378 pages: search, sort (best, in season, nearest), result list beside the map; tap a result to fly there, tap a dot to select it."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Homepage: clear discovery hierarchy below the map",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/home_v2.py",
+     "def run"
+    ],
+    [
+     "index.html",
+     "<!--home-v2-end-->"
+    ]
+   ],
+   "note": "Eight photo doors, This month, Places, Plan, Learn; one card per country in Plan by country (39 instead of 53 with repeats)."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "To-do: destination search (e.g. Palma de Mallorca) with the best three nearby",
+   "status": "done",
+   "evidence": [
+    [
+     "explore.html",
+     "data-dmxdest"
+    ],
+    [
+     "_tools/explore_dest.py",
+     "destination box"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "An explicit destination or country overrides the current location (Germany showed Switzerland)",
+   "status": "done",
+   "evidence": [
+    [
+     "explore.html",
+     "mode==='near'&&(dest||!cc)"
+    ],
+    [
+     "dm-todo-live.js",
+     "an explicit destination or country beats the remembered position"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Fish restaurants: integrated map of every venue, destination search, kitchen, distance to water, outdoor tables",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/map_bind.py",
+     "Kitchen: "
+    ],
+    [
+     "fish-restaurants.html",
+     "Every fish restaurant and waterfront bar on one map"
+    ]
+   ],
+   "note": "738 venues in 9 countries on one map (was 185 town dots); no prices are invented."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "House-reef hotels: map of the hotels themselves",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/map_bind.py",
+     "def reef"
+    ],
+    [
+     "house-reef-hotels.html",
+     "Every house-reef hotel on one map"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Atlas: a real geographic exploration UI",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/atlas_map.py",
+     "The atlas on one map"
+    ],
+    [
+     "water-atlas.html",
+     "dmAtlasMap"
+    ]
+   ],
+   "note": "2,816 places of 12 kinds in 185 countries on one world map with search and list."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Wetlands: world view, search, zoom, Ramsar",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/atlas_map.py",
+     "def wetlands"
+    ],
+    [
+     "wetlands-explorer.html",
+     "Every Ramsar wetland in the world"
+    ]
+   ],
+   "note": "1,419 Ramsar wetlands in 158 countries; zoom tested."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Duplicates and wrong positions: validation rules for every map",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/map_clean.py",
+     "is kept once"
+    ],
+    [
+     "_tools/daily.py",
+     "map_clean.run()"
+    ]
+   ],
+   "note": "Same place twice removed; places sharing one area coordinate marked \"area position\" and fanned out so each can be tapped."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Counts must reconcile (Rankings said 1,000 in 123 countries above 605 in 87)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/count_sync.py",
+     "def run"
+    ],
+    [
+     "rankings.html",
+     "All 1,000 picks in 123 countries are on the map"
+    ]
+   ],
+   "note": "Also fixed \"34 water-park experiences in 123 countries\" and similar on 24 list pages."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Beach towns: festival list shorter, no duplicates",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/intro_build.py",
+     "festivals of a month listed once"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "One breadcrumb per page (double breadcrumb on lakes and rivers and five other pages)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/intro_build.py",
+     "one breadcrumb per page"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "05:59",
+   "requirement": "Waterfall and place images: no supermarkets, shops or people",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-tour.js",
+     "supermarket|grocery"
+    ],
+    [
+     "_tools/photo_bake.py",
+     "supermarket|grocery"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "06:52",
+   "requirement": "Texts better, much longer and informative",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/intro_texts.py",
+     "Hand-written section introductions"
+    ],
+    [
+     "_tools/intro_build.py",
+     "hand-written introductions on the hub pages"
+    ]
+   ],
+   "note": "26 hub pages open with hand-written guidance (3–4 topics each) and facts bound to the page’s own records."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "06:52",
+   "requirement": "More eye candy and a visible ontology",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/onto_panel.py",
+     "the ontology made visible"
+    ],
+    [
+     "dm-rel.css",
+     "visible ontology panel"
+    ]
+   ],
+   "note": "538 town, pick, highlight and spot pages show a \"How it connects\" graph with the linked wildlife, wetlands, experiences, highlights, events and atlas places."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "06:52",
+   "requirement": "No untidy link lists",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/intro_build.py",
+     "def hub_cards"
+    ],
+    [
+     "dm-rel.css",
+     ".dmHubC .hbC"
+    ]
+   ],
+   "note": "Former home-page pill rows are now described cards on their hubs; the home page shows one tile per hub."
+  },
+  {
+   "spec": "22 December 2026 (06:00–06:52): complete audit and redesign",
+   "ref": "06:52",
+   "requirement": "Regression check",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "Regression check"
+    ]
+   ],
+   "note": "14 key pages old vs new at 1280 and 390 px: no control lost except home-page pills moved to their hubs (all still reachable)."
   }
  ]
 }

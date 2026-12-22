@@ -169,6 +169,7 @@
             });
             var b = new maplibregl.LngLatBounds(); pts.forEach(function (p) { b.extend([p[2], p[1]]); });
             if (pts.length) map.fitBounds(b, { padding: 36, maxZoom: 6, duration: 0 });
+            box._map = map; box._pts = pts; box._on = on; try { box.dispatchEvent(new CustomEvent('dm:tm-ready', { bubbles: true })); } catch (e4) {}   /* 24.9.48: the discovery shell links list and map */
             map.on('mouseenter', 'tm', function () { map.getCanvas().style.cursor = 'pointer'; });
             map.on('mouseleave', 'tm', function () { map.getCanvas().style.cursor = ''; });
             map.on('click', 'tm', function (e) {

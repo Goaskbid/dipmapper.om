@@ -1,0 +1,16 @@
+{
+ "/sx/m-fish-a59d1ba657.json": {
+  "new": "/sx/m-fish-4d5589582a.json",
+  "before": 738,
+  "after": 738,
+  "duplicates": 0,
+  "area_positions": 38
+ },
+ "/sx/m-house-7e0d5245ab.json": {
+  "new": "/sx/m-house-44e2da6d3e.json",
+  "before": 111,
+  "after": 111,
+  "duplicates": 0,
+  "area_positions": 83
+ }
+}

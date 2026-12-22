@@ -96,6 +96,10 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import list_enrich, link_fix; list_enrich.run(); link_fix.run(); add('house-reef-hotels.html', 'home-index.json')  # 24.9.45
     import subprocess as _sp9; _sp9.run([sys.executable, '_tools/wild_cards.py', '.'], check=False); add('wildlife-calendar.html')  # 24.9.45 wildlife picture cards
     _hu.run(); _hu.fill(); _hu.dedupe(); add('hl', 'danger-zones.html', 'night-sky.html', 'trips.html')  # new guide pages get the shared hero and their own photo search
+    import map_bind, home_v2, intro_build, atlas_map; map_bind.run(); home_v2.run(); atlas_map.run(); intro_build.run(); add('water-atlas.html', 'wetlands-explorer.html', 'guides/index.html', 'rankings.html', 'fish-restaurants.html', 'house-reef-hotels.html', 'index.html', 'waterfront-towns.html', 'sx', *intro_build.T)
+    import count_sync; add('rankings.html', *count_sync.run())
+    import onto_panel; add(*onto_panel.run())  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages
+    import map_clean; add('sx', '_tools/map-check.json', *map_clean.run())  # 24.9.48: one place once, area positions marked  # 24.9.48: hub maps bound to their own records; home journey
     add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%d places on %d pages; graph %d instances, %d links' % (cu['places'], len(cu['pages']), kg['instances'], kg['links']))
 except Exception as e: stage('curated-places', False, e)
 try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)

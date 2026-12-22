@@ -188,7 +188,11 @@ W.dmSeasonVerdict=function(ms,now){if(!ms||!ms.length)return'';if(now==null)now=
 /* 24.9.45 – every photo header rotates its photos, also on pages without the water script */
 (function(W,D){function go(){if(!D.querySelector('[data-heroph]')||D.querySelector('script[src*="/dm-water.js"]'))return;var s=D.createElement('script');s.src='/dm-water.js?v=c1329092cf86';s.defer=true;D.head.appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
 /* 24.9.46 – three photos on every card */
-window.DM_TOUR_V='336069d04883';
-(function(W,D){function go(){if(D.getElementById('dmGal3Js'))return;var s=D.createElement('script');s.id='dmGal3Js';s.defer=true;s.src='/dm-gal3.js?v=76633dd0c225';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
+window.DM_TOUR_V='dee8bd66c26b';
+(function(W,D){function go(){if(D.getElementById('dmGal3Js'))return;var s=D.createElement('script');s.id='dmGal3Js';s.defer=true;s.src='/dm-gal3.js?v=b725b945e644';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
 /* 24.9.46 – languages like nestlyzer.com: globe in the header */
 (function(W,D){function go(){if(D.getElementById('dmLangJs'))return;var s=D.createElement('script');s.id='dmLangJs';s.defer=true;s.src='/dm-lang.js?v=e889aa50c99d';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
+/* 24.9.48 – discovery shell: map and results as one system on every page with a map of its places */
+(function(W,D){function go(){if(!D.querySelector('section.dmTabMap')||D.getElementById('dmDiscoJs'))return;var s=D.createElement('script');s.id='dmDiscoJs';s.src='/dm-disco.js?v=b3a4bf443a66';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
+/* 24.9.48 – long card grids show the first six on phones, the rest one tap away (nothing removed) */
+(function(W,D){function go(){if(W.innerWidth>700)return;[].forEach.call(D.querySelectorAll('.rgDest,.gdHub,.hxG'),function(g){var k=[].slice.call(g.children);if(k.length<=7||g.__cl)return;g.__cl=1;k.slice(6).forEach(function(c){c.classList.add('dmClampH')});var b=D.createElement('button');b.type='button';b.className='dmClampB';b.textContent='Show all '+k.length;b.onclick=function(){k.forEach(function(c){c.classList.remove('dmClampH')});b.remove()};g.insertAdjacentElement('afterend',b)})}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);

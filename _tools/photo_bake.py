@@ -11,7 +11,7 @@ UA = 'DipMapperPhotos/1.0 (https://dipmapper.com; info@dipmapper.com) python-url
 API = 'https://commons.wikimedia.org/w/api.php'
 FEAT, QI = 'incategory:Featured_pictures_on_Wikimedia_Commons', 'incategory:Quality_images'
 LIC = re.compile(r'^(CC0( 1\.0)?|CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)|Public domain( mark)?|PDM( 1\.0)?)$', re.I)  # 24.9.39: no NC/ND, no unclear licences
-BAD = re.compile(r'\b(page|book|pilot|norie|table|index|text|scan|plate|engraving|drawing|lithograph|illustration|manuscript|newspaper|pdf|djvu|1[0-8]\d\d|map|karte|carte|mapa|logo|icon|flag|coat of arms|wappen|diagram|chart|stamp|coin|banknote|screenshot|poster|portrait|selfie|wedding|nude|naked|bikini|people|crowd|protest|accident|grave|tomb|document|scan|drawing)\b', re.I)
+BAD = re.compile(r'\b(supermarket|grocery|store|shop|shopping|mall|interior|bus|truck|parking|tourists|girls?|boys?|page|book|pilot|norie|table|index|text|scan|plate|engraving|drawing|lithograph|illustration|manuscript|newspaper|pdf|djvu|1[0-8]\d\d|map|karte|carte|mapa|logo|icon|flag|coat of arms|wappen|diagram|chart|stamp|coin|banknote|screenshot|poster|portrait|selfie|wedding|nude|naked|bikini|people|crowd|protest|accident|grave|tomb|document|scan|drawing)\b', re.I)
 def key(n, la, lo):
     n = str(n or '').strip().lower()
     return '%s|%s|%s' % (n, '-' if la is None else '%.2f' % la, '-' if lo is None else '%.2f' % lo)

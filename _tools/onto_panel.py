@@ -1,0 +1,120 @@
+"""DipMapper 24.9.48 – the ontology made visible on every entity page (town guides, picks, highlights, spot guides):
+a "How it connects" panel with a radial graph of the nearest linked instances of each class (wildlife, wetlands,
+experiences, highlights, events, water places, other towns), a legend with the counts per class within reach, and
+numbered relation cards that open each linked page. Static HTML + SVG, built from water/kg/graph.json; idempotent
+between <!--dmOnto--> markers.  Usage: python3 _tools/onto_panel.py [repo]"""
+import html, json, math, os, re, sys, collections
+R = sys.argv[1] if len(sys.argv) > 1 else '.'
+E = lambda s: html.escape(str(s), quote=True)
+TY = {'T': ('Town guide', 'Town guides', '#c2410c', 'city'), 'W': ('Wildlife season', 'Wildlife seasons', '#6741d9', 'binoculars'),
+      'R': ('Protected wetland', 'Protected wetlands', '#2f855a', 'leaf'), 'X': ('Experience', 'Experiences', '#b45309', 'star'),
+      'H': ('Highlight', 'Highlights', '#db2777', 'sparkle'), 'E': ('Water event', 'Water events', '#ea580c', 'calendar'),
+      'S': ('Wind spot', 'Wind spots', '#0f766e', 'wind'), 'P': ('Water place', 'Water places', '#0b6e7f', 'pin'),
+      'A': ('Atlas feature', 'Atlas features', '#0369a1', 'drop')}
+REACH = {'T': 40, 'P': 12, 'W': 60, 'R': 30, 'X': 40, 'A': 15, 'S': 40, 'H': 80, 'E': 60}
+ORDER = 'WHXRSETPA'
+MN = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+RX = re.compile(r'<!--dmOnto-->.*?<!--/dmOnto-->', re.S)
+
+def km(a, b, c, d):
+    p = math.pi / 180; x = math.sin((c - a) * p / 2); y = math.sin((d - b) * p / 2)
+    return 12742 * math.asin(math.sqrt(x * x + math.cos(a * p) * math.cos(c * p) * y * y))
+
+def rel(n, d):
+    dd = '%d m' % round(d * 1000) if d < 1 else ('%.1f km' % d if d < 10 else '%d km' % round(d))
+    t = n[1]
+    if t == 'W': return 'wildlife within reach · %s%s' % (dd, (' · best ' + ' '.join(MN[m - 1] for m in n[8][:3])) if len(n) > 8 and n[8] else '')
+    if t == 'R': return 'Ramsar wetland · ' + dd
+    if t == 'E': return 'event%s · %s' % ((' · ' + n[6]) if n[6] else '', dd)
+    if t == 'P': return '%s · %s' % (n[6] or 'water place', dd)
+    if t == 'A':
+        k = n[0][2:].split('.')[0]; k = re.sub(r'-[a-z-]+$', '', k) if not k.startswith('hot-spring') else 'hot spring'
+        return '%s in the water atlas · %s' % (k.replace('-', ' '), dd)
+    return '%s · %s' % (TY[t][0].lower() if t != 'X' else (n[6] or 'experience').lower(), dd)
+
+def page_of(n):
+    t, i = n[1], n[0][2:]
+    if t == 'T': return n[5].lstrip('/') + '.html'
+    if t == 'X': return 'pick-%s.html' % i
+    if t == 'H': return 'hl/%s.html' % i
+    if t == 'S': return n[5].lstrip('/') + '.html'
+    return None
+
+def url(n):
+    t, i = n[1], n[0][2:]
+    if t == 'X' and os.path.exists(os.path.join(R, 'pick-%s.html' % i)): return '/pick-' + i
+    if t == 'H' and os.path.exists(os.path.join(R, 'hl', i + '.html')): return '/hl/' + i
+    if t == 'A' and '.' in i: pg, anc = i.split('.', 1); return '/atlas/%s#%s' % (pg, anc)
+    return n[5] if len(n) > 5 else ''
+
+def panel(c, grid):
+    la, lo = c[3], c[4]; cand = []
+    for gx in range(int(math.floor(la)) - 1, int(math.floor(la)) + 2):
+        for gy in range(int(math.floor(lo)) - 2, int(math.floor(lo)) + 3):
+            for n in grid.get((gx, gy), ()):
+                if n is c or n[0] == c[0]: continue
+                d = km(la, lo, n[3], n[4])
+                if d <= REACH[n[1]] and url(n) and url(n).split('#')[0] != (c[5] if len(c) > 5 else '').split('#')[0]: cand.append((d, n))
+    if len(cand) < 3: return ''
+    cand.sort(key=lambda x: x[0])
+    cnt = collections.Counter(n[1] for d, n in cand)
+    per, pick, seen = collections.Counter(), [], set()
+    for t in ORDER:
+        for d, n in cand:
+            if n[1] != t: continue
+            key = n[1] + (str(n[8]) if n[1] == 'P' and len(n) > 8 else n[0][2:].split('-')[0] if n[1] == 'A' else '')
+            if per[key] >= (3 if t == 'P' else 2) or n[2] in seen: continue
+            per[key] += 1; seen.add(n[2]); pick.append((d, n))
+    pick = pick[:12]
+    if len(pick) < 3: return ''
+    W, H, cx, cy, rx, ry = 760, 400, 380, 200, 245, 140
+    k = len(pick); nodes = []
+    for i, (d, n) in enumerate(pick):
+        a = -math.pi / 2 + 2 * math.pi * i / k
+        nodes.append((cx + rx * math.cos(a), cy + ry * math.sin(a), d, n, i + 1))
+    sv = ['<svg class="onG" viewBox="0 0 %d %d" role="img" aria-label="%s and the %d places it connects to">' % (W, H, E(c[2]), k)]
+    for x, y, d, n, i in nodes:
+        sv.append('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="%s" stroke-opacity=".38" stroke-width="%.1f"/>' % (cx, cy, x, y, TY[n[1]][2], max(1.2, 4 - d / 15)))
+    sv.append('<circle cx="%d" cy="%d" r="44" fill="#06343c"/><circle cx="%d" cy="%d" r="52" fill="none" stroke="#06343c" stroke-opacity=".15" stroke-width="8"/>' % (cx, cy, cx, cy))
+    nm = c[2] if len(c[2]) <= 18 else c[2][:17].rstrip() + '…'
+    sv.append('<text x="%d" y="%d" text-anchor="middle" class="onC">%s</text>' % (cx, cy + 4, E(nm)))
+    for x, y, d, n, i in nodes:
+        lab = n[2] if len(n[2]) <= 26 else n[2][:25].rstrip() + '…'
+        right = x >= cx
+        sv.append('<a href="%s"><g class="onN"><circle cx="%.1f" cy="%.1f" r="15" fill="#fff" stroke="%s" stroke-width="3"/><text x="%.1f" y="%.1f" text-anchor="middle" class="onI" fill="%s">%d</text>'
+                  '<text x="%.1f" y="%.1f" text-anchor="%s" class="onL">%s</text></g></a>' % (
+                      E(url(n)), x, y, TY[n[1]][2], x, y + 4, TY[n[1]][2], i, x + (22 if right else -22), y + 4, 'start' if right else 'end', E(lab)))
+    sv.append('</svg>')
+    leg = ''.join('<span class="onK" style="--c:%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg><b>%d</b> %s</span>' % (
+        TY[t][2], TY[t][3], cnt[t], TY[t][0] if cnt[t] == 1 else TY[t][1]) for t in ORDER if cnt[t])
+    cards = ''.join('<a class="onR" href="%s" style="--c:%s"><i>%d</i><span><b>%s</b><small>%s</small></span></a>' % (
+        E(url(n)), TY[n[1]][2], i, E(n[2]), E(rel(n, d))) for x, y, d, n, i in nodes)
+    return ('<!--dmOnto--><section class="dmOnto" data-dm-section="Overview" aria-labelledby="onH"><span class="onKk">Ontology</span><h2 id="onH">How %s connects</h2>'
+            '<p class="onP">Everything in DipMapper is linked by place and season. Within reach of here: %s.</p><div class="onLeg">%s</div>'
+            '<div class="onW">%s<div class="onRs">%s</div></div><p class="onS">From the DipMapper knowledge graph – <a href="/graph?id=%s">explore every link</a>.</p></section><!--/dmOnto-->') % (
+        E(c[2]), ', '.join('%d %s' % (cnt[t], (TY[t][0] if cnt[t] == 1 else TY[t][1]).lower()) for t in ORDER if cnt[t]), leg, ''.join(sv), cards, E(c[0]))
+
+def run():
+    try: N = json.load(open(os.path.join(R, 'water/kg/graph.json'), encoding='utf8'))['n']
+    except Exception: print('onto_panel: no graph'); return []
+    grid = collections.defaultdict(list)
+    for n in N:
+        if len(n) > 4 and isinstance(n[3], (int, float)) and isinstance(n[4], (int, float)): grid[(int(math.floor(n[3])), int(math.floor(n[4])))].append(n)
+    done, ch = 0, []
+    for c in N:
+        if c[1] not in 'TXHS' or len(c) < 6: continue
+        pg = page_of(c)
+        if not pg: continue
+        p = os.path.join(R, pg)
+        if not os.path.exists(p): continue
+        s = open(p, encoding='utf8').read(); s0 = s
+        s = RX.sub('', s)
+        b = panel(c, grid)
+        if b:
+            m = re.search(r'<section class="khS dmFb"', s)
+            at = m.start() if m else s.rfind('</main>')
+            if at < 0: continue
+            s = s[:at] + b + s[at:]; done += 1
+        if s != s0: open(p, 'w', encoding='utf8').write(s); ch.append(pg)
+    print('onto_panel: %d entity pages show their connections (%d changed)' % (done, len(ch))); return ch
+if __name__ == '__main__': run()

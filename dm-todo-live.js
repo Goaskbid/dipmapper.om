@@ -79,8 +79,11 @@
     var box = D.createElement('section'); box.className = 'tlBox'; box.id = 'around';
     box.innerHTML = '<h2>' + ic('compass') + ' Also around you today</h2><p class="tlS"></p><div class="tlT" role="group" aria-label="Kind of place"></div><ul class="tlL"></ul><p class="tlC">Rentals, schools, dive centres, pools, saunas, marinas and fishing shops from OpenStreetMap (© contributors, ODbL) – not checked by us. Opening hours as mapped.</p>';
     host.parentNode.insertBefore(box, host.nextSibling);
+    /* 24.9.48: an explicit destination or country beats the remembered position */
+    W.addEventListener('dm:dest', function (e) { var d = e.detail || {}; if (typeof d.la !== 'number') return; box.querySelector('h2').innerHTML = ic('compass') + ' Also around ' + E(d.name || 'your destination'); render(box, d.la, d.lo, d.name || 'your destination'); });
+    W.addEventListener('dm:xcc', function (e) { var k = (e.detail || {}).cc; if (!k) return; box.querySelector('h2').innerHTML = ic('compass') + ' Around your destination'; box.querySelector('.tlT').innerHTML = ''; box.querySelector('.tlL').innerHTML = ''; box.querySelector('.tlS').textContent = 'Type a town or island in ' + k + ' into the destination box above to see boat and SUP hire, dive centres, schools, pools and saunas around it.'; });
     var c = null; try { c = JSON.parse(localStorage.getItem('dm_loc') || 'null'); } catch (e) {}
-    if (c && typeof c.la === 'number') return render(box, c.la, c.lo, c.name || 'you');
+    if (c && typeof c.la === 'number') { if (c.name) box.querySelector('h2').innerHTML = ic('compass') + ' Also around ' + E(c.name); return render(box, c.la, c.lo, c.name || 'you'); }
     var st = box.querySelector('.tlS');
     st.innerHTML = '<button type="button" class="tlLoc">' + ic('locate') + ' Show what is around me</button> – boat and SUP hire, dive centres, schools, pools, saunas and more.';
     st.querySelector('.tlLoc').onclick = function () {
