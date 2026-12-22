@@ -27,7 +27,7 @@ KEEP = {'name', 'name:en', 'natural', 'leisure', 'amenity', 'sport', 'canoe', 'r
         'drinking_water', 'dog', 'nudism', 'operator', 'brand', 'description', 'wikidata', 'wikipedia', 'wikimedia_commons', 'image',
         'surface', 'depth', 'swimming_pool', 'indoor', 'covered', 'heated', 'water_temperature', 'season', 'addr:city', 'addr:street',
         'addr:housenumber', 'addr:postcode', 'capacity', 'pool', 'beach', 'lit', 'sauna', 'diving', 'tourism', 'reservation',
-        'payment:cash', 'start_date', 'outdoor_seating', 'cuisine'}
+        'payment:cash', 'start_date', 'outdoor_seating', 'cuisine', 'wreck:type', 'wreck:date_sunk', 'seamark:wreck:category', 'wreck:visible_at_low_tide', 'wreck:visible_at_high_tide', 'reservation', 'diet:vegetarian'}
 LIFECYCLE = re.compile(r'^(disused|abandoned|demolished|razed|removed|was|closed|destroyed|construction|proposed):')
 
 def match_filter(tags, f):
@@ -90,7 +90,8 @@ def audit(t, tags):
 def score(e):
     g = e[4]
     return (2 if g.get('name') else 0) + (2 if g.get('wikidata') else 0) + (1 if g.get('wikimedia_commons') or g.get('image') else 0) + \
-           (1 if g.get('website') or g.get('contact:website') else 0) + (1 if g.get('opening_hours') else 0)
+           (1 if g.get('website') or g.get('contact:website') else 0) + (1 if g.get('opening_hours') else 0) - \
+           (3 if g.get('amenity') in ('restaurant', 'fast_food', 'bar', 'pub', 'cafe', 'biergarten') or g.get('tourism') in ('attraction', 'viewpoint') else 0)  # 24.9.51: food and viewpoints never crowd out water places
 
 def center(geom):
     c = geom['coordinates']; ty = geom['type']

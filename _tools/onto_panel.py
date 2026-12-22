@@ -72,29 +72,33 @@ def panel(c, grid):
     for i, (d, n) in enumerate(pick):
         a = -math.pi / 2 + 2 * math.pi * i / k
         nodes.append((cx + rx * math.cos(a), cy + ry * math.sin(a), d, n, i + 1))
-    sv = ['<svg class="onG" viewBox="0 0 %d %d" role="img" aria-label="%s and the %d places it connects to">' % (W, H, E(c[2]), k)]
+    sv = ['<svg class="onG" viewBox="-90 0 %d %d" role="img" aria-label="%s and the %d places it connects to">' % (W + 180, H, E(c[2]), k)]
     for x, y, d, n, i in nodes:
-        sv.append('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="%s" stroke-opacity=".38" stroke-width="%.1f"/>' % (cx, cy, x, y, TY[n[1]][2], max(1.2, 4 - d / 15)))
+        sv.append('<line data-t="%s" x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="%s" stroke-opacity=".38" stroke-width="%.1f"/>' % (n[1], cx, cy, x, y, TY[n[1]][2], max(1.2, 4 - d / 15)))
     sv.append('<circle cx="%d" cy="%d" r="44" fill="#06343c"/><circle cx="%d" cy="%d" r="52" fill="none" stroke="#06343c" stroke-opacity=".15" stroke-width="8"/>' % (cx, cy, cx, cy))
     nm = c[2] if len(c[2]) <= 18 else c[2][:17].rstrip() + '…'
     sv.append('<text x="%d" y="%d" text-anchor="middle" class="onC">%s</text>' % (cx, cy + 4, E(nm)))
     for x, y, d, n, i in nodes:
         lab = n[2] if len(n[2]) <= 26 else n[2][:25].rstrip() + '…'
         right = x >= cx
-        sv.append('<a href="%s"><g class="onN"><circle cx="%.1f" cy="%.1f" r="15" fill="#fff" stroke="%s" stroke-width="3"/><text x="%.1f" y="%.1f" text-anchor="middle" class="onI" fill="%s">%d</text>'
+        sv.append('<a href="%s" data-i="%d" data-t="%s"><g class="onN"><circle cx="%.1f" cy="%.1f" r="15" fill="#fff" stroke="%s" stroke-width="3"/><text x="%.1f" y="%.1f" text-anchor="middle" class="onI" fill="%s">%d</text>'
                   '<text x="%.1f" y="%.1f" text-anchor="%s" class="onL">%s</text></g></a>' % (
-                      E(url(n)), x, y, TY[n[1]][2], x, y + 4, TY[n[1]][2], i, x + (22 if right else -22), y + 4, 'start' if right else 'end', E(lab)))
+                      E(url(n)), i, n[1], x, y, TY[n[1]][2], x, y + 4, TY[n[1]][2], i, x + (22 if right else -22), y + 4, 'start' if right else 'end', E(lab)))
     sv.append('</svg>')
-    leg = ''.join('<span class="onK" style="--c:%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg><b>%d</b> %s</span>' % (
-        TY[t][2], TY[t][3], cnt[t], TY[t][0] if cnt[t] == 1 else TY[t][1]) for t in ORDER if cnt[t])
-    cards = ''.join('<a class="onR" href="%s" style="--c:%s"><i>%d</i><span><b>%s</b><small>%s</small></span></a>' % (
-        E(url(n)), TY[n[1]][2], i, E(n[2]), E(rel(n, d))) for x, y, d, n, i in nodes)
+    leg = ''.join('<button type="button" class="onK" data-t="%s" style="--c:%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg><b>%d</b> %s</button>' % (
+        t, TY[t][2], TY[t][3], cnt[t], TY[t][0] if cnt[t] == 1 else TY[t][1]) for t in ORDER if cnt[t])
+    cards = ''.join('<a class="onR" href="%s" data-i="%d" data-t="%s" data-la="%.5f" data-lo="%.5f" data-k="%s" data-ic="%s" style="--c:%s"><i>%d</i><span><b>%s</b><small>%s</small></span></a>' % (
+        E(url(n)), i, n[1], n[3], n[4], E(TY[n[1]][0]), TY[n[1]][3], TY[n[1]][2], i, E(n[2]), E(rel(n, d))) for x, y, d, n, i in nodes)
     return ('<!--dmOnto--><section class="dmOnto" data-dm-section="Overview" aria-labelledby="onH"><span class="onKk">Ontology</span><h2 id="onH">How %s connects</h2>'
             '<p class="onP">Everything in DipMapper is linked by place and season. Within reach of here: %s.</p><div class="onLeg">%s</div>'
             '<div class="onW">%s<div class="onRs">%s</div></div><p class="onS">From the DipMapper knowledge graph – <a href="/graph?id=%s">explore every link</a>.</p></section><!--/dmOnto-->') % (
         E(c[2]), ', '.join('%d %s' % (cnt[t], (TY[t][0] if cnt[t] == 1 else TY[t][1]).lower()) for t in ORDER if cnt[t]), leg, ''.join(sv), cards, E(c[0]))
 
 def run():
+    global JSV
+    import hashlib
+    try: JSV = hashlib.md5(open(os.path.join(R, 'dm-onto.js'), 'rb').read()).hexdigest()[:12]
+    except Exception: JSV = '0'
     try: N = json.load(open(os.path.join(R, 'water/kg/graph.json'), encoding='utf8'))['n']
     except Exception: print('onto_panel: no graph'); return []
     grid = collections.defaultdict(list)
@@ -108,13 +112,14 @@ def run():
         p = os.path.join(R, pg)
         if not os.path.exists(p): continue
         s = open(p, encoding='utf8').read(); s0 = s
-        s = RX.sub('', s)
+        s = RX.sub('', s); s = re.sub(r'<script src="/dm-onto\.js\?v=[0-9a-f]+" defer></script>', '', s)
         b = panel(c, grid)
         if b:
             m = re.search(r'<section class="khS dmFb"', s)
             at = m.start() if m else s.rfind('</main>')
             if at < 0: continue
             s = s[:at] + b + s[at:]; done += 1
+            s = s.replace('</body>', '<script src="/dm-onto.js?v=%s" defer></script></body>' % JSV, 1)
         if s != s0: open(p, 'w', encoding='utf8').write(s); ch.append(pg)
     print('onto_panel: %d entity pages show their connections (%d changed)' % (done, len(ch))); return ch
 if __name__ == '__main__': run()

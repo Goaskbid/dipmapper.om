@@ -19,10 +19,20 @@ Q = {'kite': 'nwr[sport~"kitesurfing|kiteboarding|kite"]', 'wind': 'nwr[sport~"w
      'marina': 'nwr[leisure=marina][name]',
      'ferry': 'nwr[amenity=ferry_terminal][name]',
      'slipway': 'nwr[leisure=slipway][name]',
-     'lido': 'nwr[leisure=sports_centre][sport~"swimming"][name]'}
+     'lido': 'nwr[leisure=sports_centre][sport~"swimming"][name]',
+     # 24.9.51: the full spectrum – wrecks, fish restaurants, waterfront bars and restaurants, wildlife watching
+     'wreck': 'nwr[historic=wreck][name];node["seamark:type"=wreck][name]',
+     'seafood': 'nwr[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|sushi|oyster|lobster",i][name]',
+     'waterbar': 'nwr[amenity~"^(bar|pub|cafe|biergarten|restaurant)$"][name~"(beach|plage|playa|praia|spiaggia|strand|lido|marina|harbou?r|hafen|seebad|seeblick|lakeside|seaside|seafront|waterfront|riverside|chiringuito|beach ?club|strandbar|lungomare|am see|au lac|bord de mer|al mare|sul lago)",i]',
+     'wildlife': 'nwr[leisure=bird_hide][name];nwr[tourism~"^(attraction|viewpoint)$"][name~"whale|dolphin|seal|sea lion|turtle|manatee|orca|puffin|penguin|wildlife|bird|flamingo|crocodile|otter",i]'}
+# 24.9.51: one worldwide question timed out every time ('failed' since November) – ask continent by continent instead
+COMPLETE = False
+STOP = time.time() + 14 * 60   # 24.9.51: at most 14 minutes a night for all questions
+BOXES = [(-60, -180, 15, -30), (15, -180, 85, -30), (-60, -30, 35, 60), (35, -30, 72, 60), (-60, 60, 15, 180), (15, 60, 85, 180)]
 XS_KINDS = ('kite', 'wind', 'surf', 'sail')  # these also feed the explorer point files
 KEEP = ('name', 'sport', 'amenity', 'leisure', 'shop', 'club', 'natural', 'website', 'contact:website', 'phone', 'contact:phone', 'opening_hours',
         'operator', 'fee', 'description', 'addr:street', 'addr:housenumber', 'addr:city', 'wheelchair', 'supervised', 'lifeguard', 'access',
+        'cuisine', 'outdoor_seating', 'historic', 'seamark:type', 'tourism', 'wreck:type', 'wreck:date_sunk', 'seamark:wreck:category', 'reservation',
         'depth', 'maxdepth', 'surface', 'capacity', 'wikipedia', 'wikidata', 'shower', 'toilets', 'drinking_water', 'rental')
 def catalogue(k, es):
     """water/cur/world-<k>.json: named places with their facts, for curate_osm (OpenStreetMap, ODbL). Never shrinks on a bad night."""
@@ -38,26 +48,38 @@ def catalogue(k, es):
     json.dump(out, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
     return len(rows)
 def ask(stmt):
-    body = urllib.parse.urlencode({'data': '[out:json][timeout:180];%s;out center tags 20000;' % stmt}).encode()
-    for url in ('https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter'):
-        try:
-            j = json.load(urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'User-Agent': UA}), timeout=200))
-            if not j.get('remark'): return j.get('elements', [])
-        except Exception as e: print('sport points', url, str(e)[:80])
-    return None
+    """All six continental boxes; a box that fails is skipped (the file never shrinks), so one bad server costs little.
+    Statements are wrapped in a union – without it only the last statement's result was returned."""
+    out, ok = [], 0
+    for (s_, w, n, e) in BOXES:
+        if time.time() > STOP: print('sport points: time budget used, rest next night'); break
+        parts = ''.join('%s(%s,%s,%s,%s);' % (x.strip(), s_, w, n, e) for x in stmt.split(';') if x.strip())
+        body = urllib.parse.urlencode({'data': '[out:json][timeout:170];(%s);out center tags 20000;' % parts}).encode()
+        for url in ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'):
+            try:
+                j = json.load(urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'User-Agent': UA}), timeout=190))
+                if not j.get('remark'): out += j.get('elements', []); ok += 1; break
+            except Exception as x: print('sport points', url, str(x)[:80])
+        time.sleep(5)
+    global COMPLETE; COMPLETE = ok == len(BOXES)
+    return out if ok else None
 def run(force=False):
+    global STOP; STOP = time.time() + 14 * 60
     st = os.path.join(ROOT, '_tools', 'sport-points-state.json')
     s = json.load(open(st)) if os.path.exists(st) else {}
-    due = [k for k in Q if force or time.time() - s.get(k, 0) > 6.5 * 86400]
+    due = [k for k in Q if force or time.time() - s.get(k, 0) > (6.5 if k in XS_KINDS else 27) * 86400]  # 24.9.51: catalogues monthly (repository size)
     if not due: print('sport points: weekly, not due'); return {'due': False}
     res = {}
-    first = [k for k in due if k not in s][:6]  # catch-up: at most six new queries a night (24.9.39), then one per night
+    first = [k for k in due if k not in s][:3]  # catch-up: at most six new queries a night (24.9.39), then one per night
     for k in (first or due[:1]) if not force else due:
         stmt = Q[k]
         es = ask(stmt)
         if es is None: res[k] = 'failed'; continue
         cat = catalogue(k, es)
-        if k not in XS_KINDS: res[k] = '%d places' % cat; s[k] = time.time(); time.sleep(10); continue
+        if k not in XS_KINDS:
+            res[k] = '%d places%s' % (cat, '' if COMPLETE else ' (partial, rest next night)')
+            if COMPLETE: s[k] = time.time()
+            time.sleep(10); continue
         path = os.path.join(ROOT, 'water', 'xs', k + '.json')
         d = json.load(open(path)) if os.path.exists(path) else {'licence': 'OpenStreetMap contributors, ODbL', 'p': []}
         rows = {r[4] if len(r) > 4 else '%s,%s' % (r[0], r[1]): r for r in d['p']}; before = len(rows)

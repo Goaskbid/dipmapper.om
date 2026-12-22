@@ -2944,6 +2944,82 @@
     ]
    ],
    "note": "12 entries moved, each with a named source; the rest stay area-level until a source is found (Rio Sucuri and Rio da Prata have no published coordinates we can cite)."
+  },
+  {
+   "spec": "22 December 2026 (23:13): full spectrum dominance – breadth, descriptions, incumbents’ key features, ontology not a list",
+   "ref": "23:13",
+   "requirement": "As broad as the category leaders: diving, snorkelling, sports, wildlife, bars and restaurants and all things",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/curate_osm.py",
+     "wider spectrum – wrecks, waterfront restaurants and wildlife watching"
+    ],
+    [
+     "_tools/preload-spec.json",
+     "24.9.51 waterfront bars and restaurants"
+    ],
+    [
+     "_tools/sport_points.py",
+     "ask continent by continent"
+    ],
+    [
+     "_tools/daily.py",
+     "preload.main(50)"
+    ]
+   ],
+   "note": "Directory repaired (failed nightly) and widened: 10,501 places in 56 countries today, growing every night as the world pass covers more regions; restaurants, bars and wildlife arrive region by region."
+  },
+  {
+   "spec": "22 December 2026 (23:13): full spectrum dominance – breadth, descriptions, incumbents’ key features, ontology not a list",
+   "ref": "23:13",
+   "requirement": "High-quality descriptions for all places and activities",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/curate_osm.py",
+     "Nearest dive centre in this directory"
+    ],
+    [
+     "_tools/curated/intros.json",
+     "Wrecks are history you can swim through"
+    ]
+   ],
+   "note": "Every place gets a description from its mapped facts plus context (town, official water quality, Ramsar wetland, nearest dive centre, safety); new category introductions for wrecks, waterfront restaurants and wildlife."
+  },
+  {
+   "spec": "22 December 2026 (23:13): full spectrum dominance – breadth, descriptions, incumbents’ key features, ontology not a list",
+   "ref": "23:13",
+   "requirement": "Add the key features of the incumbents",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-disco.js",
+     "opening hours (OpenStreetMap syntax"
+    ],
+    [
+     "dm-rel.css",
+     "24.9.51 result filters"
+    ]
+   ],
+   "note": "Open now and facility filters with open/closed marks (restaurant guides), nearest dive centre for sites and wrecks (dive-site directories), wreck catalogue (wreck databases), wildlife hides (birding hotspots); conditions per dive site came in 24.9.49."
+  },
+  {
+   "spec": "22 December 2026 (23:13): full spectrum dominance – breadth, descriptions, incumbents’ key features, ontology not a list",
+   "ref": "23:14",
+   "requirement": "Use the ontology better, not as a link list",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-onto.js",
+     "the \"How it connects\" graph becomes an explorer"
+    ],
+    [
+     "_tools/onto_panel.py",
+     "dm-onto.js"
+    ]
+   ],
+   "note": "538 pages: tap a node to read the connection with a photo, step through, switch classes on and off; the list is folded under \"All connections\"."
   }
  ]
 }

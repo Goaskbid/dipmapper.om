@@ -54,7 +54,7 @@ except Exception as e: stage('alerts', False, e)
 try:  # 24.9.30: weekly worldwide kite / windsurf / surf points from OpenStreetMap
     import sport_points
     sp = sport_points.run()
-    add('water/xs/kite.json', 'water/xs/wind.json', 'water/xs/surf.json', '_tools/sport-points-state.json'); stage('sport-points', True, str(sp.get('res', 'not due')))
+    add('water/xs/kite.json', 'water/xs/wind.json', 'water/xs/surf.json', 'water/xs/sail.json', '_tools/sport-points-state.json', *__import__('glob').glob('water/cur/world-*.json'))  # 24.9.51: the worldwide catalogues are kept; stage('sport-points', True, str(sp.get('res', 'not due')))
 except Exception as e: stage('sport-points', False, e)
 try:  # 24.9.30: author and licence for every Commons photo on static pages (water/credits + credits written into the pages)
     import commons_credits
@@ -126,9 +126,9 @@ try:  # 24.9.29: press monitor – DipMapper's own configuration and archive (_t
     pm = press.run('dipmapper', 240)
     add('water/press', '_tools/press/dipmapper-register.json', 'press-coverage.html'); stage('press', True, '%d published, %d verified' % (pm['published'], pm['verified']))
 except Exception as e: stage('press', False, e)
-try:  # 24.9.17: preload first (28 minutes at most) so the busy public map servers are never the only source
+try:  # 24.9.17: preload first (50 minutes at most since 24.9.51) so the busy public map servers are never the only source
     import preload
-    preload.main(28)
+    preload.main(50)  # 24.9.51: 50 minutes (was 28) so the worldwide pass finishes in about half the time; the job limit stays 90
     add('water/pre', 'water/xs/sail.json', 'water/xs/kite.json', 'water/xs/wind.json', 'water/xs/surf.json', '_tools/preload-state.json')
     stage('preload', os.path.isdir('water/pre'), '%d tile files' % sum(len(f) for _, _, f in os.walk('water/pre')) if os.path.isdir('water/pre') else 'no tiles written')
 except Exception as e: stage('preload', False, e)

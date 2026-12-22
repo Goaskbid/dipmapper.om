@@ -22,6 +22,33 @@
   function first(t) { var m = String(t || '').match(/^(.{30,180}?[.!?])(\s|$)/); return m ? m[1] : String(t || '').slice(0, 160); }
   function verdict(ms) { if (!ms || !ms.length) return ''; if (ms.length === 12) return '<i class="dxV on">All year</i>'; return ms.indexOf(NOW) >= 0 ? '<i class="dxV on">In season</i>' : '<i class="dxV">Best ' + range(ms) + '</i>'; }
   function range(ms) { var on = []; for (var i = 1; i <= 12; i++) on[i] = ms.indexOf(i) >= 0; var st = 1; while (on[st] && st < 12) st++; var out = [], k = 0; for (var c = 0; c < 12; c++) { var j = (st + c - 1) % 12 + 1, pj = (j + 10) % 12 + 1, nj = j % 12 + 1; if (on[j] && !on[pj]) k = j; if (on[j] && !on[nj]) out.push(k === j ? MN[k - 1] : MN[k - 1] + '–' + MN[j - 1]); } return out.slice(0, 2).join(', '); }
+  /* 24.9.51: opening hours (OpenStreetMap syntax, the common subset) -> true open, false closed, null unknown */
+  var DN = { Mo: 1, Tu: 2, We: 3, Th: 4, Fr: 5, Sa: 6, Su: 0 };
+  function ohOpen(oh, d) {
+    if (!oh) return null; oh = String(oh).trim(); if (oh === '24/7') return true;
+    if (/PH|SH|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b|sunrise|sunset|week|\[|"/.test(oh)) return null;
+    d = d || new Date(); var wd = d.getDay(), mins = d.getHours() * 60 + d.getMinutes(), res = null, prevDay = (wd + 6) % 7;
+    var rules = oh.split(';'), hit = false, open = false;
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i].trim(); if (!r) continue;
+      var m = r.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)(?:,(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)?\s*(.*)$/);
+      if (!m) return null;
+      var days = m[1], times = m[2].trim();
+      function inDays(x) { if (!days) return true; return days.split(',').some(function (g) { var a = g.split('-'); var s = DN[a[0]], e = a[1] ? DN[a[1]] : s; return s <= e ? x >= s && x <= e : x >= s || x <= e; }); }
+      if (times === 'off' || times === 'closed') { if (inDays(wd)) { hit = true; open = false; } continue; }
+      if (!/^\d{1,2}:\d{2}-\d{1,2}:\d{2}(,\s*\d{1,2}:\d{2}-\d{1,2}:\d{2})*$/.test(times)) return null;
+      var spans = times.split(','), today = false, now = false;
+      spans.forEach(function (sp) {
+        var t = sp.trim().split('-'), a = t[0].split(':'), b = t[1].split(':'), s1 = +a[0] * 60 + +a[1], e1 = +b[0] * 60 + +b[1];
+        if (e1 <= s1) { if (inDays(wd) && mins >= s1) now = true; if (inDays(prevDay) && mins < e1) now = true; }
+        else if (inDays(wd) && mins >= s1 && mins < e1) now = true;
+      });
+      if (inDays(wd) || inDays(prevDay)) { if (inDays(wd)) { hit = true; open = now; } else if (now) { hit = true; open = true; } }
+    }
+    return hit ? open : (rules.length ? false : null);
+  }
+  W.dmOhOpen = ohOpen;
+  var FX = [['open', 'Open now', 'clock'], ['out', 'Tables outside', 'sunrise'], ['wc', 'Wheelchair access', 'access'], ['free', 'Free entry', 'coin'], ['web', 'Has a website', 'globe']];
   function shell(box) {
     if (box.__dx) return; box.__dx = 1;
     var map = box.querySelector('.tmMap'); if (!map) return;
@@ -36,17 +63,43 @@
     var hd = box.querySelector('.tmHd') || head;
     if (hd && hd.parentNode === box) hd.insertAdjacentElement('afterend', tools); else box.insertBefore(tools, grid);
     if (bar) tools.insertAdjacentElement('afterend', bar);
-    var P = [], sel = null, sort = 'best', q = '', here = me();
+    var P = [], sel = null, sort = 'best', q = '', here = me(), fon = {};
+    function dedupe(t) { var seen = {}; return t.split(' · ').filter(function (x) { x = x.trim().toLowerCase(); if (!x || seen[x]) return false; seen[x] = 1; return true; }).join(' · '); }
+    function ohBadge(p) {
+      var f = p[11]; if (!f) return '';
+      var o = ohOpen(f.oh), b = [];
+      if (o === true) b.push('<i class="dxO dxO1">Open now</i>'); else if (o === false) b.push('<i class="dxO dxO0">Closed now</i>');
+      if (f.cu) b.push('<i class="dxO">' + esc(f.cu.split(';').slice(0, 2).join(', ')) + '</i>');
+      if (f.out) b.push('<i class="dxO">Tables outside</i>');
+      return b.length ? '<span class="dxOs">' + b.join('') + '</span>' : '';
+    }
     function row(p, i) {
       var c = p._c || (p._c = ctx(p[3]));
       if (!c.flag && p[7]) c.flag = '/flags/' + p[7] + '.png';
       if (!c.sub && p[8]) c.sub = p[8];
       if (!c.txt && p[10]) c.txt = p[10];
-      return '<div class="dxR' + (p === sel ? ' sel' : '') + '" role="listitem" data-i="' + p._i + '"><span class="dxRk">' + (i + 1) + '</span><span class="dxT" data-q="' + esc(p[0]) + '" data-la="' + p[1] + '" data-lo="' + p[2] + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + esc(p._ic) + '"/></svg></span><span class="dxB"><b>' + (c.flag ? '<img src="' + esc(c.flag) + '" alt="" width="18" height="13"> ' : '') + esc(p[0]) + '</b><small>' + esc([p[5] || p._cn, c.sub && c.sub !== p[0] ? c.sub : ''].filter(Boolean).join(' · ')) + (p._d != null ? ' · ' + (p._d < 10 ? p._d.toFixed(1) : Math.round(p._d)) + ' km' : '') + (p[9] ? ' · <i class="dxAp" title="Placed at its island, bay or town – the exact address is on its card">area position</i>' : '') + '</small>' + (c.txt ? '<span class="dxX">' + esc(first(c.txt)) + '</span>' : '') + verdict(p[6]) + '</span>' + (p[3] ? '<a class="dxGo" href="' + esc(p[3]) + '" aria-label="Open ' + esc(p[0]) + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-arrow"/></svg></a>' : '') + '</div>';
+      return '<div class="dxR' + (p === sel ? ' sel' : '') + '" role="listitem" data-i="' + p._i + '"><span class="dxRk">' + (i + 1) + '</span><span class="dxT" data-q="' + esc(p[0]) + '" data-la="' + p[1] + '" data-lo="' + p[2] + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + esc(p._ic) + '"/></svg></span><span class="dxB"><b>' + (c.flag ? '<img src="' + esc(c.flag) + '" alt="" width="18" height="13"> ' : '') + esc(p[0]) + '</b><small>' + esc(dedupe([p[5] || p._cn, c.sub && c.sub !== p[0] ? c.sub : ''].filter(Boolean).join(' · '))) + (p._d != null ? ' · ' + (p._d < 10 ? p._d.toFixed(1) : Math.round(p._d)) + ' km' : '') + (p[9] ? ' · <i class="dxAp" title="Placed at its island, bay or town – the exact address is on its card">area position</i>' : '') + '</small>' + ohBadge(p) + (c.txt ? '<span class="dxX">' + esc(first(c.txt)) + '</span>' : '') + verdict(p[6]) + '</span>' + (p[3] ? '<a class="dxGo" href="' + esc(p[3]) + '" aria-label="Open ' + esc(p[0]) + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-arrow"/></svg></a>' : '') + '</div>';
     }
+    function facet(p) {
+      for (var k in fon) { if (!fon[k]) continue; var f = p[11] || {};
+        if (k === 'open') { if (ohOpen(f.oh) !== true) return false; } else if (!f[k]) return false; }
+      return true;
+    }
+    function facets() {
+      var have = FX.filter(function (x) { return P.some(function (p) { var f = p[11] || {}; return x[0] === 'open' ? f.oh : f[x[0]]; }); });
+      if (!have.length) return;
+      var g = D.createElement('div'); g.className = 'dxF'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Filter');
+      g.innerHTML = have.map(function (x) {
+        var n = P.filter(function (p) { var f = p[11] || {}; return x[0] === 'open' ? ohOpen(f.oh) === true : f[x[0]]; }).length;
+        return '<button type="button" data-f="' + x[0] + '" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + x[2] + '"/></svg>' + x[1] + ' <small>' + n + '</small></button>';
+      }).join('');
+      tools.insertAdjacentElement('afterend', g);
+      g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var k = b.dataset.f; fon[k] = !fon[k]; b.setAttribute('aria-pressed', fon[k] ? 'true' : 'false'); b.classList.toggle('on', !!fon[k]); shown = 30; draw(); });
+    }
+    function anyF() { for (var k in fon) if (fon[k]) return true; return false; }
     var shown = 30;
     function view() {
-      var v = P.filter(function (p) { return (!q || (p[0] + ' ' + (p[5] || '') + ' ' + (p._cn || '') + ' ' + (p[8] || '') + ' ' + ((p._c && p._c.sub) || '')).toLowerCase().indexOf(q) >= 0) && (!box._on || !p[4] || box._on[p[4]] !== false); });
+      var v = P.filter(function (p) { return (!q || (p[0] + ' ' + (p[5] || '') + ' ' + (p._cn || '') + ' ' + (p[8] || '') + ' ' + ((p._c && p._c.sub) || '')).toLowerCase().indexOf(q) >= 0) && (!box._on || !p[4] || box._on[p[4]] !== false) && facet(p); });
       if (sort === 'season') v = v.filter(function (p) { return p[6] && p[6].indexOf(NOW) >= 0; });
       if (sort === 'near' && here) { v.forEach(function (p) { p._d = km(here[0], here[1], p[1], p[2]); }); v.sort(function (a, b) { return a._d - b._d; }); }
       else { v.forEach(function (p) { p._d = null; }); v.sort(function (a, b) { return a._o - b._o; }); }
@@ -57,7 +110,7 @@
       list.innerHTML = v.slice(0, shown).map(row).join('') + (v.length > shown ? '<button type="button" class="dxMore">Show ' + Math.min(30, v.length - shown) + ' more of ' + (v.length - shown) + '</button>' : '') + (v.length ? '' : '<p class="dxNone">Nothing matches – clear the search or switch a kind back on.</p>');
       tools.querySelector('.dxN').textContent = v.length.toLocaleString('en') + (v.length === 1 ? ' place' : ' places') + (sort === 'season' ? ' in season in ' + MN[NOW - 1] : '');
       thumbs();
-      if (box._map && box._map.getSource && box._map.getSource('tm') && (q || sort === 'season')) {
+      if (box._map && box._map.getSource && box._map.getSource('tm') && (q || sort === 'season' || anyF())) {
         var ids = {}; v.forEach(function (p) { ids[p[3] + '|' + p[0]] = 1; });
         try { box._map.setFilter('tm', ['in', ['concat', ['get', 'u'], '|', ['get', 'n']], ['literal', Object.keys(ids)]]); } catch (e) {}
       } else if (box._map && box._map.getLayer && box._map.getLayer('tm')) { try { box._map.setFilter('tm', null); } catch (e) {} }
@@ -115,7 +168,7 @@
       var pos = new Map(); var here0 = location.pathname.replace(/\.html$/, ''); all.forEach(function (e, k) { var key = e.id ? '#' + e.id : e.getAttribute('href'); if (e.id) { if (!pos.has(here0 + '#' + e.id)) pos.set(here0 + '#' + e.id, k); } if (key && !pos.has(key) && !e.closest('.dxS, nav, .dmPlSw, .dsr')) pos.set(key, k); });
       P.forEach(function (p) { p._o = pos.has(p[3]) ? pos.get(p[3]) : 1e6 + p._i; });
       if (P.length < 2) { box.classList.add('dxOne'); return; }
-      draw(); if (box._map) link();
+      facets(); draw(); if (box._map) link();
     }).catch(function () {});
   }
   function run() { [].forEach.call(D.querySelectorAll('section.dmTabMap'), shell); }

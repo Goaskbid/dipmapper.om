@@ -1,8 +1,8 @@
 {
- "/sx/m-fish-a59d1ba657.json": {
-  "new": "/sx/m-fish-4d5589582a.json",
-  "before": 738,
-  "after": 738,
+ "/sx/m-fish-47a7db48be.json": {
+  "new": "/sx/m-fish-e1fe310fb0.json",
+  "before": 743,
+  "after": 743,
   "duplicates": 0,
   "area_positions": 38
  },
@@ -12,5 +12,292 @@
   "after": 111,
   "duplicates": 0,
   "area_positions": 83
+ },
+ "/sx/m-atlasworld-b834800e91.json": {
+  "new": "/sx/m-atlasworld-ab314a0dab.json",
+  "before": 2816,
+  "after": 2816,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/sx/rg/australia.json": {
+  "new": "/sx/australia-cc68a51dbb.json",
+  "before": 67,
+  "after": 67,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/balearic-sea.json": {
+  "new": "/sx/balearic-sea-0a842b128f.json",
+  "before": 35,
+  "after": 35,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/brazil.json": {
+  "new": "/sx/brazil-0ca5621220.json",
+  "before": 27,
+  "after": 27,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/cairns-port-douglas.json": {
+  "new": "/sx/cairns-port-douglas-cc68a51dbb.json",
+  "before": 67,
+  "after": 67,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/caribbean.json": {
+  "new": "/sx/caribbean-77df137c0c.json",
+  "before": 35,
+  "after": 35,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/chile.json": {
+  "new": "/sx/chile-b82deaab28.json",
+  "before": 13,
+  "after": 13,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/coral-sea.json": {
+  "new": "/sx/coral-sea-cc68a51dbb.json",
+  "before": 67,
+  "after": 67,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/fiji.json": {
+  "new": "/sx/fiji-a90a41bae2.json",
+  "before": 11,
+  "after": 11,
+  "duplicates": 0,
+  "area_positions": 6
+ },
+ "/sx/rg/finland.json": {
+  "new": "/sx/finland-59c3727933.json",
+  "before": 45,
+  "after": 45,
+  "duplicates": 0,
+  "area_positions": 8
+ },
+ "/sx/rg/france.json": {
+  "new": "/sx/france-e82a5df40a.json",
+  "before": 35,
+  "after": 35,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/french-polynesia.json": {
+  "new": "/sx/french-polynesia-d3ae4974a1.json",
+  "before": 5,
+  "after": 5,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/germany.json": {
+  "new": "/sx/germany-70039e1282.json",
+  "before": 40,
+  "after": 39,
+  "duplicates": 1,
+  "area_positions": 2
+ },
+ "/sx/rg/great-ocean-road.json": {
+  "new": "/sx/great-ocean-road-cc68a51dbb.json",
+  "before": 67,
+  "after": 67,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/greece.json": {
+  "new": "/sx/greece-7c7c90de5b.json",
+  "before": 25,
+  "after": 25,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/iceland.json": {
+  "new": "/sx/iceland-4d521bcec3.json",
+  "before": 37,
+  "after": 37,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/sx/rg/india.json": {
+  "new": "/sx/india-effa6055fa.json",
+  "before": 22,
+  "after": 22,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/indian-ocean.json": {
+  "new": "/sx/indian-ocean-fda365e27d.json",
+  "before": 27,
+  "after": 27,
+  "duplicates": 0,
+  "area_positions": 11
+ },
+ "/sx/rg/japan.json": {
+  "new": "/sx/japan-b869391d37.json",
+  "before": 36,
+  "after": 36,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/sx/rg/malaysia.json": {
+  "new": "/sx/malaysia-c8e7417140.json",
+  "before": 12,
+  "after": 12,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/mauritius.json": {
+  "new": "/sx/mauritius-e5bc0a38b6.json",
+  "before": 9,
+  "after": 9,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/sx/rg/netherlands.json": {
+  "new": "/sx/netherlands-e298ed5717.json",
+  "before": 11,
+  "after": 11,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/new-zealand.json": {
+  "new": "/sx/new-zealand-162d7a9479.json",
+  "before": 32,
+  "after": 32,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/north-atlantic.json": {
+  "new": "/sx/north-atlantic-cbd8e678b8.json",
+  "before": 18,
+  "after": 18,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/sx/rg/phang-nga.json": {
+  "new": "/sx/phang-nga-f436d9f419.json",
+  "before": 29,
+  "after": 29,
+  "duplicates": 0,
+  "area_positions": 3
+ },
+ "/sx/rg/philippines.json": {
+  "new": "/sx/philippines-0378da896c.json",
+  "before": 12,
+  "after": 12,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/portugal.json": {
+  "new": "/sx/portugal-cbd8e678b8.json",
+  "before": 18,
+  "after": 18,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/sx/rg/seychelles.json": {
+  "new": "/sx/seychelles-0cb9dd3ccf.json",
+  "before": 8,
+  "after": 8,
+  "duplicates": 0,
+  "area_positions": 5
+ },
+ "/sx/rg/society-islands.json": {
+  "new": "/sx/society-islands-d3ae4974a1.json",
+  "before": 5,
+  "after": 5,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/south-pacific.json": {
+  "new": "/sx/south-pacific-4e9fc87ef5.json",
+  "before": 26,
+  "after": 26,
+  "duplicates": 0,
+  "area_positions": 15
+ },
+ "/sx/rg/southern-ocean.json": {
+  "new": "/sx/southern-ocean-cc68a51dbb.json",
+  "before": 67,
+  "after": 67,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/spain.json": {
+  "new": "/sx/spain-0a842b128f.json",
+  "before": 35,
+  "after": 35,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/sunshine-coast.json": {
+  "new": "/sx/sunshine-coast-cc68a51dbb.json",
+  "before": 67,
+  "after": 67,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/switzerland.json": {
+  "new": "/sx/switzerland-3164153c2b.json",
+  "before": 53,
+  "after": 53,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/taiwan.json": {
+  "new": "/sx/taiwan-1c83e18358.json",
+  "before": 8,
+  "after": 8,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/thailand.json": {
+  "new": "/sx/thailand-f436d9f419.json",
+  "before": 29,
+  "after": 29,
+  "duplicates": 0,
+  "area_positions": 3
+ },
+ "/sx/rg/turkiye.json": {
+  "new": "/sx/turkiye-de7e34452d.json",
+  "before": 18,
+  "after": 18,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/rg/united-arab-emirates.json": {
+  "new": "/sx/united-arab-emirates-1b27291e1b.json",
+  "before": 10,
+  "after": 10,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/sx/rg/united-kingdom.json": {
+  "new": "/sx/united-kingdom-e428649223.json",
+  "before": 48,
+  "after": 48,
+  "duplicates": 0,
+  "area_positions": 3
+ },
+ "/sx/rg/united-states.json": {
+  "new": "/sx/united-states-824b3e01f4.json",
+  "before": 134,
+  "after": 134,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/m-ramsar-a36371b20e.json": {
+  "new": "/sx/m-ramsar-12cc8391a7.json",
+  "before": 1419,
+  "after": 1419,
+  "duplicates": 0,
+  "area_positions": 19
  }
 }

@@ -2675,3 +2675,34 @@ section.dxS{max-width:1240px!important}
 body:has(.dmDiveC) .dCondBox{display:none}
 .dmDiveC .dcTide:has(.dmTideLive:empty){display:none}
 .dmDiveC .dmTideLive p,.dmDiveC .dmTideLive .note{font-size:13px}
+/* 24.9.51 result filters (open now, tables outside, wheelchair, free, website) and status marks */
+.dxS .dxF{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.dxS .dxF button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 9px;border:1px solid #cfe3e0;border-radius:12px 4px 12px 4px;background:#fff;color:#06343c;font:700 13px var(--t-sans,Manrope,system-ui,sans-serif);cursor:pointer}
+.dxS .dxF button .ic{width:16px;height:16px;color:#0b6e7f}.dxS .dxF button small{font-weight:600;color:#5b6b72}
+.dxS .dxF button.on{background:#06343c;border-color:#06343c;color:#fff}.dxS .dxF button.on .ic,.dxS .dxF button.on small{color:#cfeee9}
+.dxS .dxOs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.dxS .dxO{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:8px 3px 8px 3px;background:#eef5f4;color:#33474f}
+.dxS .dxO1{background:#dcf3e6;color:#166534}.dxS .dxO0{background:#f3ecec;color:#7f1d1d}
+/* 24.9.51 ontology explorer: tap a node, read the connection, filter classes */
+.dmOnto .onK{cursor:pointer;border:0;font:inherit;font-size:13px}
+.dmOnto .onK.off{opacity:.45;box-shadow:none;text-decoration:line-through}
+.dmOnto .onG a.dim{opacity:.15}.dmOnto .onG line.dim{opacity:.08}
+.dmOnto .onG a.on circle{fill:var(--c,#0e7490);stroke-width:5}.dmOnto .onG a.on .onI{fill:#fff}.dmOnto .onG a.on .onL{font-weight:800}
+.dmOnto .onG a{cursor:pointer;transition:opacity .2s}
+.dmOnto.onX .onW{align-items:stretch}
+.dmOnto .onD{display:flex;flex-direction:column;background:#fff;border-radius:18px 6px 18px 6px;overflow:hidden;box-shadow:0 1px 2px rgba(11,37,48,.06),0 10px 26px rgba(11,37,48,.08);border-top:4px solid var(--c,#0e7490);min-width:0}
+.dmOnto .onPh{position:relative;height:170px;background:linear-gradient(135deg,var(--c,#0e7490),#06343c);background-size:cover;background-position:center}
+.dmOnto .onPh:not(.ph)::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.25),transparent 60%)}
+.dmOnto .onCr{position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;text-shadow:0 1px 2px #000;max-width:90%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dmOnto .onTx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dmOnto .onCl{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--t-sans,Manrope,system-ui,sans-serif);text-transform:uppercase;letter-spacing:.06em;color:var(--c,#0e7490)}
+.dmOnto .onCl .ic{width:16px;height:16px}
+.dmOnto .onTx h3{margin:0;font-family:var(--t-serif,Fraunces,Georgia,serif);font-size:21px;line-height:1.2;color:#0b2530}
+.dmOnto .onTx p{margin:0;font-size:14px;color:#33474f;line-height:1.5}
+.dmOnto .onNv{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.dmOnto .onNv button{width:34px;height:34px;border-radius:10px 3px 10px 3px;border:1px solid #cfe3e0;background:#fff;font:800 18px/1 var(--t-sans,Manrope,system-ui,sans-serif);color:#06343c;cursor:pointer}
+.dmOnto .onNo{font-size:12.5px;color:#5b6b72;min-width:56px;text-align:center}
+.dmOnto .onGo{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:12px 4px 12px 4px;background:#06343c;color:#fff;text-decoration:none;font:700 14px var(--t-sans,Manrope,system-ui,sans-serif)}
+.dmOnto .onGo .ic{width:16px;height:16px}
+.dmOnto .onAll{grid-column:1/-1;margin-top:4px}.dmOnto .onAll summary{cursor:pointer;font-weight:700;color:#0e7490;font-size:14px;padding:6px 0}
+.dmOnto .onAll .onRs{margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}

@@ -14,7 +14,7 @@ E = lambda s: html.escape(str(s), quote=True)
 INFO = ('website', 'contact:website', 'phone', 'contact:phone', 'opening_hours', 'operator', 'fee', 'description', 'addr:street',
         'email', 'contact:email', 'wheelchair', 'supervised', 'lifeguard', 'access', 'depth', 'maxdepth', 'surface', 'capacity', 'wikipedia', 'wikidata')
 CAT = {  # id: (label plural, label singular, icon, colour, min facts)
-    'dive-centre': ('Dive centres', 'dive centre', 'mask', '#4338ca', 2), 'dive-site': ('Dive sites', 'dive site', 'coral', '#4338ca', 1),
+    'dive-centre': ('Dive centres', 'dive centre', 'mask', '#4338ca', 2), 'dive-site': ('Dive sites', 'dive site', 'coral', '#4338ca', 0),
     'boat-rental': ('Boat rental', 'boat rental', 'ship', '#ea580c', 2), 'sailing': ('Sailing clubs and schools', 'sailing club or school', 'boat', '#ea580c', 2),
     'paddle-row': ('Canoe, kayak, SUP and rowing', 'paddling or rowing base', 'kayak', '#ea580c', 2), 'surf': ('Surf spots and schools', 'surf spot or school', 'surf', '#0891b2', 2),
     'kite-wind': ('Kite, windsurf and wing spots', 'kite, windsurf or wing spot', 'wind', '#ea580c', 1), 'wake': ('Wakeboard and water-ski', 'wakeboard or water-ski place', 'wave', '#ea580c', 2),
@@ -24,9 +24,17 @@ CAT = {  # id: (label plural, label singular, icon, colour, min facts)
     'pool': ('Swimming pools and lidos', 'swimming pool', 'swim', '#0891b2', 2), 'waterpark': ('Water parks', 'water park', 'wave', '#0891b2', 1),
     'thermal': ('Thermal baths and hot springs', 'thermal bath or hot spring', 'spa', '#a35a14', 1), 'ice': ('Ice rinks and natural ice', 'ice rink', 'snow', '#475569', 1),
     'fish-food': ('Fish and seafood by the water', 'fish restaurant', 'bowl', '#0e7490', 1), 'water-bar': ('Beach, lake and harbour bars', 'waterfront bar', 'sunrise', '#c2410c', 1),
-    'ferry': ('Ferry piers and boat departures', 'ferry pier', 'ship', '#ea580c', 1), 'slipway': ('Boat ramps and slipways', 'boat ramp', 'boat', '#ea580c', 1)}
+    'ferry': ('Ferry piers and boat departures', 'ferry pier', 'ship', '#ea580c', 1), 'slipway': ('Boat ramps and slipways', 'boat ramp', 'boat', '#ea580c', 1),
+    # 24.9.51: wider spectrum – wrecks, waterfront restaurants and wildlife watching
+    'wreck': ('Wrecks', 'wreck', 'ship', '#4338ca', 0), 'water-eat': ('Waterfront restaurants', 'waterfront restaurant', 'bowl', '#0e7490', 1),
+    'wildlife': ('Wildlife watching', 'wildlife watching place', 'binoculars', '#6741d9', 0)}
 def cat_of(t):
     a, l, sp, sh = t.get('amenity'), t.get('leisure'), t.get('sport', ''), t.get('shop')
+    if t.get('historic') == 'wreck' or t.get('seamark:type') == 'wreck': return 'wreck'
+    if l == 'bird_hide' or (t.get('tourism') in ('attraction', 'viewpoint', 'information') and WILD.search(t.get('name', ''))): return 'wildlife'
+    if a in ('restaurant', 'fast_food', 'bar', 'pub', 'cafe', 'biergarten'):
+        if FISH.search(t.get('cuisine', '')): return 'fish-food'
+        if (WATERFRONT.search(t.get('name', '')) or t.get('dm:water')) and not sp: return 'water-eat' if a in ('restaurant', 'fast_food') else 'water-bar'
     if a == 'dive_centre' or sh == 'scuba_diving': return 'dive-centre'
     if 'scuba_diving' in sp or 'free_diving' in sp:
         return 'dive-centre' if (sh or a or t.get('club') or t.get('office') or t.get('addr:street') or t.get('opening_hours')) else 'dive-site'
@@ -47,6 +55,9 @@ def cat_of(t):
     if l == 'marina': return 'marina'
     if l in ('beach_resort', 'bathing_place', 'swimming_area') or t.get('natural') == 'beach' or 'swimming' in sp: return 'swim'
     return None
+FISH = re.compile(r'(?i)seafood|fish|sushi|oyster|lobster|crab|poke')
+WATERFRONT = re.compile(r'(?i)\b(beach|plage|playa|praia|spiaggia|strand|lido|marina|harbou?r|hafen|porto|seeterrasse|seebad|seeblick|lakeside|lakeview|lakefront|seaside|seafront|waterfront|riverside|riverfront|pier|quay|quai|wharf|bootshaus|boathouse|chiringuito|beach ?club|beach ?bar|strandbar|strandcaf[eé]|bord de mer|bord du lac|am see|au lac|al mare|sul lago|lungomare)\b')
+WILD = re.compile(r'(?i)whale|dolphin|seal|sea lion|turtle|manatee|orca|puffin|penguin|bird ?(hide|watch|observ)|vogel(beobachtung|warte|turm)|observatoire|wildlife|crocodile|flamingo|otter')
 def km(a, b, c, d):
     p = math.pi / 180; x = math.sin((c - a) * p / 2); y = math.sin((d - b) * p / 2)
     return 12742 * math.asin(math.sqrt(x * x + math.cos(a * p) * math.cos(c * p) * y * y))
@@ -92,7 +103,7 @@ def build():
             facts = sum(1 for i in INFO if t.get(i))
             if facts < CAT[c][4]: continue
             rid = e[0][0] + str(e[1])
-            rows[rid] = {'id': rid, 'c': c, 'n': n[:90], 'la': round(e[2], 5), 'lo': round(e[3], 5), 't': {k: v for k, v in t.items() if k in INFO or k in ('sport', 'amenity', 'leisure', 'shop', 'natural', 'shower', 'toilets', 'drinking_water', 'nudism', 'club')}, 'facts': facts}
+            rows[rid] = {'id': rid, 'c': c, 'n': n[:90], 'la': round(e[2], 5), 'lo': round(e[3], 5), 't': {k: v for k, v in t.items() if k in INFO or k in ('sport', 'amenity', 'leisure', 'shop', 'natural', 'shower', 'toilets', 'drinking_water', 'nudism', 'club', 'cuisine', 'outdoor_seating', 'historic', 'seamark:type', 'tourism', 'wreck:type', 'wreck:date_sunk', 'seamark:wreck:category', 'wreck:visible_at_low_tide', 'wreck:visible_at_high_tide', 'reservation')}, 'facts': facts}
     # 24.9.39: fish restaurants and waterfront bars from the town venue files (water/osm – every venue there is within sight of water)
     WK = {'beach': 'on the beach', 'lake': 'by the lake', 'river': 'on the river', 'harbour': 'on the harbour', 'sea': 'by the sea', 'coast': 'on the coast', 'marina': 'at the marina'}
     for f in glob.glob(os.path.join(R, 'water', 'osm', '*.json')):
@@ -210,10 +221,21 @@ def describe(r, towns, ram, bw, near_same):
         'fish-food': pick(r['id'], ['%s serves fish and seafood in %s.', 'For the day’s catch in %s, try %s.', '%s, in %s, puts fish on the menu within sight of the water.']),
         'water-bar': pick(r['id'], ['%s is a bar by the water in %s.', 'Drinks with a view of the water: %s in %s.', '%s, in %s, is a place for a drink close to the water.']),
         'ferry': pick(r['id'], ['%s is a ferry pier in %s.', 'Boats leave from %s in %s.', '%s, in %s, is a departure point for boats.']),
-        'slipway': pick(r['id'], ['%s is a boat ramp in %s.', 'Boats go into the water at %s in %s.', '%s, in %s, is a slipway.'])}[c]
-    sw = lead.startswith('Divers heading') or lead.startswith('For the day')
+        'slipway': pick(r['id'], ['%s is a boat ramp in %s.', 'Boats go into the water at %s in %s.', '%s, in %s, is a slipway.']),
+        'wreck': pick(r['id'], ['%s is a mapped wreck near %s.', 'The wreck of %s lies off %s.', '%s is a wreck on the charts near %s.']),
+        'water-eat': pick(r['id'], ['%s is a restaurant by the water in %s.', 'For a meal with a view of the water in %s, there is %s.', '%s, in %s, serves food close to the water.']),
+        'wildlife': pick(r['id'], ['%s is a place to watch wildlife near %s.', 'Wildlife watchers stop at %s near %s.', '%s, near %s, is set up for watching animals.'])}[c]
+    sw = lead.startswith('Divers heading') or lead.startswith('For the day') or lead.startswith('For a meal')
     s = [lead.replace('%s', '{A}', 1).replace('%s', '{B}', 1).format(A=where if sw else n, B=n if sw else where)]
     if t.get('dm:near'): s.append('It sits %s.' % t['dm:near'])
+    if c == 'wreck':
+        wt = t.get('wreck:type') or t.get('seamark:wreck:category') or ''
+        if wt: s.append('Charted as: %s.' % wt.replace('_', ' ').replace('dangerous', 'a dangerous wreck').replace('non-a dangerous', 'a non-dangerous wreck'))
+        if t.get('wreck:date_sunk') and re.match(r'^\d{4}', t['wreck:date_sunk']): s.append('It sank in %s.' % t['wreck:date_sunk'][:4])
+        if t.get('wreck:visible_at_low_tide') == 'yes' or t.get('wreck:visible_at_high_tide') == 'yes': s.append('Parts of it show above the water at low tide, so it can be seen without diving.')
+        s.append('Diving wrecks takes training and often a permit; many are protected sites and nothing may be taken.')
+    if c in ('dive-site', 'wreck') and t.get('dm:dc'): s.append('Nearest dive centre in this directory: %s.' % t['dm:dc'])
+    if c == 'wildlife': s.append('Keep your distance, stay quiet and on the paths – animals that are disturbed leave.')
     if t.get('cuisine'): s.append('Kitchen: %s.' % ', '.join(x.strip().replace('_', ' ') for x in t['cuisine'].split(';')[:3]))
     if t.get('outdoor_seating') == 'yes': s.append('There are tables outside.')
     if t.get('dm:parking'): s.append('Nearest parking: %s.' % t['dm:parking'])
@@ -266,7 +288,7 @@ def card(r, desc, ctx):
     cx = ''.join('<a class="cuX" href="%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#%s"/></svg><b>%s</b><small>%s</small></a>' % (E(u), ic, E(a), E(b)) for u, ic, a, b in ctx)
     q = str(t.get('wikidata', '')).split(';')[0].strip(); ph = PHOTOS.get(q)
     fig = ('<figure class="cuF"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=640" alt="%s" loading="lazy" decoding="async" width="640" height="400"></figure>' % (E(ph), E(r['n']))) if ph else ''
-    return ('<article class="spot cuS" id="o-%s" data-la="%.5f" data-lo="%.5f">' + fig + '<h2>%s</h2><div class="kind">%s · %s</div><p>%s</p><dl>%s</dl>%s<div class="links">%s</div>'
+    return ('<article class="spot cuS" id="o-%s" data-la="%.5f" data-lo="%.5f">' + fig.replace('%', '%%') + '<h2>%s</h2><div class="kind">%s · %s</div><p>%s</p><dl>%s</dl>%s<div class="links">%s</div>'
             '<p class="src">Facts: <a href="https://www.openstreetmap.org/%s/%s" rel="noopener nofollow" target="_blank">OpenStreetMap contributors</a> (ODbL) · context: DipMapper · checked %s</p></article>') % (
         r['id'], r['la'], r['lo'], E(r['n']), E(c[1]), E(r['town']), E(desc),
         ''.join('<dt>%s</dt><dd>%s</dd>' % (k, v if k in ('Phone', 'Operator') else E(v)) for k, v in dl), ('<div class="cuXs">%s</div>' % cx) if cx else '',
@@ -302,7 +324,16 @@ def country_text(cn, L, cats, regions):
     return ' '.join(s)
 def mapblock(slugname, label, recs):
     cats = sorted({r['c'] for r in recs})
-    j = {'pts': [[r['n'], r['la'], r['lo'], r.get('u', '#o-' + r['id']), r['c'], CAT[r['c']][1]] for r in recs],
+    def fx(t):  # 24.9.51: facts the result list can filter on (open now, outdoor tables, wheelchair, free, website)
+        f = {}
+        if t.get('opening_hours'): f['oh'] = t['opening_hours'][:120]
+        if t.get('outdoor_seating') == 'yes': f['out'] = 1
+        if t.get('wheelchair') == 'yes': f['wc'] = 1
+        if t.get('fee') == 'no': f['free'] = 1
+        if t.get('cuisine'): f['cu'] = t['cuisine'].replace('_', ' ')[:40]
+        if t.get('website') or t.get('contact:website'): f['web'] = 1
+        return f or None
+    j = {'pts': [[r['n'], r['la'], r['lo'], r.get('u', '#o-' + r['id']), r['c'], CAT[r['c']][1], None, (r['cc'] or '').lower(), r['town'], None, None, fx(r['t'])] for r in recs],
          'cats': [[c, CAT[c][0], CAT[c][3], CAT[c][2]] for c in cats], 'ic': CAT[cats[0]][2] if len(cats) == 1 else 'pin', 'col': CAT[cats[0]][3] if len(cats) == 1 else '#0b6e7f'}
     os.makedirs(os.path.join(R, 'curated', 'm'), exist_ok=True)
     json.dump(j, open(os.path.join(R, 'curated', 'm', slugname + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
@@ -314,6 +345,13 @@ def run():
     grid = collections.defaultdict(list)
     for r in recs:
         k = (round(r['la'] * 50), round(r['lo'] * 50)); grid[k].append(r)
+    # 24.9.51: dive sites and wrecks name their nearest dive centre (what divers ask first)
+    dcs = [r for r in recs if r['c'] == 'dive-centre']
+    for r in recs:
+        if r['c'] in ('dive-site', 'wreck') and dcs:
+            k = (round(r['la'] * 50), round(r['lo'] * 50))
+            best = min(((km(r['la'], r['lo'], o['la'], o['lo']), o) for o in dcs if abs(o['la'] - r['la']) < 0.5 and abs(o['lo'] - r['lo']) < 0.7), default=None, key=lambda z: z[0])
+            if best and best[0] <= 30: r['t']['dm:dc'] = '%s, %s away' % (best[1]['n'], ('%d m' % round(best[0] * 1000)) if best[0] < 1 else '%.0f km' % best[0] if best[0] >= 10 else '%.1f km' % best[0])
     def near_count(r):
         k = (round(r['la'] * 50), round(r['lo'] * 50)); n = 0
         for dx in (-1, 0, 1):

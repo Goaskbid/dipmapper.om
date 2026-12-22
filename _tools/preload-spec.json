@@ -1,835 +1,912 @@
 {
-"v": 1,
-"note": "Statements the swim and activity maps send to OpenStreetMap; pre=true ones are answered from the preloaded tiles in water/pre",
-"s": [
-{
-"t": "node",
-"f": [
-[
-"",
-"amenity",
-"=",
-"ferry_terminal",
-false
-]
-],
-"pre": true
-},
-{
-"t": "node",
-"f": [
-[
-"",
-"canoe",
-"~",
-"put_in|egress|portage",
-false
-]
-],
-"pre": true
-},
-{
-"t": "node",
-"f": [
-[
-"",
-"seamark:type",
-"=",
-"wreck",
-false
-],
-[
-"",
-"name",
-"",
-"",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"amenity",
-"=",
-"boat_rental",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"amenity",
-"=",
-"dive_centre",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"amenity",
-"=",
-"fuel",
-false
-],
-[
-"",
-"boat",
-"=",
-"yes",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"amenity",
-"=",
-"parking",
-false
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"amenity",
-"=",
-"public_bath",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"amenity",
-"~",
-"^(ferry_terminal|boat_rental)$",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"amenity",
-"~",
-"^(police|hospital|clinic|pharmacy)$",
-false
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"bathing",
-"=",
-"no",
-false
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"bathing",
-"~",
-"yes|designated",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"club",
-"=",
-"sailing",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"contact:webcam",
-"",
-"",
-false
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"emergency",
-"=",
-"lifeguard",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"historic",
-"=",
-"wreck",
-false
-],
-[
-"",
-"name",
-"",
-"",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"kitesurfing",
-"~",
-"yes|designated",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"leisure",
-"=",
-"ice_rink",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"leisure",
-"~",
-"^(marina|slipway)$",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"leisure",
-"~",
-"swimming_area|swimming_pool|beach_resort|water_park|bathing_place",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"name",
-"~",
-"(Badi|Badestelle|Badestrand|Bad|Seebad|Strandbad|Freibad|Hallenbad|Flussbad|Schwimmhalle|Schwimmbad|Lido|Piscina|Piscine|Plage|Playa|Praia|Spiaggia|Cala|Beach|Bay|Paralia|Platja|Therme|Terme|Spa|Springs|Aquapark|Aqualand|Naturbad|Badeplatz|Baggersee|Weiher|Bagno|Stausee|Tobel|Gumpe|Ostseebad|Nordseebad|Meerbad|Seebr\u00fccke|Badebucht)",
-true
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"name",
-"~",
-"(Dive|Diving|Tauch|Plong\u00e9e|Plongee|Buceo|Subacque|Immersion|Snorkel|Schnorchel|Freediv|Apnoe|Apnea)",
-true
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"name",
-"~",
-"(Eisbahn|Eisfeld|Natureis|Kunsteis|Ice ?rink|Patinoire|Pattinaggio|Skating)",
-true
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"name",
-"~",
-"(Rafting|Canyoning|Wildwasser|White ?water|Hydrospeed)",
-true
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"name",
-"~",
-"(SUP |SUP-|SUP$|^SUP|Stand.?Up|Paddle ?board|Paddel|Kayak|Kajak|Canoe|Kanu|Pedalo|P\u00e9dalo|Tretboot|Ruderboot|Ruderclub|Ruderverein|Seeclub|Wassersport|Bootsvermietung|Bootsverleih|Bootsvermiet|Boat ?hire|Boat ?rental|Location de bateaux|Noleggio barche|Alquiler de barcos)",
-true
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"name",
-"~",
-"(Schifffahrt|Schiffahrt|Rundfahrt|Schiffstation|Schiffsstation|Boat ?tour|Boat ?trip|Cruise|Kreuzfahrt|Charter|Wassertaxi|Water ?taxi|Ausflugsschiff|Motorboot|Wakeboard|Wasserski|Wakesurf|Bootsvermietung|Bootsverleih|Bootsvermiet|Pedalo|Tretboot|Boat ?hire|Boat ?rental|Gite in barca|Paseo en barco)",
-true
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"name",
-"~",
-"(Segel|Yacht|Sailing|Voile|Vela |Windsurf|Kite|Wing ?foil|Surf)",
-true
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"name:en",
-"~",
-"(beach|swimming|pool|bath|lido|spa|thermal|water park)",
-true
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"natural",
-"=",
-"water",
-false
-],
-[
-"",
-"water",
-"~",
-"^(lake|pond|reservoir|lagoon|oxbow)$",
-false
-],
-[
-"",
-"name",
-"",
-"",
-false
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"natural",
-"~",
-"beach|hot_spring",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"parking",
-"~",
-"surface|multi-storey|underground",
-false
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"rental",
-"~",
-"jet_?ski|personal_watercraft",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"rental",
-"~",
-"kayak|canoe|sup|paddle|pedal|rowing|boat",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"rental",
-"~",
-"sail|surf|kite|wing",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"seamark:small_craft_facility:category",
-"~",
-"fuel_station",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"shop",
-"=",
-"scuba_diving",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"shop",
-"=",
-"water_sports",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"=",
-"swimming",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"~",
-"(^|;)sup(;|$)",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"~",
-"canoe|kayak|rowing|paddle|stand_up",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"~",
-"ice_skating",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"~",
-"parasailing|jet_?ski",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"~",
-"rafting|canyoning|whitewater|white_water|hydrospeed",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"~",
-"sailing|windsurf|kitesurf|kiteboard|wing|surfing",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"~",
-"scuba|snorkel|free_?diving|apnea",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"sport",
-"~",
-"water_ski|wakeboard|waterski",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"surfing",
-"~",
-"yes|designated|wave",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"swimming",
-"=",
-"no",
-false
-]
-],
-"pre": false
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"swimming",
-"~",
-"yes|designated",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"waterway",
-"=",
-"fuel",
-false
-]
-],
-"pre": true
-},
-{
-"t": "nwr",
-"f": [
-[
-"",
-"windsurfing",
-"~",
-"yes|designated",
-false
-]
-],
-"pre": true
-},
-{
-"t": "relation",
-"f": [
-[
-"",
-"natural",
-"=",
-"water",
-false
-],
-[
-"",
-"boat",
-"=",
-"no",
-false
-]
-],
-"pre": false
-},
-{
-"t": "relation",
-"f": [
-[
-"",
-"natural",
-"=",
-"water",
-false
-],
-[
-"",
-"motorboat",
-"=",
-"no",
-false
-]
-],
-"pre": false
-},
-{
-"t": "relation",
-"f": [
-[
-"",
-"seamark:type",
-"=",
-"restricted_area",
-false
-]
-],
-"pre": false
-},
-{
-"t": "way",
-"f": [
-[
-"",
-"leisure",
-"=",
-"nature_reserve",
-false
-],
-[
-"",
-"boat",
-"=",
-"no",
-false
-]
-],
-"pre": false
-},
-{
-"t": "way",
-"f": [
-[
-"",
-"natural",
-"=",
-"water",
-false
-],
-[
-"",
-"boat",
-"=",
-"no",
-false
-]
-],
-"pre": false
-},
-{
-"t": "way",
-"f": [
-[
-"",
-"natural",
-"=",
-"water",
-false
-],
-[
-"",
-"motorboat",
-"=",
-"no",
-false
-]
-],
-"pre": false
-},
-{
-"t": "way",
-"f": [
-[
-"",
-"seamark:type",
-"=",
-"restricted_area",
-false
-]
-],
-"pre": false
-}
-]
+ "v": 1,
+ "note": "Statements the swim and activity maps send to OpenStreetMap; pre=true ones are answered from the preloaded tiles in water/pre",
+ "s": [
+  {
+   "t": "node",
+   "f": [
+    [
+     "",
+     "amenity",
+     "=",
+     "ferry_terminal",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "node",
+   "f": [
+    [
+     "",
+     "canoe",
+     "~",
+     "put_in|egress|portage",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "node",
+   "f": [
+    [
+     "",
+     "seamark:type",
+     "=",
+     "wreck",
+     false
+    ],
+    [
+     "",
+     "name",
+     "",
+     "",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "=",
+     "boat_rental",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "=",
+     "dive_centre",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "=",
+     "fuel",
+     false
+    ],
+    [
+     "",
+     "boat",
+     "=",
+     "yes",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "=",
+     "parking",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "=",
+     "public_bath",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "~",
+     "^(ferry_terminal|boat_rental)$",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "~",
+     "^(police|hospital|clinic|pharmacy)$",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "bathing",
+     "=",
+     "no",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "bathing",
+     "~",
+     "yes|designated",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "club",
+     "=",
+     "sailing",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "contact:webcam",
+     "",
+     "",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "emergency",
+     "=",
+     "lifeguard",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "historic",
+     "=",
+     "wreck",
+     false
+    ],
+    [
+     "",
+     "name",
+     "",
+     "",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "kitesurfing",
+     "~",
+     "yes|designated",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "leisure",
+     "=",
+     "ice_rink",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "leisure",
+     "~",
+     "^(marina|slipway)$",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "leisure",
+     "~",
+     "swimming_area|swimming_pool|beach_resort|water_park|bathing_place",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "name",
+     "~",
+     "(Badi|Badestelle|Badestrand|Bad|Seebad|Strandbad|Freibad|Hallenbad|Flussbad|Schwimmhalle|Schwimmbad|Lido|Piscina|Piscine|Plage|Playa|Praia|Spiaggia|Cala|Beach|Bay|Paralia|Platja|Therme|Terme|Spa|Springs|Aquapark|Aqualand|Naturbad|Badeplatz|Baggersee|Weiher|Bagno|Stausee|Tobel|Gumpe|Ostseebad|Nordseebad|Meerbad|Seebrücke|Badebucht)",
+     true
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "name",
+     "~",
+     "(Dive|Diving|Tauch|Plongée|Plongee|Buceo|Subacque|Immersion|Snorkel|Schnorchel|Freediv|Apnoe|Apnea)",
+     true
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "name",
+     "~",
+     "(Eisbahn|Eisfeld|Natureis|Kunsteis|Ice ?rink|Patinoire|Pattinaggio|Skating)",
+     true
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "name",
+     "~",
+     "(Rafting|Canyoning|Wildwasser|White ?water|Hydrospeed)",
+     true
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "name",
+     "~",
+     "(SUP |SUP-|SUP$|^SUP|Stand.?Up|Paddle ?board|Paddel|Kayak|Kajak|Canoe|Kanu|Pedalo|Pédalo|Tretboot|Ruderboot|Ruderclub|Ruderverein|Seeclub|Wassersport|Bootsvermietung|Bootsverleih|Bootsvermiet|Boat ?hire|Boat ?rental|Location de bateaux|Noleggio barche|Alquiler de barcos)",
+     true
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "name",
+     "~",
+     "(Schifffahrt|Schiffahrt|Rundfahrt|Schiffstation|Schiffsstation|Boat ?tour|Boat ?trip|Cruise|Kreuzfahrt|Charter|Wassertaxi|Water ?taxi|Ausflugsschiff|Motorboot|Wakeboard|Wasserski|Wakesurf|Bootsvermietung|Bootsverleih|Bootsvermiet|Pedalo|Tretboot|Boat ?hire|Boat ?rental|Gite in barca|Paseo en barco)",
+     true
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "name",
+     "~",
+     "(Segel|Yacht|Sailing|Voile|Vela |Windsurf|Kite|Wing ?foil|Surf)",
+     true
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "name:en",
+     "~",
+     "(beach|swimming|pool|bath|lido|spa|thermal|water park)",
+     true
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "natural",
+     "=",
+     "water",
+     false
+    ],
+    [
+     "",
+     "water",
+     "~",
+     "^(lake|pond|reservoir|lagoon|oxbow)$",
+     false
+    ],
+    [
+     "",
+     "name",
+     "",
+     "",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "natural",
+     "~",
+     "beach|hot_spring",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "parking",
+     "~",
+     "surface|multi-storey|underground",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "rental",
+     "~",
+     "jet_?ski|personal_watercraft",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "rental",
+     "~",
+     "kayak|canoe|sup|paddle|pedal|rowing|boat",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "rental",
+     "~",
+     "sail|surf|kite|wing",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "seamark:small_craft_facility:category",
+     "~",
+     "fuel_station",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "shop",
+     "=",
+     "scuba_diving",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "shop",
+     "=",
+     "water_sports",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "=",
+     "swimming",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "~",
+     "(^|;)sup(;|$)",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "~",
+     "canoe|kayak|rowing|paddle|stand_up",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "~",
+     "ice_skating",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "~",
+     "parasailing|jet_?ski",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "~",
+     "rafting|canyoning|whitewater|white_water|hydrospeed",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "~",
+     "sailing|windsurf|kitesurf|kiteboard|wing|surfing",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "~",
+     "scuba|snorkel|free_?diving|apnea",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "sport",
+     "~",
+     "water_ski|wakeboard|waterski",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "surfing",
+     "~",
+     "yes|designated|wave",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "swimming",
+     "=",
+     "no",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "swimming",
+     "~",
+     "yes|designated",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "waterway",
+     "=",
+     "fuel",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "windsurfing",
+     "~",
+     "yes|designated",
+     false
+    ]
+   ],
+   "pre": true
+  },
+  {
+   "t": "relation",
+   "f": [
+    [
+     "",
+     "natural",
+     "=",
+     "water",
+     false
+    ],
+    [
+     "",
+     "boat",
+     "=",
+     "no",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "relation",
+   "f": [
+    [
+     "",
+     "natural",
+     "=",
+     "water",
+     false
+    ],
+    [
+     "",
+     "motorboat",
+     "=",
+     "no",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "relation",
+   "f": [
+    [
+     "",
+     "seamark:type",
+     "=",
+     "restricted_area",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "way",
+   "f": [
+    [
+     "",
+     "leisure",
+     "=",
+     "nature_reserve",
+     false
+    ],
+    [
+     "",
+     "boat",
+     "=",
+     "no",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "way",
+   "f": [
+    [
+     "",
+     "natural",
+     "=",
+     "water",
+     false
+    ],
+    [
+     "",
+     "boat",
+     "=",
+     "no",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "way",
+   "f": [
+    [
+     "",
+     "natural",
+     "=",
+     "water",
+     false
+    ],
+    [
+     "",
+     "motorboat",
+     "=",
+     "no",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "way",
+   "f": [
+    [
+     "",
+     "seamark:type",
+     "=",
+     "restricted_area",
+     false
+    ]
+   ],
+   "pre": false
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "~",
+     "^(restaurant|fast_food)$",
+     false
+    ],
+    [
+     "",
+     "cuisine",
+     "~",
+     "seafood|fish|sushi|oyster|lobster|crab",
+     true
+    ]
+   ],
+   "pre": true,
+   "why": "24.9.51 fish and seafood restaurants"
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "amenity",
+     "~",
+     "^(restaurant|bar|pub|cafe|biergarten)$",
+     false
+    ],
+    [
+     "",
+     "name",
+     "~",
+     "\\b(beach|plage|playa|praia|spiaggia|strand|lido|marina|harbou?r|hafen|porto|seeterrasse|seebad|seeblick|lakeside|lakeview|lakefront|seaside|seafront|waterfront|riverside|riverfront|pier|quay|quai|wharf|bootshaus|boathouse|chiringuito|beach ?club|beach ?bar|strandbar|lungomare|am see|au lac|bord du lac|bord de mer|al mare|sul lago)\\b",
+     true
+    ]
+   ],
+   "pre": true,
+   "why": "24.9.51 waterfront bars and restaurants"
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "leisure",
+     "=",
+     "bird_hide",
+     false
+    ]
+   ],
+   "pre": true,
+   "why": "24.9.51 wildlife hides"
+  },
+  {
+   "t": "nwr",
+   "f": [
+    [
+     "",
+     "tourism",
+     "~",
+     "^(attraction|viewpoint)$",
+     false
+    ],
+    [
+     "",
+     "name",
+     "~",
+     "whale|dolphin|seal|sea lion|turtle|manatee|orca|puffin|penguin|bird|vogel|wildlife|crocodile|flamingo|otter",
+     true
+    ]
+   ],
+   "pre": true,
+   "why": "24.9.51 wildlife watching"
+  }
+ ]
 }

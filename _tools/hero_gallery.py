@@ -7,7 +7,7 @@ Idempotent; run after curate_osm, atlas_context and spot_context.  Usage: python
 import glob, html, json, os, re, sys
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 E = lambda s: html.escape(str(s), quote=True)
-KIND_Q = {'dive-centre': 'scuba diving', 'dive-site': 'scuba diving', 'boat-rental': 'rowing boats lake', 'sailing': 'sailing boats',
+KIND_Q = {'wreck': 'shipwreck diving', 'water-eat': 'waterfront restaurant terrace', 'wildlife': 'bird hide wetland', 'dive-centre': 'scuba diving', 'dive-site': 'scuba diving', 'boat-rental': 'rowing boats lake', 'sailing': 'sailing boats',
           'paddle-row': 'kayaking', 'surf': 'surfing', 'kite-wind': 'kitesurfing', 'wake': 'wakeboarding', 'shop': 'surfboards',
           'marina': 'marina', 'swim': 'beach', 'pool': 'lido', 'waterpark': 'water park', 'thermal': 'thermal bath',
           'ice': 'ice skating lake', 'ferry': 'ferry', 'slipway': 'slipway boats', 'fish-food': 'seafood restaurant harbour', 'water-bar': 'beach bar'}
