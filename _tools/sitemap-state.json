@@ -5027,497 +5027,857 @@
  "https://dipmapper.com/curated/": {
   "file": "curated/index.html",
   "lastmod": "2026-12-22",
-  "sig": "620fdf06d0cc27a766ef"
+  "sig": "19259bb7e706172ad250"
  },
  "https://dipmapper.com/curated/albania": {
   "file": "curated/albania.html",
   "lastmod": "2026-12-22",
-  "sig": "1ceb08864c5def70a3e3"
+  "sig": "81d139912da706a4b298"
+ },
+ "https://dipmapper.com/curated/algeria": {
+  "file": "curated/algeria.html",
+  "lastmod": "2026-12-22",
+  "sig": "d3e5eb02108a6ef456f3"
  },
  "https://dipmapper.com/curated/andorra": {
   "file": "curated/andorra.html",
   "lastmod": "2026-12-22",
-  "sig": "d00339c76528fb8071ce"
+  "sig": "e1a167df7822f0eb5d27"
+ },
+ "https://dipmapper.com/curated/angola": {
+  "file": "curated/angola.html",
+  "lastmod": "2026-12-22",
+  "sig": "e43ecceaf1534bca6b90"
+ },
+ "https://dipmapper.com/curated/antarctica": {
+  "file": "curated/antarctica.html",
+  "lastmod": "2026-12-22",
+  "sig": "0af3d6fa1057632d9514"
+ },
+ "https://dipmapper.com/curated/argentina": {
+  "file": "curated/argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "76283feaf08915f70475"
+ },
+ "https://dipmapper.com/curated/armenia": {
+  "file": "curated/armenia.html",
+  "lastmod": "2026-12-22",
+  "sig": "a8b499f67ac50cde1095"
  },
  "https://dipmapper.com/curated/australia": {
   "file": "curated/australia.html",
   "lastmod": "2026-12-22",
-  "sig": "53ff3ce3693a6bad3544"
+  "sig": "a50c5d0f557e78c02651"
  },
  "https://dipmapper.com/curated/austria": {
   "file": "curated/austria.html",
   "lastmod": "2026-12-22",
-  "sig": "98a02507e5084601cdcc"
+  "sig": "eee9c5a094d0b1c0357d"
+ },
+ "https://dipmapper.com/curated/azerbaijan": {
+  "file": "curated/azerbaijan.html",
+  "lastmod": "2026-12-22",
+  "sig": "10b44e516628c3bed600"
+ },
+ "https://dipmapper.com/curated/bahamas": {
+  "file": "curated/bahamas.html",
+  "lastmod": "2026-12-22",
+  "sig": "710df3904dd9c70884db"
+ },
+ "https://dipmapper.com/curated/bangladesh": {
+  "file": "curated/bangladesh.html",
+  "lastmod": "2026-12-22",
+  "sig": "f4bf64d511b47d6c4976"
  },
  "https://dipmapper.com/curated/belarus": {
   "file": "curated/belarus.html",
   "lastmod": "2026-12-22",
-  "sig": "0a5a0d942eb7c5eaf148"
+  "sig": "f9a5a2b1261b57b1f76f"
  },
  "https://dipmapper.com/curated/belgium": {
   "file": "curated/belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "70295709def0a9be5725"
+  "sig": "895a20081e7d23826337"
+ },
+ "https://dipmapper.com/curated/belize": {
+  "file": "curated/belize.html",
+  "lastmod": "2026-12-22",
+  "sig": "12e1732bacec3cc252b1"
+ },
+ "https://dipmapper.com/curated/benin": {
+  "file": "curated/benin.html",
+  "lastmod": "2026-12-22",
+  "sig": "99154b59ac843c7656bd"
  },
  "https://dipmapper.com/curated/bermuda": {
   "file": "curated/bermuda.html",
   "lastmod": "2026-12-22",
-  "sig": "bddc0c7f0927412be370"
+  "sig": "16e4617ef6f5b4476e68"
+ },
+ "https://dipmapper.com/curated/boat-rental-argentina": {
+  "file": "curated/boat-rental-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "3470bc22e547d6d36bf8"
  },
  "https://dipmapper.com/curated/boat-rental-austria": {
   "file": "curated/boat-rental-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "6a27e7a0afc3b8f3c5a1"
+  "sig": "8eb3dbd83ae04c7846aa"
  },
  "https://dipmapper.com/curated/boat-rental-belgium": {
   "file": "curated/boat-rental-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "a1e03d1ae39a27365dda"
+  "sig": "b3c21fa0da2339be2c35"
+ },
+ "https://dipmapper.com/curated/boat-rental-canada": {
+  "file": "curated/boat-rental-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "69efcecc18a5436c2eee"
  },
  "https://dipmapper.com/curated/boat-rental-france": {
   "file": "curated/boat-rental-france.html",
   "lastmod": "2026-12-22",
-  "sig": "9dc0436295909e1291e7"
+  "sig": "3263587897aa6147c77c"
  },
  "https://dipmapper.com/curated/boat-rental-france-2": {
   "file": "curated/boat-rental-france-2.html",
   "lastmod": "2026-12-22",
-  "sig": "f3b3719cf1d359a3bd27"
+  "sig": "224a6e8a50d43161cc54"
  },
  "https://dipmapper.com/curated/boat-rental-germany": {
   "file": "curated/boat-rental-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "1cf6a1d50320a2b63a58"
+  "sig": "cc1c3f00dc9965d587f5"
  },
  "https://dipmapper.com/curated/boat-rental-germany-2": {
   "file": "curated/boat-rental-germany-2.html",
   "lastmod": "2026-12-22",
-  "sig": "c445fc1320de718cfaf1"
+  "sig": "0515122da16cea11bdff"
  },
  "https://dipmapper.com/curated/boat-rental-italy": {
   "file": "curated/boat-rental-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "8b239269031a91576541"
+  "sig": "9b103c0a596ef2021608"
+ },
+ "https://dipmapper.com/curated/boat-rental-russia": {
+  "file": "curated/boat-rental-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "068bda17bbb6aae7afb2"
  },
  "https://dipmapper.com/curated/boat-rental-slovenia": {
   "file": "curated/boat-rental-slovenia.html",
   "lastmod": "2026-12-22",
-  "sig": "5da11664ff3ef5b07bb8"
+  "sig": "a14472ee38b544080cae"
  },
  "https://dipmapper.com/curated/boat-rental-spain": {
   "file": "curated/boat-rental-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "2cb75393db08ed93de41"
+  "sig": "aeb13e6df600747ec6d6"
  },
  "https://dipmapper.com/curated/boat-rental-switzerland": {
   "file": "curated/boat-rental-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "a52a59b8a4e0838bf77c"
+  "sig": "25589ad677f63e7d6f60"
  },
  "https://dipmapper.com/curated/boat-rental-united-kingdom": {
   "file": "curated/boat-rental-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "0a31a98137d804cc26fe"
+  "sig": "0c44a8a3688ef8e4d18c"
+ },
+ "https://dipmapper.com/curated/bolivia": {
+  "file": "curated/bolivia.html",
+  "lastmod": "2026-12-22",
+  "sig": "1c6d95a42c1113661a05"
  },
  "https://dipmapper.com/curated/bosnia-and-herzegovina": {
   "file": "curated/bosnia-and-herzegovina.html",
   "lastmod": "2026-12-22",
-  "sig": "bd76e3accc38bd270118"
+  "sig": "264df095541779bb4066"
+ },
+ "https://dipmapper.com/curated/botswana": {
+  "file": "curated/botswana.html",
+  "lastmod": "2026-12-22",
+  "sig": "082dd315ce9201803c3d"
  },
  "https://dipmapper.com/curated/brazil": {
   "file": "curated/brazil.html",
   "lastmod": "2026-12-22",
-  "sig": "f6f5f9a1cf11b50c68b9"
+  "sig": "80cad3144e2567887464"
  },
  "https://dipmapper.com/curated/bulgaria": {
   "file": "curated/bulgaria.html",
   "lastmod": "2026-12-22",
-  "sig": "453bcfb587fa2705f65a"
+  "sig": "b455dd030b684e402d64"
+ },
+ "https://dipmapper.com/curated/canada": {
+  "file": "curated/canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "1da519763c001d1ce1da"
+ },
+ "https://dipmapper.com/curated/chile": {
+  "file": "curated/chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "2671f93c155c1e539be2"
+ },
+ "https://dipmapper.com/curated/china": {
+  "file": "curated/china.html",
+  "lastmod": "2026-12-22",
+  "sig": "936d8b32b02efebce924"
+ },
+ "https://dipmapper.com/curated/costa-rica": {
+  "file": "curated/costa-rica.html",
+  "lastmod": "2026-12-22",
+  "sig": "736a62a95c7a7882a02d"
+ },
+ "https://dipmapper.com/curated/cuba": {
+  "file": "curated/cuba.html",
+  "lastmod": "2026-12-22",
+  "sig": "c208d084f1f527632b3d"
  },
  "https://dipmapper.com/curated/czechia": {
   "file": "curated/czechia.html",
   "lastmod": "2026-12-22",
-  "sig": "e04abfda87b4e51bc160"
+  "sig": "adb33a5c898780533723"
+ },
+ "https://dipmapper.com/curated/dive-centre-argentina": {
+  "file": "curated/dive-centre-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "d2cbbbb1916f72893bec"
  },
  "https://dipmapper.com/curated/dive-centre-austria": {
   "file": "curated/dive-centre-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "686f80bd665cfa1e2a07"
+  "sig": "f567d6b17fc26d3f4ed1"
  },
  "https://dipmapper.com/curated/dive-centre-belgium": {
   "file": "curated/dive-centre-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "65d1910d28fd925cd7ac"
+  "sig": "03d2962f1f869e9d2b1a"
+ },
+ "https://dipmapper.com/curated/dive-centre-belize": {
+  "file": "curated/dive-centre-belize.html",
+  "lastmod": "2026-12-22",
+  "sig": "bc6b54a8ac5c9c3c0eef"
  },
  "https://dipmapper.com/curated/dive-centre-bulgaria": {
   "file": "curated/dive-centre-bulgaria.html",
   "lastmod": "2026-12-22",
-  "sig": "de71a95bd4919613c3c4"
+  "sig": "9a2b3b9a80ee695e6ae7"
+ },
+ "https://dipmapper.com/curated/dive-centre-canada": {
+  "file": "curated/dive-centre-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "6dc16f280bb03ceda94b"
+ },
+ "https://dipmapper.com/curated/dive-centre-costa-rica": {
+  "file": "curated/dive-centre-costa-rica.html",
+  "lastmod": "2026-12-22",
+  "sig": "37cf07ee1f72bbc5d411"
+ },
+ "https://dipmapper.com/curated/dive-centre-cuba": {
+  "file": "curated/dive-centre-cuba.html",
+  "lastmod": "2026-12-22",
+  "sig": "f7bfeda5321e65741109"
  },
  "https://dipmapper.com/curated/dive-centre-france": {
   "file": "curated/dive-centre-france.html",
   "lastmod": "2026-12-22",
-  "sig": "61e382e117af95f9edaa"
+  "sig": "e3a7eaf96e60ad8b1d26"
  },
  "https://dipmapper.com/curated/dive-centre-germany": {
   "file": "curated/dive-centre-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "0fe30a3a95cc54bc1c50"
+  "sig": "81018b76f9083abd1a50"
  },
  "https://dipmapper.com/curated/dive-centre-italy": {
   "file": "curated/dive-centre-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "d9e817c7f0c59740e1e8"
+  "sig": "11d9dc8bf90984b5e99d"
  },
  "https://dipmapper.com/curated/dive-centre-portugal": {
   "file": "curated/dive-centre-portugal.html",
   "lastmod": "2026-12-22",
-  "sig": "46380b4fe387147243f1"
+  "sig": "83f2d54ac9030b34e195"
+ },
+ "https://dipmapper.com/curated/dive-centre-russia": {
+  "file": "curated/dive-centre-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "de36e1abe8456d328c2e"
  },
  "https://dipmapper.com/curated/dive-centre-spain": {
   "file": "curated/dive-centre-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "7a669e53ded7ea565d87"
+  "sig": "d2de32a4bc36333e8fc0"
  },
  "https://dipmapper.com/curated/dive-centre-switzerland": {
   "file": "curated/dive-centre-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "a80f478960471a81b99b"
+  "sig": "1797908b2dcc99157365"
+ },
+ "https://dipmapper.com/curated/dive-centre-ukraine": {
+  "file": "curated/dive-centre-ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "8d988d212b81a4217612"
  },
  "https://dipmapper.com/curated/dive-centre-united-kingdom": {
   "file": "curated/dive-centre-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "5b87f479d111c7fae39a"
+  "sig": "8f88899fd0da23cc970d"
+ },
+ "https://dipmapper.com/curated/dive-site-algeria": {
+  "file": "curated/dive-site-algeria.html",
+  "lastmod": "2026-12-22",
+  "sig": "ef2d3b1a3629159fc5af"
  },
  "https://dipmapper.com/curated/dive-site-austria": {
   "file": "curated/dive-site-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "43df809c207a91861c06"
+  "sig": "b7d2d58661f678475d2b"
  },
  "https://dipmapper.com/curated/dive-site-belgium": {
   "file": "curated/dive-site-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "07dbad1b4a296c3c2991"
+  "sig": "1d1ac3067e8214ebda17"
+ },
+ "https://dipmapper.com/curated/dive-site-belize": {
+  "file": "curated/dive-site-belize.html",
+  "lastmod": "2026-12-22",
+  "sig": "0759abef9f58cc39dae8"
+ },
+ "https://dipmapper.com/curated/dive-site-canada": {
+  "file": "curated/dive-site-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "d976ba2408b1f34401ef"
+ },
+ "https://dipmapper.com/curated/dive-site-costa-rica": {
+  "file": "curated/dive-site-costa-rica.html",
+  "lastmod": "2026-12-22",
+  "sig": "0fce1beccf9627ef1d58"
+ },
+ "https://dipmapper.com/curated/dive-site-cuba": {
+  "file": "curated/dive-site-cuba.html",
+  "lastmod": "2026-12-22",
+  "sig": "76e24323f20ba19be877"
  },
  "https://dipmapper.com/curated/dive-site-france": {
   "file": "curated/dive-site-france.html",
   "lastmod": "2026-12-22",
-  "sig": "2875a1b93b8ecaf4495e"
+  "sig": "c4a49b6bb747aa992deb"
  },
  "https://dipmapper.com/curated/dive-site-germany": {
   "file": "curated/dive-site-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "4d9421adbb31225f2b9d"
+  "sig": "0f9fd226aa8086837b73"
+ },
+ "https://dipmapper.com/curated/dive-site-guam": {
+  "file": "curated/dive-site-guam.html",
+  "lastmod": "2026-12-22",
+  "sig": "896d94e8769a72326779"
+ },
+ "https://dipmapper.com/curated/dive-site-italy": {
+  "file": "curated/dive-site-italy.html",
+  "lastmod": "2026-12-22",
+  "sig": "574085b2c097449d647b"
+ },
+ "https://dipmapper.com/curated/dive-site-russia": {
+  "file": "curated/dive-site-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "1bc8a616142fd6d3bf71"
+ },
+ "https://dipmapper.com/curated/dive-site-spain": {
+  "file": "curated/dive-site-spain.html",
+  "lastmod": "2026-12-22",
+  "sig": "bacb02e4a9af080a5876"
  },
  "https://dipmapper.com/curated/dive-site-switzerland": {
   "file": "curated/dive-site-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "0a380df76234f4130df7"
+  "sig": "90bdd2e4add045d82b9a"
+ },
+ "https://dipmapper.com/curated/dive-site-switzerland-2": {
+  "file": "curated/dive-site-switzerland-2.html",
+  "lastmod": "2026-12-22",
+  "sig": "4dc4ea9853b8c1d29381"
+ },
+ "https://dipmapper.com/curated/dive-site-switzerland-3": {
+  "file": "curated/dive-site-switzerland-3.html",
+  "lastmod": "2026-12-22",
+  "sig": "c36d732d52027c314c37"
+ },
+ "https://dipmapper.com/curated/dive-site-ukraine": {
+  "file": "curated/dive-site-ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "9993ee0db56b27dc7dc9"
  },
  "https://dipmapper.com/curated/ecuador": {
   "file": "curated/ecuador.html",
   "lastmod": "2026-12-22",
-  "sig": "9d239c120e3cad880fc1"
+  "sig": "ec28f1eb629ef49f31ec"
+ },
+ "https://dipmapper.com/curated/falkland-islands-malvinas": {
+  "file": "curated/falkland-islands-malvinas.html",
+  "lastmod": "2026-12-22",
+  "sig": "3dc1a9855e9be3098b31"
  },
  "https://dipmapper.com/curated/ferry-albania": {
   "file": "curated/ferry-albania.html",
   "lastmod": "2026-12-22",
-  "sig": "c162f667864aaed2f387"
+  "sig": "92019a134a5711805ae7"
+ },
+ "https://dipmapper.com/curated/ferry-algeria": {
+  "file": "curated/ferry-algeria.html",
+  "lastmod": "2026-12-22",
+  "sig": "540e3af884a8fd47c76c"
+ },
+ "https://dipmapper.com/curated/ferry-argentina": {
+  "file": "curated/ferry-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "eb44ef0de74d55d90b72"
  },
  "https://dipmapper.com/curated/ferry-austria": {
   "file": "curated/ferry-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "eacd3153c250dcb214b9"
+  "sig": "4d632adbdc9e8054f3e9"
+ },
+ "https://dipmapper.com/curated/ferry-azerbaijan": {
+  "file": "curated/ferry-azerbaijan.html",
+  "lastmod": "2026-12-22",
+  "sig": "7b4b5e1eecdfa7ff2473"
+ },
+ "https://dipmapper.com/curated/ferry-bahamas": {
+  "file": "curated/ferry-bahamas.html",
+  "lastmod": "2026-12-22",
+  "sig": "6e9bc771ab792b9ba744"
+ },
+ "https://dipmapper.com/curated/ferry-bangladesh": {
+  "file": "curated/ferry-bangladesh.html",
+  "lastmod": "2026-12-22",
+  "sig": "787aec95835573287580"
  },
  "https://dipmapper.com/curated/ferry-belarus": {
   "file": "curated/ferry-belarus.html",
   "lastmod": "2026-12-22",
-  "sig": "86ddefe8743919cc9dc9"
+  "sig": "0cdfbe3a47f7d4e7cb98"
  },
  "https://dipmapper.com/curated/ferry-belgium": {
   "file": "curated/ferry-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "804236f33234bf1d1541"
+  "sig": "ddd8aff8f40a2ea3552f"
+ },
+ "https://dipmapper.com/curated/ferry-belize": {
+  "file": "curated/ferry-belize.html",
+  "lastmod": "2026-12-22",
+  "sig": "7607283e55b947cddecc"
+ },
+ "https://dipmapper.com/curated/ferry-benin": {
+  "file": "curated/ferry-benin.html",
+  "lastmod": "2026-12-22",
+  "sig": "c66bcf4c689bc9579602"
  },
  "https://dipmapper.com/curated/ferry-bermuda": {
   "file": "curated/ferry-bermuda.html",
   "lastmod": "2026-12-22",
-  "sig": "521821e9d7d6a95cabb4"
+  "sig": "0afdfab08957c56eaade"
+ },
+ "https://dipmapper.com/curated/ferry-brazil": {
+  "file": "curated/ferry-brazil.html",
+  "lastmod": "2026-12-22",
+  "sig": "b9abe43c7a8bc7e6508e"
+ },
+ "https://dipmapper.com/curated/ferry-canada": {
+  "file": "curated/ferry-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "ba32634ba3022fd95403"
+ },
+ "https://dipmapper.com/curated/ferry-chile": {
+  "file": "curated/ferry-chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "696601b02b514d3c7bba"
+ },
+ "https://dipmapper.com/curated/ferry-costa-rica": {
+  "file": "curated/ferry-costa-rica.html",
+  "lastmod": "2026-12-22",
+  "sig": "d0a7aa47126a86c3a9b1"
+ },
+ "https://dipmapper.com/curated/ferry-cuba": {
+  "file": "curated/ferry-cuba.html",
+  "lastmod": "2026-12-22",
+  "sig": "76777f0f30a47f40aaad"
  },
  "https://dipmapper.com/curated/ferry-czechia": {
   "file": "curated/ferry-czechia.html",
   "lastmod": "2026-12-22",
-  "sig": "26ce3aef37f8483c87df"
+  "sig": "9a4df40d5810c5906def"
  },
  "https://dipmapper.com/curated/ferry-france": {
   "file": "curated/ferry-france.html",
   "lastmod": "2026-12-22",
-  "sig": "86ad6049dc82edf3877a"
+  "sig": "acaa4e79e453f50bfb4a"
  },
  "https://dipmapper.com/curated/ferry-germany": {
   "file": "curated/ferry-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "803179478a792111a51e"
+  "sig": "c3bd9351107289843872"
  },
  "https://dipmapper.com/curated/ferry-germany-2": {
   "file": "curated/ferry-germany-2.html",
   "lastmod": "2026-12-22",
-  "sig": "3e010d9b35c8fdde0bb8"
+  "sig": "eeab65329d26c896d433"
  },
  "https://dipmapper.com/curated/ferry-greece": {
   "file": "curated/ferry-greece.html",
   "lastmod": "2026-12-22",
-  "sig": "4fb875f18cae36fb755b"
+  "sig": "3a3edd2a0d72f32005d4"
+ },
+ "https://dipmapper.com/curated/ferry-greenland": {
+  "file": "curated/ferry-greenland.html",
+  "lastmod": "2026-12-22",
+  "sig": "bb9e849fcea529ba1d42"
  },
  "https://dipmapper.com/curated/ferry-italy": {
   "file": "curated/ferry-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "9a33990afce55ae0c1fd"
+  "sig": "963db1995883c712550d"
  },
  "https://dipmapper.com/curated/ferry-italy-2": {
   "file": "curated/ferry-italy-2.html",
   "lastmod": "2026-12-22",
-  "sig": "33fc9d5f6dd2fd9a2899"
+  "sig": "4a8b0340698ea83f6655"
+ },
+ "https://dipmapper.com/curated/ferry-nigeria": {
+  "file": "curated/ferry-nigeria.html",
+  "lastmod": "2026-12-22",
+  "sig": "86ac8d014f4f24b61716"
+ },
+ "https://dipmapper.com/curated/ferry-paraguay": {
+  "file": "curated/ferry-paraguay.html",
+  "lastmod": "2026-12-22",
+  "sig": "ee047255e2f447c0096d"
  },
  "https://dipmapper.com/curated/ferry-portugal": {
   "file": "curated/ferry-portugal.html",
   "lastmod": "2026-12-22",
-  "sig": "720a57a9c3bb014b454a"
+  "sig": "b0c3dec40f8943f9d3cb"
+ },
+ "https://dipmapper.com/curated/ferry-russia": {
+  "file": "curated/ferry-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "442847055d9ee2342b14"
  },
  "https://dipmapper.com/curated/ferry-spain": {
   "file": "curated/ferry-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "f922830197cd2f7f5215"
+  "sig": "8da8b519eeba74018676"
  },
  "https://dipmapper.com/curated/ferry-switzerland": {
   "file": "curated/ferry-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "d4f4d89fcb46d6b73039"
+  "sig": "9cd4a2e1d5987c25756b"
  },
  "https://dipmapper.com/curated/ferry-switzerland-2": {
   "file": "curated/ferry-switzerland-2.html",
   "lastmod": "2026-12-22",
-  "sig": "90005e6c534eed9fc013"
+  "sig": "17d94f3aaef61e8a4975"
+ },
+ "https://dipmapper.com/curated/ferry-ukraine": {
+  "file": "curated/ferry-ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "b28cba8f165fd93d6476"
  },
  "https://dipmapper.com/curated/ferry-united-kingdom": {
   "file": "curated/ferry-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "68d4dd9e13d54e02dba0"
+  "sig": "6cc9efb149af4d093a3a"
+ },
+ "https://dipmapper.com/curated/ferry-united-states": {
+  "file": "curated/ferry-united-states.html",
+  "lastmod": "2026-12-22",
+  "sig": "d455f3c59b42d7df115c"
  },
  "https://dipmapper.com/curated/fish-food-australia": {
   "file": "curated/fish-food-australia.html",
   "lastmod": "2026-12-22",
-  "sig": "37a2f464f8473c382d91"
+  "sig": "a61001c845919594d862"
  },
  "https://dipmapper.com/curated/fish-food-brazil": {
   "file": "curated/fish-food-brazil.html",
   "lastmod": "2026-12-22",
-  "sig": "c236ab0d999ab74bbd13"
+  "sig": "85144e8f9821f1dfa561"
  },
  "https://dipmapper.com/curated/fish-food-ecuador": {
   "file": "curated/fish-food-ecuador.html",
   "lastmod": "2026-12-22",
-  "sig": "c6b4ec8e6c3dbded3244"
+  "sig": "311e30e59a650561aa27"
  },
  "https://dipmapper.com/curated/fish-food-germany": {
   "file": "curated/fish-food-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "99022c2191cb6ebc0291"
+  "sig": "70c4eb0669e35fddf887"
  },
  "https://dipmapper.com/curated/fish-food-mauritius": {
   "file": "curated/fish-food-mauritius.html",
   "lastmod": "2026-12-22",
-  "sig": "3d7e55dc2443b73899b0"
+  "sig": "725d593e2f3d6a1693bb"
  },
  "https://dipmapper.com/curated/fish-food-south-africa": {
   "file": "curated/fish-food-south-africa.html",
   "lastmod": "2026-12-22",
-  "sig": "ebe8bff3145fedad7e10"
+  "sig": "3dad4f8c04f10d2ff7ea"
  },
  "https://dipmapper.com/curated/fish-food-spain": {
   "file": "curated/fish-food-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "68d8da16cd5dfb88d1c9"
+  "sig": "37675d7507718f68ffb4"
  },
  "https://dipmapper.com/curated/fish-food-thailand": {
   "file": "curated/fish-food-thailand.html",
   "lastmod": "2026-12-22",
-  "sig": "9194194c390282c9a4ce"
+  "sig": "d893aa6a2436dc7c4ec5"
  },
  "https://dipmapper.com/curated/fish-food-tonga": {
   "file": "curated/fish-food-tonga.html",
   "lastmod": "2026-12-22",
-  "sig": "b414c6f031762b51c7e9"
+  "sig": "e2c8072077df83d22750"
  },
  "https://dipmapper.com/curated/france": {
   "file": "curated/france.html",
   "lastmod": "2026-12-22",
-  "sig": "c4315323d04e5f2d07ee"
+  "sig": "335f44b73cfe90be8f34"
  },
  "https://dipmapper.com/curated/germany": {
   "file": "curated/germany.html",
   "lastmod": "2026-12-22",
-  "sig": "8bb661923454fd18e1b8"
+  "sig": "8d68d41ea027377a6f75"
  },
  "https://dipmapper.com/curated/gibraltar": {
   "file": "curated/gibraltar.html",
   "lastmod": "2026-12-22",
-  "sig": "e297aa7d3799a7df3223"
+  "sig": "c58049a7c59969542851"
  },
  "https://dipmapper.com/curated/greece": {
   "file": "curated/greece.html",
   "lastmod": "2026-12-22",
-  "sig": "97cab1c76e1d77a93919"
+  "sig": "1af5c576fe3786aa8d7e"
+ },
+ "https://dipmapper.com/curated/greenland": {
+  "file": "curated/greenland.html",
+  "lastmod": "2026-12-22",
+  "sig": "3008eac0b67aff4803f4"
+ },
+ "https://dipmapper.com/curated/guam": {
+  "file": "curated/guam.html",
+  "lastmod": "2026-12-22",
+  "sig": "20e658f856292359269d"
+ },
+ "https://dipmapper.com/curated/ice-argentina": {
+  "file": "curated/ice-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "0cd2d9380333f36c61fa"
  },
  "https://dipmapper.com/curated/ice-austria": {
   "file": "curated/ice-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "6796312910a298062649"
+  "sig": "8107aff2802dec6946ba"
  },
  "https://dipmapper.com/curated/ice-belarus": {
   "file": "curated/ice-belarus.html",
   "lastmod": "2026-12-22",
-  "sig": "98360b84a947844cceff"
+  "sig": "54d457bc9fe6baa82396"
  },
  "https://dipmapper.com/curated/ice-belgium": {
   "file": "curated/ice-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "7d6fbcac016b905b3f86"
+  "sig": "cf7ff7adf8f69790c0f3"
  },
  "https://dipmapper.com/curated/ice-bosnia-and-herzegovina": {
   "file": "curated/ice-bosnia-and-herzegovina.html",
   "lastmod": "2026-12-22",
-  "sig": "dbb9a7605b1ac424da4c"
+  "sig": "54ccc699d3c589383e78"
  },
  "https://dipmapper.com/curated/ice-bulgaria": {
   "file": "curated/ice-bulgaria.html",
   "lastmod": "2026-12-22",
-  "sig": "99222056b86dda624e07"
+  "sig": "80d15b2c7b8b1e971c46"
+ },
+ "https://dipmapper.com/curated/ice-canada": {
+  "file": "curated/ice-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "392758832f377593a8b1"
+ },
+ "https://dipmapper.com/curated/ice-canada-2": {
+  "file": "curated/ice-canada-2.html",
+  "lastmod": "2026-12-22",
+  "sig": "f5ff1fc4bbec82178e50"
  },
  "https://dipmapper.com/curated/ice-france": {
   "file": "curated/ice-france.html",
   "lastmod": "2026-12-22",
-  "sig": "2e830a4d2cc852bd0037"
+  "sig": "7e41700dcfde196e677e"
  },
  "https://dipmapper.com/curated/ice-germany": {
   "file": "curated/ice-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "eb9fc604c5e30dfc54a5"
+  "sig": "fd3fdddd0fec65b35cd7"
  },
  "https://dipmapper.com/curated/ice-italy": {
   "file": "curated/ice-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "082de2585a07bf30fa11"
+  "sig": "31dfbd1dd56c84aea8aa"
+ },
+ "https://dipmapper.com/curated/ice-russia": {
+  "file": "curated/ice-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "dcfcc30d36df26692101"
  },
  "https://dipmapper.com/curated/ice-slovenia": {
   "file": "curated/ice-slovenia.html",
   "lastmod": "2026-12-22",
-  "sig": "7de303713f03469f66cd"
+  "sig": "b7a081f3c48c33879cb5"
  },
  "https://dipmapper.com/curated/ice-switzerland": {
   "file": "curated/ice-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "9c58c8d78dc51d93afe1"
+  "sig": "cb54560f4498316e91c1"
  },
  "https://dipmapper.com/curated/ice-united-kingdom": {
   "file": "curated/ice-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "f685e07528512fd0453a"
+  "sig": "2b077e13e3fb5c1db678"
+ },
+ "https://dipmapper.com/curated/iceland": {
+  "file": "curated/iceland.html",
+  "lastmod": "2026-12-22",
+  "sig": "7a3bbfe3f8d42da3ffad"
  },
  "https://dipmapper.com/curated/italy": {
   "file": "curated/italy.html",
   "lastmod": "2026-12-22",
-  "sig": "ffa2415d6c4ef2eaffa5"
+  "sig": "ae446047a6eb37bed577"
+ },
+ "https://dipmapper.com/curated/kite-wind-argentina": {
+  "file": "curated/kite-wind-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "a36cb01f8650788f32d5"
  },
  "https://dipmapper.com/curated/kite-wind-austria": {
   "file": "curated/kite-wind-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "8b823eb4d838bb1a093c"
+  "sig": "ce0fdcf62cfcd0e9740f"
  },
  "https://dipmapper.com/curated/kite-wind-belgium": {
   "file": "curated/kite-wind-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "f9a935c1a9c3ca53062d"
+  "sig": "4600fd3090fccb6ca285"
  },
  "https://dipmapper.com/curated/kite-wind-france": {
   "file": "curated/kite-wind-france.html",
   "lastmod": "2026-12-22",
-  "sig": "b0bddf0d92c4e102e1ba"
+  "sig": "d7e1b70abe93e1ed22d3"
  },
  "https://dipmapper.com/curated/kite-wind-germany": {
   "file": "curated/kite-wind-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "be9b2aa1b55f12d4877a"
+  "sig": "c5e3721cb7276bae1c85"
  },
  "https://dipmapper.com/curated/kite-wind-italy": {
   "file": "curated/kite-wind-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "1f3d846dc02b962fb4d4"
+  "sig": "febaa53cee32f4a82a52"
  },
  "https://dipmapper.com/curated/kite-wind-spain": {
   "file": "curated/kite-wind-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "bbf94685e4e91a9cdb1e"
+  "sig": "69afdfc8ec2df37eec77"
  },
  "https://dipmapper.com/curated/kite-wind-switzerland": {
   "file": "curated/kite-wind-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "bcad622760306fa261ca"
+  "sig": "7c36608bdf93684d0e64"
+ },
+ "https://dipmapper.com/curated/marina-argentina": {
+  "file": "curated/marina-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "58e19c1949211d584743"
  },
  "https://dipmapper.com/curated/marina-austria": {
   "file": "curated/marina-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "3f032cad1603ff45c0ea"
+  "sig": "eff241b8dc71391a0312"
+ },
+ "https://dipmapper.com/curated/marina-bahamas": {
+  "file": "curated/marina-bahamas.html",
+  "lastmod": "2026-12-22",
+  "sig": "72206cfce6c586decc89"
  },
  "https://dipmapper.com/curated/marina-belgium": {
   "file": "curated/marina-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "a227b73e9076a1af1805"
+  "sig": "36e569cf7c491166880f"
+ },
+ "https://dipmapper.com/curated/marina-canada": {
+  "file": "curated/marina-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "a4befc18dfd577b0023c"
+ },
+ "https://dipmapper.com/curated/marina-chile": {
+  "file": "curated/marina-chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "a3486b7fce24a9b883b8"
+ },
+ "https://dipmapper.com/curated/marina-cuba": {
+  "file": "curated/marina-cuba.html",
+  "lastmod": "2026-12-22",
+  "sig": "fd3c8951956fe3e94b0d"
  },
  "https://dipmapper.com/curated/marina-france": {
   "file": "curated/marina-france.html",
   "lastmod": "2026-12-22",
-  "sig": "9940835f5934f9b1e078"
+  "sig": "37caa6ca08a198d7a86f"
  },
  "https://dipmapper.com/curated/marina-germany": {
   "file": "curated/marina-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "5eebbc7484d80cc959ff"
+  "sig": "8fb0c78051040ad89701"
  },
  "https://dipmapper.com/curated/marina-germany-2": {
   "file": "curated/marina-germany-2.html",
   "lastmod": "2026-12-22",
-  "sig": "a2c26cef5a5afb27d95d"
+  "sig": "84dec953b8894b79c3b3"
  },
  "https://dipmapper.com/curated/marina-germany-3": {
   "file": "curated/marina-germany-3.html",
   "lastmod": "2026-12-22",
-  "sig": "ad574f0aa02dca4284b2"
+  "sig": "94a75acafa78ccfcbbed"
  },
  "https://dipmapper.com/curated/marina-germany-4": {
   "file": "curated/marina-germany-4.html",
   "lastmod": "2026-12-22",
-  "sig": "51db555148d03bf5a57b"
+  "sig": "a8581e6008a7f87a7a92"
  },
  "https://dipmapper.com/curated/marina-italy": {
   "file": "curated/marina-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "88788c5d68ce04048027"
+  "sig": "a7ed3383603abea4b1c3"
+ },
+ "https://dipmapper.com/curated/marina-russia": {
+  "file": "curated/marina-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "9ebb7349dedfadc26277"
  },
  "https://dipmapper.com/curated/marina-spain": {
   "file": "curated/marina-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "823894f8f8c177422e27"
+  "sig": "2e25bdc428572e075e4d"
  },
  "https://dipmapper.com/curated/marina-switzerland": {
   "file": "curated/marina-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "7b94e0b51615f8d0a5ce"
+  "sig": "74d90b7ec96da52f34bc"
  },
  "https://dipmapper.com/curated/marina-united-kingdom": {
   "file": "curated/marina-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "67605061b01641d718bc"
+  "sig": "3b38e559bea1ada2675e"
  },
  "https://dipmapper.com/curated/mauritius": {
   "file": "curated/mauritius.html",
@@ -5527,357 +5887,592 @@
  "https://dipmapper.com/curated/monaco": {
   "file": "curated/monaco.html",
   "lastmod": "2026-12-22",
-  "sig": "ad70616a02617f739d9f"
+  "sig": "9da6fe3c7e2c517a0c58"
  },
  "https://dipmapper.com/curated/netherlands": {
   "file": "curated/netherlands.html",
   "lastmod": "2026-12-22",
-  "sig": "99e3712de632b98c47ac"
+  "sig": "e967037f4657550ce5c0"
+ },
+ "https://dipmapper.com/curated/nigeria": {
+  "file": "curated/nigeria.html",
+  "lastmod": "2026-12-22",
+  "sig": "1490fbf25548b16e408b"
+ },
+ "https://dipmapper.com/curated/paddle-row-argentina": {
+  "file": "curated/paddle-row-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "636397c655aa3e102148"
  },
  "https://dipmapper.com/curated/paddle-row-austria": {
   "file": "curated/paddle-row-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "407211abbc2a10c59abe"
+  "sig": "a419a99ffc409d6f294b"
  },
  "https://dipmapper.com/curated/paddle-row-belarus": {
   "file": "curated/paddle-row-belarus.html",
   "lastmod": "2026-12-22",
-  "sig": "850a0b9b4e8183f92ff0"
+  "sig": "516c4c89b31aacb33bf1"
  },
  "https://dipmapper.com/curated/paddle-row-belgium": {
   "file": "curated/paddle-row-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "6d637ecaa2ff8daffea7"
+  "sig": "07b1e2c5495ddd37d75d"
+ },
+ "https://dipmapper.com/curated/paddle-row-canada": {
+  "file": "curated/paddle-row-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "691d904e81808515a225"
+ },
+ "https://dipmapper.com/curated/paddle-row-chile": {
+  "file": "curated/paddle-row-chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "7ffddee86e640ebfe60d"
  },
  "https://dipmapper.com/curated/paddle-row-france": {
   "file": "curated/paddle-row-france.html",
   "lastmod": "2026-12-22",
-  "sig": "f760d7c7f0769ef073df"
+  "sig": "fc725cd803c64ed7e8c6"
  },
  "https://dipmapper.com/curated/paddle-row-germany": {
   "file": "curated/paddle-row-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "e1c26a7324ac265f6134"
+  "sig": "476308b53020f0e8188b"
  },
  "https://dipmapper.com/curated/paddle-row-italy": {
   "file": "curated/paddle-row-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "4454d329ed47dd4a5365"
+  "sig": "1e1ccc36d2e9bd6ef0e3"
+ },
+ "https://dipmapper.com/curated/paddle-row-russia": {
+  "file": "curated/paddle-row-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "41e47dfb5bbcdccc60e7"
  },
  "https://dipmapper.com/curated/paddle-row-slovenia": {
   "file": "curated/paddle-row-slovenia.html",
   "lastmod": "2026-12-22",
-  "sig": "5e333bc1012c665c3f71"
+  "sig": "1fef4f8b43bced7229d2"
  },
  "https://dipmapper.com/curated/paddle-row-spain": {
   "file": "curated/paddle-row-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "67b74656e5aa36cf0709"
+  "sig": "e97bd8135797d1f90781"
  },
  "https://dipmapper.com/curated/paddle-row-switzerland": {
   "file": "curated/paddle-row-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "4b709b2890c5417fbac8"
+  "sig": "b8bff0183d05a9220995"
  },
  "https://dipmapper.com/curated/paddle-row-united-kingdom": {
   "file": "curated/paddle-row-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "d33547910baa6131b49a"
+  "sig": "5493413c7ea0a1d8fb88"
+ },
+ "https://dipmapper.com/curated/panama": {
+  "file": "curated/panama.html",
+  "lastmod": "2026-12-22",
+  "sig": "47eaa56f79ccf1577bc3"
+ },
+ "https://dipmapper.com/curated/paraguay": {
+  "file": "curated/paraguay.html",
+  "lastmod": "2026-12-22",
+  "sig": "a741a97b680726ca382b"
+ },
+ "https://dipmapper.com/curated/pool-argentina": {
+  "file": "curated/pool-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "eaa9e99744338a77aa19"
+ },
+ "https://dipmapper.com/curated/pool-armenia": {
+  "file": "curated/pool-armenia.html",
+  "lastmod": "2026-12-22",
+  "sig": "5144482486c6f38e946e"
+ },
+ "https://dipmapper.com/curated/pool-australia": {
+  "file": "curated/pool-australia.html",
+  "lastmod": "2026-12-22",
+  "sig": "5f939d101630e75f5cd2"
  },
  "https://dipmapper.com/curated/pool-austria": {
   "file": "curated/pool-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "5737a89f6e6d97e4d655"
+  "sig": "74f68570183ffee3a62c"
+ },
+ "https://dipmapper.com/curated/pool-bangladesh": {
+  "file": "curated/pool-bangladesh.html",
+  "lastmod": "2026-12-22",
+  "sig": "7cdf251ab93e594d8be8"
  },
  "https://dipmapper.com/curated/pool-belarus": {
   "file": "curated/pool-belarus.html",
   "lastmod": "2026-12-22",
-  "sig": "af4ee8a46c3b869a4fef"
+  "sig": "032d5bf76ad45fc9da98"
  },
  "https://dipmapper.com/curated/pool-belgium": {
   "file": "curated/pool-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "552a5c9b1e5bb486ab81"
+  "sig": "e5d9c744b9fb23f52046"
  },
  "https://dipmapper.com/curated/pool-belgium-2": {
   "file": "curated/pool-belgium-2.html",
   "lastmod": "2026-12-22",
-  "sig": "babd466df328568df071"
+  "sig": "c57362cc182b6dbd09f0"
+ },
+ "https://dipmapper.com/curated/pool-bolivia": {
+  "file": "curated/pool-bolivia.html",
+  "lastmod": "2026-12-22",
+  "sig": "99f19d8432e56a655b90"
  },
  "https://dipmapper.com/curated/pool-bosnia-and-herzegovina": {
   "file": "curated/pool-bosnia-and-herzegovina.html",
   "lastmod": "2026-12-22",
-  "sig": "4bf758c0a02151571d5e"
+  "sig": "2b281078fdf9b1da20f2"
+ },
+ "https://dipmapper.com/curated/pool-brazil": {
+  "file": "curated/pool-brazil.html",
+  "lastmod": "2026-12-22",
+  "sig": "8deeb17afa4adb352f5f"
  },
  "https://dipmapper.com/curated/pool-bulgaria": {
   "file": "curated/pool-bulgaria.html",
   "lastmod": "2026-12-22",
-  "sig": "d10b9b18ceb63d2b5648"
+  "sig": "10dac93d29c14ed853c9"
+ },
+ "https://dipmapper.com/curated/pool-canada": {
+  "file": "curated/pool-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "106e1dca69df11846446"
+ },
+ "https://dipmapper.com/curated/pool-chile": {
+  "file": "curated/pool-chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "fa0a521ccc2a61c68453"
+ },
+ "https://dipmapper.com/curated/pool-costa-rica": {
+  "file": "curated/pool-costa-rica.html",
+  "lastmod": "2026-12-22",
+  "sig": "b8ccba9bfcbf45030d01"
  },
  "https://dipmapper.com/curated/pool-france": {
   "file": "curated/pool-france.html",
   "lastmod": "2026-12-22",
-  "sig": "3f25c9c0205f69d352c0"
+  "sig": "f90a41f40642e93e1ea9"
  },
  "https://dipmapper.com/curated/pool-france-2": {
   "file": "curated/pool-france-2.html",
   "lastmod": "2026-12-22",
-  "sig": "fdea77b8dcc99df54c75"
+  "sig": "95a1db59223c38914a10"
  },
  "https://dipmapper.com/curated/pool-france-3": {
   "file": "curated/pool-france-3.html",
   "lastmod": "2026-12-22",
-  "sig": "ac7e48afa6ed3226fcef"
+  "sig": "25187051fd03ead46922"
  },
  "https://dipmapper.com/curated/pool-germany": {
   "file": "curated/pool-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "4b8fc8cc1ef9144f915d"
+  "sig": "63d4bcd63eca940c9ee1"
  },
  "https://dipmapper.com/curated/pool-germany-2": {
   "file": "curated/pool-germany-2.html",
   "lastmod": "2026-12-22",
-  "sig": "ea4cc48efed303aa1f84"
+  "sig": "7c655184ea9d60340166"
  },
  "https://dipmapper.com/curated/pool-italy": {
   "file": "curated/pool-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "f26edef07e4b3d072c41"
+  "sig": "6f4349e74cc51c2daa05"
  },
  "https://dipmapper.com/curated/pool-portugal": {
   "file": "curated/pool-portugal.html",
   "lastmod": "2026-12-22",
-  "sig": "67c265c83ce8852d89bb"
+  "sig": "e72c53dd12cb7c09ad36"
+ },
+ "https://dipmapper.com/curated/pool-russia": {
+  "file": "curated/pool-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "2abbc670305869c8383e"
+ },
+ "https://dipmapper.com/curated/pool-russia-2": {
+  "file": "curated/pool-russia-2.html",
+  "lastmod": "2026-12-22",
+  "sig": "08105babe4559c93babb"
  },
  "https://dipmapper.com/curated/pool-slovenia": {
   "file": "curated/pool-slovenia.html",
   "lastmod": "2026-12-22",
-  "sig": "1ff26ad633d359d7183f"
+  "sig": "f746635ccee853738f61"
  },
  "https://dipmapper.com/curated/pool-spain": {
   "file": "curated/pool-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "09cd65bf8a2c44a4da0e"
+  "sig": "f115879c6387dd5dd463"
  },
  "https://dipmapper.com/curated/pool-switzerland": {
   "file": "curated/pool-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "ee6f4f361f5f4fb21209"
+  "sig": "6dc3f7635b23d9542d73"
+ },
+ "https://dipmapper.com/curated/pool-ukraine": {
+  "file": "curated/pool-ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "54c0b853840af569f2eb"
  },
  "https://dipmapper.com/curated/pool-united-kingdom": {
   "file": "curated/pool-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "9531d4b22977ea9e3e62"
+  "sig": "7f722149ee5cd113c217"
  },
  "https://dipmapper.com/curated/portugal": {
   "file": "curated/portugal.html",
   "lastmod": "2026-12-22",
-  "sig": "fd57d8389c16d6a64fd5"
+  "sig": "c633fa7a64bb779ece55"
+ },
+ "https://dipmapper.com/curated/russia": {
+  "file": "curated/russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "7226cb1120d4fbb70a18"
  },
  "https://dipmapper.com/curated/sailing-austria": {
   "file": "curated/sailing-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "3fef79462eef58c353b1"
+  "sig": "a1e5ae3af8af2eb7b889"
  },
  "https://dipmapper.com/curated/sailing-belgium": {
   "file": "curated/sailing-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "f82072a89525f04d523b"
+  "sig": "c08399cc04afff1bde0c"
  },
  "https://dipmapper.com/curated/sailing-france": {
   "file": "curated/sailing-france.html",
   "lastmod": "2026-12-22",
-  "sig": "c5b5857dda8ecef60f43"
+  "sig": "1e8cb3d6d57e34206dea"
  },
  "https://dipmapper.com/curated/sailing-germany": {
   "file": "curated/sailing-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "22c30ef7a2ee8c509242"
+  "sig": "4aca4dca11807a6bb289"
  },
  "https://dipmapper.com/curated/sailing-italy": {
   "file": "curated/sailing-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "3c519624ee2452cc90cb"
+  "sig": "8862a2ea0a941441f0e9"
  },
  "https://dipmapper.com/curated/sailing-spain": {
   "file": "curated/sailing-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "0082867e08c2d80ffed1"
+  "sig": "0b2a19e1c684b5a9002d"
  },
  "https://dipmapper.com/curated/sailing-switzerland": {
   "file": "curated/sailing-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "524a4481154f94f2303e"
+  "sig": "55715b702175af776ed1"
  },
  "https://dipmapper.com/curated/sailing-united-kingdom": {
   "file": "curated/sailing-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "3b02f14b347dc596afdc"
+  "sig": "81f09a82ea303d736a05"
  },
  "https://dipmapper.com/curated/shop-belgium": {
   "file": "curated/shop-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "fd3c3bf01f36cf259abe"
+  "sig": "1e8c86184fff762b13e6"
  },
  "https://dipmapper.com/curated/shop-france": {
   "file": "curated/shop-france.html",
   "lastmod": "2026-12-22",
-  "sig": "b6364ca0a8e40769648e"
+  "sig": "57aba968d39cf2d01471"
  },
  "https://dipmapper.com/curated/shop-germany": {
   "file": "curated/shop-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "86764747c24ffbea242d"
+  "sig": "937468f4ca1005ce5d9a"
  },
  "https://dipmapper.com/curated/shop-italy": {
   "file": "curated/shop-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "d577a1f2ece34c414697"
+  "sig": "a7a4cbb6eaf9c7ac7747"
+ },
+ "https://dipmapper.com/curated/shop-russia": {
+  "file": "curated/shop-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "accff8ea487afd5c36fe"
  },
  "https://dipmapper.com/curated/shop-switzerland": {
   "file": "curated/shop-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "27b04bb6c532e359b2b8"
+  "sig": "ebd02cfe112e545ac26e"
+ },
+ "https://dipmapper.com/curated/shop-ukraine": {
+  "file": "curated/shop-ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "cf20162cf575d4169b33"
+ },
+ "https://dipmapper.com/curated/slipway-argentina": {
+  "file": "curated/slipway-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "30055a4d2806c3882b8c"
+ },
+ "https://dipmapper.com/curated/slipway-canada": {
+  "file": "curated/slipway-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "020b64a8756e950f0e8c"
+ },
+ "https://dipmapper.com/curated/slipway-chile": {
+  "file": "curated/slipway-chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "c613a6ff4cdf62990ebd"
  },
  "https://dipmapper.com/curated/slipway-france": {
   "file": "curated/slipway-france.html",
   "lastmod": "2026-12-22",
-  "sig": "a5a9ae0a94ddc782e64c"
+  "sig": "03456e0ec3fae0a8eaec"
  },
  "https://dipmapper.com/curated/slipway-germany": {
   "file": "curated/slipway-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "c2f802b3b1556f69c3c2"
+  "sig": "657e203fa7bd70d822a0"
  },
  "https://dipmapper.com/curated/slipway-portugal": {
   "file": "curated/slipway-portugal.html",
   "lastmod": "2026-12-22",
-  "sig": "32004a7d0af32aa85ec6"
+  "sig": "7e664d25fee07d7f64ae"
+ },
+ "https://dipmapper.com/curated/slipway-russia": {
+  "file": "curated/slipway-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "69c8a95fd0e536377e54"
  },
  "https://dipmapper.com/curated/slipway-switzerland": {
   "file": "curated/slipway-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "a7e76b68345860478440"
+  "sig": "fbc36efca95ebbceb434"
  },
  "https://dipmapper.com/curated/slovenia": {
   "file": "curated/slovenia.html",
   "lastmod": "2026-12-22",
-  "sig": "cd1342e0a30bb29828f9"
+  "sig": "aa8ec616bf3ceef9f018"
  },
  "https://dipmapper.com/curated/south-africa": {
   "file": "curated/south-africa.html",
   "lastmod": "2026-12-22",
-  "sig": "75467dac143cb2c53d2f"
+  "sig": "c8018c2468a89b900e2f"
  },
  "https://dipmapper.com/curated/spain": {
   "file": "curated/spain.html",
   "lastmod": "2026-12-22",
-  "sig": "5ef886d65b86d3ae4c63"
+  "sig": "909e6ef081c09edc5e9d"
  },
  "https://dipmapper.com/curated/surf-albania": {
   "file": "curated/surf-albania.html",
   "lastmod": "2026-12-22",
-  "sig": "3e5f74740f81901c3de2"
+  "sig": "80cc94d389f9f2e141dd"
+ },
+ "https://dipmapper.com/curated/surf-argentina": {
+  "file": "curated/surf-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "7a81c56cf4503725b14a"
  },
  "https://dipmapper.com/curated/surf-austria": {
   "file": "curated/surf-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "9e2c4b106e29f7df6e84"
+  "sig": "e77bd1a023e30e77e042"
  },
  "https://dipmapper.com/curated/surf-belgium": {
   "file": "curated/surf-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "0428486d72ef1a5805c1"
+  "sig": "a74e264805634a0952a8"
+ },
+ "https://dipmapper.com/curated/surf-canada": {
+  "file": "curated/surf-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "2cd9a9bf31245b63b180"
  },
  "https://dipmapper.com/curated/surf-france": {
   "file": "curated/surf-france.html",
   "lastmod": "2026-12-22",
-  "sig": "eba4eddfe243f49c483d"
+  "sig": "428981912e559d440af7"
  },
  "https://dipmapper.com/curated/surf-germany": {
   "file": "curated/surf-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "97bd12720ef4241f226b"
+  "sig": "e876c2bfe150d6b7a43f"
+ },
+ "https://dipmapper.com/curated/surf-russia": {
+  "file": "curated/surf-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "6b339ccd0d76dd104846"
  },
  "https://dipmapper.com/curated/surf-spain": {
   "file": "curated/surf-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "a1fa9e62797c0315c58c"
+  "sig": "7656420fc848d2ff41f3"
  },
  "https://dipmapper.com/curated/swim-albania": {
   "file": "curated/swim-albania.html",
   "lastmod": "2026-12-22",
-  "sig": "88ee2787111679546325"
+  "sig": "d0d4b33f33926af9d689"
+ },
+ "https://dipmapper.com/curated/swim-algeria": {
+  "file": "curated/swim-algeria.html",
+  "lastmod": "2026-12-22",
+  "sig": "8f2e04bee10e737e5e5c"
+ },
+ "https://dipmapper.com/curated/swim-angola": {
+  "file": "curated/swim-angola.html",
+  "lastmod": "2026-12-22",
+  "sig": "171f8c87ca005a6f95cd"
+ },
+ "https://dipmapper.com/curated/swim-antarctica": {
+  "file": "curated/swim-antarctica.html",
+  "lastmod": "2026-12-22",
+  "sig": "656ce59eea7d1b47b807"
+ },
+ "https://dipmapper.com/curated/swim-argentina": {
+  "file": "curated/swim-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "9667962e8a79e70d13c9"
+ },
+ "https://dipmapper.com/curated/swim-armenia": {
+  "file": "curated/swim-armenia.html",
+  "lastmod": "2026-12-22",
+  "sig": "2649e64f7031e7eaa7ba"
+ },
+ "https://dipmapper.com/curated/swim-australia": {
+  "file": "curated/swim-australia.html",
+  "lastmod": "2026-12-22",
+  "sig": "e295092c3c8bef59d87a"
  },
  "https://dipmapper.com/curated/swim-austria": {
   "file": "curated/swim-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "bf1c24494a338e9908b1"
+  "sig": "d75595aa00bd85e1fada"
  },
  "https://dipmapper.com/curated/swim-austria-2": {
   "file": "curated/swim-austria-2.html",
   "lastmod": "2026-12-22",
   "sig": "9aa2042a1d932a97a353"
  },
+ "https://dipmapper.com/curated/swim-azerbaijan": {
+  "file": "curated/swim-azerbaijan.html",
+  "lastmod": "2026-12-22",
+  "sig": "8100a3c3b7872bcce6a9"
+ },
+ "https://dipmapper.com/curated/swim-bahamas": {
+  "file": "curated/swim-bahamas.html",
+  "lastmod": "2026-12-22",
+  "sig": "43431a4f684d94039189"
+ },
+ "https://dipmapper.com/curated/swim-bangladesh": {
+  "file": "curated/swim-bangladesh.html",
+  "lastmod": "2026-12-22",
+  "sig": "91c9501c717b52b4b6e0"
+ },
  "https://dipmapper.com/curated/swim-belarus": {
   "file": "curated/swim-belarus.html",
   "lastmod": "2026-12-22",
-  "sig": "851056f823ae9fb6114e"
+  "sig": "10aa4cfe836f786d3d1f"
  },
  "https://dipmapper.com/curated/swim-belgium": {
   "file": "curated/swim-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "58dc0194bd7ea66dc77f"
+  "sig": "09f70f41c64a9b6d4f41"
  },
  "https://dipmapper.com/curated/swim-belgium-2": {
   "file": "curated/swim-belgium-2.html",
   "lastmod": "2026-12-22",
   "sig": "b33d5047614ae734fb25"
  },
+ "https://dipmapper.com/curated/swim-belize": {
+  "file": "curated/swim-belize.html",
+  "lastmod": "2026-12-22",
+  "sig": "1134c9f49136cc8237af"
+ },
  "https://dipmapper.com/curated/swim-bermuda": {
   "file": "curated/swim-bermuda.html",
   "lastmod": "2026-12-22",
-  "sig": "0d61ffa980a91e43a53b"
+  "sig": "45c4d6500d43f3640f33"
+ },
+ "https://dipmapper.com/curated/swim-bolivia": {
+  "file": "curated/swim-bolivia.html",
+  "lastmod": "2026-12-22",
+  "sig": "68a43dffdd982bbbd605"
  },
  "https://dipmapper.com/curated/swim-bosnia-and-herzegovina": {
   "file": "curated/swim-bosnia-and-herzegovina.html",
   "lastmod": "2026-12-22",
-  "sig": "53990215f9b62fedf93e"
+  "sig": "035e3a831aff22b228e9"
+ },
+ "https://dipmapper.com/curated/swim-brazil": {
+  "file": "curated/swim-brazil.html",
+  "lastmod": "2026-12-22",
+  "sig": "490d13116daf417cf41e"
  },
  "https://dipmapper.com/curated/swim-bulgaria": {
   "file": "curated/swim-bulgaria.html",
   "lastmod": "2026-12-22",
-  "sig": "6814d189d36ae76a6fd7"
+  "sig": "709c956c8d176e640f25"
+ },
+ "https://dipmapper.com/curated/swim-canada": {
+  "file": "curated/swim-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "e95616f2bb2bb1d10c04"
+ },
+ "https://dipmapper.com/curated/swim-chile": {
+  "file": "curated/swim-chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "30e9e8894e1dde7daf56"
+ },
+ "https://dipmapper.com/curated/swim-chile-2": {
+  "file": "curated/swim-chile-2.html",
+  "lastmod": "2026-12-22",
+  "sig": "3d589ffecc571f1c9836"
+ },
+ "https://dipmapper.com/curated/swim-costa-rica": {
+  "file": "curated/swim-costa-rica.html",
+  "lastmod": "2026-12-22",
+  "sig": "a90fb3d278e2743fafdf"
+ },
+ "https://dipmapper.com/curated/swim-cuba": {
+  "file": "curated/swim-cuba.html",
+  "lastmod": "2026-12-22",
+  "sig": "30d6357b1f34d656a8ae"
+ },
+ "https://dipmapper.com/curated/swim-falkland-islands-malvinas": {
+  "file": "curated/swim-falkland-islands-malvinas.html",
+  "lastmod": "2026-12-22",
+  "sig": "ec02255068a2c3105d4f"
  },
  "https://dipmapper.com/curated/swim-france": {
   "file": "curated/swim-france.html",
   "lastmod": "2026-12-22",
-  "sig": "0c9d777efbefcf082114"
+  "sig": "4630373cf830c315d429"
  },
  "https://dipmapper.com/curated/swim-france-2": {
   "file": "curated/swim-france-2.html",
   "lastmod": "2026-12-22",
-  "sig": "a597994cdfe2ece8144d"
+  "sig": "2cea7242c8c91c819deb"
  },
  "https://dipmapper.com/curated/swim-france-3": {
   "file": "curated/swim-france-3.html",
   "lastmod": "2026-12-22",
-  "sig": "2a8ed27ccf83466c96fa"
+  "sig": "a625a542231c39573c29"
  },
  "https://dipmapper.com/curated/swim-france-4": {
   "file": "curated/swim-france-4.html",
   "lastmod": "2026-12-22",
-  "sig": "f00970b20c4c51b94140"
+  "sig": "5f25d138ad06865891ea"
  },
  "https://dipmapper.com/curated/swim-germany": {
   "file": "curated/swim-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "e487ee52962f16e3edf5"
+  "sig": "fab0367d9c71e7400298"
  },
  "https://dipmapper.com/curated/swim-germany-2": {
   "file": "curated/swim-germany-2.html",
   "lastmod": "2026-12-22",
-  "sig": "08df739da0adf707abf5"
+  "sig": "b9d9d2534715cc3cb20d"
  },
  "https://dipmapper.com/curated/swim-germany-3": {
   "file": "curated/swim-germany-3.html",
@@ -5887,52 +6482,67 @@
  "https://dipmapper.com/curated/swim-italy": {
   "file": "curated/swim-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "ef74abe06c6c1d677369"
+  "sig": "9774f7e076dcbace57ca"
  },
  "https://dipmapper.com/curated/swim-monaco": {
   "file": "curated/swim-monaco.html",
   "lastmod": "2026-12-22",
-  "sig": "cf089eb6bcd862561505"
+  "sig": "339a5d13543191489c19"
  },
  "https://dipmapper.com/curated/swim-portugal": {
   "file": "curated/swim-portugal.html",
   "lastmod": "2026-12-22",
-  "sig": "6633ec4063ccc0915d09"
+  "sig": "f8d42214b067915871c3"
+ },
+ "https://dipmapper.com/curated/swim-russia": {
+  "file": "curated/swim-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "74d123a35baad891891f"
  },
  "https://dipmapper.com/curated/swim-slovenia": {
   "file": "curated/swim-slovenia.html",
   "lastmod": "2026-12-22",
-  "sig": "22e57e22014ba21b7cf3"
+  "sig": "3a99e3ef5a80de9c2864"
  },
  "https://dipmapper.com/curated/swim-spain": {
   "file": "curated/swim-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "071d1a0d39e746e0ca62"
+  "sig": "2844e084844b09a84994"
  },
  "https://dipmapper.com/curated/swim-spain-2": {
   "file": "curated/swim-spain-2.html",
   "lastmod": "2026-12-22",
-  "sig": "2fc2dfc79d2058984380"
+  "sig": "8d12c81db4df4fc5a291"
  },
  "https://dipmapper.com/curated/swim-spain-3": {
   "file": "curated/swim-spain-3.html",
   "lastmod": "2026-12-22",
-  "sig": "4a70a34226551d323c24"
+  "sig": "3922695310a5768bae49"
  },
  "https://dipmapper.com/curated/swim-switzerland": {
   "file": "curated/swim-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "950fe38dc13518a71bee"
+  "sig": "19bbd9e494747b9caae4"
+ },
+ "https://dipmapper.com/curated/swim-ukraine": {
+  "file": "curated/swim-ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "c03d989885a8339152a8"
  },
  "https://dipmapper.com/curated/swim-united-kingdom": {
   "file": "curated/swim-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "3ef0da5635521901af12"
+  "sig": "f62896d99a037298ddae"
+ },
+ "https://dipmapper.com/curated/swim-uruguay": {
+  "file": "curated/swim-uruguay.html",
+  "lastmod": "2026-12-22",
+  "sig": "5dd90f31dd99b854d0ae"
  },
  "https://dipmapper.com/curated/switzerland": {
   "file": "curated/switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "c6b94fdeb2aabd197d71"
+  "sig": "8138ff8d3b7ed8fae3bc"
  },
  "https://dipmapper.com/curated/thailand": {
   "file": "curated/thailand.html",
@@ -5942,212 +6552,377 @@
  "https://dipmapper.com/curated/thermal-albania": {
   "file": "curated/thermal-albania.html",
   "lastmod": "2026-12-22",
-  "sig": "3c0bb093389943f1e4cf"
+  "sig": "c91d9185cb8fbffa0914"
+ },
+ "https://dipmapper.com/curated/thermal-algeria": {
+  "file": "curated/thermal-algeria.html",
+  "lastmod": "2026-12-22",
+  "sig": "d5e4d1d427563e41269b"
+ },
+ "https://dipmapper.com/curated/thermal-argentina": {
+  "file": "curated/thermal-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "9f432d5aa38c03a4ee8e"
  },
  "https://dipmapper.com/curated/thermal-austria": {
   "file": "curated/thermal-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "d6c408f7ebcc1d12f6d4"
+  "sig": "3b720a29785924d36c41"
+ },
+ "https://dipmapper.com/curated/thermal-azerbaijan": {
+  "file": "curated/thermal-azerbaijan.html",
+  "lastmod": "2026-12-22",
+  "sig": "6c041084d8e4812d7d0f"
  },
  "https://dipmapper.com/curated/thermal-belgium": {
   "file": "curated/thermal-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "26639cc8510fd2f25eb5"
+  "sig": "62a94ff1457b7cb2e58b"
+ },
+ "https://dipmapper.com/curated/thermal-bolivia": {
+  "file": "curated/thermal-bolivia.html",
+  "lastmod": "2026-12-22",
+  "sig": "a587bab42fedc355e87e"
  },
  "https://dipmapper.com/curated/thermal-bulgaria": {
   "file": "curated/thermal-bulgaria.html",
   "lastmod": "2026-12-22",
-  "sig": "cc428da9228f9a233438"
+  "sig": "991e7bb0ca181b03e28e"
+ },
+ "https://dipmapper.com/curated/thermal-chile": {
+  "file": "curated/thermal-chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "0c22b795ea20752d020a"
+ },
+ "https://dipmapper.com/curated/thermal-costa-rica": {
+  "file": "curated/thermal-costa-rica.html",
+  "lastmod": "2026-12-22",
+  "sig": "cd6765a0bcf346914169"
  },
  "https://dipmapper.com/curated/thermal-france": {
   "file": "curated/thermal-france.html",
   "lastmod": "2026-12-22",
-  "sig": "43dd4dcb5cb89ab1246f"
+  "sig": "0163b8100eed0a577401"
  },
  "https://dipmapper.com/curated/thermal-germany": {
   "file": "curated/thermal-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "9816974627b3c112b264"
+  "sig": "4e0ea066b843a03e0918"
  },
  "https://dipmapper.com/curated/thermal-italy": {
   "file": "curated/thermal-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "70ebb22b820ba4fff2a3"
+  "sig": "de383c6dcd64a876e1ef"
  },
  "https://dipmapper.com/curated/thermal-portugal": {
   "file": "curated/thermal-portugal.html",
   "lastmod": "2026-12-22",
-  "sig": "39e2a62f13cd500df944"
+  "sig": "97f2aed96ced0d22739a"
+ },
+ "https://dipmapper.com/curated/thermal-russia": {
+  "file": "curated/thermal-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "0654e13c1862efae1be7"
  },
  "https://dipmapper.com/curated/thermal-spain": {
   "file": "curated/thermal-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "3977a66b0d4f3fc1ba43"
+  "sig": "2e42abaabae369cd8d3e"
  },
  "https://dipmapper.com/curated/thermal-switzerland": {
   "file": "curated/thermal-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "be71fbca2b1efeb518fe"
+  "sig": "de42a5d0337e41f5e6dd"
  },
  "https://dipmapper.com/curated/tonga": {
   "file": "curated/tonga.html",
   "lastmod": "2026-12-22",
   "sig": "a1fa641107d2a8cc2d0e"
  },
+ "https://dipmapper.com/curated/ukraine": {
+  "file": "curated/ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "5c4a8b0edf8351683dc0"
+ },
  "https://dipmapper.com/curated/united-kingdom": {
   "file": "curated/united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "44a94bd119ffaeb137e0"
+  "sig": "763931e88d96758b0ff8"
+ },
+ "https://dipmapper.com/curated/united-states": {
+  "file": "curated/united-states.html",
+  "lastmod": "2026-12-22",
+  "sig": "5edfc5285cc3fcc5c484"
+ },
+ "https://dipmapper.com/curated/uruguay": {
+  "file": "curated/uruguay.html",
+  "lastmod": "2026-12-22",
+  "sig": "8282abf38bda4909bb86"
  },
  "https://dipmapper.com/curated/wake-austria": {
   "file": "curated/wake-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "e263c1a23423dedf813a"
+  "sig": "e13f0bd7bf7ec8cc951b"
  },
  "https://dipmapper.com/curated/wake-belgium": {
   "file": "curated/wake-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "021329b3a4ff7775f2a3"
+  "sig": "539550021202cc95c59b"
  },
  "https://dipmapper.com/curated/wake-france": {
   "file": "curated/wake-france.html",
   "lastmod": "2026-12-22",
-  "sig": "24afe9468f1850f23f14"
+  "sig": "26941ab3c026d604344a"
  },
  "https://dipmapper.com/curated/wake-germany": {
   "file": "curated/wake-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "7dec6ef76ee30ffa24ae"
+  "sig": "4ebace498ad26450c645"
  },
  "https://dipmapper.com/curated/wake-italy": {
   "file": "curated/wake-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "a194ff9855f2ed7bf0ba"
+  "sig": "ecb359453ad7b375a8f0"
+ },
+ "https://dipmapper.com/curated/wake-russia": {
+  "file": "curated/wake-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "9ff4c325f2eeea8508c6"
  },
  "https://dipmapper.com/curated/water-bar-australia": {
   "file": "curated/water-bar-australia.html",
   "lastmod": "2026-12-22",
-  "sig": "651684693515ff4f773f"
+  "sig": "17d3bf2bdb48594c07da"
  },
  "https://dipmapper.com/curated/water-bar-australia-2": {
   "file": "curated/water-bar-australia-2.html",
   "lastmod": "2026-12-22",
-  "sig": "dcc3861035e411e290eb"
+  "sig": "93b94c8c8ae5e3df1e4a"
  },
  "https://dipmapper.com/curated/water-bar-brazil": {
   "file": "curated/water-bar-brazil.html",
   "lastmod": "2026-12-22",
-  "sig": "c2681171e297af2811ea"
+  "sig": "3a1d33bda1c31831e141"
  },
  "https://dipmapper.com/curated/water-bar-brazil-2": {
   "file": "curated/water-bar-brazil-2.html",
   "lastmod": "2026-12-22",
-  "sig": "433ddb733d7211be7bbc"
+  "sig": "a3ef7c05f85b3edfce1b"
  },
  "https://dipmapper.com/curated/water-bar-ecuador": {
   "file": "curated/water-bar-ecuador.html",
   "lastmod": "2026-12-22",
-  "sig": "4cc023a6438c78277e3a"
+  "sig": "988b2995a82384795221"
  },
  "https://dipmapper.com/curated/water-bar-germany": {
   "file": "curated/water-bar-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "bfbbee8fca94ef71a985"
+  "sig": "4574f5be8ade2e938aa4"
  },
  "https://dipmapper.com/curated/water-bar-mauritius": {
   "file": "curated/water-bar-mauritius.html",
   "lastmod": "2026-12-22",
-  "sig": "7d04f510824322469a48"
+  "sig": "3d6c340ca93f5c621b95"
  },
  "https://dipmapper.com/curated/water-bar-spain": {
   "file": "curated/water-bar-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "f5a22fdb136d6397e4a6"
+  "sig": "1f0eeaf52195fda78b48"
  },
  "https://dipmapper.com/curated/water-bar-thailand": {
   "file": "curated/water-bar-thailand.html",
   "lastmod": "2026-12-22",
-  "sig": "ea26aa902b15b3d7f1f4"
+  "sig": "f7cdff545b1c3cf7b526"
  },
  "https://dipmapper.com/curated/water-bar-tonga": {
   "file": "curated/water-bar-tonga.html",
   "lastmod": "2026-12-22",
-  "sig": "7cc33079de69df7982c3"
+  "sig": "685677f08f5a510c9012"
+ },
+ "https://dipmapper.com/curated/waterpark-algeria": {
+  "file": "curated/waterpark-algeria.html",
+  "lastmod": "2026-12-22",
+  "sig": "76dcbde4710552c9c0de"
+ },
+ "https://dipmapper.com/curated/waterpark-argentina": {
+  "file": "curated/waterpark-argentina.html",
+  "lastmod": "2026-12-22",
+  "sig": "c0298097ca2b6402a4d1"
  },
  "https://dipmapper.com/curated/waterpark-austria": {
   "file": "curated/waterpark-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "e80f899fba101ed772fb"
+  "sig": "a529afc442254530bd1a"
  },
  "https://dipmapper.com/curated/waterpark-austria-2": {
   "file": "curated/waterpark-austria-2.html",
   "lastmod": "2026-12-22",
-  "sig": "b3ffbfbe4b99fb91677f"
+  "sig": "b1dd9b918a9ee790ed11"
  },
  "https://dipmapper.com/curated/waterpark-austria-3": {
   "file": "curated/waterpark-austria-3.html",
   "lastmod": "2026-12-22",
-  "sig": "e1011eb07d7b32456b5d"
+  "sig": "94a6a3362b044d4228f6"
+ },
+ "https://dipmapper.com/curated/waterpark-azerbaijan": {
+  "file": "curated/waterpark-azerbaijan.html",
+  "lastmod": "2026-12-22",
+  "sig": "0f4bc868cbcabc69edc0"
+ },
+ "https://dipmapper.com/curated/waterpark-bangladesh": {
+  "file": "curated/waterpark-bangladesh.html",
+  "lastmod": "2026-12-22",
+  "sig": "ccf7074cf43a33827f66"
  },
  "https://dipmapper.com/curated/waterpark-belarus": {
   "file": "curated/waterpark-belarus.html",
   "lastmod": "2026-12-22",
-  "sig": "92a9f7ba97a05ed83c64"
+  "sig": "9c578954d78f591b53e5"
  },
  "https://dipmapper.com/curated/waterpark-belgium": {
   "file": "curated/waterpark-belgium.html",
   "lastmod": "2026-12-22",
-  "sig": "0f31c48ace7a4729f7b7"
+  "sig": "7c5ea64316d262c2a9f5"
+ },
+ "https://dipmapper.com/curated/waterpark-bolivia": {
+  "file": "curated/waterpark-bolivia.html",
+  "lastmod": "2026-12-22",
+  "sig": "d5318be415681d9085ad"
  },
  "https://dipmapper.com/curated/waterpark-bosnia-and-herzegovina": {
   "file": "curated/waterpark-bosnia-and-herzegovina.html",
   "lastmod": "2026-12-22",
-  "sig": "a9f279e97db4e065910d"
+  "sig": "782f5465d7150857f2c2"
+ },
+ "https://dipmapper.com/curated/waterpark-brazil": {
+  "file": "curated/waterpark-brazil.html",
+  "lastmod": "2026-12-22",
+  "sig": "65717791b72e1424ba6d"
  },
  "https://dipmapper.com/curated/waterpark-bulgaria": {
   "file": "curated/waterpark-bulgaria.html",
   "lastmod": "2026-12-22",
-  "sig": "f822736d60e297680165"
+  "sig": "ebb4a588e868cb06eae8"
+ },
+ "https://dipmapper.com/curated/waterpark-canada": {
+  "file": "curated/waterpark-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "f5f12eba90daebf47895"
+ },
+ "https://dipmapper.com/curated/waterpark-chile": {
+  "file": "curated/waterpark-chile.html",
+  "lastmod": "2026-12-22",
+  "sig": "da50c9c0c2e4f5cedd82"
+ },
+ "https://dipmapper.com/curated/waterpark-costa-rica": {
+  "file": "curated/waterpark-costa-rica.html",
+  "lastmod": "2026-12-22",
+  "sig": "503b4eb720d46fc0610e"
+ },
+ "https://dipmapper.com/curated/waterpark-cuba": {
+  "file": "curated/waterpark-cuba.html",
+  "lastmod": "2026-12-22",
+  "sig": "f0590a11b5c2138e4788"
  },
  "https://dipmapper.com/curated/waterpark-france": {
   "file": "curated/waterpark-france.html",
   "lastmod": "2026-12-22",
-  "sig": "10a09c948ac5819e88bd"
+  "sig": "9342462504bfd3710e49"
  },
  "https://dipmapper.com/curated/waterpark-germany": {
   "file": "curated/waterpark-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "f723851f16fc4f44433f"
+  "sig": "ad45cbb5a41e8c22240e"
  },
  "https://dipmapper.com/curated/waterpark-germany-2": {
   "file": "curated/waterpark-germany-2.html",
   "lastmod": "2026-12-22",
-  "sig": "5d567e109cbe53e69e40"
+  "sig": "7a79517a5264ac8c132b"
  },
  "https://dipmapper.com/curated/waterpark-italy": {
   "file": "curated/waterpark-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "346d830fe432149c0897"
+  "sig": "209e6f62acea8b9614d6"
+ },
+ "https://dipmapper.com/curated/waterpark-russia": {
+  "file": "curated/waterpark-russia.html",
+  "lastmod": "2026-12-22",
+  "sig": "10b2aee64aae95de5cbf"
  },
  "https://dipmapper.com/curated/waterpark-slovenia": {
   "file": "curated/waterpark-slovenia.html",
   "lastmod": "2026-12-22",
-  "sig": "6316799bc43b51a71199"
+  "sig": "7769abccb442ffb1d5a7"
  },
  "https://dipmapper.com/curated/waterpark-spain": {
   "file": "curated/waterpark-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "5bf6e5311c4aede39157"
+  "sig": "487b4bbcd03d509bbc37"
  },
  "https://dipmapper.com/curated/waterpark-switzerland": {
   "file": "curated/waterpark-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "bb5bdba99caa283f06bc"
+  "sig": "b9066b318671379ee136"
+ },
+ "https://dipmapper.com/curated/waterpark-ukraine": {
+  "file": "curated/waterpark-ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "5b9455438889568761c3"
  },
  "https://dipmapper.com/curated/waterpark-united-kingdom": {
   "file": "curated/waterpark-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "e649cbaf0752a0d32e22"
+  "sig": "e53a0dffc8e983b0cfa3"
+ },
+ "https://dipmapper.com/curated/wreck-austria": {
+  "file": "curated/wreck-austria.html",
+  "lastmod": "2026-12-22",
+  "sig": "0774a832506fa265314d"
+ },
+ "https://dipmapper.com/curated/wreck-bahamas": {
+  "file": "curated/wreck-bahamas.html",
+  "lastmod": "2026-12-22",
+  "sig": "c98a538c555f6358de74"
+ },
+ "https://dipmapper.com/curated/wreck-belgium": {
+  "file": "curated/wreck-belgium.html",
+  "lastmod": "2026-12-22",
+  "sig": "800d089038059ead58ae"
+ },
+ "https://dipmapper.com/curated/wreck-canada": {
+  "file": "curated/wreck-canada.html",
+  "lastmod": "2026-12-22",
+  "sig": "27037a9ad6985fa437a5"
+ },
+ "https://dipmapper.com/curated/wreck-cuba": {
+  "file": "curated/wreck-cuba.html",
+  "lastmod": "2026-12-22",
+  "sig": "37361749d46e5e203b50"
+ },
+ "https://dipmapper.com/curated/wreck-france": {
+  "file": "curated/wreck-france.html",
+  "lastmod": "2026-12-22",
+  "sig": "53eac4f6edb0f8a4d1a0"
+ },
+ "https://dipmapper.com/curated/wreck-germany": {
+  "file": "curated/wreck-germany.html",
+  "lastmod": "2026-12-22",
+  "sig": "385f9025acc90c84da3d"
+ },
+ "https://dipmapper.com/curated/wreck-spain": {
+  "file": "curated/wreck-spain.html",
+  "lastmod": "2026-12-22",
+  "sig": "edba6c0c02224c5f739d"
+ },
+ "https://dipmapper.com/curated/wreck-switzerland": {
+  "file": "curated/wreck-switzerland.html",
+  "lastmod": "2026-12-22",
+  "sig": "d5c35eaedbc94c8afc2e"
+ },
+ "https://dipmapper.com/curated/wreck-ukraine": {
+  "file": "curated/wreck-ukraine.html",
+  "lastmod": "2026-12-22",
+  "sig": "377816646d9b24b4869b"
  },
  "https://dipmapper.com/danger-zones": {
   "file": "danger-zones.html",
@@ -6202,7 +6977,7 @@
  "https://dipmapper.com/fish-restaurants": {
   "file": "fish-restaurants.html",
   "lastmod": "2026-12-22",
-  "sig": "9c6cb4aef0689b816a8c"
+  "sig": "f4f484ca71ce1bf989bd"
  },
  "https://dipmapper.com/fish/": {
   "file": "fish/index.html",
@@ -9552,7 +10327,7 @@
  "https://dipmapper.com/pick-boat-curieuse": {
   "file": "pick-boat-curieuse.html",
   "lastmod": "2026-12-22",
-  "sig": "be93abd2e8071fe97722"
+  "sig": "5b61062cd5e5965b7f34"
  },
  "https://dipmapper.com/pick-boat-staffa": {
   "file": "pick-boat-staffa.html",
@@ -9587,7 +10362,7 @@
  "https://dipmapper.com/pick-dive-gozo-bluehole": {
   "file": "pick-dive-gozo-bluehole.html",
   "lastmod": "2026-12-22",
-  "sig": "55b9cee91bd9b482c09f"
+  "sig": "f2591767b51e06910b90"
  },
  "https://dipmapper.com/pick-dive-iriomote": {
   "file": "pick-dive-iriomote.html",
@@ -9812,7 +10587,7 @@
  "https://dipmapper.com/pick-semisub-seychelles": {
   "file": "pick-semisub-seychelles.html",
   "lastmod": "2026-12-22",
-  "sig": "9500e03c47f1943c9211"
+  "sig": "17e7842f6af9d1ce243c"
  },
  "https://dipmapper.com/pick-snorkel-jabang": {
   "file": "pick-snorkel-jabang.html",
@@ -11087,7 +11862,7 @@
  "https://dipmapper.com/ranking-aquarium-countries": {
   "file": "ranking-aquarium-countries.html",
   "lastmod": "2026-12-22",
-  "sig": "82e13589eb6d117f98ae"
+  "sig": "1d7691f2d1079c877a79"
  },
  "https://dipmapper.com/ranking-bathing-water-improvers": {
   "file": "ranking-bathing-water-improvers.html",
@@ -12832,52 +13607,52 @@
  "https://dipmapper.com/water-experiences-australia": {
   "file": "water-experiences-australia.html",
   "lastmod": "2026-12-22",
-  "sig": "2077d777c92eab11cf23"
+  "sig": "fc2ea73eba9e6d02c6b1"
  },
  "https://dipmapper.com/water-experiences-austria": {
   "file": "water-experiences-austria.html",
   "lastmod": "2026-12-22",
-  "sig": "75e7ae7b83c981aa9ec9"
+  "sig": "4500c2cf180c59ddb156"
  },
  "https://dipmapper.com/water-experiences-balearic-sea": {
   "file": "water-experiences-balearic-sea.html",
   "lastmod": "2026-12-22",
-  "sig": "6908c74e6893be81fea4"
+  "sig": "fb76d087822c336d14f9"
  },
  "https://dipmapper.com/water-experiences-brazil": {
   "file": "water-experiences-brazil.html",
   "lastmod": "2026-12-22",
-  "sig": "465d5123739ff159a797"
+  "sig": "4f568e6e7f880fe6869e"
  },
  "https://dipmapper.com/water-experiences-cairns-port-douglas": {
   "file": "water-experiences-cairns-port-douglas.html",
   "lastmod": "2026-12-22",
-  "sig": "be934496e6bd6ae6506c"
+  "sig": "22e3fa4cbb43b20b2f69"
  },
  "https://dipmapper.com/water-experiences-canada": {
   "file": "water-experiences-canada.html",
   "lastmod": "2026-12-22",
-  "sig": "2e52c1ca3d8ac8082237"
+  "sig": "2c082e0fa64987ed22ef"
  },
  "https://dipmapper.com/water-experiences-caribbean": {
   "file": "water-experiences-caribbean.html",
   "lastmod": "2026-12-22",
-  "sig": "3e122d4212fc058d01f6"
+  "sig": "9a7e0edf000aeac0da03"
  },
  "https://dipmapper.com/water-experiences-chile": {
   "file": "water-experiences-chile.html",
   "lastmod": "2026-12-22",
-  "sig": "852c6bd77ea468c62cd9"
+  "sig": "eb4528f02ec22d2d5cc9"
  },
  "https://dipmapper.com/water-experiences-coral-sea": {
   "file": "water-experiences-coral-sea.html",
   "lastmod": "2026-12-22",
-  "sig": "76a3517d1e895edfd944"
+  "sig": "51f03decdec1ca48904d"
  },
  "https://dipmapper.com/water-experiences-costa-rica": {
   "file": "water-experiences-costa-rica.html",
   "lastmod": "2026-12-22",
-  "sig": "a3b78119017aa1406806"
+  "sig": "79cfb980165192bd5521"
  },
  "https://dipmapper.com/water-experiences-denmark": {
   "file": "water-experiences-denmark.html",
@@ -12897,7 +13672,7 @@
  "https://dipmapper.com/water-experiences-france": {
   "file": "water-experiences-france.html",
   "lastmod": "2026-12-22",
-  "sig": "33094283081e82611842"
+  "sig": "7bee8cd425f82b2f79bd"
  },
  "https://dipmapper.com/water-experiences-french-polynesia": {
   "file": "water-experiences-french-polynesia.html",
@@ -12907,12 +13682,12 @@
  "https://dipmapper.com/water-experiences-germany": {
   "file": "water-experiences-germany.html",
   "lastmod": "2026-12-22",
-  "sig": "21c2b8c2288d532070ab"
+  "sig": "c6d2dbfb186a461793ab"
  },
  "https://dipmapper.com/water-experiences-great-ocean-road": {
   "file": "water-experiences-great-ocean-road.html",
   "lastmod": "2026-12-22",
-  "sig": "a1372dae88b8e745a529"
+  "sig": "ea7b4209347464096398"
  },
  "https://dipmapper.com/water-experiences-greece": {
   "file": "water-experiences-greece.html",
@@ -12922,7 +13697,7 @@
  "https://dipmapper.com/water-experiences-iceland": {
   "file": "water-experiences-iceland.html",
   "lastmod": "2026-12-22",
-  "sig": "5aba30d6827ae1ce5f51"
+  "sig": "b72956c36dba70c03fdb"
  },
  "https://dipmapper.com/water-experiences-india": {
   "file": "water-experiences-india.html",
@@ -12942,7 +13717,7 @@
  "https://dipmapper.com/water-experiences-italy": {
   "file": "water-experiences-italy.html",
   "lastmod": "2026-12-22",
-  "sig": "2db97a71a5ffe3a68ee7"
+  "sig": "6fbfb5faffba5e24dd3d"
  },
  "https://dipmapper.com/water-experiences-japan": {
   "file": "water-experiences-japan.html",
@@ -12967,7 +13742,7 @@
  "https://dipmapper.com/water-experiences-netherlands": {
   "file": "water-experiences-netherlands.html",
   "lastmod": "2026-12-22",
-  "sig": "87523b2162a8a6bfd92a"
+  "sig": "b71a2aa767158d8fbd06"
  },
  "https://dipmapper.com/water-experiences-new-zealand": {
   "file": "water-experiences-new-zealand.html",
@@ -12977,7 +13752,7 @@
  "https://dipmapper.com/water-experiences-north-atlantic": {
   "file": "water-experiences-north-atlantic.html",
   "lastmod": "2026-12-22",
-  "sig": "3f5dacbd0ee2aaf5689e"
+  "sig": "dc3fa6fddb82d86d939f"
  },
  "https://dipmapper.com/water-experiences-north-pacific": {
   "file": "water-experiences-north-pacific.html",
@@ -13002,7 +13777,7 @@
  "https://dipmapper.com/water-experiences-portugal": {
   "file": "water-experiences-portugal.html",
   "lastmod": "2026-12-22",
-  "sig": "fa675f8720914d2fe23a"
+  "sig": "51cbf408ac610e5b7f1e"
  },
  "https://dipmapper.com/water-experiences-seychelles": {
   "file": "water-experiences-seychelles.html",
@@ -13037,17 +13812,17 @@
  "https://dipmapper.com/water-experiences-southern-ocean": {
   "file": "water-experiences-southern-ocean.html",
   "lastmod": "2026-12-22",
-  "sig": "9e5a97db083fef7485cb"
+  "sig": "9dcee16ddde6625fa0b7"
  },
  "https://dipmapper.com/water-experiences-spain": {
   "file": "water-experiences-spain.html",
   "lastmod": "2026-12-22",
-  "sig": "0432a7a42300bf70090a"
+  "sig": "f1d0384bf89b0eb3419d"
  },
  "https://dipmapper.com/water-experiences-sunshine-coast": {
   "file": "water-experiences-sunshine-coast.html",
   "lastmod": "2026-12-22",
-  "sig": "07b77a946dcf2cbb57a8"
+  "sig": "91403ba4dc87c3ab23d4"
  },
  "https://dipmapper.com/water-experiences-sweden": {
   "file": "water-experiences-sweden.html",
@@ -13057,7 +13832,7 @@
  "https://dipmapper.com/water-experiences-switzerland": {
   "file": "water-experiences-switzerland.html",
   "lastmod": "2026-12-22",
-  "sig": "5f7777b7221f314adaff"
+  "sig": "a16a4d1f9b396e97e4f2"
  },
  "https://dipmapper.com/water-experiences-taiwan": {
   "file": "water-experiences-taiwan.html",
@@ -13082,12 +13857,12 @@
  "https://dipmapper.com/water-experiences-united-kingdom": {
   "file": "water-experiences-united-kingdom.html",
   "lastmod": "2026-12-22",
-  "sig": "860758573b8d973981b6"
+  "sig": "6fee871369db156480f4"
  },
  "https://dipmapper.com/water-experiences-united-states": {
   "file": "water-experiences-united-states.html",
   "lastmod": "2026-12-22",
-  "sig": "7c10a8d37dd5be553f4d"
+  "sig": "23cd37bfca58947592c1"
  },
  "https://dipmapper.com/water-experiences-viet-nam": {
   "file": "water-experiences-viet-nam.html",
@@ -14137,7 +14912,7 @@
  "https://dipmapper.com/wildlife-calendar": {
   "file": "wildlife-calendar.html",
   "lastmod": "2026-12-22",
-  "sig": "472f1fd9869b2c4e4b8a"
+  "sig": "0cd4dd96f01e10542f2b"
  },
  "https://dipmapper.com/wildlife-guide": {
   "file": "wildlife-guide.html",
