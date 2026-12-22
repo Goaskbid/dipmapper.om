@@ -194,8 +194,25 @@ if os.path.exists(reg_p):
                 n = int(m.group(1).replace(',', ''))
                 if n != REG['counts'][c['key']]['value']:
                     fail['public count disagrees with counts.json'].append('%s: "%s" (registry %s = %s)' % (f, m.group(0), c['key'], REG['counts'][c['key']]['value']))
+    # 12b – the fact pages restate the registry exactly (facts table, facts.json)
+    try:
+        _ft = open(os.path.join(ROOT, 'facts.html'), encoding='utf8').read()
+        for _l, _n in re.findall(r'<tr><td>([^<]+)</td><td class="fNum">([^<]*)</td>', _ft):
+            _k = re.sub(r'[^a-z]+', '_', _l.lower()).strip('_')
+            if _k in REG['counts'] and _n.replace(',', '') != str(REG['counts'][_k]['value']):
+                fail['public count disagrees with counts.json'].append('facts.html: %s = %s (registry %s)' % (_l, _n, REG['counts'][_k]['value']))
+        _fj = json.load(open(os.path.join(ROOT, 'facts.json'), encoding='utf8'))
+        for _a, _b in (('places', 'experiences'), ('countries', 'experience_countries'), ('beach_towns', 'towns'), ('sea_life_seasons', 'sealife_seasons'), ('house_reef_hotels_listed', 'house_reef_hotels')):
+            if _fj.get(_a) != REG['counts'][_b]['value']: fail['public count disagrees with counts.json'].append('facts.json: %s = %s (registry %s)' % (_a, _fj.get(_a), REG['counts'][_b]['value']))
+    except Exception as _e: fail['public count disagrees with counts.json'].append('fact pages unreadable: %s' % _e)
 else:
     fail['counts.json registry missing'].append('-')
+# 12c – sitemap and robots carry only clean URLs (no invisible characters such as U+2060 word joiner, no spaces)
+for _fn in ('sitemap.xml', 'robots.txt'):
+    try: _t = open(os.path.join(ROOT, _fn), encoding='utf8').read()
+    except Exception: continue
+    for _u in re.findall(r'<loc>(.*?)</loc>', _t) + re.findall(r'(?im)^sitemap:\s*(\S.*)$', _t):
+        if re.search(r'[^\x21-\x7e]', _u.strip()): fail['sitemap or robots URL with invisible or non-ASCII characters'].append('%s: %r' % (_fn, _u))
 # D4 – "official" only for verified links: public authority domain or OK in the last link check
 _lc = {}
 if os.path.exists(os.path.join(ROOT, 'linkcheck.json')):

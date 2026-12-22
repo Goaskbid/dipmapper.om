@@ -43,4 +43,56 @@ def run():
         t2 = re.sub(r'1,000 in \d+ countries', '1,000 in %d countries' % c, t2)
         if t2 != t: open(f, 'w', encoding='utf8').write(t2); k += 1; ch.append(f)
     print('count_sync: %d pages reconciled (%d picks in %d countries)' % (k, n, c)); return [os.path.relpath(x, R) for x in ch]
-if __name__ == '__main__': run()
+
+KEYS = {}
+def facts():
+    """One fact source: counts.json. The countable values are recomputed from the files themselves, then the facts table,
+    facts.json and the press captions are written from the registry – so press, facts and capability pages cannot drift."""
+    import datetime, glob
+    rp = os.path.join(R, 'counts.json')
+    try: REG = json.load(open(rp, encoding='utf8'))
+    except Exception: return []
+    C = REG['counts']; ch = []
+    try:
+        P = json.load(open(os.path.join(R, 'picks.json'), encoding='utf8'))
+        calc = {'experiences': len(P), 'experience_countries': len({p.get('cc') or p.get('c') for p in P}),
+                'experience_guides': len(glob.glob(os.path.join(R, 'pick-*.html'))) + len(glob.glob(os.path.join(R, 'pick', '*.html'))),
+                'experience_records': len(glob.glob(os.path.join(R, 'p', 'pick-*.html'))),
+                'towns': len(glob.glob(os.path.join(R, 'town-*.html'))),
+                'fish_profiles': len([f for f in glob.glob(os.path.join(R, 'fish', '*.html')) if not f.endswith('index.html')]),
+                'species_guides': len(glob.glob(os.path.join(R, 'wildlife-species-*.html')))}
+        calc['experience_detail_pages'] = calc['experience_guides'] + calc['experience_records']
+        for k, v in calc.items():
+            if k in C and v and C[k]['value'] != v: C[k]['value'] = v; ch.append('counts.json')
+    except Exception: pass
+    if ch:
+        REG['generated'] = datetime.date.today().isoformat()
+        open(rp, 'w', encoding='utf8').write(json.dumps(REG, ensure_ascii=False, indent=1) + '\n')
+    val = lambda k: C[k]['value']
+    f = os.path.join(R, 'facts.html')
+    if os.path.exists(f):
+        s = open(f, encoding='utf8').read()
+        def cell(m):
+            k = re.sub(r'[^a-z]+', '_', m.group(1).lower()).strip('_')
+            return m.group(0) if k not in C else '<tr><td>%s</td><td class="fNum">%s</td>' % (m.group(1), format(val(k), ','))
+        s2 = re.sub(r'<tr><td>([^<]+)</td><td class="fNum">[^<]*</td>', cell, s)
+        if s2 != s: open(f, 'w', encoding='utf8').write(s2); ch.append('facts.html')
+    f = os.path.join(R, 'facts.json')
+    try:
+        F = json.load(open(f, encoding='utf8')); F0 = json.dumps(F, sort_keys=True)
+        F.update({'places': val('experiences'), 'countries': val('experience_countries'), 'beach_towns': val('towns'), 'sea_life_seasons': val('sealife_seasons'),
+                  'house_reef_hotels_listed': val('house_reef_hotels'), 'fishing_countries': val('licence_countries') + 1})
+        F.setdefault('notes', {})['fishing_countries'] = 'Switzerland (lakes and cantonal rules) plus %d country guides' % val('licence_countries')
+        F['notes']['source'] = 'All counts come from https://dipmapper.com/counts.json, the single registry the site is built from.'
+        if json.dumps(F, sort_keys=True) != F0:
+            F['generated'] = REG.get('generated', F.get('generated')); json.dump(F, open(f, 'w', encoding='utf8'), ensure_ascii=False, indent=1); ch.append('facts.json')
+    except Exception: pass
+    f = os.path.join(R, 'press.html')
+    if os.path.exists(f):
+        s = open(f, encoding='utf8').read()
+        s2 = re.sub(r'Fishing: \d[\d,]* waters on the map, ', 'Fishing: every fishing water on one map, ', s)
+        s2 = re.sub(r'Islands worth the crossing – \d+ islands chosen and written', 'Islands worth the crossing – chosen and written', s2)
+        if s2 != s: open(f, 'w', encoding='utf8').write(s2); ch.append('press.html')
+    print('count_sync facts: %s' % (', '.join(sorted(set(ch))) or 'all consistent')); return sorted(set(ch))
+
+if __name__ == '__main__': run(); facts()

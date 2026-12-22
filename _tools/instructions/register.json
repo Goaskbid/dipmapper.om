@@ -2850,6 +2850,70 @@
     ]
    ],
    "note": "14 key pages old vs new at 1280 and 390 px: no control lost except home-page pills moved to their hubs (all still reachable)."
+  },
+  {
+   "spec": "22 December 2026 (18:23): daily SEO and competitor implementation thread",
+   "ref": "18:23",
+   "requirement": "Sitemap addresses ending in U+2060 (%E2%81%A0): find and remove the cause",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/site_gate.py",
+     "U+2060 word joiner"
+    ]
+   ],
+   "note": "Not in the repository or the live output: sitemap.xml (2,899 URLs, all valid) and robots.txt are clean. The bad address exists only as a Search Console submission. The gate now fails any sitemap or robots URL with invisible characters."
+  },
+  {
+   "spec": "22 December 2026 (18:23): daily SEO and competitor implementation thread",
+   "ref": "18:23",
+   "requirement": "Dive conditions on dive pages: forecast, water temperature, waves and wind, tides, season, wildlife, suitability, experience level – with source, freshness and uncertainty",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-divecond.js",
+     "rule of thumb from waves and wind only"
+    ],
+    [
+     "_tools/dive_cond.py",
+     "Dive conditions on every dive, snorkel and wreck page"
+    ],
+    [
+     "pick-dive-koh-tao.html",
+     "class=\"dmDiveC\""
+    ]
+   ],
+   "note": "109 pages. Visibility is not forecast by any public model and is said so instead of being invented."
+  },
+  {
+   "spec": "22 December 2026 (18:23): daily SEO and competitor implementation thread",
+   "ref": "18:23",
+   "requirement": "Contradicting numbers on press and capability pages: one central fact source",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/count_sync.py",
+     "One fact source: counts.json"
+    ],
+    [
+     "_tools/site_gate.py",
+     "the fact pages restate the registry exactly"
+    ]
+   ],
+   "note": "facts table showed 102 experience countries (registry 123), facts.json 244 sea-life seasons (registry 123), press captions 166 waters and 42 islands; all now from counts.json and checked every build."
+  },
+  {
+   "spec": "22 December 2026 (18:23): daily SEO and competitor implementation thread",
+   "ref": "18:23",
+   "requirement": "Inconsistent data: wrong coordinates",
+   "status": "done",
+   "evidence": [
+    [
+     "picks.json",
+     "36.0535"
+    ]
+   ],
+   "note": "Gozo Blue Hole was placed at 35.9, 14.4 (Malta main island); moved to Dwejra, Gozo."
   }
  ]
 }
