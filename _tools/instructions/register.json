@@ -2914,6 +2914,36 @@
     ]
    ],
    "note": "Gozo Blue Hole was placed at 35.9, 14.4 (Malta main island); moved to Dwejra, Gozo."
+  },
+  {
+   "spec": "22 December 2026 (18:49): implement what makes sense; the upload must work",
+   "ref": "18:49",
+   "requirement": "The upload must work",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/CHANGELOG.md",
+     "24.9.49 (22 Dec 2026)"
+    ]
+   ],
+   "note": "24.9.49 upload unpacked by the deploy job (commit 45b7eb030), sitemap job passed (a69a6d894); all 127 files identical to the build; dipmapper.com/facts shows 123 and release 24.9.49; the dive view is live on /pick-dive-similan."
+  },
+  {
+   "spec": "22 December 2026 (18:49): implement what makes sense; the upload must work",
+   "ref": "18:49",
+   "requirement": "Precise positions for dive and other entries with area-level coordinates",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/coord_fix.py",
+     "precise positions for catalogue entries"
+    ],
+    [
+     "picks.json",
+     "55.86667"
+    ]
+   ],
+   "note": "12 entries moved, each with a named source; the rest stay area-level until a source is found (Rio Sucuri and Rio da Prata have no published coordinates we can cite)."
   }
  ]
 }
