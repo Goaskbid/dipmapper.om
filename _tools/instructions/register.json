@@ -2305,10 +2305,6 @@
      "dsrSt"
     ],
     [
-     "curated/pool-france.html",
-     "dsrSt"
-    ],
-    [
      "waters/haringvliet.html",
      "dsrSt"
     ],
@@ -2317,7 +2313,7 @@
      "story_all.run()"
     ]
    ],
-   "note": "1,796 more pages (atlas, bathing waters, directories, fishing waters, species, lists, rankings, guides, know-how) plus the 807 place pages; rebuilt every night. Utility pages (search, saved, trips, compare, 404) have no story."
+   "note": "Revised 22 Dec: stories stay on single-entity pages (195 fishing waters, 159 species) and the 807 place pages; on collection, list and topic pages they were removed because their counts came from the page map, not its records – new subject-specific introductions follow in the redesign. Originally 1,796 more pages (atlas, bathing waters, directories, fishing waters, species, lists, rankings, guides, know-how) plus the 807 place pages; rebuilt every night. Utility pages (search, saved, trips, compare, 404) have no story."
   },
   {
    "spec": "21 December 2026 (11:18–11:19): a Baedeker of water",
@@ -2513,6 +2509,49 @@
     ]
    ],
    "note": "All 3,100+ pages are marked English, none blocks translation; the globe is on every page incl. the live map; inside the translation view data loads from dipmapper.com and no offline cache is installed; place names keep their spelling."
+  },
+  {
+   "spec": "22 December 2026",
+   "ref": "05:59",
+   "requirement": "Restore the data the weekly bathing-water job deleted, and stop it happening again",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/water_eea.py",
+     "never replaces or empties the folder"
+    ],
+    [
+     "water/sources-register.json",
+     ""
+    ]
+   ],
+   "note": "2,989 files restored (nature, venues, photos, countries, press, sources); the job now writes only its own tiles."
+  },
+  {
+   "spec": "22 December 2026",
+   "ref": "05:59",
+   "requirement": "Editorial counts must reconcile with the page’s own records; no mechanical database commentary",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/story_all.py",
+     "a story only where it is bound to one real entity"
+    ]
+   ],
+   "note": "False counts (\"7 of them in 4 countries\") removed at source from 1,442 collection, list and topic pages."
+  },
+  {
+   "spec": "22 December 2026",
+   "ref": "05:59",
+   "requirement": "Venue texts must not contradict the venue’s locality (Mangosteen: Rawai vs Kata)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/dossier.py",
+     "the venue's own locality wins"
+    ]
+   ],
+   "note": ""
   }
  ]
 }

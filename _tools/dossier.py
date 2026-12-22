@@ -924,7 +924,10 @@ def venue_teaser(v, town):
         global _ONTO
         if _ONTO is None: _ONTO = SA.Onto()
         tt = _ONTO.town_near(la, lo, 15)
-        if tt: tw = '<a href="/%s">%s</a>' % (tt[1][0], E(tt[1][1]))
+        loc = (t.get('addr:city') or t.get('addr:town') or t.get('addr:village') or town or '').strip()
+        # 24.9.47: the venue's own locality wins; the town guide is linked only when it is that same place
+        if tt and (not loc or tt[1][1].lower() == loc.lower()): tw = '<a href="/%s">%s</a>' % (tt[1][0], E(tt[1][1]))
+        elif loc: tw = E(loc)
     except Exception: pass
     twn = tw or E(town or 'the area')
     water = None

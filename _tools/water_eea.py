@@ -138,27 +138,28 @@ def main():
     for r in rows:
         k = '%d_%d' % (int(r[0] // TILE * TILE), int(r[1] // TILE * TILE))
         tiles.setdefault(k, []).append(r)
-    NEW = OUT.rstrip('/') + '.new'
-    if os.path.isdir(NEW):
-        import shutil; shutil.rmtree(NEW)
-    os.makedirs(NEW)
+    # 24.9.47: water/ is shared by every DipMapper dataset (nature, venues, photos, countries, press …).
+    # This job owns only its own files – the w_*.json tiles and index.json – and never replaces or empties the folder.
+    os.makedirs(OUT, exist_ok=True)
     yl = [years[c] for c in cols]
+    keep = set()
     for k, ps in tiles.items():
         ps.sort()
-        json.dump({'y': yl, 'p': ps}, open(os.path.join(NEW, 'w_%s.json' % k), 'w'), separators=(',', ':'), ensure_ascii=False)
+        fn = 'w_%s.json' % k; keep.add(fn)
+        tmp = os.path.join(OUT, fn + '.tmp')
+        json.dump({'y': yl, 'p': ps}, open(tmp, 'w'), separators=(',', ':'), ensure_ascii=False)
+        os.replace(tmp, os.path.join(OUT, fn))
+    for fn in os.listdir(OUT):
+        if re.match(r'w_-?\d+_-?\d+\.json$', fn) and fn not in keep: os.remove(os.path.join(OUT, fn))
     cnt = {}
     for r in rows:
         cnt[r[5][:1]] = cnt.get(r[5][:1], 0) + 1
+    tmp = os.path.join(OUT, 'index.json.tmp')
     json.dump({'source': 'European Environment Agency (EEA); bathing water data and coordinates: Member States authorities',
                'licence': 'CC BY 4.0', 'service': url, 'season': yl[0], 'years': yl, 'tile_deg': TILE, 'sites': len(rows),
                'by_class': cnt, 'tiles': sorted(tiles), 'updated': time.strftime('%Y-%m-%d')},
-              open(os.path.join(NEW, 'index.json'), 'w'), indent=0)
-    import shutil
-    OLD = OUT.rstrip('/') + '.old'
-    if os.path.isdir(OLD): shutil.rmtree(OLD)
-    if os.path.isdir(OUT): os.rename(OUT, OLD)
-    os.rename(NEW, OUT)
-    if os.path.isdir(OLD): shutil.rmtree(OLD)
+              open(tmp, 'w'), indent=0)
+    os.replace(tmp, os.path.join(OUT, 'index.json'))
     print('tiles', len(tiles), 'by class', cnt)
 
 

@@ -500,6 +500,13 @@ def run():
         if not h1: continue
         title = re.split(r' [–:|] ', TX(h1.group(1)))[0][:80]; CUR[0] = rel
         sec = None
+        # 24.9.47: a story only where it is bound to one real entity (a fishing water, a species). Collection, list and
+        # topic pages had stories built from whatever map or links the page carried – the counts did not match the
+        # page's own records (e.g. "7 of them in 4 countries" on a page of 185 towns). Those stories are removed until
+        # each page type has an introduction written for its subject.
+        if not (rel.startswith('waters/') or rel.startswith('fish/') or rel.startswith('wildlife-species-')) or rel.endswith('index.html'):
+            if s != s0: open(f, 'w', encoding='utf8').write(s); n['removed'] += 1
+            continue
         try:
             if (rel.startswith('fish/') and not rel.endswith('index.html')) or rel.startswith('wildlife-species-'): sec = species_story(O, rel, s, title); k = 'species'
             elif rel.startswith('waters/') and not rel.endswith('index.html'):

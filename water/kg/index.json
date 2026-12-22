@@ -1,0 +1,199 @@
+{
+ "built": "2026-12-20",
+ "classes": {
+  "Place (curated, OpenStreetMap)": 7849,
+  "Water feature (atlas, Wikidata)": 8263,
+  "Town / destination": 185,
+  "Wildlife spot": 244,
+  "Protected wetland (Ramsar)": 1419,
+  "Official bathing water (EEA)": 44574,
+  "Curated experience": 1000,
+  "Spot guide (sail, kite, wind, surf)": 114,
+  "Species": 99,
+  "Highlight (hand-picked)": 178,
+  "Water event": 23,
+  "Country": 64,
+  "Activity": 15
+ },
+ "relations": {
+  "highlight – located in – country": 178,
+  "highlight – offers activity – activity": 178,
+  "event – takes place in – country": 23,
+  "event – about – activity": 23,
+  "place – offers activity – activity": 7849,
+  "place – located in – country": 7849,
+  "place – located in – region": 7843,
+  "place – has facility – facility": 2276,
+  "town – has nearby place – place": 1851,
+  "town – offers activity – activity": 160,
+  "town – near wildlife spot – wildlife spot": 68,
+  "town – near protected wetland – wetland": 66,
+  "town – near curated experience – experience": 284,
+  "town – near highlight – highlight": 50,
+  "town – hosts or is near – event": 28,
+  "experience – offers activity – activity": 1000
+ },
+ "instances": 64027,
+ "links": 29726,
+ "multi_activity_destinations": [
+  [
+   "town-biarritz",
+   "Biarritz",
+   "FR",
+   12,
+   146
+  ],
+  [
+   "town-marseille",
+   "Marseille",
+   "FR",
+   11,
+   84
+  ],
+  [
+   "town-saint-tropez",
+   "Saint-Tropez",
+   "FR",
+   10,
+   66
+  ],
+  [
+   "town-ostend",
+   "Ostend",
+   "BE",
+   10,
+   37
+  ],
+  [
+   "town-villefranche",
+   "Villefranche-sur-Mer (Nice & Monaco)",
+   "FR",
+   9,
+   79
+  ],
+  [
+   "town-nice",
+   "Nice",
+   "FR",
+   9,
+   79
+  ],
+  [
+   "town-monaco",
+   "Monaco",
+   "MC",
+   9,
+   64
+  ],
+  [
+   "town-cannes",
+   "Cannes",
+   "FR",
+   9,
+   61
+  ],
+  [
+   "town-knokke",
+   "Knokke-Heist",
+   "BE",
+   9,
+   30
+  ],
+  [
+   "town-saint-malo",
+   "Saint-Malo",
+   "FR",
+   8,
+   52
+  ],
+  [
+   "town-malaga",
+   "Málaga",
+   "ES",
+   8,
+   29
+  ],
+  [
+   "town-riva",
+   "Riva del Garda",
+   "IT",
+   8,
+   24
+  ],
+  [
+   "town-nerja",
+   "Nerja",
+   "ES",
+   6,
+   36
+  ],
+  [
+   "town-tarifa",
+   "Tarifa",
+   "ES",
+   6,
+   24
+  ],
+  [
+   "town-arcachon",
+   "Arcachon",
+   "FR",
+   6,
+   15
+  ],
+  [
+   "town-marbella",
+   "Marbella",
+   "ES",
+   4,
+   16
+  ]
+ ],
+ "places_by_country": {
+  "fr": 1803,
+  "de": 1686,
+  "at": 950,
+  "ch": 647,
+  "es": 604,
+  "it": 516,
+  "be": 386,
+  "au": 232,
+  "th": 168,
+  "br": 162,
+  "by": 103,
+  "bg": 92,
+  "gb": 88,
+  "al": 87,
+  "pt": 73,
+  "mu": 62,
+  "ba": 43,
+  "bm": 33,
+  "si": 33,
+  "ec": 32,
+  "mc": 11,
+  "to": 9,
+  "gi": 6,
+  "gr": 5,
+  "nl": 5,
+  "za": 5,
+  "cz": 4,
+  "ad": 4
+ },
+ "activities": {
+  "diving": "Diving and snorkelling",
+  "boating": "Boat hire",
+  "sailing": "Sailing",
+  "paddling": "Canoe, kayak, SUP and rowing",
+  "surfing": "Surfing",
+  "wind": "Kite, windsurf and wing",
+  "wake": "Wakeboard and water-ski",
+  "swimming": "Swimming",
+  "gear": "Gear and shops",
+  "harbour": "Marinas",
+  "pools": "Pools and water parks",
+  "thermal": "Thermal baths and hot springs",
+  "ice": "Ice skating",
+  "boats": "Ferries and boat ramps",
+  "eat": "Fish restaurants and waterfront bars"
+ }
+}
