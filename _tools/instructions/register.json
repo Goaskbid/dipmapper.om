@@ -3020,6 +3020,19 @@
     ]
    ],
    "note": "538 pages: tap a node to read the connection with a photo, step through, switch classes on and off; the list is folded under \"All connections\"."
+  },
+  {
+   "spec": "22 December 2026 (23:52): layout got out of hand (live map result list)",
+   "ref": "23:52",
+   "requirement": "Live-map result cards must keep their layout",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-gal3.js",
+     ".results, .result, #xList, .dxList"
+    ]
+   ],
+   "note": "The photo strip no longer enters the live-map results, the explorer lists, the introductions, ontology and conditions panels; tested at 1366 and 390 px."
   }
  ]
 }

@@ -81,7 +81,7 @@
     while (RUN < 3 && Q.length) { var c = Q.shift(); RUN++; work(c).then(function () { RUN--; pump(); }, function () { RUN--; pump(); }); }
   }
   function scan() {
-    var cs = [].slice.call(D.querySelectorAll(SEL)).filter(function (c) { return !c.__g3 && !c.closest('#dmPv, nav, footer, .dsr, .g3') && c.querySelector('h2, h3, b') && !c.querySelector('article') && (c.offsetWidth || 0) < 900; });
+    var cs = [].slice.call(D.querySelectorAll(SEL)).filter(function (c) { return !c.__g3 && !c.closest('#dmPv, nav, footer, .dsr, .g3, .dmIntro, .dmOnto, .dmDiveC, .results, .result, #xList, .dxList, .onD, .dmHubC') && !c.classList.contains('result') && c.querySelector('h2, h3, b') && !c.querySelector('article') && (c.offsetWidth || 0) < 900; });
     if (!cs.length) return;
     var io = 'IntersectionObserver' in W ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); Q.push(e.target); pump(); } }); }, {rootMargin: '400px'}) : null;
     cs.forEach(function (c) { c.__g3 = 1; if (io) io.observe(c); else Q.push(c); });
