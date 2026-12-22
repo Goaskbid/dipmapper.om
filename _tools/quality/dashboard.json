@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20",
+ "built": "2026-12-22",
  "metrics": [
   {
    "area": "Swim places (OSM preload)",
@@ -28,7 +28,7 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 3.0,
    "denominator": "-",
    "calculation": "today minus water/pre/index.json \"at\"",
    "status": "ok"
@@ -60,7 +60,7 @@
   {
    "area": "Activity points: sail",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 3.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -92,7 +92,7 @@
   {
    "area": "Activity points: kite",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 3.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -108,7 +108,7 @@
   {
    "area": "Activity points: wind",
    "metric": "records",
-   "value": 62,
+   "value": 403,
    "denominator": "-",
    "calculation": "rows in water/xs/wind.json",
    "status": null
@@ -116,23 +116,23 @@
   {
    "area": "Activity points: wind",
    "metric": "near-duplicate rate",
-   "value": 0.0,
-   "denominator": "62 points",
+   "value": 0.0124,
+   "denominator": "403 points",
    "calculation": "same name within 60 m / all points",
    "status": "ok"
   },
   {
    "area": "Activity points: wind",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 0.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "ok"
+   "status": "stale"
   },
   {
    "area": "Activity points: wind",
    "metric": "geographic cells covered",
-   "value": 6,
+   "value": 42,
    "denominator": "10-degree cells",
    "calculation": "distinct 10°x10° cells with at least one point",
    "status": null
@@ -140,7 +140,7 @@
   {
    "area": "Activity points: surf",
    "metric": "records",
-   "value": 222,
+   "value": 1591,
    "denominator": "-",
    "calculation": "rows in water/xs/surf.json",
    "status": null
@@ -148,23 +148,23 @@
   {
    "area": "Activity points: surf",
    "metric": "near-duplicate rate",
-   "value": 0.0,
-   "denominator": "222 points",
+   "value": 0.005,
+   "denominator": "1591 points",
    "calculation": "same name within 60 m / all points",
    "status": "ok"
   },
   {
    "area": "Activity points: surf",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 0.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "ok"
+   "status": "stale"
   },
   {
    "area": "Activity points: surf",
    "metric": "geographic cells covered",
-   "value": 10,
+   "value": 112,
    "denominator": "10-degree cells",
    "calculation": "distinct 10°x10° cells with at least one point",
    "status": null
@@ -220,7 +220,7 @@
   {
    "area": "Curated guide: sail",
    "metric": "with facilities checked",
-   "value": 0.355,
+   "value": 0.581,
    "denominator": "31 entries",
    "calculation": "entries with an OSM facilities lookup / all",
    "status": "filling nightly"
@@ -244,7 +244,7 @@
   {
    "area": "Curated guide: kite",
    "metric": "with facilities checked",
-   "value": 0.0,
+   "value": 0.067,
    "denominator": "30 entries",
    "calculation": "entries with an OSM facilities lookup / all",
    "status": "filling nightly"
@@ -332,7 +332,7 @@
   {
    "area": "Photos",
    "metric": "Commons files with stored author + licence",
-   "value": 11650,
+   "value": 12134,
    "denominator": "-",
    "calculation": "entries in water/credits/*.json (filled nightly)",
    "status": null
@@ -348,16 +348,16 @@
   {
    "area": "Photos",
    "metric": "third-party images / credit elements in static pages",
-   "value": "12116 / 36831",
-   "denominator": "12116 images",
+   "value": "12111 / 37782",
+   "denominator": "12111 images",
    "calculation": "static count only; the browser guard credits each Commons photo from its file record or removes it, and the nightly bake writes credits into the pages",
    "status": "filling nightly"
   },
   {
    "area": "Curated from OpenStreetMap",
    "metric": "places",
-   "value": 7111,
-   "denominator": "21 countries",
+   "value": 7849,
+   "denominator": "28 countries",
    "calculation": "named places with enough mapped facts (website, phone, hours, operator, fee, access …)",
    "status": "ok"
   },
@@ -373,11 +373,11 @@
    "area": "Rights register",
    "metric": "sources by status",
    "value": {
-    "APPROVED_WITH_CONDITIONS": 25,
+    "APPROVED_WITH_CONDITIONS": 27,
     "PROHIBITED": 7,
-    "APPROVED": 10
+    "APPROVED": 13
    },
-   "denominator": "42 sources",
+   "denominator": "47 sources",
    "calculation": "status field in _tools/rights/register.json",
    "status": null
   },

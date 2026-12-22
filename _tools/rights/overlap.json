@@ -218,8 +218,221 @@
    "shared": 0,
    "examples": [],
    "flag": false
+  },
+  "town-ketchikan.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ketchikan"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-waikiki.html": {
+   "at": "2026-12-22",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-st-peter-ording.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Sankt_Peter-Ording"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-railay.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Railay"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-copenhagen.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Copenhagen"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-saint-malo.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Saint-Malo"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-sanur.html": {
+   "at": "2026-12-22",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-willemstad.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Curaçao"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-kata.html": {
+   "at": "2026-12-22",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-mirissa.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Mirissa"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-venice.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Venice"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-cascais.html": {
+   "at": "2026-12-22",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-makarska.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Makarska"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-borkum.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Borkum"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-tenerife.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Santa_Cruz_de_Tenerife"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-livorno.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Livorno"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-sorrento.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Sorrento"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-camps-bay.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Camps_Bay"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-split.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Split"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-pattaya.html": {
+   "at": "2026-12-22",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-malibu.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Malibu"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-castries.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Saint_Lucia"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-penang.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/George_Town_(Malaysia)"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-da-nang.html": {
+   "at": "2026-12-22",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-laguna-beach.html": {
+   "at": "2026-12-22",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Laguna_Beach"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
   }
  },
- "checked_pages": 25,
+ "checked_pages": 50,
  "flagged": []
 }
