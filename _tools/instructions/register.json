@@ -3480,6 +3480,61 @@
     ]
    ],
    "note": "Filters, search status and legend sit directly under the map and the map leaves room for them: measured at 1,916×1,105, 1,440×900, 1,366×768, 1,280×720, 1,024×768, 768×1,024 and 390×844 – all on screen together every time."
+  },
+  {
+   "spec": "23 December 2026 (11:31–11:36): calm live map, the room above the map, fewer fonts",
+   "ref": "11:31",
+   "requirement": "The live map blinks and reformats too often – the entire page",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "reveal the page once nothing has moved"
+    ],
+    [
+     "dm-rel.css",
+     "the page is shown once its layout has settled"
+    ]
+   ],
+   "note": "Measured with Chrome's layout-shift score on the live map: 0.58 before, 0.03 after the page appears (PC); 0.64 to 0.03 on phones."
+  },
+  {
+   "spec": "23 December 2026 (11:31–11:36): calm live map, the room above the map, fewer fonts",
+   "ref": "11:31",
+   "requirement": "Use the space above the map much more efficiently",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "weather line and golden-hour note join the map"
+    ],
+    [
+     "dm-rel.css",
+     "one calm header row"
+    ]
+   ],
+   "note": "PC: one row for title, weather, golden hour and map buttons, one row for the switches; the map now starts at 202 px instead of 338 px on a 1,916 px screen (261 instead of 338 at 1,366×768)."
+  },
+  {
+   "spec": "23 December 2026 (11:31–11:36): calm live map, the room above the map, fewer fonts",
+   "ref": "11:36",
+   "requirement": "Harmonise on fewer fonts (asked long ago)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/type_scale.py",
+     "Two families only"
+    ],
+    [
+     "fonts.css",
+     "font-weight:700 1000"
+    ],
+    [
+     "_tools/daily.py",
+     "type_scale"
+    ]
+   ],
+   "note": "Two families (Fraunces headings, Manrope text), three weights instead of seven (two font files fewer), one size scale of seven steps instead of 22 different sizes; style sheets now, sizes inside pages with tonight's run."
   }
  ]
 }

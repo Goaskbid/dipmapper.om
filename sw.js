@@ -2,8 +2,8 @@
    Pages and data: always asked fresh from the server (no 10-minute browser cache); the saved copy is used only when offline.
    Versioned scripts and styles (?v=…): served from cache – a new release changes the version, so they can never be stale.
    Never touches other websites: map tiles, photos, weather and ads always go straight to the network. */
-const SHELL_CACHE = 'dipmapper-v52-shell';
-const ASSET_CACHE = 'dipmapper-v52-assets';
+const SHELL_CACHE = 'dipmapper-v53-shell';
+const ASSET_CACHE = 'dipmapper-v53-assets';
 const PAGE_CACHE = 'dipmapper-pages'; // also filled by the Save button (saved places work offline)
 const KEEP = [SHELL_CACHE, ASSET_CACHE, PAGE_CACHE];
 const SHELL = ['/', '/spots', '/saved.html', '/offline.html', '/ds2.css', '/fonts.css', '/icons.svg', '/icon-192.png'];

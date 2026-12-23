@@ -205,14 +205,16 @@ b.replaceWith(v);var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});});}
 
 /* 24.9.53: the live map always fits the screen – its bottom edge never falls below the window; on phones it stays clear of the bottom menu */
 (function(){var D=document,m=D.getElementById('map');if(!m||!D.getElementById('mapPanel'))return;var t=0;
+/* 24.9.57 PC: weather line and golden-hour note join the map's title row, so the room above the map is one row of title and one row of switches */
+(function(){if(innerWidth<1100)return;var h=D.querySelector('#mapPanel>.mapHead'),act=h&&h.querySelector('.mapActions');if(!h||!act)return;function mv(){['dmCoast','rkBox'].forEach(function(c){var e=D.querySelector('.dmMapBar>.'+c);if(!e)return;var old=h.querySelector(':scope>.'+c);if(old&&old!==e)old.remove();h.insertBefore(e,act)})}var k=0;(function hook(){var bar=D.querySelector('.dmMapBar');if(bar){mv();try{new MutationObserver(mv).observe(bar,{childList:true})}catch(e){}return}if(++k<60)setTimeout(hook,100)})()})();
 /* filters, search status and legend sit right under the map (24.9.55) */
 (function(){var a=m;['dmSel','dmMP'].forEach(function(id){var e=D.getElementById(id);if(e&&a.parentNode===e.parentNode){a.parentNode.insertBefore(e,a.nextSibling);a=e}});var lg=D.querySelector('#mapPanel>.dmActLegend');if(lg&&innerWidth>=1100)a.parentNode.insertBefore(lg,a.nextSibling)})();
-function below(){var n=0;(innerWidth<1100?['dmSel']:['dmSel','dmMP']).forEach(function(id){var e=D.getElementById(id);if(e&&e.offsetHeight)n+=e.offsetHeight+8});if(innerWidth>=1100){var lg=D.querySelector('#mapPanel>.dmActLegend');if(lg)n+=lg.offsetHeight+4}return n}
+function below(){var n=0,e=D.getElementById('dmSel');if(e&&e.offsetHeight)n+=e.offsetHeight+8;if(innerWidth>=1100){n+=64;var lg=D.querySelector('#mapPanel>.dmActLegend');if(lg)n+=lg.offsetHeight+4}return n}   /* 24.9.57: the status line has a fixed slot, so a changing status never moves the map */
 function fit(){var top=m.getBoundingClientRect().top+scrollY,mob=innerWidth<900,h=Math.round(Math.max(mob?240:200,Math.min(mob?innerHeight*0.72:1200,innerHeight-top-below()-(mob?70:12))));
-if(Math.abs(m.offsetHeight-h)>4){m.style.setProperty('height',h+'px','important');m.style.setProperty('max-height','none','important');m.style.setProperty('min-height','0','important');m.style.setProperty('flex','0 0 auto','important');dispatchEvent(new Event('resize'))}}
+if(Math.abs(m.offsetHeight-h)>24||!m.style.height){m.style.setProperty('height',h+'px','important');m.style.setProperty('max-height','none','important');m.style.setProperty('min-height','0','important');m.style.setProperty('flex','0 0 auto','important');dispatchEvent(new Event('resize'))}}
 function later(){clearTimeout(t);t=setTimeout(fit,120)}
-addEventListener('resize',function(e){if(e.isTrusted)later()});addEventListener('load',fit);[300,1200,3000,6000].forEach(function(x){setTimeout(fit,x)});
-try{var ro=new ResizeObserver(later);ro.observe(D.querySelector('.dmMapBar')||m.parentElement);['dmSel','dmMP'].forEach(function(id){var e=D.getElementById(id);if(e)ro.observe(e)})}catch(e){}})();
+addEventListener('resize',function(e){if(e.isTrusted)later()});addEventListener('load',fit);[200,1500].concat(innerWidth<1100?[3500,6000]:[]).forEach(function(x){setTimeout(fit,x)});
+try{var ro=new ResizeObserver(later);ro.observe(D.querySelector('.mapHead')||m.parentElement);var kk=0;(function w(){var se=D.getElementById('dmSel');if(se){ro.observe(se);return}if(++kk<80)setTimeout(w,100)})()}catch(e){}})();
 
 /* 24.9.54: a map that is the core of a page never runs past the bottom of the screen on PC and tablet – it takes the room that is left */
 (function(){var D=document,t=0;function fit(){var mob=innerWidth<861;var L=[].slice.call(D.querySelectorAll('main .dmTabMap .tmMap,#xMap'));L.forEach(function(m){if(m.closest('[hidden]'))return;
@@ -229,3 +231,9 @@ if(!mv.length)return;var box=D.createElement('div');box.className='heroMore';mv.
 
 /* 24.9.54 phones: on Things to do the map comes first and its filters sit right under it */
 (function(){if(innerWidth>860)return;var D=document,w=D.querySelector('.xgrid>.xmapw'),t=D.querySelector('.xtools');if(!w||!t)return;w.parentNode.insertBefore(t,w.nextSibling);setTimeout(function(){dispatchEvent(new Event('resize'))},60)})();
+
+/* 24.9.57 live map: reveal the page once nothing has moved for half a second (at most 2.6 s after the start) */
+(function(){var D=document;if(!D.getElementById('mapPanel')){D.documentElement.classList.add('dmSettled');return}var t0=performance.now(),last=t0,done=false;
+function go(){if(done)return;done=true;D.documentElement.classList.add('dmSettled')}
+try{new PerformanceObserver(function(l){l.getEntries().forEach(function(){last=performance.now()})}).observe({type:'layout-shift',buffered:true})}catch(e){}
+(function tick(){if(done)return;var n=performance.now();if((n-t0>800&&n-last>500&&(D.getElementById('dmMapBar')||n-t0>2000))||n-t0>2600)return go();setTimeout(tick,100)})()})();

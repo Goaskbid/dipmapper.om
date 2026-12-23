@@ -100,7 +100,10 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import count_sync; add('rankings.html', 'counts.json', *count_sync.run(), *count_sync.facts())
     import onto_panel; add(*onto_panel.run())
     import dive_cond; add(*dive_cond.run())  # 24.9.49: dive conditions on every dive, snorkel and wreck page  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages
-    import map_clean; add('sx', '_tools/map-check.json', *map_clean.run())  # 24.9.48: one place once, area positions marked  # 24.9.48: hub maps bound to their own records; home journey
+    import map_clean; add('sx', '_tools/map-check.json', *map_clean.run())
+    try:
+        import type_scale; add(*type_scale.run())  # 24.9.57: every page on the one type scale (sizes written inside pages are moved here, night by night)
+    except Exception as e: print('type scale skipped -', e)  # 24.9.48: one place once, area positions marked  # 24.9.48: hub maps bound to their own records; home journey
     add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%d places on %d pages; graph %d instances, %d links' % (cu['places'], len(cu['pages']), kg['instances'], kg['links']))
 except Exception as e: stage('curated-places', False, e)
 try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)
