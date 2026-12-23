@@ -431,8 +431,227 @@
    "shared": 0,
    "examples": [],
    "flag": false
+  },
+  "town-canggu.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Canggu"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-perranporth.html": {
+   "at": "2026-12-23",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-heringsdorf.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Heringsdorf"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-new-york.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/New_York_City"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-bournemouth.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Bournemouth"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-kuta-bali.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Kuta"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-cape-may.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Cape_May"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-hvar.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Hvar"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-bondi.html": {
+   "at": "2026-12-23",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-key-west.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Key_West"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-juneau.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Juneau"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-valletta.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Valletta"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-cairns.html": {
+   "at": "2026-12-23",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-bodrum.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Bodrum"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-tarifa.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Tarifa"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-vancouver.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Vancouver"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-funchal.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Funchal"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-monaco.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Monaco"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-positano.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Positano"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-cancun.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Cancún"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-nags-head.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Outer_Banks"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-hong-kong.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Hong_Kong"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-istanbul.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Istanbul"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-san-diego.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/San_Diego"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-auckland.html": {
+   "at": "2026-12-23",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Auckland"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
   }
  },
- "checked_pages": 50,
+ "checked_pages": 75,
  "flagged": []
 }

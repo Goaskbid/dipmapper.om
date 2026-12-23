@@ -1,10 +1,241 @@
 {
- "/sx/m-fish-47a7db48be.json": {
-  "new": "/sx/m-fish-e1fe310fb0.json",
-  "before": 743,
-  "after": 743,
+ "/curated/m/al.json": {
+  "new": "/sx/al-2d5af082e0.json",
+  "before": 87,
+  "after": 87,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/at.json": {
+  "new": "/sx/at-86b13e843f.json",
+  "before": 976,
+  "after": 976,
+  "duplicates": 0,
+  "area_positions": 15
+ },
+ "/curated/m/au.json": {
+  "new": "/sx/au-e8d06b5528.json",
+  "before": 247,
+  "after": 247,
+  "duplicates": 0,
+  "area_positions": 26
+ },
+ "/curated/m/bo.json": {
+  "new": "/sx/bo-5f253f7ad8.json",
+  "before": 63,
+  "after": 63,
+  "duplicates": 0,
+  "area_positions": 6
+ },
+ "/curated/m/boat-rental-fr.json": {
+  "new": "/sx/boat-rental-fr-e261883042.json",
+  "before": 120,
+  "after": 119,
+  "duplicates": 1,
+  "area_positions": 0
+ },
+ "/curated/m/br.json": {
+  "new": "/sx/br-11153bd5b7.json",
+  "before": 203,
+  "after": 203,
+  "duplicates": 0,
+  "area_positions": 6
+ },
+ "/curated/m/ch.json": {
+  "new": "/sx/ch-1972f8a8b4.json",
+  "before": 868,
+  "after": 868,
+  "duplicates": 0,
+  "area_positions": 12
+ },
+ "/curated/m/de.json": {
+  "new": "/sx/de-3539613b8c.json",
+  "before": 1705,
+  "after": 1705,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/dive-centre-ch.json": {
+  "new": "/sx/dive-centre-ch-74bdf36f0c.json",
+  "before": 13,
+  "after": 13,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/dive-site-at.json": {
+  "new": "/sx/dive-site-at-735b1cc3ae.json",
+  "before": 81,
+  "after": 81,
+  "duplicates": 0,
+  "area_positions": 11
+ },
+ "/curated/m/dive-site-ch-2.json": {
+  "new": "/sx/dive-site-ch-2-3ecf774e7e.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/ec.json": {
+  "new": "/sx/ec-7563769fc2.json",
+  "before": 32,
+  "after": 32,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/es.json": {
+  "new": "/sx/es-c64ece3bc0.json",
+  "before": 613,
+  "after": 613,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/ferry-at.json": {
+  "new": "/sx/ferry-at-3626b15000.json",
+  "before": 86,
+  "after": 86,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/ferry-ch.json": {
+  "new": "/sx/ferry-ch-d0cb6fdeb4.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/ferry-it.json": {
+  "new": "/sx/ferry-it-addb328672.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fr.json": {
+  "new": "/sx/fr-7169d3e29b.json",
+  "before": 1929,
+  "after": 1928,
+  "duplicates": 1,
+  "area_positions": 24
+ },
+ "/curated/m/ice-de.json": {
+  "new": "/sx/ice-de-d0ca22ed91.json",
+  "before": 41,
+  "after": 41,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/all.json": {
+  "new": "/sx/all-e1cd38a092.json",
+  "before": 10504,
+  "after": 10503,
+  "duplicates": 1,
+  "area_positions": 107
+ },
+ "/curated/m/it.json": {
+  "new": "/sx/it-d4ef53387a.json",
+  "before": 523,
+  "after": 523,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/mc.json": {
+  "new": "/sx/mc-1f641462e1.json",
+  "before": 11,
+  "after": 11,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/mu.json": {
+  "new": "/sx/mu-a6fa17d7d3.json",
+  "before": 62,
+  "after": 62,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/paddle-row-fr.json": {
+  "new": "/sx/paddle-row-fr-3e15187b91.json",
+  "before": 108,
+  "after": 108,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/pool-bo.json": {
+  "new": "/sx/pool-bo-2ea6978a98.json",
+  "before": 25,
+  "after": 25,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/sailing-fr.json": {
+  "new": "/sx/sailing-fr-4112503789.json",
+  "before": 51,
+  "after": 51,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/surf-fr.json": {
+  "new": "/sx/surf-fr-65e2132ad0.json",
+  "before": 105,
+  "after": 105,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/thermal-bo.json": {
+  "new": "/sx/thermal-bo-a16bd33ffa.json",
+  "before": 17,
+  "after": 17,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/water-bar-au-2.json": {
+  "new": "/sx/water-bar-au-2-ec0ebf1ef8.json",
+  "before": 95,
+  "after": 95,
+  "duplicates": 0,
+  "area_positions": 8
+ },
+ "/curated/m/water-bar-au.json": {
+  "new": "/sx/water-bar-au-47163710e3.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/water-bar-br.json": {
+  "new": "/sx/water-bar-br-761bd22f79.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/water-bar-mu.json": {
+  "new": "/sx/water-bar-mu-e100075e1e.json",
+  "before": 55,
+  "after": 55,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/waterpark-de.json": {
+  "new": "/sx/waterpark-de-0d22239ea2.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/sx/m-fish-596e6e75ee.json": {
+  "new": "/sx/m-fish-9efafb6325.json",
+  "before": 744,
+  "after": 744,
   "duplicates": 0,
   "area_positions": 38
+ },
+ "/sx/m-highlights-214d5a64f2.json": {
+  "new": "/sx/m-highlights-698a9d4bb1.json",
+  "before": 290,
+  "after": 290,
+  "duplicates": 0,
+  "area_positions": 13
  },
  "/sx/m-house-7e0d5245ab.json": {
   "new": "/sx/m-house-44e2da6d3e.json",
@@ -293,8 +524,8 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/sx/m-ramsar-a36371b20e.json": {
-  "new": "/sx/m-ramsar-12cc8391a7.json",
+ "/sx/m-ramsar-4d08fa5cf4.json": {
+  "new": "/sx/m-ramsar-1ede43ee41.json",
   "before": 1419,
   "after": 1419,
   "duplicates": 0,
