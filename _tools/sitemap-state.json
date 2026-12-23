@@ -2,12 +2,12 @@
  "https://dipmapper.com/": {
   "file": "index.html",
   "lastmod": "2026-12-23",
-  "sig": "c7c79d70e5a933476797"
+  "sig": "219b202fa5469a8ef93b"
  },
  "https://dipmapper.com/about": {
   "file": "about.html",
   "lastmod": "2026-12-23",
-  "sig": "e585705958347ec74e64"
+  "sig": "f719fd3c83e0d0d2f7d9"
  },
  "https://dipmapper.com/activities": {
   "file": "activities.html",
@@ -4909,6 +4909,11 @@
   "lastmod": "2026-12-22",
   "sig": "4729a92679fc20be0f17"
  },
+ "https://dipmapper.com/benchmark": {
+  "file": "benchmark.html",
+  "lastmod": "2026-12-23",
+  "sig": "92ff282df8d9e3cfb786"
+ },
  "https://dipmapper.com/best-beach-towns-in-april": {
   "file": "best-beach-towns-in-april.html",
   "lastmod": "2026-12-22",
@@ -5027,7 +5032,7 @@
  "https://dipmapper.com/coverage": {
   "file": "coverage.html",
   "lastmod": "2026-12-23",
-  "sig": "23fb919eff20665b6fcc"
+  "sig": "bec2fd9deabfed5514ca"
  },
  "https://dipmapper.com/curated/": {
   "file": "curated/index.html",
@@ -6972,7 +6977,7 @@
  "https://dipmapper.com/facts": {
   "file": "facts.html",
   "lastmod": "2026-12-23",
-  "sig": "25113aa4c6a546cf37d6"
+  "sig": "ee56982115035fd9c438"
  },
  "https://dipmapper.com/ferry": {
   "file": "ferry.html",
@@ -11852,7 +11857,7 @@
  "https://dipmapper.com/press": {
   "file": "press.html",
   "lastmod": "2026-12-23",
-  "sig": "cc04e65740fb6cd4e363"
+  "sig": "7b71c041ab60d55188da"
  },
  "https://dipmapper.com/rafting": {
   "file": "rafting.html",
