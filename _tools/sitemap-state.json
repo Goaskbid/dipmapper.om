@@ -1,13 +1,13 @@
 {
  "https://dipmapper.com/": {
   "file": "index.html",
-  "lastmod": "2026-12-22",
-  "sig": "af71eb16bde821f94419"
+  "lastmod": "2026-12-23",
+  "sig": "c7c79d70e5a933476797"
  },
  "https://dipmapper.com/about": {
   "file": "about.html",
-  "lastmod": "2026-12-22",
-  "sig": "53472efbe184f07dbe8f"
+  "lastmod": "2026-12-23",
+  "sig": "e585705958347ec74e64"
  },
  "https://dipmapper.com/activities": {
   "file": "activities.html",
@@ -5001,8 +5001,8 @@
  },
  "https://dipmapper.com/capabilities": {
   "file": "capabilities.html",
-  "lastmod": "2026-12-22",
-  "sig": "979017c50781d16481d4"
+  "lastmod": "2026-12-23",
+  "sig": "0cd9018326f4456ccf4b"
  },
  "https://dipmapper.com/cite": {
   "file": "cite.html",
@@ -5023,6 +5023,11 @@
   "file": "compare.html",
   "lastmod": "2026-12-14",
   "sig": "0737ce1d6de20e626249"
+ },
+ "https://dipmapper.com/coverage": {
+  "file": "coverage.html",
+  "lastmod": "2026-12-23",
+  "sig": "23fb919eff20665b6fcc"
  },
  "https://dipmapper.com/curated/": {
   "file": "curated/index.html",
@@ -6966,8 +6971,8 @@
  },
  "https://dipmapper.com/facts": {
   "file": "facts.html",
-  "lastmod": "2026-12-22",
-  "sig": "5c33b6733aa704e953fc"
+  "lastmod": "2026-12-23",
+  "sig": "25113aa4c6a546cf37d6"
  },
  "https://dipmapper.com/ferry": {
   "file": "ferry.html",
@@ -6976,8 +6981,8 @@
  },
  "https://dipmapper.com/fish-restaurants": {
   "file": "fish-restaurants.html",
-  "lastmod": "2026-12-22",
-  "sig": "f4f484ca71ce1bf989bd"
+  "lastmod": "2026-12-23",
+  "sig": "4839fd6b640b8148bbfa"
  },
  "https://dipmapper.com/fish/": {
   "file": "fish/index.html",
@@ -11846,8 +11851,8 @@
  },
  "https://dipmapper.com/press": {
   "file": "press.html",
-  "lastmod": "2026-12-22",
-  "sig": "675b81149f956ceb6d5e"
+  "lastmod": "2026-12-23",
+  "sig": "cc04e65740fb6cd4e363"
  },
  "https://dipmapper.com/rafting": {
   "file": "rafting.html",
@@ -13589,6 +13594,11 @@
   "lastmod": "2026-12-22",
   "sig": "fadcc9b5b3d3987c243c"
  },
+ "https://dipmapper.com/video": {
+  "file": "video.html",
+  "lastmod": "2026-12-23",
+  "sig": "b0be9d44f54accf8aed4"
+ },
  "https://dipmapper.com/visa-and-entry": {
   "file": "visa-and-entry.html",
   "lastmod": "2026-12-22",
@@ -13906,8 +13916,8 @@
  },
  "https://dipmapper.com/waterfront-bars-restaurants": {
   "file": "waterfront-bars-restaurants.html",
-  "lastmod": "2026-12-22",
-  "sig": "8b7f5150a5f52e3f52e6"
+  "lastmod": "2026-12-23",
+  "sig": "fd95f6c4f78b0382c2dc"
  },
  "https://dipmapper.com/waterfront-towns": {
   "file": "waterfront-towns.html",
