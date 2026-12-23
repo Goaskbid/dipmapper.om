@@ -88,7 +88,14 @@ def load_geo():
     p = os.path.join(R, '_tools', 'curated', 'geo.json')
     try: return p, json.load(open(p))
     except Exception: return p, {}
+_CCN = None
 def country_name(cc):
+    """24.9.58: names come from a table in the repository first, so page addresses never depend on an optional package (on 23 Dec the nightly ran without it and renamed 767 pages to country codes)."""
+    global _CCN
+    if _CCN is None:
+        try: _CCN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cc_names.json'), encoding='utf8'))
+        except Exception: _CCN = {}
+    if cc.upper() in _CCN: return _CCN[cc.upper()]
     try:
         import pycountry; c = pycountry.countries.get(alpha_2=cc.upper()); return getattr(c, 'common_name', None) or c.name
     except Exception: return cc.upper()
