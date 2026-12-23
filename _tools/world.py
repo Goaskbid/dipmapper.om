@@ -13,6 +13,7 @@ ONTO = json.load(open(os.path.join(HERE, 'world-ontology.json'), encoding='utf8'
 OUT = 'water/world'; INDEX = os.path.join(OUT, 'index.json')
 CAP, CAP_FULL, BUDGET_MB = 300, 120, 60
 CL = [(c[0], c[1], {k: re.compile(v) for k, v in c[4].items()}, c[5]) for c in ONTO['classes']]
+WATER_CL = {c[0] for c in ONTO['classes'] if c[1] == 'water'}   # 24.9.58: places to get on the water rank first in every tile
 KEYS = sorted({k for c in ONTO['classes'] for k in c[4] if k not in ('name', 'cuisine')})
 WATERY = {'beach', 'beach_resort', 'bathing_place', 'swimming_area', 'marina', 'slipway', 'ferry_terminal', 'pier', 'boat_rental', 'dive_centre', 'hot_spring'}
 WK = {'beach': 'beach', 'beach_resort': 'beach', 'bathing_place': 'bathing place', 'swimming_area': 'bathing place', 'marina': 'marina', 'slipway': 'slipway',
@@ -59,7 +60,7 @@ def row(cid, t, la, lo, nr, town, oid):
     return [cid, (t.get('name:en') or t.get('name') or '')[:80], round(la, 5), round(lo, 5), int(nr[0]) if nr else -1, (nr[1][0] + '|' + nr[1][1])[:70] if nr else '',
             town or '', oh, web, fl, oid, t.get('cuisine', '').replace('_', ' ').split(';')[0][:24], (t.get('wikidata', '').split(';')[0].strip() if re.match(r'^Q\d+$', t.get('wikidata', '').split(';')[0].strip()) else '')]
 def score(r):
-    return (4 if 0 <= r[4] <= 300 else 2 if 0 <= r[4] <= 1000 else 0) + (2 if r[1] else 0) + (1 if r[7] else 0) + (1 if r[8] else 0) + (2 if 'd' in r[9] else 0) + (1 if r[0] in ('fish', 'beachbar', 'lighthouse', 'waterfall', 'island', 'aquarium') else 0)
+    return (4 if 0 <= r[4] <= 300 else 2 if 0 <= r[4] <= 1000 else 0) + (2 if r[1] else 0) + (1 if r[7] else 0) + (1 if r[8] else 0) + (2 if 'd' in r[9] else 0) + (1 if r[0] in ('fish', 'beachbar', 'lighthouse', 'waterfall', 'island', 'aquarium') else 0) + (3 if r[0] in WATER_CL else 0)
 def tkey(la, lo): return '%d_%d' % (math.floor(la), math.floor(lo))
 def tpath(k): return os.path.join(OUT, k.split('_')[0], k + '.json')
 
@@ -92,7 +93,7 @@ def extract(pbf, T):
             if any(re.match(r'^(disused|abandoned|demolished|was|removed|closed):', k) for k in t) or t.get('access') in ('private', 'no'): continue
             if str(t.get('opening_hours', '')).lower() in ('closed', 'off'): continue
             cid, need = classify(t)
-            if not cid or not (t.get('name') or cid in ('toilets', 'shower', 'water', 'viewpoint', 'picnic', 'fishing', 'birdhide', 'lighthouse')): continue
+            if not cid or not (t.get('name') or cid in ('toilets', 'shower', 'water', 'viewpoint', 'picnic', 'fishing', 'birdhide', 'lighthouse', 'slipway', 'putin')): continue
             cand.append((cid, need, t, la, lo, f.get('id', '')))
         out = {}
         for cid, need, t, la, lo, oid in cand:

@@ -321,7 +321,7 @@ window.dmNamePoint=function(c){if(!c)return;var url='https://nominatim.openstree
  var probe=document.createElement('div');probe.setAttribute('aria-hidden','true');probe.style.cssText='position:fixed;left:-10px;top:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(probe);
  var raf=0,set=0,setAt=0,rt=0;var vhKeep=0,vhW=0;function vh(){if(vhKeep&&vhW===innerWidth)return vhKeep;var h=probe.offsetHeight;vhKeep=h>200?h:innerHeight;vhW=innerWidth;return vhKeep}
  function redraw(){clearTimeout(rt);rt=setTimeout(function(){try{drawMap()}catch(e){}},60)}
- function fit(){raf=0;var map=document.getElementById('map'),mp=document.getElementById('mapPanel'),f=(document.documentElement.classList.contains('dmActOn')&&document.getElementById('dmActChips'))||document.getElementById('filters'),hd=document.querySelector('.topbar');if(!map||!mp)return;
+ function fit(){raf=0;if(window.__dmMapFit)return;/* 24.9.58: the newer fitter in dm-rel.js sizes the map */var map=document.getElementById('map'),mp=document.getElementById('mapPanel'),f=(document.documentElement.classList.contains('dmActOn')&&document.getElementById('dmActChips'))||document.getElementById('filters'),hd=document.querySelector('.topbar');if(!map||!mp)return;
   var phone=innerWidth<=760&&document.documentElement.classList.contains('dmPhone');
   if(!phone){if(set){map.style.removeProperty('height');map.style.removeProperty('min-height');set=0;redraw()}return}
   var hh=hd?hd.offsetHeight:0;document.documentElement.style.setProperty('--dmHdrH',hh+'px');

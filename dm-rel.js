@@ -204,17 +204,23 @@ v.innerHTML='<source src="'+b.dataset.src+'" type="video/mp4"><track kind="capti
 b.replaceWith(v);var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});});})();
 
 /* 24.9.53: the live map always fits the screen – its bottom edge never falls below the window; on phones it stays clear of the bottom menu */
-(function(){var D=document,m=D.getElementById('map');if(!m||!D.getElementById('mapPanel'))return;var t=0;
+(function(){var D=document,m=D.getElementById('map');if(!m||!D.getElementById('mapPanel'))return;var t=0;window.__dmMapFit=1;
 /* 24.9.57 PC: weather line and golden-hour note join the map's title row, so the room above the map is one row of title and one row of switches */
 (function(){if(innerWidth<1100)return;var h=D.querySelector('#mapPanel>.mapHead'),act=h&&h.querySelector('.mapActions');if(!h||!act)return;function mv(){['dmCoast','rkBox'].forEach(function(c){var e=D.querySelector('.dmMapBar>.'+c);if(!e)return;var old=h.querySelector(':scope>.'+c);if(old&&old!==e)old.remove();h.insertBefore(e,act)})}var k=0;(function hook(){var bar=D.querySelector('.dmMapBar');if(bar){mv();try{new MutationObserver(mv).observe(bar,{childList:true})}catch(e){}return}if(++k<60)setTimeout(hook,100)})()})();
 /* filters, search status and legend sit right under the map (24.9.55) */
 (function(){var a=m;['dmSel','dmMP'].forEach(function(id){var e=D.getElementById(id);if(e&&a.parentNode===e.parentNode){a.parentNode.insertBefore(e,a.nextSibling);a=e}});var lg=D.querySelector('#mapPanel>.dmActLegend');if(lg&&innerWidth>=1100)a.parentNode.insertBefore(lg,a.nextSibling)})();
-function below(){var n=0,e=D.getElementById('dmSel');if(e&&e.offsetHeight)n+=e.offsetHeight+8;if(innerWidth>=1100){n+=64;var lg=D.querySelector('#mapPanel>.dmActLegend');if(lg)n+=lg.offsetHeight+4}return n}   /* 24.9.57: the status line has a fixed slot, so a changing status never moves the map */
-function fit(){var top=m.getBoundingClientRect().top+scrollY,mob=innerWidth<900,h=Math.round(Math.max(mob?240:200,Math.min(mob?innerHeight*0.72:1200,innerHeight-top-below()-(mob?70:12))));
+/* 24.9.58 phones and tablets: the search box and the activity switch move right under the map, so they are always seen with it; they go back on wide screens */
+(function(){var box=null,home=[];function pl(e){var p=D.createElement('i');p.hidden=true;e.parentNode.insertBefore(p,e);home.push([e,p])}
+function go(){var narrow=innerWidth<1100;if(narrow){var sr=D.querySelector('#resultsPanel .searchRow'),ab=D.getElementById('dmActBar');if(!box){box=D.createElement('div');box.id='dmMobFind';m.parentNode.insertBefore(box,m.nextSibling)}
+if(sr&&sr.parentNode!==box){pl(sr);box.appendChild(sr)}if(ab&&ab.parentNode!==box){pl(ab);box.appendChild(ab)}if(box.previousSibling!==m)m.parentNode.insertBefore(box,m.nextSibling)}
+else if(box){home.forEach(function(x){if(x[1].parentNode)x[1].parentNode.replaceChild(x[0],x[1])});home=[];box.remove();box=null}}
+var k=0;(function w(){go();if(!D.getElementById('dmActBar')&&++k<80)setTimeout(w,100)})();addEventListener('resize',function(){go()})})();
+function below(){var n=0,e=D.getElementById('dmSel');if(e&&e.offsetHeight)n+=e.offsetHeight+8;var mf=D.getElementById('dmMobFind');if(mf&&mf.offsetHeight)n+=mf.offsetHeight;if(innerWidth>=1100){n+=64;var lg=D.querySelector('#mapPanel>.dmActLegend');if(lg)n+=lg.offsetHeight+4}return n}   /* 24.9.57: the status line has a fixed slot, so a changing status never moves the map */
+function fit(){if(m.classList.contains('dmPinMap'))return;var top=m.getBoundingClientRect().top+scrollY,mob=innerWidth<900,h=Math.round(Math.max(mob?240:200,Math.min(mob?innerHeight*0.72:1200,innerHeight-top-below()-(mob?70:12))));
 if(Math.abs(m.offsetHeight-h)>24||!m.style.height){m.style.setProperty('height',h+'px','important');m.style.setProperty('max-height','none','important');m.style.setProperty('min-height','0','important');m.style.setProperty('flex','0 0 auto','important');dispatchEvent(new Event('resize'))}}
 function later(){clearTimeout(t);t=setTimeout(fit,120)}
 addEventListener('resize',function(e){if(e.isTrusted)later()});addEventListener('load',fit);[200,1500].concat(innerWidth<1100?[3500,6000]:[]).forEach(function(x){setTimeout(fit,x)});
-try{var ro=new ResizeObserver(later);ro.observe(D.querySelector('.mapHead')||m.parentElement);var kk=0;(function w(){var se=D.getElementById('dmSel');if(se){ro.observe(se);return}if(++kk<80)setTimeout(w,100)})()}catch(e){}})();
+try{var ro=new ResizeObserver(later);ro.observe(D.querySelector('.mapHead')||m.parentElement);(function w2(n){var f=D.getElementById('dmMobFind');if(f){ro.observe(f);return}if(n<80)setTimeout(function(){w2(n+1)},100)})(0);var kk=0;(function w(){var se=D.getElementById('dmSel');if(se){ro.observe(se);return}if(++kk<80)setTimeout(w,100)})()}catch(e){}})();
 
 /* 24.9.54: a map that is the core of a page never runs past the bottom of the screen on PC and tablet – it takes the room that is left */
 (function(){var D=document,t=0;function fit(){var mob=innerWidth<861;var L=[].slice.call(D.querySelectorAll('main .dmTabMap .tmMap,#xMap'));L.forEach(function(m){if(m.closest('[hidden]'))return;
@@ -237,3 +243,37 @@ if(!mv.length)return;var box=D.createElement('div');box.className='heroMore';mv.
 function go(){if(done)return;done=true;D.documentElement.classList.add('dmSettled')}
 try{new PerformanceObserver(function(l){l.getEntries().forEach(function(){last=performance.now()})}).observe({type:'layout-shift',buffered:true})}catch(e){}
 (function tick(){if(done)return;var n=performance.now();if((n-t0>800&&n-last>500&&(D.getElementById('dmMapBar')||n-t0>2000))||n-t0>2600)return go();setTimeout(tick,100)})()})();
+
+/* 24.9.58: while the list scrolls, the place in focus flares up on the map (and on PC the one under the mouse) */
+(function(){var D=document;if(!D.getElementById('map'))return;var cur=null,curC=null,q=0,used=false;
+var CARDS='article.result[data-card-id],article.dmAcard[data-aid]';
+function key(c){return c.getAttribute('data-card-id')||c.getAttribute('data-aid')}
+function pin(k){if(!k)return null;var s=(window.CSS&&CSS.escape)?CSS.escape(k):k;return D.querySelector('#map .marker[data-mid="'+s+'"],#map .marker[data-aid="'+s+'"]')}
+function set(c){var k=c&&key(c),p=pin(k);if(cur&&cur!==p)cur.classList.remove('dmFlare');if(curC&&curC!==c)curC.classList.remove('dmFlareCard');cur=p;curC=c;if(p)p.classList.add('dmFlare');if(c)c.classList.add('dmFlareCard')}
+function pick(){q=0;var L=D.querySelectorAll(CARDS),H=innerHeight,f=window.__dmFocusLine?window.__dmFocusLine():H*0.5,best=null,bd=1e9;
+var mp=D.getElementById('map'),mr=mp.getBoundingClientRect();if(mr.bottom<60||mr.top>H-60){set(null);return}   /* the map is off screen: nothing to flare */
+for(var i=0;i<L.length;i++){var c=L[i];if(!c.offsetHeight)continue;var r=c.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;var d=Math.abs((r.top+r.bottom)/2-f);if(d<bd){bd=d;best=c}}set(best)}
+D.addEventListener('scroll',function(){used=true;if(!q)q=requestAnimationFrame(pick)},{passive:true,capture:true});
+if(matchMedia('(pointer:fine)').matches){D.addEventListener('mouseover',function(e){var c=e.target.closest&&e.target.closest(CARDS);if(c){used=true;set(c)}},{passive:true})}
+setInterval(function(){if(!used||!curC)return;var p=pin(key(curC));if(p&&!p.classList.contains('dmFlare')){if(cur)cur.classList.remove('dmFlare');cur=p;p.classList.add('dmFlare')}},700)   /* pins are redrawn when the map moves: keep the flare on the new pin */
+})();
+
+/* 24.9.58 the live map holds while the list scrolls: on PC the list scrolls inside its own panel beside the map; on phones and tablets the map pins under the top bar as soon as the list comes up */
+(function(){var D=document,m=D.getElementById('map'),rp=D.getElementById('resultsPanel');if(!m||!rp||!D.getElementById('mapPanel'))return;
+var ph=null,pinned=false,q=0;
+function wide(){return innerWidth>=1100}
+function pc(){if(!wide()){rp.style.removeProperty('max-height');rp.style.removeProperty('overflow-y');rp.classList.remove('dmHoldList');return}
+var top=rp.getBoundingClientRect().top+scrollY,h=Math.round(innerHeight-top-12);
+rp.style.setProperty('max-height',Math.max(360,h)+'px','important');rp.style.setProperty('overflow-y','auto','important');rp.classList.add('dmHoldList')}
+function hb(){var h=D.querySelector('header');var b=h?h.getBoundingClientRect().bottom:0;return Math.max(0,Math.min(90,b))}
+function pin(on){if(on===pinned)return;pinned=on;if(on){var r=m.getBoundingClientRect();ph=D.createElement('div');ph.id='dmMapPh';ph.style.height=r.height+'px';m.parentNode.insertBefore(ph,m);
+m.dataset.h=m.style.height;m.classList.add('dmPinMap');m.style.setProperty('top',hb()+'px','important');m.style.setProperty('height',Math.round(innerHeight*0.36)+'px','important')}
+else{m.classList.remove('dmPinMap');m.style.removeProperty('top');if(m.dataset.h)m.style.setProperty('height',m.dataset.h,'important');if(ph){ph.remove();ph=null}}
+dispatchEvent(new Event('resize'))}
+function mob(){q=0;if(wide()){pin(false);return}var ref=ph||m,rt=ref.getBoundingClientRect(),list=D.getElementById('dmBelow')||D.getElementById('results');
+var lt=list?list.getBoundingClientRect():null,inList=lt&&lt.top<innerHeight*0.7&&lt.bottom>innerHeight*0.45;
+pin(!!(inList&&rt.bottom<hb()+40))}
+addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(mob)},{passive:true});
+addEventListener('resize',function(e){if(e.isTrusted){pc();mob()}});addEventListener('load',pc);[1600,4000,7000].forEach(function(t){setTimeout(pc,t)});
+window.__dmFocusLine=function(){if(pinned){var b=m.getBoundingClientRect().bottom;return b+(innerHeight-b)/2}if(wide()&&rp.classList.contains('dmHoldList')){var r=rp.getBoundingClientRect();return (r.top+r.bottom)/2}return innerHeight*0.5}
+})();

@@ -1,3 +1,47 @@
+/* 24.9.58: a short, useful write-up for every place to get on the water – what it is, what to expect, what to ask before you go */
+(function (W) {
+  var T = {
+    divecentre: [['{n} is a dive centre{in}{by}.', 'A dive shop and school{in}, {n} runs trips, courses and kit hire{by}.'],
+      ['Ask what visibility and water temperature have been like this week, and whether the boat dives or the shore dives suit your level. Bring your logbook and certification card – without them most centres start you on a check dive.',
+       'Beginners usually start with a try-dive in the shallows; certified divers can join the daily boat. Book a day ahead in high season, and leave 24 hours between your last dive and a flight.']],
+    divesite: [['{n} is a dive and snorkel club or spot{in}{by}.', 'Divers and snorkellers meet at {n}{in}{by}.'],
+      ['Clubs often know the local entry points, currents and seasons better than anyone – visiting divers are usually welcome on club dives if they ask first. Never dive alone, and fly a dive flag where boats pass.']],
+    surfschool: [['{n} is a surf school and shop{in}{by}.', 'Boards, wetsuits and lessons: {n}{in}{by}.'],
+      ['A first lesson is usually two hours on a soft-top in the white water, wetsuit included. Ask which beach they use on the day – schools move with the swell and the wind – and what the tide is doing.',
+       'Board and wetsuit hire is usually by the half day. Tell them your level honestly: the right board size makes the difference between standing up and swimming all session.']],
+    kite: [['{n} is a kite and windsurf spot or centre{in}{by}.', 'Wind sports at {n}{in}{by}.'],
+      ['Ask which wind direction works here – onshore and cross-shore are friendly, offshore is for experts with a rescue boat. Lessons start on the beach with a trainer kite; plan three days before you ride on your own.']],
+    paddlehire: [['{n} hires out SUP boards, kayaks or canoes{in}{by}.', 'Paddle gear to rent at {n}{in}{by}.'],
+      ['Hire is usually by the hour; a life jacket should be included – ask for one if not. Paddle into the wind first, so the way back is the easy part, and stay off the water when thunderstorms are forecast.']],
+    watersports: [['{n} is a water-sports shop{in}{by}.', 'Gear for the water: {n}{in}{by}.'],
+      ['Shops like this often rent as well as sell – wetsuits, boards, fins and dry bags – and the staff know where the wind, waves and quiet water are this week.']],
+    boathire: [['{n} rents out boats{in}{by}.', 'Boat hire at {n}{in}{by}.'],
+      ['Small electric and motor boats usually need no licence; bigger engines and sailing boats do. Bring ID, check what is included (fuel, life jackets, cover) and how far you may go – most hire areas have limits.']],
+    sailing: [['{n} is a sailing club or school{in}{by}.', 'Sailing at {n}{in}{by}.'],
+      ['Many clubs offer taster sessions and courses from dinghies to keelboats, and visiting sailors can often ask for a guest mooring or a spot as crew on race evenings.']],
+    paddleclub: [['{n} is a rowing, canoe or kayak club{in}{by}.', 'Paddlers and rowers train at {n}{in}{by}.'],
+      ['Clubs run beginner courses each season and some open their boathouse for guests. Ask about the house rules on the water – there is usually a set direction of travel along the bank.']],
+    cablepark: [['{n} is a wakeboard and water-ski park{in}{by}.', 'Cable riding at {n}{in}{by}.'],
+      ['A cable needs no boat – first-timers start on a kneeboard or on the beginner cable and are usually riding within the hour. Boards, helmets and vests are for hire; book a slot on summer weekends.']],
+    waterpark: [['{n} is a water park{in}{by}.', 'Slides and pools at {n}{in}{by}.'],
+      ['Check the season and the opening hours before you go – many outdoor parks close in winter or open only on fine days – and look for family or evening tickets.']],
+    marina: [['{n} is a marina and harbour{in}{by}.', 'Boats come and go at {n}{in}{by}.'],
+      ['Marinas are good places for a harbour walk, a fish restaurant and boat trips or hire. Visiting boats call the harbour master for a berth; fuel, water and showers are usually on site.']],
+    putin: [['A put-in or take-out for canoes and kayaks{in}{by}.', 'Paddlers launch here{in}{by}.'],
+      ['Check the river level and any weirs downstream before you set off, and plan your take-out first. Respect closed sections during bird-breeding season.']],
+    slipway: [['A slipway for boats{in}{by}.', 'Launch your boat here{in}{by}.'],
+      ['Slipways can be slippery with algae – walk them with care. Some charge a launch fee or need a key; leave the ramp clear once your boat is in the water.']],
+    ferry: [['{n} is a ferry and water-taxi pier{in}{by}.', 'Boats leave from {n}{in}{by}.'],
+      ['A ferry ride is often the cheapest boat trip there is. Check the timetable for the last boat back – winter services run less often.']]
+  };
+  function h(s) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return Math.abs(x); }
+  W.DMWaterText = function (x) {
+    var t = T[x.k]; if (!t) return '';
+    var r = h(x.n + x.k), by = x.wt && x.wt.indexOf(x.n) < 0 ? ', ' + x.wt.charAt(0).toLowerCase() + x.wt.slice(1) : '';
+    var a = t[0][r % t[0].length].replace('{n}', x.n).replace('{in}', x.town ? ' in ' + x.town : '').replace('{by}', by);
+    return a + ' ' + t[1][(r >> 3) % t[1].length];
+  };
+})(window);
 /*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. dipmapper.com/terms */
 /*! DipMapper 24.8 – "Eat & drink" layer on the swim map: fish restaurants, beach and waterfront bars, cafés.
    Places checked in advance by the nightly job (water/osm) appear at once; when zoomed in, a bounded live OpenStreetMap
@@ -99,8 +143,8 @@
   }
   function refresh() {
     var v = view(); if (!v) return;
-    if (v.z < 11) { layer.innerHTML = ''; status('Zoom in to see places to eat, drink, stay and explore'); return; }
-    var my = ++busy; status('Finding places to eat, drink, stay and explore …', 1);
+    if (v.z < 11) { layer.innerHTML = ''; status('Zoom in to see where to get on the water, eat, drink and stay'); return; }
+    var my = ++busy; status('Finding dive centres, hire, clubs, places to eat, drink and stay …', 1);
     baked(v).then(function () { if (my === busy) draw(); return new Promise(function (ok) { needNear(ok); }); }).then(function () { return liveSearch(v); }).then(function () {
       if (my !== busy) return; var n = draw();
       status(n ? n + ' places in view – tap one' + (v.z < 14 ? ' · zoom in for every restaurant, bar and café' : '') : (v.z < 13 ? 'Zoom in further to search this area live' : 'Nothing mapped in this view yet'));
@@ -112,7 +156,7 @@
     var x = items[id]; if (!x) return;
     var k = KIND[x.k] || KIND.food, op = x.o ? openNow(x.o) : null;
     var dir = 'https://www.openstreetmap.org/directions?to=' + x.la.toFixed(5) + '%2C' + x.lo.toFixed(5);
-    var lead = (x.src === 'w' ? k[1] + (x.town ? ' in ' + x.town : '') + (x.wt ? ', ' + x.wt.charAt(0).toLowerCase() + x.wt.slice(1) : '') + '.' + (x.ou ? ' Tables outside.' : '') + (x.wc ? ' Step-free access mapped.' : '') : '');
+    var lead = (x.src === 'w' ? k[1] + (x.town ? ' in ' + x.town : '') + (x.wt ? ', ' + x.wt.charAt(0).toLowerCase() + x.wt.slice(1) : '') + '.' + (x.ou ? ' Tables outside.' : '') + (x.wc ? ' Step-free access mapped.' : '') : ''); if (x.src === 'w' && W.DMWaterText) { var wtx = W.DMWaterText(x); if (wtx) lead = wtx; }
     sheet.innerHTML = '<button type="button" class="eaX" aria-label="Close">×</button>' + (x.im ? '<img class="eaPh" src="' + E(x.im) + '" alt="' + E(x.n) + '" loading="lazy" decoding="async" width="480" height="270" onerror="this.remove()">' : '') + '<p class="eaK k-' + x.k + '">' + ic(k[0]) + k[1] + (x.cu && k[1].toLowerCase().indexOf(x.cu.toLowerCase()) < 0 ? ' · ' + E(x.cu) : '') + '</p><h3>' + E(x.n) + '</h3>' + (lead ? '<p class="eaD">' + E(lead) + '</p>' : '') +
       '<ul class="eaF">' + (x.o ? '<li>' + ic('calendar') + (op === true ? '<b class="eaOpen">Open now</b> · ' : op === false ? '<b class="eaShut">Closed now</b> · ' : '') + E(x.o) + '</li>' : '<li>' + ic('calendar') + 'Opening hours not mapped – check before you go</li>') +
       (x.wt && x.src !== 'w' ? '<li>' + ic('wave') + 'By the ' + E(x.wt) + '</li>' : '') + (x.ou ? '<li>' + ic('sunrise') + 'Outdoor seating</li>' : '') + (x.pk ? '<li><span class="eaP">P</span>Parking ' + E(x.pk) + '</li>' : '') + '</ul>' +
@@ -130,7 +174,7 @@
     map = D.getElementById('map'); if (!map || !S()) return false;
     if (!btn || !D.body.contains(btn)) {
       var bar = D.createElement('div'); bar.className = 'eaBar';
-      bar.innerHTML = '<button type="button" class="eaBtn' + (on ? ' on' : '') + '" aria-pressed="' + on + '">' + ic('bowl') + '<span><b>Eat, drink, stay &amp; explore</b><small>everything around you</small></span></button><p class="eaNote" aria-live="polite" hidden></p>';
+      bar.innerHTML = '<button type="button" class="eaBtn' + (on ? ' on' : '') + '" aria-pressed="' + on + '">' + ic('bowl') + '<span><b>On the water, eat, drink &amp; stay</b><small>everything around you</small></span></button><p class="eaNote" aria-live="polite" hidden></p>';
       map.appendChild(bar);
       btn = bar.querySelector('.eaBtn'); note = bar.querySelector('.eaNote'); btn.onclick = function (e) { e.preventDefault(); e.stopPropagation(); userOn = true; toggle(); };
     }

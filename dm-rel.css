@@ -2951,8 +2951,25 @@ html body #mapPanel>#dmSel{margin-top:6px!important}
 html:not(.dmSettled) body:has(#mapPanel) section.shell{opacity:0;animation:dmShowNow .3s 2.8s forwards}
 html.dmSettled body:has(#mapPanel) section.shell{opacity:1;transition:opacity .28s ease}
 html:not(.dmSettled) body:has(#mapPanel)::after{content:'Finding water near you …';position:fixed;left:50%;top:42%;transform:translateX(-50%);padding:12px 22px 14px;border-radius:4px 18px 4px 18px;background:#06343c;color:#e6f4f1;font:600 14px Manrope,system-ui,sans-serif;box-shadow:0 18px 40px -16px rgba(6,52,60,.5);background-image:var(--dmWave);background-repeat:no-repeat;background-size:100% 6px;background-position:bottom;z-index:50;animation:dmHideNow .2s 2.8s forwards}
-html body #mapPanel>.mapHead>div:first-child{min-width:max-content!important}
-html body #mapPanel>.mapHead>div:not(.mapActions):not(.dmCoast):not(.rkBox){flex:0 0 auto!important;min-width:max-content!important;width:auto!important}html body #mapPanel>.mapHead h2{white-space:nowrap}
+@media (min-width:1100px){html body #mapPanel>.mapHead>div:first-child{min-width:max-content!important}html body #mapPanel>.mapHead>div:not(.mapActions):not(.dmCoast):not(.rkBox){flex:0 0 auto!important;min-width:max-content!important;width:auto!important}}
+/* 24.9.58 phones: the title gives way so all map buttons stay on screen */
+@media (max-width:1099px){html body #mapPanel>.mapHead>div:first-child{min-width:0!important;flex:1 1 auto!important;overflow:hidden}html body #mapPanel>.mapHead>div:first-child>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body #mapPanel>.mapHead>.mapActions{flex:0 0 auto!important}}html body #mapPanel>.mapHead h2{white-space:nowrap}
 html body #mapPanel>.mapHead>.dmCoast{position:static!important;inset:auto!important;transform:none!important;width:auto!important;flex:0 1 auto!important}html body #mapPanel>.mapHead>.rkBox{position:static!important;flex:0 1 auto!important}
 @media (min-width:1100px){html body #mapPanel>.mapHead{height:64px!important;min-height:64px!important;box-sizing:border-box;overflow:hidden}html body #mapPanel>.mapHead>.rkBox{max-height:52px;overflow:hidden}html body #dmSel{min-height:57px}}
 @media (min-width:1100px){html body #mapPanel:not(:has(>#dmMapBar))>#map{margin-top:62px!important}html body #mapPanel>#dmMapBar{height:56px!important;min-height:56px!important;box-sizing:border-box;margin:0 0 6px!important;overflow:hidden}}
+
+/* 24.9.58 phones and tablets: search and the activity switch sit right under the map, locked to it */
+@media (max-width:1099px){html body #mapPanel>#dmMobFind{order:1!important;display:flex;min-height:130px;box-sizing:border-box;flex-direction:column;gap:8px;padding:10px 12px 4px;background:inherit}html body #mapPanel>#dmSel{order:1!important}
+#dmMobFind .searchRow{display:flex;gap:8px;margin:0}#dmMobFind .searchRow .input{flex:1 1 auto;min-width:0}
+#dmMobFind #dmActBar{margin:0!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px;max-width:100%}#dmMobFind #dmActBar::-webkit-scrollbar{display:none}#dmMobFind #dmActBar .lbl{display:none}#dmMobFind #dmActBar button{flex:0 0 auto}}
+/* 24.9.58 the list's place in focus flares up on the map */
+@keyframes dmFlare{0%{filter:drop-shadow(0 0 0 rgba(255,170,30,0)) brightness(1)}35%{filter:drop-shadow(0 0 10px rgba(255,170,30,.95)) brightness(1.12)}100%{filter:drop-shadow(0 0 5px rgba(255,170,30,.7)) brightness(1.04)}}
+html body #map .marker.dmFlare{z-index:9999!important;scale:1.35;transform-origin:50% 100%;animation:dmFlare 1.1s ease-out 1 forwards;transition:scale .18s ease}
+html body #map .marker{transition:scale .18s ease}
+html body .dmFlareCard{box-shadow:inset 4px 0 0 #f0a020!important}
+/* 24.9.58 held live map */
+html body #map.dmPinMap{position:fixed!important;left:6px!important;right:6px!important;width:auto!important;z-index:60!important;box-shadow:0 8px 24px rgba(6,40,46,.28);border-radius:0 0 14px 14px}
+html body #resultsPanel.dmHoldList{overscroll-behavior:contain;scrollbar-width:thin}
+/* 24.9.58 one back-to-top button only; place-card buttons wrap instead of running past the card */
+html body:has(#dmBackTop,.dmBackTop) #dmToTop,html body:has(#dmBackTop,.dmBackTop) .dmToTop{display:none!important}
+html body .dmAcard .dmAacts{flex-wrap:wrap!important;min-width:0}html body .dmAcard .dmAacts>*{min-width:0}

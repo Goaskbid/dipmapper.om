@@ -3535,6 +3535,61 @@
     ]
    ],
    "note": "Two families (Fraunces headings, Manrope text), three weights instead of seven (two font files fewer), one size scale of seven steps instead of 22 different sizes; style sheets now, sizes inside pages with tonight's run."
+  },
+  {
+   "spec": "23 December 2026 (12:35–12:39): search under the map on phones, map holds and flares, water-activity places",
+   "ref": "12:35",
+   "requirement": "The mobile live map no longer shows the search options; only Ice could be seen",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "the search box and the activity switch move right under the map"
+    ],
+    [
+     "dm-rel.css",
+     "phones: the title gives way so all map buttons stay on screen"
+    ]
+   ],
+   "note": "Phones and tablets: search box and activity switch (Swim … Ice) directly under the map, on screen with it at 360×740, 390×844, 768×1024 and 1,024×768; map buttons no longer cut off at the right edge."
+  },
+  {
+   "spec": "23 December 2026 (12:35–12:39): search under the map on phones, map holds and flares, water-activity places",
+   "ref": "12:35",
+   "requirement": "Fill all gaps to peers – water-activity places lag – with nice texts",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/world-ontology.json",
+     "On the water"
+    ],
+    [
+     "_tools/world.py",
+     "WATER_CL"
+    ],
+    [
+     "dm-eat-map.js",
+     "DMWaterText"
+    ]
+   ],
+   "note": "New group On the water: dive centres, surf, kite, SUP/kayak/boat hire, sailing, rowing and canoe clubs, cable parks, water parks, marinas, put-ins, slipways, ferry piers – 11,000+ places at once, more each night worldwide, each with a written guide."
+  },
+  {
+   "spec": "23 December 2026 (12:35–12:39): search under the map on phones, map holds and flares, water-activity places",
+   "ref": "12:39",
+   "requirement": "When I scroll, the places in the list flare up on the map",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "the place in focus flares up on the map"
+    ],
+    [
+     "dm-rel.css",
+     "dmFlare"
+    ]
+   ],
+   "note": "Tested on PC (list scrolling in its panel) and phones (map pinned under the top bar): the marker of the card in focus grows and glows and changes as the list moves."
   }
  ]
 }
