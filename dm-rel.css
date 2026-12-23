@@ -2783,3 +2783,96 @@ html body .dmCred.dmCredIn{position:absolute!important;z-index:3;margin:0!import
 html body .dmCred.dmCredIn a{color:#fff!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5)}
 html body .phC,html body .onCr,html body .hdCr,html body .tCred{font-size:8.5px!important;line-height:1.3!important}
 html body .dmReviewedCredit{font-size:9.5px!important}
+/* 24.9.53 video pop-up: a small card in the bottom-left corner on the first visit (the back-to-top button keeps the right); lightbox on play */
+.vdPop{box-sizing:border-box;position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:12px;width:min(380px,calc(100vw - 96px));padding:10px 36px 10px 10px;background:#06343c;color:#e6f4f1;border-radius:4px 20px 4px 20px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
+.vdPop.on{opacity:1;transform:none}.vdPop[hidden]{display:none}
+.vdPopP{position:relative;flex:0 0 auto;width:112px;height:63px;padding:0;border:0;border-radius:3px 12px 3px 12px;overflow:hidden;cursor:pointer;background:#0b4b55}
+.vdPopP img{display:block;width:100%;height:100%;object-fit:cover}.vdPopP .vdB{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:#06343c;display:flex;align-items:center;justify-content:center}.vdPopP .vdB svg{width:18px;height:18px;margin-left:2px}
+.vdPopT{flex:1;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.vdPopT b{font:800 14.5px/1.25 Manrope,system-ui,sans-serif;color:#fff}.vdPopT small{font-size:12px;line-height:1.35;color:#bfe0da}
+.vdPopX{position:absolute;right:6px;top:4px;width:28px;height:28px;border:0;background:none;color:#cfe7e3;font-size:20px;cursor:pointer;border-radius:50%}.vdPopX:hover{background:rgba(255,255,255,.12)}
+.vdLb{position:fixed;inset:0;z-index:90;background:rgba(3,22,26,.82);display:flex;align-items:center;justify-content:center;padding:20px}.vdLb[hidden]{display:none}
+.vdLbIn{position:relative;width:min(1100px,100%)}.vdLbV{display:block;width:100%;height:auto;border-radius:6px 22px 6px 22px;background:#000;box-shadow:0 30px 80px -20px #000}
+.vdLbX{position:absolute;right:-6px;top:-44px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#06343c;font-size:22px;cursor:pointer}
+.vdLbM{margin:10px 0 0;text-align:center}.vdLbM a{color:#bfe0da}
+html.vdLbOn,html.vdLbOn body{overflow:hidden}
+@media (max-width:600px){.vdPop{left:8px;bottom:8px;width:calc(100vw - 80px);padding:8px 32px 8px 8px}.vdPopP{width:84px;height:47px}.vdPopT small{display:none}}
+
+/* 24.9.53: the controls under the home map as one tidy deck – full width, three columns on wide screens, aligned edges */
+html body .hLive .hMapBar{justify-content:flex-start!important;gap:10px!important;padding:14px 20px 6px!important;margin:0!important;background:#fff!important;width:auto!important;box-sizing:border-box}
+html body .hLive .hmNowP{margin:0!important;padding:4px 20px 0!important;background:#fff!important;width:auto!important;max-width:none!important;box-sizing:border-box}
+html body .hLive .hMapCap{margin:0!important;padding:8px 20px 4px!important;max-width:none!important;width:auto!important;background:#fff;box-sizing:border-box;color:#3b5257}
+html body .hLive .hmCtl{box-sizing:border-box;padding:8px 20px 20px!important;background:#fff}
+html body .hLive .hmCtl>*{margin-left:0!important;margin-right:0!important;max-width:none!important;width:auto!important}
+@media (min-width:1000px){
+ html body .hLive .hmCtl{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ly kinds time" "ly sp time" "ly spn tip" "ly n tip";column-gap:28px;row-gap:10px;align-items:start}
+ html body .hLive .hmLy{grid-area:ly}html body .hLive .hmKinds{grid-area:kinds}html body .hLive .hmSpD{grid-area:sp}html body .hLive .hmSpN{grid-area:spn}
+ html body .hLive .hmT{grid-area:time}html body .hLive .hmN{grid-area:n}html body .hLive .hmTip{grid-area:tip;margin:0!important}
+ html body .hLive .hmT{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+ html body .hLive .hmT input[type=range]{flex:1 1 100%;width:100%!important;margin:0!important}
+}
+/* 24.9.53: maps that are the core of a tab hold their place – the list scrolls past while the map stays in view; compact hero above explorer maps */
+@media (min-width:861px){
+ html body .dxS .dxGrid{align-items:start!important}
+ html body .dxS .dxGrid>.tmMap{position:sticky!important;top:71px;height:calc(100vh - 80px)!important;min-height:420px!important;z-index:2}
+ html body .dxS .dxList{max-height:none!important;overflow:visible!important}
+ html body:has(main .dxS) section.thero.dmPHx .wrap{padding-top:16px!important;padding-bottom:40px!important}
+ html body:has(main .dxS) section.thero.dmPHx h1{font-size:clamp(28px,3.2vw,38px)!important;margin-bottom:6px!important}
+}
+@media (max-width:860px){
+ html body .dxS .dxGrid>.tmMap{position:sticky!important;top:57px;z-index:6;height:42vh!important;min-height:240px!important;box-shadow:0 8px 16px -12px rgba(6,52,60,.5)}
+}
+html body .dmTabMap.dxS{overflow:clip!important}
+@media (min-width:861px){html body:has(main .dxS) section.thero.dmPHx{min-height:0!important;height:auto!important}}
+/* 24.9.53 benchmark page */
+.bmHero{margin:8px 0 16px;padding:22px 24px;border-radius:6px 28px 6px 28px;background:radial-gradient(ellipse at 20% 0%,#0f4c55,#062a30 75%);color:#e6f4f1}
+html body .bmHero h1{color:#fff!important;margin:6px 0}html body .bmHero .lede{color:#cfe7e3!important;max-width:80ch}.bmHero .vdK{color:#9fe3da}
+.bmNav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0}.bmNav a{color:#9fe3da;font-weight:700}
+.bmK{font-size:13.5px;color:#4a575b;max-width:none}
+.bmBar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:10px 0}
+.bmCh{display:flex;flex-wrap:wrap;gap:6px}
+html body .bmCh button{min-height:38px;padding:6px 12px;border:0!important;border-left:4px solid #0b6e7f!important;border-radius:2px 12px 12px 2px!important;background:#fff;color:#06343c;font:700 13.5px Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px -4px rgba(6,52,60,.35)}
+html body .bmCh button[aria-pressed=true]{background:#06343c;color:#fff}
+.bmFree{display:inline-flex;align-items:center;gap:8px;font:700 13.5px Manrope,system-ui,sans-serif;color:#06343c}.bmFree input{width:18px;height:18px;accent-color:#0b6e7f}
+.bmSc{list-style:none;margin:6px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px}
+.bmSc li{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:8px;font:600 13.5px Manrope,system-ui,sans-serif;color:#26393d}
+.bmSc li i{height:10px;background:#e6efed;border-radius:6px;overflow:hidden}.bmSc li i b{display:block;height:100%;background:#9fb3b8;border-radius:6px;transition:width .3s}
+.bmSc li.us{color:#06343c;font-weight:800}.bmSc li.us i b{background:#0b8a80}.bmSc li em{font-style:normal;font-weight:800;text-align:right}
+.bmTw{overflow:visible}
+.bmT{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #d9ebe7;border-radius:4px 18px 4px 18px;font-size:13px}
+.bmT th,.bmT td{padding:8px 8px;border-bottom:1px solid #edf3f1;vertical-align:top;text-align:left}
+.bmT thead th{font:800 12.5px Manrope,system-ui,sans-serif;color:#06343c;background:#f3f8f6;position:sticky;top:63px;z-index:1}.bmT thead th a{color:#06343c}
+.bmT th.us,.bmT td:nth-child(2){background:#eef8f6}
+.bmT tr.bg th{background:#06343c;color:#fff;font:800 12px Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.bmT tbody th{font-weight:700;color:#06343c;width:200px}
+.bd{display:inline-flex;gap:3px;align-items:center;margin-bottom:3px}.bd i{width:10px;height:10px;border-radius:50%;border:2px solid #0b8a80;box-sizing:border-box}.bd i.d1{background:#0b8a80}.bxn .bd i{border-color:#b9c9cc}
+.bq{font-weight:800;color:#8a9a9e}.bp{font:800 11px Manrope,system-ui,sans-serif;color:#9a3412;background:#fdece6;padding:1px 6px;border-radius:2px 8px 2px 8px}
+.bmT td small{display:block;font-size:11.5px;line-height:1.35;color:#5b6a6e}
+.szW{display:flex;flex-direction:column;gap:12px;margin:8px 0 20px}
+.szR p{display:flex;justify-content:space-between;gap:12px;margin:0 0 3px;font:700 14px Manrope,system-ui,sans-serif;color:#06343c}.szR p span{font-weight:600;color:#4a575b}
+.szB{position:relative;height:22px;background:#eef3f2;border-radius:3px}.szB i{position:absolute;inset:0 auto 0 0;background:#9fb3b8;border-radius:3px}.szR.us .szB i{background:#0b8a80}
+.szB em{position:relative;padding:2px 8px;font:800 12.5px Manrope,system-ui,sans-serif;font-style:normal;color:#06343c;display:block}.szR small{font-size:12px;color:#5b6a6e}
+.bmLB{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.bmLB section{background:#fff;border:1px solid #d9ebe7;border-radius:4px 20px 4px 20px;padding:4px 18px 10px}.bmLB li{margin:6px 0}
+@media (max-width:760px){
+ .bmT thead{display:none}.bmT,.bmT tbody,.bmT tr{display:block;width:auto}.bmT tr{padding:8px 10px;border-bottom:1px solid #edf3f1}
+ .bmT tbody th{display:block;width:auto;border:0;padding:4px 0 6px}.bmT tr.bg th{display:block;padding:6px 10px;margin:-8px -10px 0}
+ .bmT td{display:grid;grid-template-columns:130px 1fr;gap:4px 8px;border:0;padding:3px 0}.bmT td::before{content:attr(data-p);font:700 12.5px Manrope,system-ui,sans-serif;color:#06343c;grid-row:span 2}
+ .bmT td[hidden]{display:none}.bmT td small{grid-column:2}.bmSc li{grid-template-columns:120px 1fr 40px}
+}
+/* 24.9.53: the map bar on one tidy line – the layer switch and its groups side by side, the status note small */
+@media (min-width:900px){html body .dmMapBar .eaBar{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 8px!important}
+ html body .dmMapBar .eaBtn{min-height:40px;padding:4px 14px 4px 6px}html body .dmMapBar .eaBtn small{display:none}
+ html body .dmMapBar .eaF2{width:auto;flex:0 1 auto}html body .dmMapBar .eaF2 button{min-height:34px;padding:3px 9px 3px 6px;font-size:12.5px}
+ html body .dmMapBar .eaNote{flex:1 1 100%;text-align:right;font-size:12px;margin:0}}
+/* 24.9.53 phones and tablets: the map comes first – before the results list and before the layer switches */
+@media (max-width:1099px){html body section.shell>#mapPanel{order:0!important}html body section.shell>#resultsPanel{order:1!important}
+ html body #mapPanel{display:flex!important;flex-direction:column}html body #mapPanel>.mapHead{order:0}html body #mapPanel>#map{order:1}html body #mapPanel>#dmMapBar{order:2}html body #mapPanel>*{order:3}
+ html body .dmMapBar .eaBar{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important}
+ html body .eaF2{flex-wrap:nowrap!important;gap:4px!important}html body .eaF2 button{min-height:36px!important;padding:4px 8px!important;flex:1 1 0;justify-content:center}html body .eaF2 button span{display:none}html body .eaF2 button .ic{width:18px;height:18px}}
+@media (max-width:1099px){html body #mapPanel>.mapHead{order:-1!important}html body #mapPanel>#map{order:0!important}html body #mapPanel>#dmMapBar{order:1!important}}
+@media (max-width:1099px){html body #mapPanel>#map{flex:0 0 auto!important}html body #mapPanel{height:auto!important;max-height:none!important}}
+@media (max-width:1099px){html body section.shell:has(>#mapPanel){display:flex!important;flex-direction:column!important}html body section.shell>#mapPanel,html body section.shell>#resultsPanel{width:auto!important;max-width:none!important;flex:0 0 auto!important;position:static!important}}
+@media (min-width:1100px) and (max-width:1499px){html body .dmMapBar .eaF2 button span{display:none}html body .dmMapBar .eaF2 button{padding:3px 8px!important}html body .dmMapBar .eaF2 button .ic{width:18px;height:18px}}
+html body .eaF2 button{position:relative}
+html body .dmMapBar{align-content:flex-start!important;flex:0 0 auto!important;height:auto!important}

@@ -3301,10 +3301,113 @@
    "evidence": [
     [
      "_tools/video_embed.py",
-     "first five visits only"
+     "the video pops up on the first visit"
     ]
    ],
-   "note": "Counted once per browser session; from the sixth visit the welcome page skips the video and the tour button opens /video. Search engines always see it. Tested over seven visits."
+   "note": "Replaced at 09:25 by your newer instruction: the video pops up once on the first visit instead."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "09:24",
+   "requirement": "The controls under the home map look bad (\"this shit\")",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "the controls under the home map as one tidy deck"
+    ]
+   ],
+   "note": "One white deck, full width, three aligned columns on wide screens (layers, kinds and specials, month); same order on phones."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "09:25",
+   "requirement": "Have the video pop up at the first visit – not intrusive or annoying",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/video_embed.py",
+     "the video pops up on the first visit"
+    ]
+   ],
+   "note": "A small card in the bottom-left corner after 2.5 s, once per visitor; tap plays it in a lightbox with sound and captions; × or the first search closes it; the tour button opens it any time; nothing downloads before play. It never covers the back-to-top button (tested at 320–1,366 px). Replaces the band on the welcome page."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "09:26",
+   "requirement": "Bad layout with key contents cut off (Places map)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "compact hero above explorer maps"
+    ]
+   ],
+   "note": "Compact hero above explorer maps; the map fills the screen height and stays in view."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "09:27",
+   "requirement": "Hold maps when they are core for a tab",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "maps that are the core of a tab hold their place"
+    ]
+   ],
+   "note": "Explorer maps (Places, Sea life and the others) stay in view while the list scrolls – sticky under the header on desktop and on phones; tested on two explorers at three screen sizes."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "09:30",
+   "requirement": "Real benchmarking like CurveScout",
+   "status": "done",
+   "evidence": [
+    [
+     "benchmark.html",
+     "How DipMapper compares"
+    ],
+    [
+     "_tools/benchmark.json",
+     "\"products\""
+    ],
+    [
+     "_tools/benchmark_build.py",
+     "feature by feature"
+    ]
+   ],
+   "note": "Feature table against eight apps with scores, a free-only switch and type filter, catalogue sizes on a log scale, where we lead and where we are behind; every competitor fact links to its own page; DipMapper figures counted nightly."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "09:35",
+   "requirement": "Live map also cut off at the bottom",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "the live map always fits the screen"
+    ]
+   ],
+   "note": "The map height now follows the window: bottom edge inside the screen at 1,916×1,105, 1,440×900, 1,280×720, 1,024×768, 768×1,024 and 390×844 (measured)."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "09:35",
+   "requirement": "Optimise the views on PC, tablet and mobile",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "phones and tablets: the map comes first"
+    ],
+    [
+     "dm-rel.css",
+     "the map bar on one tidy line"
+    ]
+   ],
+   "note": "PC: the layer switch and its groups on one line above the map. Tablet and phone: the map comes first, right under the header, then the switches (icons in one row), then the list."
   }
  ]
 }

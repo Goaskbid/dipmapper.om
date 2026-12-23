@@ -202,3 +202,11 @@ window.DM_TOUR_V='dee8bd66c26b';
 var v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=b.querySelector('img').src;v.className='vdV';
 v.innerHTML='<source src="'+b.dataset.src+'" type="video/mp4"><track kind="captions" srclang="en" label="English" src="'+b.dataset.vtt+'" default>';
 b.replaceWith(v);var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});});})();
+
+/* 24.9.53: the live map always fits the screen – its bottom edge never falls below the window; on phones it stays clear of the bottom menu */
+(function(){var D=document,m=D.getElementById('map');if(!m||!D.getElementById('mapPanel'))return;var t=0;
+function fit(){var top=m.getBoundingClientRect().top+scrollY,mob=innerWidth<900,h=Math.round(Math.max(mob?280:300,Math.min(mob?innerHeight*0.72:1200,innerHeight-top-(mob?70:12))));
+if(Math.abs(m.offsetHeight-h)>4){m.style.setProperty('height',h+'px','important');m.style.setProperty('max-height','none','important');m.style.setProperty('min-height','0','important');m.style.setProperty('flex','0 0 auto','important');dispatchEvent(new Event('resize'))}}
+function later(){clearTimeout(t);t=setTimeout(fit,120)}
+addEventListener('resize',function(e){if(e.isTrusted)later()});addEventListener('load',fit);[300,1200,3000,6000].forEach(function(x){setTimeout(fit,x)});
+try{new ResizeObserver(later).observe(D.querySelector('.dmMapBar')||m.parentElement)}catch(e){}})();

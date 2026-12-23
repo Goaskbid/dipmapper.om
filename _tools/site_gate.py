@@ -231,11 +231,11 @@ if _lc:
 # 15 – internal files never published in the site root (rule from 23.48)
 for f_ in ('CHANGELOG.md', 'DEVELOPER_GUIDE.md', 'build.py', 'UPLOAD_GUIDE.md', 'CNAME (1)', '_delete.txt'):
     if os.path.exists(os.path.join(ROOT, f_)): fail['internal file published in the site root'].append(f_)
-# 21 – no comparison pages with other apps or sites: DipMapper shows its own features only (owner rule, 23.98)
+# 21 – no comparison pages with other apps or sites: DipMapper shows its own features only (owner rule, 23.98); one exception since 24.9.53: /benchmark, facts with sources, asked for by the owner
 for f in pages:
     if re.match(r'(alternatives|compared?-|vs-|.*-vs-|.*-alternatives)', f):
         fail['comparison page (forbidden)'].append(f)
-    elif re.search(r'\b(Surfline|Fishbrain|Fishing Points|Swim Guide)\b', visible(P[f]['h'])):
+    elif f != 'benchmark.html' and re.search(r'\b(Surfline|Fishbrain|Fishing Points|Swim Guide)\b', visible(P[f]['h'])):  # 24.9.53: the owner asked for one sourced benchmark page (23 Dec, 09:30); everywhere else the rule stands
         fail['other apps compared or named (forbidden)'].append(f)
 # 22 – every id attribute is unique on its page (anchors and map links jump to the right card)
 for f in pages:

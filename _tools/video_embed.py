@@ -23,19 +23,32 @@ def run():
     ch = []
     f = os.path.join(R, 'index.html')
     s = open(f, encoding='utf8').read(); s0 = s; s = RX.sub('', s)
-    blk = ('<!--dmVid--><section class="hVid" id="video" aria-labelledby="vdH"><div class="h2wrap vdW">%s<div class="vdT"><span class="vdK">DipMapper in %s</span>'
-           '<h2 id="vdH">See how it works</h2><p>The live map, things to do, the guidebook to beach towns and lake baths, seven-day dive conditions, the sea-life calendar and fishing rules – and how they all connect.</p>'
-           '<ul class="vdL"><li>Live map</li><li>Things to do</li><li>Places</li><li>Diving</li><li>Sea life</li><li>Fishing</li></ul>'
-           '<p class="vdMore"><a href="/video">Chapters, transcript and download</a></p><details class="vdX"><summary>Read the transcript</summary><p>%s</p></details></div></div>%s</section>'
-           # 24.9.53: on the welcome page for a visitor's first five visits only (one visit per browser session); search engines always see it
-           '<script>(function(){try{var L=localStorage,k="dm_vid_visits",n=+(L.getItem(k)||0);if(!sessionStorage.getItem(k)){n++;L.setItem(k,n);sessionStorage.setItem(k,1)}if(n>5){var v=document.getElementById("video");if(v)v.style.display=\"none\";document.querySelectorAll("a.vdQ").forEach(function(a){a.href="/video"})}}catch(e){}})();</script><!--/dmVid-->') % (
-        player(m, 'home'), m['len_words'], html.escape(m['transcript']).replace('\n\n', '</p><p>'), ld(m))
+    # 24.9.53 (owner, 23 Dec 09:25): the video pops up on the first visit – a small card in the corner, never in the way; one tap plays it
+    # in a lightbox with sound and captions; the tour button opens it any time. Nothing downloads until play.
+    blk = ('<!--dmVid--><aside class="vdPop" id="video" hidden aria-label="DipMapper in %s"><button type="button" class="vdPopP" aria-label="Play the DipMapper video, %s">'
+           '<img src="%s" alt="" width="128" height="72" loading="lazy" decoding="async"><span class="vdB" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>'
+           '<button type="button" class="vdPopT"><b>New here? See DipMapper in %s</b><small>The live map, things to do, diving and sea life – with sound and captions</small></button>'
+           '<button type="button" class="vdPopX" aria-label="Close">×</button></aside>'
+           '<div class="vdLb" hidden role="dialog" aria-modal="true" aria-label="DipMapper in %s"><div class="vdLbIn"><button type="button" class="vdLbX" aria-label="Close the video">×</button>'
+           '<video class="vdLbV" controls playsinline preload="none" poster="%s" width="1920" height="1080"><source src="%s" type="video/mp4"><track kind="captions" srclang="en" label="English" src="%s" default></video>'
+           '<p class="vdLbM"><a href="/video">Chapters, transcript and download</a></p></div></div>%s'
+           '<script>(function(){var D=document,c=D.getElementById("video"),lb=D.querySelector(".vdLb"),v=lb&&lb.querySelector("video"),k="dm_vid_pop";if(!c||!lb)return;'
+           'function hideC(){c.classList.remove("on");setTimeout(function(){c.hidden=true},300)}'
+           'function open(e){if(e)e.preventDefault();hideC();lb.hidden=false;D.documentElement.classList.add("vdLbOn");try{v.play()}catch(x){}lb.querySelector(".vdLbX").focus()}'
+           'function close(){try{v.pause()}catch(x){}lb.hidden=true;D.documentElement.classList.remove("vdLbOn")}'
+           'c.querySelector(".vdPopP").onclick=open;c.querySelector(".vdPopT").onclick=open;c.querySelector(".vdPopX").onclick=hideC;'
+           'lb.onclick=function(e){if(e.target===lb||e.target.closest(".vdLbX"))close()};D.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)close()});'
+           'D.querySelectorAll("a.vdQ").forEach(function(a){a.addEventListener("click",open)});'
+           'D.addEventListener("focusin",function(e){if(e.target.matches&&e.target.matches("input[type=search],input[type=text]"))hideC()});'
+           'try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(x){return}'
+           'setTimeout(function(){c.hidden=false;requestAnimationFrame(function(){c.classList.add("on")})},2500)})();</script><!--/dmVid-->') % (
+        m['len_words'], m['len'], P, m['len_words'], m['len_words'], P, V, C, ld(m))
     s = re.sub(r'<a class="hQkB vdQ"[^>]*>.*?</a>', '', s)
     q = s.find('<div class="hQk" role="group" aria-label="Quick start">')
     if q > 0:
         e = s.find('</div>', q)
         s = s[:e] + '<a class="hQkB vdQ" href="#video"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-play"/></svg><span>Watch the %s tour</span></a>' % m['len_words'].replace(' seconds', '-second') + s[e:]
-    k = s.find('<div class="hBand" id="go">')
+    k = s.rfind('</body>')
     if k > 0: s = s[:k] + blk + s[k:]
     if s != s0: open(f, 'w', encoding='utf8').write(s); ch.append('index.html')
     f = os.path.join(R, 'press.html')

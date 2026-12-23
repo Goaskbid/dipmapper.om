@@ -126,3 +126,4 @@
 
 ## Coverage
 - [Coverage](https://dipmapper.com/coverage): how many places DipMapper holds per category, counted every night, next to the published figures of the category leaders (EEA, Blue Flag, PADI, Surf-Forecast, Windfinder) with sources.
+- [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, with the size of the catalogue and sources.

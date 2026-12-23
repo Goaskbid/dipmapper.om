@@ -186,6 +186,7 @@ def left(cap):  # minutes this step may use, always inside the 90-minute job lim
     return max(0, min(cap, (T0 + 78 * 60 - time.time()) / 60))
 try:  # 24.9.53: the coverage page – DipMapper's reach counted every night, next to the leaders' published figures
     import coverage_build; add(*coverage_build.run())
+    import benchmark_build; add(*benchmark_build.run())  # 24.9.53: feature-by-feature benchmark with sources
 except Exception as e: print('coverage not built:', e)
 try:
     import photo_bake; m = left(20)
