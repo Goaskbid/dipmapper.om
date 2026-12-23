@@ -3590,6 +3590,36 @@
     ]
    ],
    "note": "Tested on PC (list scrolling in its panel) and phones (map pinned under the top bar): the marker of the card in focus grows and glows and changes as the list moves."
+  },
+  {
+   "spec": "23 December 2026 (13:33–13:46): human visitor counter, open items",
+   "ref": "13:33",
+   "requirement": "Reliable human visitor counter for all five sites (Cloudflare Web Analytics, one source, humans only)",
+   "status": "done",
+   "evidence": [
+    [
+     "privacy.html",
+     "Cloudflare Web Analytics"
+    ]
+   ],
+   "note": "DipMapper: Cloudflare Web Analytics on every page (edge-injected, cookieless), privacy page updated; the daily all-five report runs once in the Stoffknacker repository."
+  },
+  {
+   "spec": "23 December 2026 (13:33–13:46): human visitor counter, open items",
+   "ref": "12:31",
+   "requirement": "The page-does-not-exist page breaks the rules (row of same-icon links)",
+   "status": "done",
+   "evidence": [
+    [
+     "404.html",
+     "nfMap"
+    ],
+    [
+     "404.html",
+     "nfC"
+    ]
+   ],
+   "note": "Opens on a world map of 1,000 water experiences (283 linked), six colour-coded doors with distinct icons."
   }
  ]
 }
