@@ -203,7 +203,7 @@ def main(minutes=30):
     # 24.9.35: never-done first, continents taken in turn (one region from each continent before the next round) so the whole world fills evenly
     seen = {}; RL = []
     for r, i, u in L: seen[r] = seen.get(r, 0) + 1; RL.append((seen[r], r, i, u))
-    due = sorted((st['done'].get(i, 0) > 0, st['done'].get(i, 0), k, r, i, u) for k, r, i, u in RL if now - st['done'].get(i, 0) > REFRESH_DAYS * 86400)
+    due = sorted((st['done'].get(i, 0) > 0, st['done'].get(i, 0), k, r, i, u) for k, r, i, u in RL if now - st['done'].get(i, 0) > REFRESH_DAYS * 86400 or not st.setdefault('world', {}).get(i))  # 24.9.53: every extract once more for the world layer
     due = [(d, r, i, u) for _, d, _k, r, i, u in due]
     n = 0
     for _, _r, i, u in due:
@@ -218,6 +218,10 @@ def main(minutes=30):
                 shutil.copyfileobj(r, w, 1 << 22)
             T = process_pbf(pbf, i)
             ch = merge(T, i); st['done'][i] = time.time(); n += 1
+            try:
+                import world
+                if world.run(pbf, T, i): st.setdefault('world', {})[i] = time.time()
+            except Exception as e: print('world: not run -', str(e)[:80])
             print('preload: %s %d MB -> %d places in %d tiles (%d files changed)' % (i, size // 10**6, sum(map(len, T.values())), len(T), ch))
         except Exception as e:
             print('preload: %s failed tonight - %s; its previous tiles stay online' % (i, str(e)[:100]))

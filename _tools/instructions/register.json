@@ -2965,7 +2965,7 @@
     ],
     [
      "_tools/daily.py",
-     "preload.main(50)"
+     "preload.main(max(10, 50 - VID_MIN))"
     ]
    ],
    "note": "Directory repaired (failed nightly) and widened: 10,501 places in 56 countries today, growing every night as the world pass covers more regions; restaurants, bars and wildlife arrive region by region."
@@ -3033,6 +3033,278 @@
     ]
    ],
    "note": "The photo strip no longer enters the live-map results, the explorer lists, the introductions, ontology and conditions panels; tested at 1366 and 390 px."
+  },
+  {
+   "spec": "23 December 2026 (07:21–07:30): explainer video; also on the press page; use the whole width on PC and tablet",
+   "ref": "07:21",
+   "requirement": "A YouTube-style explainer video with nice voices and visuals, prominently on the site",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/video_embed.py",
+     "DipMapper in 90 seconds"
+    ],
+    [
+     "index.html",
+     "id=\"video\""
+    ],
+    [
+     "media/explainer.json",
+     "DipMapper in 97 seconds"
+    ]
+   ],
+   "note": "97 seconds, 1920×1080, two narrators, captions and transcript; on the home page directly under the map plus a \"Watch the 97-second tour\" button in the map quick start."
+  },
+  {
+   "spec": "23 December 2026 (07:21–07:30): explainer video; also on the press page; use the whole width on PC and tablet",
+   "ref": "07:25",
+   "requirement": "Also on the press page",
+   "status": "done",
+   "evidence": [
+    [
+     "press.html",
+     "Explainer video"
+    ]
+   ],
+   "note": "With downloads of the video, still and captions."
+  },
+  {
+   "spec": "23 December 2026 (07:21–07:30): explainer video; also on the press page; use the whole width on PC and tablet",
+   "ref": "07:30",
+   "requirement": "On PC and tablet use all the horizontal space, also in the curated parts",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "24.9.53 wide screens"
+    ]
+   ],
+   "note": "Content width up to 1,640 px (was 1,080 px), live map up to 1,860 px; paragraphs keep a readable line length."
+  },
+  {
+   "spec": "23 December 2026 (07:21–07:30): explainer video; also on the press page; use the whole width on PC and tablet",
+   "ref": "07:40",
+   "requirement": "Make the video very discoverable – for visitors, press, AI assistants and Google",
+   "status": "done",
+   "evidence": [
+    [
+     "video.html",
+     "\"@type\": \"VideoObject\""
+    ],
+    [
+     "video-sitemap.xml",
+     "<video:video>"
+    ],
+    [
+     "robots.txt",
+     "video-sitemap.xml"
+    ],
+    [
+     "llms.txt",
+     "## Video tour"
+    ]
+   ],
+   "note": "Own watch page /video with chapters, transcript and VideoObject data; video sitemap; llms.txt section; links from home, press, about, capabilities and facts."
+  },
+  {
+   "spec": "23 December 2026 (07:21–07:30): explainer video; also on the press page; use the whole width on PC and tablet",
+   "ref": "07:41",
+   "requirement": "The video is renewed when the site changes in a major way",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/video_build.py",
+     "major change"
+    ],
+    [
+     "_tools/daily.py",
+     "video_build"
+    ]
+   ],
+   "note": "The nightly job compares the menu and the headline counts with the last video; on a major change (menu, or a count by 10 %) it films the site again, at most every 30 days; a failure keeps the old video. Proven by a full forced rebuild here."
+  },
+  {
+   "spec": "23 December 2026 (07:45–07:56): bars and restaurants everywhere, coverage against the leaders, a self-updating ontology, live-map video, pictures, credibility",
+   "ref": "07:45",
+   "requirement": "Bars and restaurants are not all on the map – and far too few",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "the map bar (coast line"
+    ],
+    [
+     "dm-eat-map.js",
+     "on by default"
+    ],
+    [
+     "dm-osm-near.js",
+     "every named place to eat and drink in view"
+    ]
+   ],
+   "note": "Root cause: on screens around 1,200–1,500 px the \"Eat & drink\" switch sat outside the visible map bar, so the layer could not be turned on. Fixed, the layer is now on by default, and zoomed in it shows every mapped restaurant, bar, pub, café, beer garden and ice-cream place in view, inland too."
+  },
+  {
+   "spec": "23 December 2026 (07:45–07:56): bars and restaurants everywhere, coverage against the leaders, a self-updating ontology, live-map video, pictures, credibility",
+   "ref": "07:46",
+   "requirement": "Coverage page like TixTerex: how we do against incumbents and niche leaders",
+   "status": "done",
+   "evidence": [
+    [
+     "coverage.html",
+     "How far DipMapper reaches"
+    ],
+    [
+     "_tools/coverage_build.py",
+     "next to the published figures"
+    ],
+    [
+     "_tools/coverage-leaders.json",
+     "\"leader\""
+    ]
+   ],
+   "note": "Counted from the site data every night; each leader figure quoted with its source link and check date (EEA, Blue Flag, PADI, Surf-Forecast, Windfinder); behind where behind; growth line; linked from press, facts, about and llms.txt."
+  },
+  {
+   "spec": "23 December 2026 (07:45–07:56): bars and restaurants everywhere, coverage against the leaders, a self-updating ontology, live-map video, pictures, credibility",
+   "ref": "07:49",
+   "requirement": "A proper self-updating ontology that captures everything",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/world-ontology.json",
+     "\"classes\""
+    ],
+    [
+     "_tools/world.py",
+     "links each place to the nearest mapped water place"
+    ],
+    [
+     "_tools/preload.py",
+     "every extract once more for the world layer"
+    ]
+   ],
+   "note": "35 classes in 7 groups (eat, drink, stay, see, nature, do, practical); the nightly pass reads every OpenStreetMap region against it, links each place to the nearest beach, pier or marina and the nearest town, and fills the map and the directory. Adding a class to the file is all it takes for the next pass to capture it worldwide."
+  },
+  {
+   "spec": "23 December 2026 (07:45–07:56): bars and restaurants everywhere, coverage against the leaders, a self-updating ontology, live-map video, pictures, credibility",
+   "ref": "07:50",
+   "requirement": "There are inland bars and restaurants too",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/world-ontology.json",
+     "\"Restaurant\", \"bowl\""
+    ],
+    [
+     "dm-osm-near.js",
+     "inland too"
+    ]
+   ],
+   "note": "Restaurants, bars, pubs, cafés, beer gardens, snack bars and ice cream are captured everywhere, not only by the water; the ones by the water rank first."
+  },
+  {
+   "spec": "23 December 2026 (07:45–07:56): bars and restaurants everywhere, coverage against the leaders, a self-updating ontology, live-map video, pictures, credibility",
+   "ref": "07:51",
+   "requirement": "The live-map part of the video needs a beauty-up",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/video_build.py",
+     "def live_scene"
+    ],
+    [
+     "_tools/video/live-region.json",
+     "Lake Zurich"
+    ]
+   ],
+   "note": "The scene is now drawn from DipMapper data: the lake, every mapped water place, the official bathing waters popping in, and a place card with its official rating."
+  },
+  {
+   "spec": "23 December 2026 (07:45–07:56): bars and restaurants everywhere, coverage against the leaders, a self-updating ontology, live-map video, pictures, credibility",
+   "ref": "07:55",
+   "requirement": "Pictures everywhere that load fast, audited and great",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-eat-map.js",
+     "eaPh"
+    ],
+    [
+     "_tools/curated_photos.py",
+     "photos for the world layer too"
+    ]
+   ],
+   "note": "Places with a Wikidata photo show it in the map card at 480 px, lazy-loaded; every photo passes the existing licence check and credit line, or is removed."
+  },
+  {
+   "spec": "23 December 2026 (07:45–07:56): bars and restaurants everywhere, coverage against the leaders, a self-updating ontology, live-map video, pictures, credibility",
+   "ref": "07:56",
+   "requirement": "A high-credibility teaser, no AI wording",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/video_build.py",
+     "Bathing-water ratings: European Environment Agency"
+    ]
+   ],
+   "note": "The film ends with its data sources (EEA, OpenStreetMap, MET Norway, NOAA); no AI wording anywhere in the video, its page or captions."
+  },
+  {
+   "spec": "23 December 2026 (08:22–08:38): music, photo credits, video on the welcome page",
+   "ref": "08:22",
+   "requirement": "A less annoying music in the video",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/video_build.py",
+     "beach music"
+    ]
+   ],
+   "note": "The bright synth chords are gone."
+  },
+  {
+   "spec": "23 December 2026 (08:22–08:38): music, photo credits, video on the welcome page",
+   "ref": "08:35",
+   "requirement": "Beach music in the video",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/video_build.py",
+     "the sea breathing in slow waves"
+    ]
+   ],
+   "note": "Soft waves and a relaxed plucked-guitar pattern (G–Em–C–D), mixed about 20 dB under the voices and lowered further while they speak; the nightly re-filming uses the same music."
+  },
+  {
+   "spec": "23 December 2026 (08:22–08:38): music, photo credits, video on the welcome page",
+   "ref": "08:35",
+   "requirement": "Photo sources in a smaller font and inside the pictures",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-compliance.js",
+     "the credit sits small inside the picture"
+    ],
+    [
+     "dm-rel.css",
+     "photo credits small and inside the picture"
+    ]
+   ],
+   "note": "Credits now sit at the bottom left inside each photo at 8.5 px on a light dark band; hero, gallery and map-card credits use the same size. Tested: the credit stays inside the picture and the text below stays clean."
+  },
+  {
+   "spec": "23 December 2026 (08:22–08:38): music, photo credits, video on the welcome page",
+   "ref": "08:38",
+   "requirement": "Show the video on the welcome page for the first 5 visits only",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/video_embed.py",
+     "first five visits only"
+    ]
+   ],
+   "note": "Counted once per browser session; from the sixth visit the welcome page skips the video and the tour button opens /video. Search engines always see it. Tested over seven visits."
   }
  ]
 }

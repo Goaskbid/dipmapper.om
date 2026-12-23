@@ -8,6 +8,7 @@ User-agent: Mediapartners-Google
 Allow: /
 
 Sitemap: https://dipmapper.com/sitemap.xml
+Sitemap: https://dipmapper.com/video-sitemap.xml
 
 # Text and data mining reserved (EU 2019/790 Art. 4(3)); see https://dipmapper.com/terms#rights
 User-agent: GPTBot

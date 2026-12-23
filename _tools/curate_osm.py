@@ -27,7 +27,12 @@ CAT = {  # id: (label plural, label singular, icon, colour, min facts)
     'ferry': ('Ferry piers and boat departures', 'ferry pier', 'ship', '#ea580c', 1), 'slipway': ('Boat ramps and slipways', 'boat ramp', 'boat', '#ea580c', 1),
     # 24.9.51: wider spectrum – wrecks, waterfront restaurants and wildlife watching
     'wreck': ('Wrecks', 'wreck', 'ship', '#4338ca', 0), 'water-eat': ('Waterfront restaurants', 'waterfront restaurant', 'bowl', '#0e7490', 1),
-    'wildlife': ('Wildlife watching', 'wildlife watching place', 'binoculars', '#6741d9', 0)}
+    'wildlife': ('Wildlife watching', 'wildlife watching place', 'binoculars', '#6741d9', 0),
+    # 24.9.53: from the world layer (water/world)
+    'water-stay': ('Hotels and campsites by the water', 'place to stay by the water', 'suitcase', '#7048e8', 1), 'lighthouse': ('Lighthouses', 'lighthouse', 'flag', '#1864ab', 0),
+    'waterfall': ('Waterfalls', 'waterfall', 'drop', '#1864ab', 0), 'island': ('Islands and islets', 'island', 'palm', '#2b8a3e', 0), 'aquarium': ('Aquariums and maritime museums', 'aquarium or maritime museum', 'fish', '#1864ab', 0)}
+WMAP = {'fish': 'fish-food', 'beachbar': 'water-bar', 'birdhide': 'wildlife', 'boattour': 'wildlife', 'lighthouse': 'lighthouse', 'waterfall': 'waterfall', 'island': 'island', 'aquarium': 'aquarium', 'maritime': 'aquarium',
+        'hotel': 'water-stay', 'guesthouse': 'water-stay', 'hostel': 'water-stay', 'camp': 'water-stay', 'restaurant': 'water-eat', 'cafe': 'water-eat', 'snack': 'water-eat', 'icecream': 'water-eat', 'bar': 'water-bar', 'pub': 'water-bar', 'beergarden': 'water-bar'}
 def cat_of(t):
     a, l, sp, sh = t.get('amenity'), t.get('leisure'), t.get('sport', ''), t.get('shop')
     if t.get('historic') == 'wreck' or t.get('seamark:type') == 'wreck': return 'wreck'
@@ -119,6 +124,26 @@ def build():
                 if rid in rows: continue
                 t['dm:near'] = WK.get(t.get('dm:water', ''), '')
                 rows[rid] = {'id': rid, 'c': cc, 'n': n[:90], 'la': round(v['lat'], 5), 'lo': round(v['lon'], 5), 't': t, 'facts': sum(1 for i in INFO if t.get(i))}
+    # 24.9.53: the world layer – named places by the water get a directory entry with a written description
+    for f in glob.glob(os.path.join(R, 'water', 'world', '*', '*.json')):
+        try: es = json.load(open(f, encoding='utf8')).get('e', [])
+        except Exception: continue
+        for x in es:
+            c = WMAP.get(x[0]); n = (x[1] or '').strip()
+            if not c or len(n) < 3: continue
+            if c in ('water-eat', 'water-bar', 'water-stay') and not (0 <= x[4] <= 150): continue
+            rid = x[10] if x[10][:1] in 'nwr' else ''
+            if not rid or rid in rows: continue
+            t = {'name': n}
+            if x[7]: t['opening_hours'] = x[7]
+            if x[8]: t['website'] = x[8]
+            if x[11]: t['cuisine'] = x[11]
+            if 'o' in x[9]: t['outdoor_seating'] = 'yes'
+            if 'w' in x[9]: t['wheelchair'] = 'yes'
+            if x[12]: t['wikidata'] = x[12]
+            wp = (x[5] or '').split('|')
+            if 0 <= x[4] <= 1000 and wp[0]: t['dm:near'] = ('right at %s' if x[4] < 60 else '%d m from %%s' % x[4]) % ('%s (%s)' % (wp[0], wp[1]) if len(wp) > 1 else wp[0])
+            rows[rid] = {'id': rid, 'c': c, 'n': n[:90], 'la': x[2], 'lo': x[3], 't': t, 'facts': sum(1 for i in INFO if t.get(i))}
     # 24.9.35: worldwide catalogues (water/cur/world-*.json, weekly Overpass by sport) – the same rules, so every continent fills at once
     for f in glob.glob(os.path.join(R, 'water', 'cur', 'world-*.json')):
         try: es = json.load(open(f)).get('e', [])
@@ -224,8 +249,13 @@ def describe(r, towns, ram, bw, near_same):
         'slipway': pick(r['id'], ['%s is a boat ramp in %s.', 'Boats go into the water at %s in %s.', '%s, in %s, is a slipway.']),
         'wreck': pick(r['id'], ['%s is a mapped wreck near %s.', 'The wreck of %s lies off %s.', '%s is a wreck on the charts near %s.']),
         'water-eat': pick(r['id'], ['%s is a restaurant by the water in %s.', 'For a meal with a view of the water in %s, there is %s.', '%s, in %s, serves food close to the water.']),
-        'wildlife': pick(r['id'], ['%s is a place to watch wildlife near %s.', 'Wildlife watchers stop at %s near %s.', '%s, near %s, is set up for watching animals.'])}[c]
-    sw = lead.startswith('Divers heading') or lead.startswith('For the day') or lead.startswith('For a meal')
+        'wildlife': pick(r['id'], ['%s is a place to watch wildlife near %s.', 'Wildlife watchers stop at %s near %s.', '%s, near %s, is set up for watching animals.']),
+        'water-stay': pick(r['id'], ['%s is a place to stay by the water in %s.', 'For a bed close to the water in %s, there is %s.', '%s, in %s, puts you a short walk from the water.']),
+        'lighthouse': pick(r['id'], ['%s is a lighthouse near %s.', 'The light of %s marks the coast near %s.', '%s stands on the shore near %s.']),
+        'waterfall': pick(r['id'], ['%s is a waterfall near %s.', 'Water drops over %s near %s.', '%s, near %s, is a mapped waterfall.']),
+        'island': pick(r['id'], ['%s is an island off %s.', 'Off %s lies %s.', '%s is an island near %s.']),
+        'aquarium': pick(r['id'], ['%s shows life under water in %s.', 'For the sea indoors in %s, visit %s.', '%s, in %s, is about the sea and its ships.'])}[c]
+    sw = lead.startswith('Divers heading') or lead.startswith('For the day') or lead.startswith('For a meal') or lead.startswith('For a bed') or lead.startswith('Off ') or lead.startswith('For the sea')
     s = [lead.replace('%s', '{A}', 1).replace('%s', '{B}', 1).format(A=where if sw else n, B=n if sw else where)]
     if t.get('dm:near'): s.append('It sits %s.' % t['dm:near'])
     if c == 'wreck':

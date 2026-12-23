@@ -2706,3 +2706,80 @@ body:has(.dmDiveC) .dCondBox{display:none}
 .dmOnto .onGo .ic{width:16px;height:16px}
 .dmOnto .onAll{grid-column:1/-1;margin-top:4px}.dmOnto .onAll summary{cursor:pointer;font-weight:700;color:#0e7490;font-size:14px;padding:6px 0}
 .dmOnto .onAll .onRs{margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+/* 24.9.53 explainer video */
+.hVid{padding:34px 0 10px}
+.hVid .vdW{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:34px;align-items:center}
+.vdF{margin:0;border-radius:22px 8px 22px 8px;overflow:hidden;box-shadow:0 24px 60px rgba(6,52,60,.28);background:#06343c;aspect-ratio:16/9}
+.vdP{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.vdP img{display:block;width:100%;height:100%;object-fit:cover}
+.vdB{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(255,255,255,.94);color:#06343c;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.vdB svg{width:40px;height:40px;margin-left:5px}.vdP:hover .vdB{transform:scale(1.08)}
+.vdD{position:absolute;right:12px;bottom:12px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;font:700 13px var(--t-sans,Manrope,system-ui,sans-serif)}
+.vdV{display:block;width:100%;height:100%;background:#000}
+.vdK{display:inline-block;font:700 var(--t-xs,12px)/1 var(--t-sans,Manrope,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#0e7490;margin-bottom:8px}
+.vdT h2{font-family:var(--t-serif,Fraunces,Georgia,serif);font-size:var(--t-h2,30px);line-height:1.15;margin:0 0 10px;color:#0b2530}
+.vdT p{font-size:16px;line-height:1.6;color:#33474f;margin:0 0 12px}
+.vdL{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 10px}.vdL li{font:700 12.5px var(--t-sans,Manrope,system-ui,sans-serif);padding:4px 10px;border-radius:10px 3px 10px 3px;background:#e6f4f2;color:#06343c}
+.vdX summary{cursor:pointer;font-weight:700;color:#0e7490;font-size:14px}.vdX p{font-size:14px;color:#33474f}
+.vdDl{font-size:14px}
+.pkS .vdF{max-width:960px;margin:12px 0}
+@media (max-width:860px){.hVid .vdW{grid-template-columns:1fr;gap:18px}.vdB{width:72px;height:72px;margin:-36px 0 0 -36px}}
+/* 24.9.53 wide screens: use the whole width on PC and tablet (content was capped at 1,080 px); prose keeps a readable line length */
+@media (min-width:1200px){
+html body main.shell,html body main.wrap,html body section.thero>.wrap,html body .dmPH>.wrap,html body header .wrap,html body footer .wrap,html body .wrap{max-width:min(1640px,calc(100vw - 48px))!important}
+html body main.page#main{max-width:min(1860px,calc(100vw - 32px))!important}
+main#main .dmTabMap,main#main .dmWideW{max-width:100%!important}
+main#main p,main#main .lede,.thero .lede{max-width:min(100%,86ch)}
+main#main .dxS .dxList p,main#main .inC p,main#main .onR p,main#main .dcFacts p,main#main td p,main#main li p,main#main .vdF p{max-width:none}
+.dxS .dxGrid{grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
+}
+@media (min-width:1500px){.dmIntro .inG{gap:18px}.dmOnto .onW{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.vdPage h1{font-family:var(--t-serif,Fraunces,Georgia,serif);margin:6px 0 8px}
+.vdBig{max-width:1280px;margin:16px 0 24px}
+.vdGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
+.vdCh{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.vdC{width:100%;text-align:left;display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid #d5e9e5;border-radius:12px 4px 12px 4px;background:#fff;font:600 15px var(--t-sans,Manrope,system-ui,sans-serif);color:#0b2530;cursor:pointer}
+.vdC b{color:#0e7490;min-width:44px}.vdC:hover{border-color:#0e7490}
+.vdTr p{font-size:16px;line-height:1.65;color:#33474f}
+.vdUp{font-size:13px;color:#5b6b72}.vdMore{margin:0 0 8px;font-weight:700}
+.vdStrip{display:flex;gap:14px;align-items:center;margin:14px 0 18px;padding:10px;border-radius:14px 5px 14px 5px;background:#06343c;color:#fff;text-decoration:none;max-width:720px}
+.vdStrip img{width:160px;height:90px;object-fit:cover;border-radius:8px;flex:none}.vdStrip b{display:block;font-size:16px}.vdStrip small{display:block;color:#cfeee9;font-size:13.5px;margin-top:2px}
+@media (max-width:760px){.vdGrid{grid-template-columns:1fr}.vdStrip img{width:110px;height:62px}}
+/* 24.9.53 world layer: group switches (tiles with a colour edge, not pills), photo and lead in the place sheet */
+.eaF2{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+html body .eaF2 button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px 4px 6px;border:0!important;border-left:4px solid var(--c)!important;border-radius:2px 10px 10px 2px!important;background:#fff;color:#06343c;font:700 13px Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px -4px rgba(6,52,60,.35)}
+.eaF2 button .ic{width:18px;height:18px;color:var(--c)}.eaF2 button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.eaF2 button:active{transform:scale(.96)}
+.eaPh{display:block;width:calc(100% + 32px);margin:-14px -16px 10px;height:150px;object-fit:cover;border-radius:4px 22px 0 0;background:#e6f1ef}
+.eaD{margin:2px 0 8px;font-size:14px;line-height:1.45;color:#26393d}
+.eaSheet{max-height:70%;overflow:auto}
+/* 24.9.53 coverage page */
+.cvHero{position:relative;margin:8px 0 18px;border-radius:6px 28px 6px 28px;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#0f4c55,#062a30 70%);color:#e6f4f1}
+.cvMap{display:block;width:100%;height:auto;max-height:440px}
+.cvHx{padding:6px 22px 20px}.cvHx h1{color:#fff;margin:6px 0 6px}.cvHx .lede{color:#cfe7e3;max-width:70ch}.cvHx .vdK{color:#9fe3da}
+.cvKey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#cfe7e3;margin:8px 0 0}.cvKey i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.cvT{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 20px}
+.cvT p{margin:0;padding:14px 14px 12px;background:#fff;border:1px solid #d9ebe7;border-radius:4px 16px 4px 16px;display:flex;flex-direction:column;gap:4px}
+.cvT b{font:800 26px/1.1 Manrope,system-ui,sans-serif;color:#06343c}.cvT span{font-size:13px;color:#4a575b}
+.cvRs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:22px}
+.cvR{background:#fff;border:1px solid #d9ebe7;border-radius:4px 20px 4px 20px;padding:14px 16px}
+.cvR header{display:flex;align-items:center;gap:10px}.cvR header .ic{width:30px;height:30px;padding:6px;border-radius:50%;background:#e6f4f1;color:#0b6e7f;box-sizing:border-box;flex:0 0 auto}
+.cvR h3{margin:0;font-size:17px;flex:1}.cvV{font:800 12px Manrope,system-ui,sans-serif;font-style:normal;padding:4px 8px;border-radius:2px 8px 2px 8px;white-space:nowrap}
+.cvV.up{background:#dff5ec;color:#0b6b3a}.cvV.dn{background:#fdece6;color:#9a3412}
+.cvO{margin:10px 0 8px}.cvO b{font:800 20px Manrope,system-ui,sans-serif;color:#06343c;margin-right:4px}
+.cvB{position:relative;height:26px;background:#f1f6f5;border-radius:3px;margin:4px 0;overflow:hidden}.cvB i{position:absolute;inset:0 auto 0 0;background:#3fb8ac}
+.cvB.cvL i{background:#9fb3b8}.cvB span{position:relative;display:block;padding:4px 8px;font:700 12.5px Manrope,system-ui,sans-serif;color:#06343c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvS{font-size:12.5px;color:#5b6a6e;margin:6px 0 0}.cvG{width:100%;height:auto;max-height:180px;background:#f6faf9;border-radius:4px 16px 4px 16px}
+.cvLk{margin:18px 0 0;font-weight:700}.cvLk .ic{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
+/* 24.9.53: the map bar (coast line, "Eat, drink, stay & explore", filters) never runs past the map – on wide screens it was pushed out of view */
+@media(min-width:1100px){html body:not(.dmListHidden) .dmMapBar{width:auto!important;max-width:calc(100% - var(--dmPanelR,0px))!important;box-sizing:border-box}}
+html body .dmMapBar{min-width:0;box-sizing:border-box}html body .dmMapBar .eaBar{max-width:100%;min-width:0}
+.wlB{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:12px 0 18px;padding:14px 18px;background:#06343c;color:#e6f4f1;border-radius:4px 20px 4px 20px;background-image:var(--dmWave);background-repeat:no-repeat;background-size:100% 6px;background-position:bottom}
+.wlB div{display:flex;flex-direction:column;gap:4px;flex:1 1 320px}.wlB b{font:800 18px Manrope,system-ui,sans-serif;color:#fff}.wlB span{font-size:14px;color:#cfe7e3}
+.wlA{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#f08a24;color:#1a1206!important;font-weight:800;border-radius:3px 14px 3px 14px;text-decoration:none}.wlA .ic{width:18px;height:18px}
+.cvHx .lede,html body .cvHero .lede{color:#cfe7e3!important}html body .cvHx h1{color:#fff!important}
+/* 24.9.53: photo credits small and inside the picture, everywhere */
+html body .dmCred.dmCredIn{position:absolute!important;z-index:3;margin:0!important;padding:1px 6px!important;font:500 8.5px/1.35 Manrope,system-ui,sans-serif!important;color:#fff!important;background:rgba(0,0,0,.42)!important;border-radius:2px 6px 2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none!important;pointer-events:auto}
+html body .dmCred.dmCredIn a{color:#fff!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5)}
+html body .phC,html body .onCr,html body .hdCr,html body .tCred{font-size:8.5px!important;line-height:1.3!important}
+html body .dmReviewedCredit{font-size:9.5px!important}

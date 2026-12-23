@@ -20,6 +20,11 @@ def run(force=False):
             t = e[4] if len(e) > 4 and isinstance(e[4], dict) else (e[3] if len(e) > 3 and isinstance(e[3], dict) else {})
             w = str(t.get('wikidata', '')).split(';')[0].strip()
             if w.startswith('Q') and w[1:].isdigit(): q.add(w)
+    for f in glob.glob(os.path.join(R, 'water', 'world', '*', '*.json')):  # 24.9.53: photos for the world layer too
+        try:
+            for r in json.load(open(f, encoding='utf8')).get('e', []):
+                if len(r) > 12 and str(r[12]).startswith('Q'): q.add(r[12])
+        except Exception: pass
     q = sorted(q); P = dict(old.get('p', {}))
     for i in range(0, len(q), 150):
         part = q[i:i + 150]

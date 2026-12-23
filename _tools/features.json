@@ -117,7 +117,7 @@
   },
   {
    "id": "eat-drink-camp",
-   "name": "Eat, drink & camp by the water (bars, fish restaurants, campsites)",
+   "name": "Eat, drink, stay & explore (bars, fish restaurants, campsites – widened 24.9.53)",
    "checks": [
     [
      "page_script",
@@ -132,7 +132,7 @@
     [
      "contains",
      "dm-eat-map.js",
-     "Eat, drink &amp; camp"
+     "Eat, drink, stay &amp; explore"
     ],
     [
      "contains",

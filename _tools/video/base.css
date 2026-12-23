@@ -1,0 +1,19 @@
+@font-face{font-family:Fraunces;src:url(fraunces-600.woff2);font-weight:600}
+@font-face{font-family:Manrope;src:url(manrope-500.woff2);font-weight:500}
+@font-face{font-family:Manrope;src:url(manrope-700.woff2);font-weight:700}
+@font-face{font-family:Manrope;src:url(manrope-800.woff2);font-weight:800}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+body{background:radial-gradient(120% 120% at 20% 10%,#0f6f78 0%,#06343c 55%,#041f26 100%);font-family:Manrope,sans-serif;color:#fff;position:relative}
+.wave{position:absolute;inset:auto 0 0 0;height:260px;opacity:.18;background:repeating-radial-gradient(ellipse at 50% 160%,transparent 0 22px,#7ee0d6 23px 24px)}
+.k{font:800 22px Manrope;letter-spacing:.2em;text-transform:uppercase;color:#7ee0d6}
+h1{font:600 84px/1.04 Fraunces,serif;margin:18px 0 22px;letter-spacing:-.01em}
+p{font:500 31px/1.42 Manrope;color:#d4eeec;margin:0}
+.num{display:inline-block;margin-top:34px;padding:14px 22px;border-radius:22px 8px 22px 8px;background:rgba(126,224,214,.14);border:1px solid rgba(126,224,214,.35);font:700 26px Manrope;color:#e9fffb}
+.logo{position:absolute;left:96px;top:70px;height:64px;filter:brightness(0) invert(1);opacity:.95}
+.txt{position:absolute;left:96px;top:250px;width:640px}
+.win{position:absolute;right:80px;top:120px;width:1080px;height:840px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.bar{height:44px;background:#eef3f3;display:flex;align-items:center;gap:9px;padding:0 18px}.bar i{width:13px;height:13px;border-radius:50%;background:#d9e2e2}.bar i:nth-child(1){background:#f0857a}.bar i:nth-child(2){background:#f3c55b}.bar i:nth-child(3){background:#69c37a}
+.bar b{margin-left:18px;flex:1;height:26px;border-radius:13px;background:#fff;font:600 15px/26px Manrope;color:#5b6b72;padding-left:14px}
+.win img{display:block;width:100%;height:calc(100% - 44px);object-fit:cover;object-position:top left}
+.two{position:absolute;right:80px;top:150px;width:1080px;height:780px}.two .win{position:absolute;width:640px;height:700px;top:0;right:auto}
+.two .win:nth-child(1){left:0;top:60px;transform:rotate(-2deg)}.two .win:nth-child(2){left:440px;top:0;transform:rotate(2deg)}

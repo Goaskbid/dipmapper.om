@@ -5,8 +5,37 @@
    Data © OpenStreetMap contributors, ODbL. A mapped place is not a booking or a verified opening time. */
 (function (W, D) {
   'use strict';
-  var map, layer, btn, sheet, note, on = false, sig = '', loaded = {}, items = {}, IX = null, live = {}, liveT = 0, busy = 0;
+  var map, layer, btn, sheet, note, on = false, userOn = false, sig = '', loaded = {}, items = {}, IX = null, live = {}, liveT = 0, busy = 0;
   var KIND = { fish: ['fish', 'Fish & seafood'], bars: ['sunrise', 'Beach & waterfront bar'], water: ['bowl', 'By the water'], food: ['bowl', 'Restaurant'], camp: ['leaf', 'Campsite'] };
+  /* 24.9.53: the world layer – every class of DipMapper's ontology (water/world, filled by the nightly OpenStreetMap pass) */
+  var GRP = { fish: 'eat', bars: 'drink', water: 'eat', food: 'eat', camp: 'stay' }, GCOL = {}, GOFF = {}, WIX = null, wl = {}, PH = null, fbar = null;
+  function wIndex() { if (!WIX) WIX = fetch('/water/world/index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (ix) {
+      (ix.classes || []).forEach(function (c) { KIND[c[0]] = [c[3], c[2]]; GRP[c[0]] = c[1]; }); (ix.groups || []).forEach(function (g) { GCOL[g[0]] = g[3]; }); W.DMWorldIx = ix; filters(ix); return ix; }); return WIX; }
+  function photos() { if (!PH) PH = fetch('/water/cur/photos.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) { return d.p || {}; }); return PH; }
+  function filters(ix) {
+    if (!btn || fbar || !(ix.groups || []).length) return;
+    fbar = D.createElement('div'); fbar.className = 'eaF2'; fbar.hidden = !on;
+    fbar.innerHTML = ix.groups.map(function (g) { return '<button type="button" aria-pressed="true" data-g="' + E(g[0]) + '" style="--c:' + E(g[3]) + '">' + ic(g[2]) + '<span>' + E(g[1]) + '</span></button>'; }).join('');
+    btn.parentNode.insertBefore(fbar, note);
+    fbar.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); var g = b.getAttribute('data-g'); GOFF[g] = !GOFF[g]; b.setAttribute('aria-pressed', GOFF[g] ? 'false' : 'true'); sig = ''; draw(); };
+  }
+  function wRow(r) {
+    var id = r[10] ? ({ n: 'node/', w: 'way/', r: 'relation/', a: 'way/' }[r[10][0]] || '') + r[10].slice(1) : 'w' + r[2] + r[3];
+    if (items[id] && items[id].src !== 'w') return;
+    var wp = (r[5] || '').split('|');
+    items[id] = { id: id, k: r[0], n: r[1] || (KIND[r[0]] || KIND.food)[1], la: r[2], lo: r[3], o: r[7] || '', cu: r[11] || '', wb: r[8] || '', ou: (r[9] || '').indexOf('o') >= 0, wc: (r[9] || '').indexOf('w') >= 0,
+      wt: r[4] >= 0 && r[4] <= 1000 ? (r[4] < 60 ? 'Right at ' : r[4] + ' m from ') + (wp[0] ? wp[0] + ' (' + wp[1] + ')' : 'the ' + (wp[1] || 'water')) : '', town: r[6] || '', q: r[12] || '', near: r[4], src: 'w', pk: '',
+      osm: r[10] ? 'https://www.openstreetmap.org/' + id : '' };
+  }
+  function world(v) {
+    if (v.z < 8) return Promise.resolve();
+    return wIndex().then(function (ix) {
+      var have = {}; (ix.tiles || []).forEach(function (k) { have[k] = 1; }); var want = [];
+      for (var a = Math.floor(v.s); a <= Math.floor(v.n); a++) for (var b = Math.floor(v.wst); b <= Math.floor(v.e); b++) { var k = a + '_' + b; if (have[k] && !wl[k]) want.push(k); }
+      return Promise.all(want.slice(0, 16).map(function (k) { wl[k] = 1;
+        return fetch('/water/world/' + k.split('_')[0] + '/' + k + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { (d && d.e || []).forEach(wRow); }).catch(function () { wl[k] = 0; }); }));
+    });
+  }
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ic(n) { return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + n + '"/></svg>'; }
   function S() { try { return state; } catch (e) { return null; } }           /* the swim map's own state (js/app.js) */
@@ -23,14 +52,15 @@
     var p = x.center || x, t = x.tags || x;
     var name = t.name || x.n; if (!name || p.lat == null && x.la == null) return;
     var id = x.id && x.type ? x.type + '/' + x.id : (x.id || name + p.lat);
-    if (items[id] && items[id].k === 'fish') return;
+    if (k === 'all') k = (x.t && KIND[x.t]) ? x.t : 'restaurant';
+    if (items[id] && (items[id].k === 'fish' || items[id].src === 'w')) { if (items[id].src === 'w' && x.im) items[id].im = x.im; return; }
     items[id] = { id: id, k: k, n: name, la: p.lat != null ? p.lat : x.la, lo: p.lon != null ? p.lon : x.lo,
       o: t.opening_hours || x.o || '', cu: (t.cuisine || x.cu || '').replace(/_/g, ' ').replace(/;/g, ', '), wb: t.website || t['contact:website'] || x.wb || '',
-      pk: t['dm:parking'] || '', wt: t['dm:water'] || '', ou: t.outdoor_seating === 'yes' || x.ou, osm: x.type ? 'https://www.openstreetmap.org/' + x.type + '/' + x.id : (x.id ? 'https://www.openstreetmap.org/' + x.id : '') };
+      pk: t['dm:parking'] || '', wt: t['dm:water'] || '', ou: t.outdoor_seating === 'yes' || x.ou, im: x.im || '', osm: x.type ? 'https://www.openstreetmap.org/' + x.type + '/' + x.id : (x.id ? 'https://www.openstreetmap.org/' + x.id : '') };
   }
   function baked(v) {
     if (!IX) IX = fetch('/water/osm/index.json').then(function (r) { return r.ok ? r.json() : { k: [] }; }).catch(function () { return { k: [] }; });
-    return IX.then(function (ix) {
+    return Promise.all([world(v), IX]).then(function (aa) { var ix = aa[1];
       var want = (ix.k || []).filter(function (k) { var a = k.split('_').map(Number); return a[0] > v.s - 0.1 && a[0] < v.n + 0.1 && a[1] > v.wst - 0.1 && a[1] < v.e + 0.1 && !loaded[k]; }).slice(0, 8);
       return Promise.all(want.map(function (k) {
         loaded[k] = 1;
@@ -41,10 +71,11 @@
     });
   }
   function liveSearch(v) {
+    if (!userOn && v.z < 15) return Promise.resolve();   /* 24.9.53: the live OpenStreetMap search runs once the visitor turns the layer on or zooms right in – the checked-in-advance places show for everyone */
     if (!W.DMNear || v.z < 13) return Promise.resolve();
     var key = [v.s, v.wst, v.n, v.e].map(function (x) { return x.toFixed(2); }).join(',');
     if (live[key]) return live[key];
-    return (live[key] = Promise.all(['fish', 'bars', 'water', 'camp'].map(function (k) {
+    return (live[key] = Promise.all(['fish', 'bars', 'water', 'camp'].concat(v.z >= 14 ? ['all'] : []).map(function (k) {
       return DMNear.bbox(k, v.s, v.wst, v.n, v.e).then(function (a) { a.forEach(function (x) { add(k, x); }); }).catch(function () {});
     })));
   }
@@ -56,22 +87,23 @@
   function draw() {
     var v = view(); if (!v || !layer) return;
     var h = '', n = 0, cell = {}, G = v.z >= 15 ? 0 : 26;
-    Object.keys(items).sort(function (a, b) { return (items[a].k === 'fish' ? 0 : 1) - (items[b].k === 'fish' ? 0 : 1); }).forEach(function (id) {
-      var x = items[id]; if (x.la < v.s || x.la > v.n || x.lo < v.wst || x.lo > v.e) return;
+    function rank(x) { return (x.k === 'fish' || x.k === 'bars' || x.k === 'beachbar' ? 0 : 2) + (x.near >= 0 && x.near <= 300 || x.wt ? 0 : 1); }
+    Object.keys(items).sort(function (a, b) { return rank(items[a]) - rank(items[b]); }).forEach(function (id) {
+      var x = items[id]; if (GOFF[GRP[x.k] || 'eat']) return; if (x.la < v.s || x.la > v.n || x.lo < v.wst || x.lo > v.e) return;
       var p = P(x.la, x.lo, v.z), l = p[0] - v.x0, t = p[1] - v.y0; n++;
       if (G) { var c = Math.floor(l / G) + '_' + Math.floor(t / G); if (cell[c]) return; cell[c] = 1; }   /* one pin per small square until zoomed in: no pile-ups */
-      h += '<button type="button" class="eaPin k-' + x.k + '" data-id="' + E(id) + '" style="left:' + l.toFixed(1) + 'px;top:' + t.toFixed(1) + 'px" aria-label="' + E(x.n) + '">' + ic((KIND[x.k] || KIND.food)[0]) + '</button>';
+      h += '<button type="button" class="eaPin k-' + x.k + '" data-id="' + E(id) + '" style="' + (GCOL[GRP[x.k]] && !/^(fish|bars|water)$/.test(x.k) ? 'background:' + GCOL[GRP[x.k]] + ';' : '') + 'left:' + l.toFixed(1) + 'px;top:' + t.toFixed(1) + 'px" aria-label="' + E(x.n) + '">' + ic((KIND[x.k] || KIND.food)[0]) + '</button>';
     });
     layer.innerHTML = h;
     return n;
   }
   function refresh() {
     var v = view(); if (!v) return;
-    if (v.z < 11) { layer.innerHTML = ''; status('Zoom in to see restaurants and bars by the water'); return; }
-    var my = ++busy; status('Finding restaurants, bars and campsites by the water …', 1);
+    if (v.z < 11) { layer.innerHTML = ''; status('Zoom in to see places to eat, drink, stay and explore'); return; }
+    var my = ++busy; status('Finding places to eat, drink, stay and explore …', 1);
     baked(v).then(function () { if (my === busy) draw(); return new Promise(function (ok) { needNear(ok); }); }).then(function () { return liveSearch(v); }).then(function () {
       if (my !== busy) return; var n = draw();
-      status(n ? n + ' places to eat, drink or camp in view – tap one' : (v.z < 13 ? 'Zoom in further to search this area live' : 'No mapped restaurants, bars or campsites by the water in this view'));
+      status(n ? n + ' places in view – tap one' + (v.z < 14 ? ' · zoom in for every restaurant, bar and café' : '') : (v.z < 13 ? 'Zoom in further to search this area live' : 'Nothing mapped in this view yet'));
       if (n) setTimeout(function () { if (my === busy) status(''); }, 3500);
     });
   }
@@ -80,25 +112,27 @@
     var x = items[id]; if (!x) return;
     var k = KIND[x.k] || KIND.food, op = x.o ? openNow(x.o) : null;
     var dir = 'https://www.openstreetmap.org/directions?to=' + x.la.toFixed(5) + '%2C' + x.lo.toFixed(5);
-    sheet.innerHTML = '<button type="button" class="eaX" aria-label="Close">×</button><p class="eaK k-' + x.k + '">' + ic(k[0]) + k[1] + (x.cu ? ' · ' + E(x.cu) : '') + '</p><h3>' + E(x.n) + '</h3>' +
+    var lead = (x.src === 'w' ? k[1] + (x.town ? ' in ' + x.town : '') + (x.wt ? ', ' + x.wt.charAt(0).toLowerCase() + x.wt.slice(1) : '') + '.' + (x.ou ? ' Tables outside.' : '') + (x.wc ? ' Step-free access mapped.' : '') : '');
+    sheet.innerHTML = '<button type="button" class="eaX" aria-label="Close">×</button>' + (x.im ? '<img class="eaPh" src="' + E(x.im) + '" alt="' + E(x.n) + '" loading="lazy" decoding="async" width="480" height="270" onerror="this.remove()">' : '') + '<p class="eaK k-' + x.k + '">' + ic(k[0]) + k[1] + (x.cu && k[1].toLowerCase().indexOf(x.cu.toLowerCase()) < 0 ? ' · ' + E(x.cu) : '') + '</p><h3>' + E(x.n) + '</h3>' + (lead ? '<p class="eaD">' + E(lead) + '</p>' : '') +
       '<ul class="eaF">' + (x.o ? '<li>' + ic('calendar') + (op === true ? '<b class="eaOpen">Open now</b> · ' : op === false ? '<b class="eaShut">Closed now</b> · ' : '') + E(x.o) + '</li>' : '<li>' + ic('calendar') + 'Opening hours not mapped – check before you go</li>') +
-      (x.wt ? '<li>' + ic('wave') + 'By the ' + E(x.wt) + '</li>' : '') + (x.ou ? '<li>' + ic('sunrise') + 'Outdoor seating</li>' : '') + (x.pk ? '<li><span class="eaP">P</span>Parking ' + E(x.pk) + '</li>' : '') + '</ul>' +
+      (x.wt && x.src !== 'w' ? '<li>' + ic('wave') + 'By the ' + E(x.wt) + '</li>' : '') + (x.ou ? '<li>' + ic('sunrise') + 'Outdoor seating</li>' : '') + (x.pk ? '<li><span class="eaP">P</span>Parking ' + E(x.pk) + '</li>' : '') + '</ul>' +
       '<p class="eaA"><a href="' + dir + '" target="_blank" rel="noopener">' + ic('pin') + ' Directions</a>' + (/^https?:\/\//.test(x.wb) ? '<a href="' + E(x.wb) + '" target="_blank" rel="noopener nofollow">' + ic('globe') + ' Website</a>' : '') + (x.osm ? '<a href="' + x.osm + '" target="_blank" rel="noopener">' + ic('map') + ' Map entry</a>' : '') + '</p>' +
       '<p class="eaC">© OpenStreetMap contributors · hours as mapped</p>';
     sheet.hidden = false; sheet.querySelector('.eaX').onclick = function () { sheet.hidden = true; };
+    if (!x.im && x.q) photos().then(function (p) { var f = p[x.q]; if (!f || x.im) return; x.im = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + f + '?width=480'; if (!sheet.hidden && sheet.querySelector('h3') && sheet.querySelector('h3').textContent === x.n) show(id); });
   }
   function toggle(v) {
-    on = v == null ? !on : v; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('on', on);
-    layer.hidden = !on; if (!on) { sheet.hidden = true; status(''); busy++; return; }
+    on = v == null ? !on : v; if (v == null) { try { localStorage.setItem('dm_eat_layer', on ? 'on' : 'off'); } catch (e) {} } btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('on', on);
+    layer.hidden = !on; if (fbar) fbar.hidden = !on; if (on) wIndex(); if (!on) { sheet.hidden = true; status(''); busy++; return; }
     sig = ''; refresh();
   }
   function mount() {
     map = D.getElementById('map'); if (!map || !S()) return false;
     if (!btn || !D.body.contains(btn)) {
       var bar = D.createElement('div'); bar.className = 'eaBar';
-      bar.innerHTML = '<button type="button" class="eaBtn' + (on ? ' on' : '') + '" aria-pressed="' + on + '">' + ic('bowl') + '<span><b>Eat, drink &amp; camp</b><small>by the water</small></span></button><p class="eaNote" aria-live="polite" hidden></p>';
+      bar.innerHTML = '<button type="button" class="eaBtn' + (on ? ' on' : '') + '" aria-pressed="' + on + '">' + ic('bowl') + '<span><b>Eat, drink, stay &amp; explore</b><small>everything around you</small></span></button><p class="eaNote" aria-live="polite" hidden></p>';
       map.appendChild(bar);
-      btn = bar.querySelector('.eaBtn'); note = bar.querySelector('.eaNote'); btn.onclick = function (e) { e.preventDefault(); e.stopPropagation(); toggle(); };
+      btn = bar.querySelector('.eaBtn'); note = bar.querySelector('.eaNote'); btn.onclick = function (e) { e.preventDefault(); e.stopPropagation(); userOn = true; toggle(); };
     }
     return true;
   }
@@ -141,7 +175,9 @@
   function start() {
     if (!mount()) return setTimeout(start, 300);
     ensureLayer(); loop();
-    if (/[?&]eat=1\b/.test(location.search)) setTimeout(function () { toggle(true); }, 600);
+    var pref = null; try { pref = localStorage.getItem('dm_eat_layer'); } catch (e) {}
+    if (/[?&]eat=1\b/.test(location.search)) userOn = true;
+    if (pref !== 'off') setTimeout(function () { toggle(true); }, 600);   /* 24.9.53: on by default – places to eat, drink, stay and explore show on the live map at once */
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })(window, document);

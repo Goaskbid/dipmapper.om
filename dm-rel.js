@@ -196,3 +196,9 @@ window.DM_TOUR_V='dee8bd66c26b';
 (function(W,D){function go(){if(!D.querySelector('section.dmTabMap')||D.getElementById('dmDiscoJs'))return;var s=D.createElement('script');s.id='dmDiscoJs';s.src='/dm-disco.js?v=62a2675ac87b';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
 /* 24.9.48 – long card grids show the first six on phones, the rest one tap away (nothing removed) */
 (function(W,D){function go(){if(W.innerWidth>700)return;[].forEach.call(D.querySelectorAll('.rgDest,.gdHub,.hxG'),function(g){var k=[].slice.call(g.children);if(k.length<=7||g.__cl)return;g.__cl=1;k.slice(6).forEach(function(c){c.classList.add('dmClampH')});var b=D.createElement('button');b.type='button';b.className='dmClampB';b.textContent='Show all '+k.length;b.onclick=function(){k.forEach(function(c){c.classList.remove('dmClampH')});b.remove()};g.insertAdjacentElement('afterend',b)})}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
+
+/* 24.9.53 explainer video: click to play, nothing loads before */
+(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vdP');if(!b)return;e.preventDefault();
+var v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=b.querySelector('img').src;v.className='vdV';
+v.innerHTML='<source src="'+b.dataset.src+'" type="video/mp4"><track kind="captions" srclang="en" label="English" src="'+b.dataset.vtt+'" default>';
+b.replaceWith(v);var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});});})();

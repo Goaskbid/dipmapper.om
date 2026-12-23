@@ -96,7 +96,7 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import list_enrich, link_fix; list_enrich.run(); link_fix.run(); add('house-reef-hotels.html', 'home-index.json')  # 24.9.45
     import subprocess as _sp9; _sp9.run([sys.executable, '_tools/wild_cards.py', '.'], check=False); add('wildlife-calendar.html')  # 24.9.45 wildlife picture cards
     _hu.run(); _hu.fill(); _hu.dedupe(); add('hl', 'danger-zones.html', 'night-sky.html', 'trips.html')  # new guide pages get the shared hero and their own photo search
-    import map_bind, home_v2, intro_build, atlas_map; map_bind.run(); home_v2.run(); atlas_map.run(); intro_build.run(); add('water-atlas.html', 'wetlands-explorer.html', 'guides/index.html', 'rankings.html', 'fish-restaurants.html', 'house-reef-hotels.html', 'index.html', 'waterfront-towns.html', 'sx', *intro_build.T)
+    import map_bind, home_v2, intro_build, atlas_map, video_embed; map_bind.run(); home_v2.run(); video_embed.run(); atlas_map.run(); intro_build.run(); add('water-atlas.html', 'wetlands-explorer.html', 'guides/index.html', 'rankings.html', 'fish-restaurants.html', 'house-reef-hotels.html', 'index.html', 'waterfront-towns.html', 'sx', *intro_build.T)
     import count_sync; add('rankings.html', 'counts.json', *count_sync.run(), *count_sync.facts())
     import onto_panel; add(*onto_panel.run())
     import dive_cond; add(*dive_cond.run())  # 24.9.49: dive conditions on every dive, snorkel and wreck page  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages
@@ -126,9 +126,20 @@ try:  # 24.9.29: press monitor – DipMapper's own configuration and archive (_t
     pm = press.run('dipmapper', 240)
     add('water/press', '_tools/press/dipmapper-register.json', 'press-coverage.html'); stage('press', True, '%d published, %d verified' % (pm['published'], pm['verified']))
 except Exception as e: stage('press', False, e)
+VID_MIN = 0
+try:  # 24.9.53: the explainer video is filmed again when the site changes in a major way (menu, or a headline count by 10 %), at most every 30 days.
+    # It runs before the preload and the preload gives up the same minutes that night, so the job never gets closer to its 90-minute limit.
+    import video_build; _v0 = time.time()
+    add('media', 'index.html', 'press.html', 'video.html', 'video-sitemap.xml', 'llms.txt', 'about.html', 'capabilities.html', 'facts.html', *video_build.run())
+    VID_MIN = (time.time() - _v0) / 60
+except Exception as e: print('video not checked:', e)
 try:  # 24.9.17: preload first (50 minutes at most since 24.9.51) so the busy public map servers are never the only source
     import preload
-    preload.main(50)  # 24.9.51: 50 minutes (was 28) so the worldwide pass finishes in about half the time; the job limit stays 90
+    preload.main(max(10, 50 - VID_MIN))  # 24.9.51: 50 minutes (was 28) so the worldwide pass finishes in about half the time; the job limit stays 90
+    try:
+        import world; world.seed('.'); add(*world.pagelinks('.'))  # 24.9.53: the world layer – town venue files and preloaded places at once; the extract passes add the rest
+    except Exception as e: print('world seed skipped -', e)
+    add('water/world')
     add('water/pre', 'water/xs/sail.json', 'water/xs/kite.json', 'water/xs/wind.json', 'water/xs/surf.json', '_tools/preload-state.json')
     stage('preload', os.path.isdir('water/pre'), '%d tile files' % sum(len(f) for _, _, f in os.walk('water/pre')) if os.path.isdir('water/pre') else 'no tiles written')
 except Exception as e: stage('preload', False, e)
@@ -173,6 +184,9 @@ try:  # 24.8: restaurants and bars live on the swim map ("Eat & drink" layer), w
 except Exception as e: print('venue index not written:', e)
 def left(cap):  # minutes this step may use, always inside the 90-minute job limit
     return max(0, min(cap, (T0 + 78 * 60 - time.time()) / 60))
+try:  # 24.9.53: the coverage page – DipMapper's reach counted every night, next to the leaders' published figures
+    import coverage_build; add(*coverage_build.run())
+except Exception as e: print('coverage not built:', e)
 try:
     import photo_bake; m = left(20)
     if m > 3: photo_bake.main(m)  # photos found in advance: hero and card pictures show at once

@@ -18,6 +18,7 @@
     fish: function (A) { return 'nwr' + A + '[amenity~"^(restaurant|fast_food)$"][cuisine~"seafood|fish|oyster",i][name];'; },
     camp: function (A) { return 'nwr' + A + '[tourism~"^(camp_site|caravan_site)$"][name];'; },
     dive: function (A) { return 'nwr' + A + '[sport~"scuba_diving|free_diving|diving"][name];nwr' + A + '[shop=scuba_diving][name];nwr' + A + '[amenity=dive_centre][name];'; },
+    all: function (A) { return 'nwr' + A + '[amenity~"^(restaurant|bar|pub|cafe|biergarten|fast_food|ice_cream)$"][name];'; },  /* 24.9.53: every named place to eat and drink in view, inland too */
     water: function (A) { return 'nwr' + A + '[amenity~"^(restaurant|bar|cafe)$"][name~"lake|lac|lago|see|sea|mare|meer|port|porto|harbour|harbor|hafen|haven|marina|quai|quay|kai|ufer|shore|beach|plage|strand|playa|spiaggia|praia|bay|baia|bahia|pier|jetty|fisch|fish|poisson|pesce|pescado|peixe|ocean|island|isla|isola|lido",i];'; }
   };
   var RAD = { dive: 25000, bars: 6000, piers: 8000, fish: 8000, water: 2500, camp: 6000 };
@@ -39,6 +40,7 @@
     if(t.man_made==='pier')return 'Pier';
     if(t.leisure==='beach_resort')return 'Beach club';
     if(k==='fish'||(k==='food'&&/seafood|fish|oyster/i.test(t.cuisine||'')))return /oyster/i.test(t.cuisine)?'Oyster bar':/fish_and_chips/i.test(t.cuisine)?'Fish & chips':'Seafood restaurant';
+    if(k==='all')return /seafood|fish|oyster|sushi/i.test(t.cuisine||'')?'fish':({restaurant:'restaurant',bar:'bar',pub:'pub',cafe:'cafe',biergarten:'beergarden',fast_food:'snack',ice_cream:'icecream'})[t.amenity]||'restaurant';
     if(k==='water'||k==='food')return ({bar:'Bar',cafe:'Café',restaurant:'Restaurant'})[t.amenity]?({bar:'Bar',cafe:'Café',restaurant:'Restaurant'})[t.amenity]+' by the water':'By the water';
     return ({bar:'Beach bar',cafe:'Beach café',restaurant:'Beach restaurant',pub:'Pub',biergarten:'Beer garden'})[t.amenity]||'Beach bar';
   }
@@ -127,8 +129,8 @@
     if(span<=0||span>3||n-s>3)return Promise.reject(Error('Zoom in for a bounded OSM search'));
     var west=((w+180)%360+360)%360-180,east=west+span;
     var bounds=east>180?[[s,west,n,180],[s,-180,n,east-360]]:[[s,west,n,east]];
-    var q='[out:json][timeout:25];('+bounds.map(function(b){return F[k]('('+b.map(function(v){return v.toFixed(3)}).join(',')+')')}).join('')+');out center 150;';
-    return get(q).then(function(j){var a=items(j,k);a.limited=j.elements.length>=150;return a});
+    var lim=k==='all'?400:150,q='[out:json][timeout:25];('+bounds.map(function(b){return F[k]('('+b.map(function(v){return v.toFixed(3)}).join(',')+')')}).join('')+');out center '+lim+';';
+    return get(q).then(function(j){var a=items(j,k);a.limited=j.elements.length>=lim;return a});
   }
   function safeWebsite(v){try{var u=new URL(v);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:''}catch(e){return ''}}
   function validStored(c){return c&&c.version===4&&number(c.at)&&c.at<=Date.now()&&Date.now()-c.at<TTL&&Array.isArray(c.rows)&&c.rows.every(function(x){return x&&point(x.la,x.lo)&&typeof x.n==='string'&&typeof x.t==='string'&&/^(node|way|relation)\/[1-9]\d*$/.test(x.id)&&(!x.wb||!!safeWebsite(x.wb))})}

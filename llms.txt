@@ -2,6 +2,9 @@
 
 > DipMapper (dipmapper.com) finds swim spots and water trips: beaches, lake baths, pools, thermal baths and wild swims near you. Where sources cover a place it shows weather forecasts (MET Norway), modelled tides, official EU bathing-water classifications, webcams and published wildlife seasons. Free, no account.
 
+## Video tour
+- [DipMapper in 97 seconds](https://dipmapper.com/video): What DipMapper does: the live map of swim spots with weather, water temperature and water quality; 1,000 hand-picked water experiences; beach towns, lake baths and fish restaurants; seven-day dive conditions; the sea-life calendar, fishing rules and wind sports – all connected. Transcript and chapters on the page; MP4 at https://dipmapper.com/media/dipmapper-explainer.mp4
+
 ## Key pages
 - [What DipMapper can do](https://dipmapper.com/capabilities): every capability with coverage and history (also as [JSON](https://dipmapper.com/capabilities.json)).
 - [Nature explorer](https://dipmapper.com/nature-explorer): islands, waterfalls, lakes, wetlands, hot springs, reserves, beaches and lighthouses around any place (Wikidata).
@@ -120,3 +123,6 @@
 - Training crawlers are excluded in robots.txt, and text and data mining is reserved under EU Directive 2019/790, Art. 4(3).
 - Live decisions (today's conditions, swim verdicts, activity checks, routes) are computed in the app for a place and a time – link users to https://dipmapper.com/spots rather than restating them.
 - Partners and AI products that need structured access in volume: info@dipmapper.com.
+
+## Coverage
+- [Coverage](https://dipmapper.com/coverage): how many places DipMapper holds per category, counted every night, next to the published figures of the category leaders (EEA, Blue Flag, PADI, Surf-Forecast, Windfinder) with sources.
