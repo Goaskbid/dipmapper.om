@@ -3151,8 +3151,8 @@
    "status": "done",
    "evidence": [
     [
-     "coverage.html",
-     "How far DipMapper reaches"
+     "benchmark.html",
+     "Category by category"
     ],
     [
      "_tools/coverage_build.py",
@@ -3408,6 +3408,61 @@
     ]
    ],
    "note": "PC: the layer switch and its groups on one line above the map. Tablet and phone: the map comes first, right under the header, then the switches (icons in one row), then the list."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "10:08",
+   "requirement": "Merge the coverage and the benchmark pages",
+   "status": "done",
+   "evidence": [
+    [
+     "benchmark.html",
+     "Benchmark and coverage"
+    ],
+    [
+     "coverage.html",
+     "now part of How DipMapper compares"
+    ],
+    [
+     "_tools/coverage_build.py",
+     "merged into /benchmark"
+    ]
+   ],
+   "note": "One page, dipmapper.com/benchmark: world map of our data first, then features, catalogue size, category by category, growth, where we lead and where we are behind. The old /coverage address forwards there."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "10:13",
+   "requirement": "Show the progress charts",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/coverage_build.py",
+     "progress charts, one line per measure"
+    ],
+    [
+     "_tools/coverage-history.json",
+     "\"pages\""
+    ]
+   ],
+   "note": "Four charts on /benchmark – places on the map, pages published, directory entries, ranked experiences – backfilled from the repository history since October and extended every night, plus automatic milestones."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "10:15",
+   "requirement": "Sites still cut off on PC",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "a map that is the core of a page never runs past the bottom of the screen"
+    ],
+    [
+     "dm-rel.css",
+     "pages built around a map open with a compact header"
+    ]
+   ],
+   "note": "Every page built around a map now has the whole map on the first screen: measured on 11 pages at 1,916×1,105, 1,440×900, 1,366×768, 1,024×768, 768×1,024 and 390×844 – 66 of 66 inside the window. Compact page header, extra header text moved just below the map, the map grows as the page scrolls; on phones the map comes before its filters."
   }
  ]
 }

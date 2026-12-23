@@ -53,30 +53,52 @@ def dots(cells):
     return out
 
 def fmt(n): return format(int(n), ',')
-def build():
+MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+def dlab(d): return '%d %s' % (int(d[8:]), MON[int(d[5:7]) - 1])
+def charts(H):
+    """24.9.53: progress charts, one line per measure, read from the nightly history (backfilled from the repository's own history)."""
+    S = [('on_map', 'Places on the map', '#0b8a80'), ('pages', 'Pages published', '#1d6fd6'), ('directory', 'Places with a written directory entry', '#e8590c'), ('experiences', 'Ranked water experiences', '#7048e8')]
+    out = ''
+    for k, title, col in S:
+        P = [(h['d'], h[k]) for h in H if h.get(k)]
+        clean = []
+        for d, v in P:   # a day whose data was briefly missing is left out, not drawn as a drop
+            if clean and v < 0.6 * clean[-1][1]: continue
+            clean.append((d, v))
+        if len(clean) < 2: continue
+        import datetime
+        t0 = datetime.date.fromisoformat(clean[0][0]); t1 = datetime.date.fromisoformat(clean[-1][0]); span = max(1, (t1 - t0).days)
+        hi = max(v for _, v in clean); W, Hh = 560, 150
+        X = lambda d: 58 + (datetime.date.fromisoformat(d) - t0).days / span * (W - 90)
+        Y = lambda v: 10 + (1 - v / hi) * (Hh - 40)
+        pts = ' '.join('%.1f,%.1f' % (X(d), Y(v)) for d, v in clean)
+        area = 'M%.1f,%.1f L%s L%.1f,%.1f Z' % (X(clean[0][0]), Y(0), pts.replace(' ', ' L'), X(clean[-1][0]), Y(0))
+        grid = ''.join('<line x1="58" x2="%d" y1="%.1f" y2="%.1f" stroke="#e3ecea"/><text x="52" y="%.1f" text-anchor="end">%s</text>' % (W - 30, Y(hi * f), Y(hi * f), Y(hi * f) + 4, fmt(hi * f) if hi * f >= 1000 or f == 0 else fmt(hi * f)) for f in (0, .5, 1))
+        xl = ''.join('<text x="%.1f" y="%d" text-anchor="middle">%s</text>' % (X(d), Hh - 8, dlab(d)) for d in (clean[0][0], clean[len(clean) // 2][0], clean[-1][0]))
+        out += ('<figure class="pgC"><figcaption><b>%s</b><span>%s now · %s on %s</span></figcaption><svg viewBox="0 0 %d %d" role="img" aria-label="%s, %s to %s">%s'
+                '<path d="%s" fill="%s" opacity=".12"/><polyline points="%s" fill="none" stroke="%s" stroke-width="2.5" stroke-linejoin="round"/><circle cx="%.1f" cy="%.1f" r="4" fill="%s"/>%s</svg></figure>') % (
+            E(title), fmt(clean[-1][1]), fmt(clean[0][1]), dlab(clean[0][0]), W, Hh, E(title), dlab(clean[0][0]), dlab(clean[-1][0]), grid, area, col, pts, col, X(clean[-1][0]), Y(clean[-1][1]), col, xl)
+    ms = []
+    for k, title, steps in (('on_map', 'places on the map', (25000, 50000, 75000, 100000, 150000, 200000)), ('pages', 'pages published', (500, 1000, 2000, 3000, 5000)),
+                            ('directory', 'directory entries', (5000, 10000, 20000)), ('experiences', 'ranked experiences', (500, 1000, 2000)), ('eu_bathing', 'official EU bathing waters on the map', (22000,))):
+        for st in steps:
+            hit = next((h['d'] for h in H if (h.get(k) or 0) >= st), None)
+            if hit: ms.append((hit, '%s %s' % (fmt(st) if k != 'eu_bathing' else 'All', title)))
+    ms = sorted(set(ms), reverse=True)[:10]
+    mil = '<ol class="pgM">' + ''.join('<li><time>%s</time>%s</li>' % (dlab(d), E(t)) for d, t in ms) + '</ol>' if ms else ''
+    return '<div class="pgW">%s</div>%s' % (out, mil)
+
+def parts():
+    """24.9.53: the coverage sections, merged into /benchmark (owner, 23 Dec 10:08). Keeps one line of totals per day."""
     m, cells = measure(); L = J('_tools/coverage-leaders.json', {'rows': []})
     hp = os.path.join(R, '_tools', 'coverage-history.json'); H = J('_tools/coverage-history.json', []) or []
     day = time.strftime('%Y-%m-%d')
-    row = {'d': day, 'on_map': m['on_map'], 'world': m['world'], 'directory': m['directory']}
-    H = [h for h in H if h.get('d') != day] + [row]; H = H[-400:]
+    try: pages = open(os.path.join(R, 'sitemap.xml'), encoding='utf8').read().count('<loc>')
+    except Exception: pages = None
+    row = {'d': day, 'on_map': m['on_map'], 'world': m['world'], 'directory': m['directory'], 'water_places': m['water_places'], 'eu_bathing': m['eu_bathing'], 'experiences': m['experiences']}
+    if pages: row['pages'] = pages
+    H = [h for h in H if h.get('d') != day] + [row]; H = sorted(H, key=lambda h: h['d'])[-500:]
     json.dump(H, open(hp, 'w'), separators=(',', ':'))
-    tpl = os.path.join(R, 'about.html')
-    if not os.path.exists(tpl): return []
-    s = open(tpl, encoding='utf8').read()
-    title = 'DipMapper coverage – how far the map reaches, measured every night'
-    desc = '%s places on the map: %s official EU bathing waters, %s water places and %s places to eat, stay and explore – next to the published figures of the category leaders.' % (fmt(m['on_map']), fmt(m['eu_bathing']), fmt(m['water_places']), fmt(m['world']))
-    for a, b in ((r'<title>.*?</title>', '<title>%s</title>' % E(title)), (r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % E(desc)),
-                 (r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://dipmapper.com/coverage">'), (r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % E(title)),
-                 (r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % E(desc)), (r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="https://dipmapper.com/coverage">')):
-        s = re.sub(a, b.replace('\\', '\\\\'), s, count=1, flags=re.S)
-    s = re.sub(r'<script type="application/ld\+json">.*?</script>', '', s, flags=re.S)
-    ds = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'DipMapper coverage', 'description': desc, 'url': 'https://dipmapper.com/coverage', 'dateModified': day,
-          'creator': {'@type': 'Organization', 'name': 'DipMapper', 'url': 'https://dipmapper.com/'}, 'license': 'https://opendatacommons.org/licenses/odbl/1-0/',
-          'variableMeasured': [{'@type': 'PropertyValue', 'name': k, 'value': v} for k, v in (('places on the map', m['on_map']), ('EU bathing waters', m['eu_bathing']), ('water places', m['water_places']), ('places to eat, stay and explore', m['world']))]}
-    s = s.replace('</head>', '<script type="application/ld+json">%s</script></head>' % json.dumps(ds, ensure_ascii=False), 1)
-    tiles = ''.join('<p><b>%s</b><span>%s</span></p>' % (fmt(v), E(t)) for v, t in (
-        (m['on_map'], 'places on the map'), (m['eu_bathing'], 'official EU bathing waters, all of them'), (m['experiences'], 'ranked water experiences in %d countries' % m['experience_countries']),
-        (m['directory'], 'places with a written entry in the directory'), (m['world_classes'], 'kinds of place the nightly pass looks for')))
     rows = ''
     for r in L['rows']:
         ours = m.get(r['ours'], 0); lead = r.get('figure') or 0
@@ -90,48 +112,29 @@ def build():
         cls = 'up' if verdict.startswith(('Ahead', 'Live', 'Level')) else 'dn'
         rows += ('<article class="cvR"><header>%s<h3>%s</h3><em class="cvV %s">%s</em></header><p class="cvO"><b>%s</b> %s</p>%s<p>%s</p>%s</article>'
                  % (I(r['icon']), E(r['area']), cls, verdict, fmt(ours), E(r['ours_label']), bars, E(r['read']), src))
-    # growth line
-    pts = [h['on_map'] for h in H]; svg = ''
-    if len(pts) >= 2:
-        lo, hi = min(pts), max(pts); rng = (hi - lo) or 1
-        xy = ' '.join('%.1f,%.1f' % (i / (len(pts) - 1) * 600, 110 - (v - lo) / rng * 100) for i, v in enumerate(pts))
-        svg = '<svg viewBox="0 -5 600 125" class="cvG" role="img" aria-label="Places on the map, night by night"><polyline points="%s" fill="none" stroke="#0b6e7f" stroke-width="3"/></svg>' % xy
-    grow = svg or '<p class="cvS">The growth line starts with the first nights of measuring (since %s).</p>' % E(H[0]['d'])
-    main = ('<main class="shell" id="main"><nav class="dmCrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Coverage</span></nav>'
-            '<section class="cvHero"><svg viewBox="-180 -90 360 160" class="cvMap" role="img" aria-label="Where DipMapper has data: water places, official bathing waters and places to eat, stay and explore">'
-            '<image href="/img/land-110m.svg" x="-180" y="-90" width="360" height="180" opacity=".35"/>%s</svg>'
-            '<div class="cvHx"><span class="vdK">Coverage · measured %s</span><h1>How far DipMapper reaches</h1><p class="lede">Counted from the site’s own data every night, and set next to the figures the leaders of each category publish themselves. Where a leader is ahead, it says so.</p>'
-            '<p class="cvKey"><i style="--c:#3fb8ac"></i>Water places <i style="--c:#6fb7ff"></i>Official bathing waters <i style="--c:#ffb05a"></i>Eat, stay and explore</p></div></section>'
-            '<div class="cvT">%s</div>'
-            '<h2>Category by category</h2><div class="cvRs">%s</div>'
-            '<h2>Growing night by night</h2>%s<p class="cvS">%s places on the map tonight. The nightly pass reads OpenStreetMap region by region against DipMapper’s list of %d kinds of place, links each one to the nearest beach, pier or town, and adds what is new.</p>'
-            '<h2>How this is counted</h2><p>DipMapper’s figures are the places in the files the site serves: the official bathing waters reported to the European Environment Agency, the water places and the places to eat, stay and explore read from OpenStreetMap (© OpenStreetMap contributors, ODbL), and the hand-checked experiences and directory entries. A leader’s figure is quoted as that company or body publishes it, with the link and the day it was checked; the categories do not always measure the same thing, and each row says how they differ. Nothing here is an estimate.</p>'
-            '<p class="vdUp">Updated %s · <a href="/facts">Facts and figures</a> · <a href="/video">Video tour</a> · <a href="/press">Press</a></p></main>') % (
-        dots(cells), day, tiles, rows, grow, fmt(m['on_map']), m['world_classes'], day)
-    i = s.find('<main'); j = s.find('</main>') + 7
-    s = s[:i] + main + s[j:]
-    s = re.sub(r'<section class="thero[^"]*"[^>]*>.*?</section>', '', s, count=1, flags=re.S)  # the about page's own hero and lede do not belong here
-    ch = links()
-    p = os.path.join(R, 'coverage.html')
-    if os.path.exists(p) and open(p, encoding='utf8').read() == s: return ch
-    open(p, 'w', encoding='utf8').write(s); print('coverage: %s places on the map' % fmt(m['on_map'])); return ['coverage.html', '_tools/coverage-history.json'] + ch
+    grow = charts(H)
+    mapsvg = ('<svg viewBox="-180 -90 360 160" class="cvMap" role="img" aria-label="Where DipMapper has data: water places, official bathing waters and places to eat, stay and explore">'
+              '<image href="/img/land-110m.svg" x="-180" y="-90" width="360" height="180" opacity=".35"/>%s</svg>') % dots(cells)
+    return {'m': m, 'day': day, 'rows': rows, 'grow': grow, 'map': mapsvg}
 
-def links():
-    """One link to the coverage page from the press kit, facts, about and llms.txt (idempotent, between markers)."""
+def build():
+    """/coverage now lives inside /benchmark: the old address forwards there (it was live in 24.9.53)."""
+    p = os.path.join(R, 'coverage.html')
+    s = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Coverage – now part of How DipMapper compares</title><meta name="robots" content="noindex,follow">'
+         '<link rel="canonical" href="https://dipmapper.com/benchmark"><meta http-equiv="refresh" content="0; url=/benchmark#categories"><meta name="viewport" content="width=device-width,initial-scale=1">'
+         '<script>location.replace("/benchmark#categories")</script></head><body><p><a href="/benchmark#categories">Coverage is now part of How DipMapper compares</a></p></body></html>')
     out = []
-    blk = '<!--dmCov--><p class="cvLk"><a href="/coverage">%s Coverage: how far DipMapper reaches, next to the category leaders</a></p><!--/dmCov-->' % I('chart')
-    for f in ('press.html', 'facts.html', 'about.html'):
-        p = os.path.join(R, f)
-        if not os.path.exists(p): continue
-        s = open(p, encoding='utf8').read(); o = s
-        if '<!--dmCov-->' in s: s = re.sub(r'<!--dmCov-->.*?<!--/dmCov-->', blk, s, flags=re.S)
-        else: s = s.replace('</main>', blk + '</main>', 1)
-        if s != o: open(p, 'w', encoding='utf8').write(s); out.append(f)
-    p = os.path.join(R, 'llms.txt')
-    if os.path.exists(p):
-        s = open(p, encoding='utf8').read()
-        if '/coverage' not in s:
-            open(p, 'a', encoding='utf8').write('\n## Coverage\n- [Coverage](https://dipmapper.com/coverage): how many places DipMapper holds per category, counted every night, next to the published figures of the category leaders (EEA, Blue Flag, PADI, Surf-Forecast, Windfinder) with sources.\n'); out.append('llms.txt')
+    if not (os.path.exists(p) and open(p, encoding='utf8').read() == s): open(p, 'w', encoding='utf8').write(s); out.append('coverage.html')
+    for f in ('press.html', 'facts.html', 'about.html'):   # the separate coverage links give way to the one benchmark link
+        q = os.path.join(R, f)
+        if not os.path.exists(q): continue
+        t = open(q, encoding='utf8').read(); o = t; t = re.sub(r'<!--dmCov-->.*?<!--/dmCov-->', '', t, flags=re.S)
+        if t != o: open(q, 'w', encoding='utf8').write(t); out.append(f)
+    q = os.path.join(R, 'llms.txt')
+    if os.path.exists(q):
+        t = open(q, encoding='utf8').read(); o = t
+        t = re.sub(r'\n## Coverage\n- \[Coverage\]\(https://dipmapper.com/coverage\)[^\n]*\n', '\n', t)
+        if t != o: open(q, 'w', encoding='utf8').write(t); out.append('llms.txt')
     return out
 
 def run():

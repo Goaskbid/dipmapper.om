@@ -11,7 +11,7 @@ def fmt(n): return format(int(n), ',')
 
 def build():
     B = json.load(open(os.path.join(R, '_tools', 'benchmark.json'), encoding='utf8'))
-    m, _ = cb.measure()
+    C = cb.parts(); m = C['m']
     tok = {k: fmt(v) for k, v in m.items() if isinstance(v, (int, float))}
     T = lambda s: re.sub(r'\{(\w+)\}', lambda x: tok.get(x.group(1), x.group(0)), s)
     P = B['products']; ids = [p['id'] for p in P]
@@ -57,45 +57,53 @@ def build():
     behind = ''.join('<li>%s</li>' % E(T(t)) for t in B['behind'])
     chips = ''.join('<button type="button" data-t="%s" aria-pressed="%s">%s</button>' % (t, 'true' if t == 'all' else 'false', E(n)) for t, n in B['types'])
     main = ('<main class="shell" id="main"><nav class="dmCrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <span>How we compare</span></nav>'
-            '<section class="bmHero"><span class="vdK">Benchmark · %s</span><h1>How DipMapper compares</h1>'
-            '<p class="lede">Facts only. Our figures come from the data the map itself uses; every other figure is the one the product publishes about itself, linked to where it says so. Where we are behind, it says so.</p>'
-            '<p class="bmNav"><a href="#features">Feature by feature</a><a href="#size">Size of the catalogue</a><a href="#lead">Where we lead</a><a href="#behind">Where we are behind</a><a href="/coverage">Coverage by category</a></p></section>'
+            '<section class="cvHero">' + C['map'].replace('%', '%%') + '<div class="cvHx"><span class="vdK">Benchmark and coverage · %s</span><h1>How DipMapper compares</h1>'
+            '<p class="lede">Facts only. Our figures come from the data the map itself uses, counted every night; every other figure is the one the product or body publishes about itself, linked to where it says so. Where we are behind, it says so.</p>'
+            '<p class="cvKey"><i style="--c:#3fb8ac"></i>Water places <i style="--c:#6fb7ff"></i>Official bathing waters <i style="--c:#ffb05a"></i>Eat, stay and explore</p>'
+            '<p class="bmNav"><a href="#features">Feature by feature</a><a href="#size">Size of the catalogue</a><a href="#categories">Category by category</a><a href="#progress">Progress</a><a href="#lead">Where we lead</a><a href="#behind">Where we are behind</a></p></div></section>'
             '<div class="cvT">%s</div>'
             '<h2 id="features">Feature by feature</h2><p class="bmK">Two dots: there in full. One dot: there in part. Empty: not offered. “?”: its own pages do not say – counted as not offered. “paid”: only in a paid plan. Read on each product’s own pages on %s; write to info@dipmapper.com if something has changed and we correct it.</p>'
             '<div class="bmBar"><div class="bmCh" role="group" aria-label="Compare with">%s</div><label class="bmFree"><input type="checkbox" id="bmFree"> Count only what is free</label></div>'
             '<ol class="bmSc" id="bmSc">%s</ol>'
             '<div class="bmTw"><table class="bmT" id="bmT"><thead>%s</thead><tbody>%s</tbody></table></div>'
             '<h2 id="size">How big is the gap? Swim places in the catalogue</h2><p class="bmK">Bars on a log scale. %s</p><div class="szW">%s</div>'
+            '<h2 id="categories">Category by category</h2><p class="bmK">DipMapper against the figure the leader of each category publishes.</p><div class="cvRs">' + C['rows'].replace('%', '%%') + '</div>'
+            '<h2 id="progress">How DipMapper is growing, night by night</h2>' + C['grow'].replace('%', '%%') + '<p class="cvS">' + tok['on_map'] + ' places on the map tonight. The nightly pass reads OpenStreetMap region by region against DipMapper’s list of ' + tok['world_classes'] + ' kinds of place, links each one to the nearest beach, pier or town, and adds what is new.</p>'
             '<div class="bmLB"><section id="lead"><h2>Where DipMapper leads today</h2><ul>%s</ul></section><section id="behind"><h2>Honest view: where we are still behind</h2><ul>%s</ul></section></div>'
-            '<p class="vdUp">Counted %s · <a href="/coverage">Coverage by category</a> · <a href="/facts">Facts and figures</a> · <a href="/press">Press</a></p>'
+            '<h2>How this is counted</h2><p>DipMapper’s figures are the places in the files the site serves: the official bathing waters reported to the European Environment Agency, the water places and the places to eat, stay and explore read from OpenStreetMap (© OpenStreetMap contributors, ODbL), and the hand-checked experiences and directory entries. Every other figure is quoted as its owner publishes it, with the link and the day it was read; the products and categories do not always measure the same thing, and each row says how they differ. Nothing here is an estimate.</p>'
+            '<p class="vdUp">Counted %s · <a href="/facts">Facts and figures</a> · <a href="/video">Video tour</a> · <a href="/press">Press</a></p>'
             '<script>(function(){var D=document,f=D.getElementById("bmFree"),t="all";function up(){D.querySelectorAll("#bmSc li").forEach(function(l){var on=t==="all"||l.dataset.t===t||l.classList.contains("us");l.hidden=!on;var s=+(f.checked?l.dataset.f:l.dataset.s);l.querySelector("b").style.width=s+"%%";l.querySelector("em").textContent=s+"%%"});'
             'var L=[].slice.call(D.querySelectorAll("#bmSc li"));L.sort(function(a,b){return +(f.checked?b.dataset.f:b.dataset.s)-+(f.checked?a.dataset.f:a.dataset.s)});L.forEach(function(l){l.parentNode.appendChild(l)});'
             'var hs=[].slice.call(D.querySelectorAll("#bmT thead th"));hs.forEach(function(h,i){if(!i)return;var on=t==="all"||h.dataset.t===t||h.classList.contains("us");D.querySelectorAll("#bmT tr").forEach(function(r){if(r.classList.contains("bg"))return;var c=r.children[i];if(c)c.hidden=!on})})}'
             'D.querySelectorAll(".bmCh button").forEach(function(b){b.onclick=function(){t=b.dataset.t;D.querySelectorAll(".bmCh button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});up()}});f.onchange=up;up()})();</script></main>') % (
         E(B['checked']), tiles, E(B['checked']), chips, sb, head, body, E(S['note']), bars, lead, behind, E(B['checked']))
     s = open(os.path.join(R, 'about.html'), encoding='utf8').read()
-    title = 'How DipMapper compares – feature by feature with swim, surf, wind and fishing apps'
-    desc = 'DipMapper against Wild Open Water, Swim Guide, Safer Seas & Rivers, Dip, Surfline, Windy and Fishbrain: features, size of the catalogue, where we lead and where we are behind – with sources.'
+    title = 'How DipMapper compares – features and coverage against the leaders'
+    desc = 'DipMapper against Wild Open Water, Swim Guide, Safer Seas & Rivers, Dip, Surfline, Windy and Fishbrain, and against the EEA, Blue Flag, PADI and Windfinder figures: features, coverage, where we lead and where we are behind – with sources.'
     for a, b in ((r'<title>.*?</title>', '<title>%s</title>' % E(title)), (r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % E(desc)),
                  (r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://dipmapper.com/benchmark">'), (r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % E(title)),
                  (r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % E(desc)), (r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="https://dipmapper.com/benchmark">')):
         s = re.sub(a, b.replace('\\', '\\\\'), s, count=1, flags=re.S)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', '', s, flags=re.S)
+    ds = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'DipMapper benchmark and coverage', 'description': desc, 'url': 'https://dipmapper.com/benchmark', 'dateModified': C['day'],
+          'creator': {'@type': 'Organization', 'name': 'DipMapper', 'url': 'https://dipmapper.com/'}, 'license': 'https://opendatacommons.org/licenses/odbl/1-0/',
+          'variableMeasured': [{'@type': 'PropertyValue', 'name': k, 'value': m[v]} for k, v in (('places on the map', 'on_map'), ('EU bathing waters', 'eu_bathing'), ('beaches and bathing places', 'swim_places'), ('places to eat, stay and explore', 'world'))]}
+    s = s.replace('</head>', '<script type="application/ld+json">%s</script></head>' % json.dumps(ds, ensure_ascii=False), 1)
     i = s.find('<main'); j = s.find('</main>') + 7; s = s[:i] + main + s[j:]
     s = re.sub(r'<section class="thero[^"]*"[^>]*>.*?</section>', '', s, count=1, flags=re.S)
     p = os.path.join(R, 'benchmark.html'); out = []
     if not (os.path.exists(p) and open(p, encoding='utf8').read() == s): open(p, 'w', encoding='utf8').write(s); out.append('benchmark.html')
     # one link from coverage, press, facts, about and llms.txt
-    for f in ('coverage.html', 'press.html', 'facts.html', 'about.html'):
+    for f in ('press.html', 'facts.html', 'about.html'):
         q = os.path.join(R, f)
         if not os.path.exists(q): continue
         t = open(q, encoding='utf8').read(); o = t
-        blk = '<!--dmBm--><p class="cvLk"><a href="/benchmark"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-scale"/></svg> How DipMapper compares, feature by feature</a></p><!--/dmBm-->'
+        blk = '<!--dmBm--><p class="cvLk"><a href="/benchmark"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-scale"/></svg> How DipMapper compares: features, coverage and the leaders</a></p><!--/dmBm-->'
         t = re.sub(r'<!--dmBm-->.*?<!--/dmBm-->', '', t, flags=re.S); t = t.replace('</main>', blk + '</main>', 1)
         if t != o: open(q, 'w', encoding='utf8').write(t); out.append(f)
     q = os.path.join(R, 'llms.txt')
     if os.path.exists(q) and '/benchmark' not in open(q, encoding='utf8').read():
-        open(q, 'a', encoding='utf8').write('- [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, with the size of the catalogue and sources.\n'); out.append('llms.txt')
+        open(q, 'a', encoding='utf8').write('- [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, coverage category by category against the EEA, Blue Flag, PADI, Surf-Forecast and Windfinder figures, counted every night, with sources.\n'); out.append('llms.txt')
     if out: print('benchmark:', ', '.join(out))
     return out
 

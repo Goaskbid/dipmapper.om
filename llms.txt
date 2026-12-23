@@ -124,6 +124,4 @@
 - Live decisions (today's conditions, swim verdicts, activity checks, routes) are computed in the app for a place and a time – link users to https://dipmapper.com/spots rather than restating them.
 - Partners and AI products that need structured access in volume: info@dipmapper.com.
 
-## Coverage
-- [Coverage](https://dipmapper.com/coverage): how many places DipMapper holds per category, counted every night, next to the published figures of the category leaders (EEA, Blue Flag, PADI, Surf-Forecast, Windfinder) with sources.
-- [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, with the size of the catalogue and sources.
+- [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, coverage category by category against the EEA, Blue Flag, PADI, Surf-Forecast and Windfinder figures, counted every night, with sources.

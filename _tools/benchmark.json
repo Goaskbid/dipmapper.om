@@ -2,60 +2,820 @@
  "checked": "23 December 2026",
  "note": "Every competitor cell is what that product says about itself on the page linked in its column head (app-store description or its own website), read on the day above. 2 = there in full, 1 = there in part, 0 = not offered, \"?\" = its own pages do not say (counted as not offered), \"paid\" = only in a paid plan. DipMapper's own figures are filled in from the site's data at build time ({tokens}).",
  "products": [
-  {"id": "dm", "name": "DipMapper", "type": "all", "url": "/", "us": true},
-  {"id": "wow", "name": "Wild Open Water", "type": "swim", "url": "https://wildopenwater.com/"},
-  {"id": "sg", "name": "Swim Guide", "type": "swim", "url": "https://www.theswimguide.org/get-the-app"},
-  {"id": "sas", "name": "Safer Seas & Rivers", "type": "swim", "url": "https://datahq.sas.org.uk/sewage-data-hq/is-it-safe-to-swim/"},
-  {"id": "dip", "name": "Dip (app)", "type": "swim", "url": "https://apps.apple.com/app/id6777038768"},
-  {"id": "wsb", "name": "Wild Swimming Britain", "type": "swim", "url": "https://apps.apple.com/gb/app/id493557073"},
-  {"id": "sl", "name": "Surfline", "type": "sport", "url": "https://apps.apple.com/app/id393782096"},
-  {"id": "wy", "name": "Windy.com", "type": "sport", "url": "https://apps.apple.com/gb/app/windy-com/id1161387262"},
-  {"id": "fb", "name": "Fishbrain", "type": "sport", "url": "https://fishbrain.com/pro"}
+  {
+   "id": "dm",
+   "name": "DipMapper",
+   "type": "all",
+   "url": "/",
+   "us": true
+  },
+  {
+   "id": "wow",
+   "name": "Wild Open Water",
+   "type": "swim",
+   "url": "https://wildopenwater.com/"
+  },
+  {
+   "id": "sg",
+   "name": "Swim Guide",
+   "type": "swim",
+   "url": "https://www.theswimguide.org/get-the-app"
+  },
+  {
+   "id": "sas",
+   "name": "Safer Seas & Rivers",
+   "type": "swim",
+   "url": "https://datahq.sas.org.uk/sewage-data-hq/is-it-safe-to-swim/"
+  },
+  {
+   "id": "dip",
+   "name": "Dip (app)",
+   "type": "swim",
+   "url": "https://apps.apple.com/app/id6777038768"
+  },
+  {
+   "id": "wsb",
+   "name": "Wild Swimming Britain",
+   "type": "swim",
+   "url": "https://apps.apple.com/gb/app/id493557073"
+  },
+  {
+   "id": "sl",
+   "name": "Surfline",
+   "type": "sport",
+   "url": "https://apps.apple.com/app/id393782096"
+  },
+  {
+   "id": "wy",
+   "name": "Windy.com",
+   "type": "sport",
+   "url": "https://apps.apple.com/gb/app/windy-com/id1161387262"
+  },
+  {
+   "id": "fb",
+   "name": "Fishbrain",
+   "type": "sport",
+   "url": "https://fishbrain.com/pro"
+  }
  ],
- "types": [["all", "Everyone"], ["swim", "Swim and water-quality apps"], ["sport", "Surf, wind and fishing apps"]],
+ "types": [
+  [
+   "all",
+   "Everyone"
+  ],
+  [
+   "swim",
+   "Swim and water-quality apps"
+  ],
+  [
+   "sport",
+   "Surf, wind and fishing apps"
+  ]
+ ],
  "groups": [
-  {"name": "Finding water", "rows": [
-   {"f": "Swim spots on a map", "c": {"dm": [2, "{swim_places} beaches and bathing places, lakes, pools and river spots"], "wow": [2, "23,000+ beaches, lakes and rivers"], "sg": [2, "7,000+ beaches and swimming sites on a map"], "sas": [1, "850 UK locations, pollution first"], "dip": [2, "1,200 hand-picked spots"], "wsb": ["paid", "almost 400 places, paid app"], "sl": [0, "surf breaks, not swim spots"], "wy": [0, "weather map; surf and kite spots"], "fb": [0, "fishing waters"]}},
-   {"f": "Official bathing-water quality", "c": {"dm": [2, "all {eu_bathing} EU bathing waters with their rating"], "wow": [2, "official data from 6 agencies"], "sg": [2, "green or red after the latest test"], "sas": [2, "real-time sewage alerts"], "dip": ["?", ""], "wsb": ["?", ""], "sl": ["?", ""], "wy": ["?", ""], "fb": ["?", ""]}},
-   {"f": "Water temperature", "c": {"dm": [2, "sea temperature from NOAA; wetsuit advice"], "wow": [2, "modelled range at lakes, band at rivers"], "sg": [1, "where a gauge is installed"], "sas": [2, "water temperature"], "dip": ["?", ""], "wsb": ["?", ""], "sl": ["?", ""], "wy": [2, "sea temperature layer"], "fb": ["?", ""]}},
-   {"f": "Seven days of wind and waves", "c": {"dm": [2, "waves, wind and rain for 7 days"], "wow": ["?", ""], "sg": ["?", ""], "sas": [2, "wave height and wind speed"], "dip": [2, "7-day forecast scored for swimming"], "wsb": [0, ""], "sl": [1, "16-day forecast in Premium"], "wy": [2, "waves, swell, 15 days in Premium"], "fb": [1, "weather conditions"]}},
-   {"f": "Tides", "c": {"dm": [1, "modelled tides for the coasts covered"], "wow": ["?", ""], "sg": ["?", ""], "sas": [2, "tide times"], "dip": ["?", ""], "wsb": [0, ""], "sl": [2, "tide"], "wy": [2, "tide forecast"], "fb": [2, "tide charts"]}}
-  ]},
-  {"name": "Things to do", "rows": [
-   {"f": "Water experiences ranked by season", "c": {"dm": [2, "{experiences} in {experience_countries} countries, in season first"], "wow": ["?", ""], "sg": ["?", ""], "sas": ["?", ""], "dip": [1, "trip days: where to swim and stay"], "wsb": ["?", ""], "sl": ["?", ""], "wy": ["?", ""], "fb": ["?", ""]}},
-   {"f": "Dive and snorkel sites with conditions", "c": {"dm": [2, "7-day waves, wind, water temperature, tide, sightings"], "wow": ["?", ""], "sg": ["?", ""], "sas": ["?", ""], "dip": ["?", ""], "wsb": ["?", ""], "sl": ["?", ""], "wy": ["?", ""], "fb": ["?", ""]}},
-   {"f": "Surf, kite and sailing spots", "c": {"dm": [2, "{surf} surf, {wind} kite and windsurf, {sail} sailing places"], "wow": ["?", ""], "sg": ["?", ""], "sas": ["?", ""], "dip": ["?", ""], "wsb": ["?", ""], "sl": [1, "surf only"], "wy": [2, "4.5K+ surf and 4.3K+ kite spots"], "fb": ["?", ""]}},
-   {"f": "Sea-life calendar", "c": {"dm": [2, "{sealife_seasons} wildlife seasons, month by month"], "wow": ["?", ""], "sg": ["?", ""], "sas": ["?", ""], "dip": ["?", ""], "wsb": ["?", ""], "sl": ["?", ""], "wy": ["?", ""], "fb": ["?", ""]}},
-   {"f": "Fishing rules and licences", "c": {"dm": [2, "licence rules in {licence_countries} countries"], "wow": ["?", ""], "sg": ["?", ""], "sas": ["?", ""], "dip": ["?", ""], "wsb": ["?", ""], "sl": ["?", ""], "wy": ["?", ""], "fb": ["paid", "local regulations in Pro"]}},
-   {"f": "Places to eat, drink and stay by the water", "c": {"dm": [2, "on the live map, every mapped one when zoomed in"], "wow": ["?", ""], "sg": [1, "amenities in beach descriptions"], "sas": ["?", ""], "dip": [1, "where to stay on trip days"], "wsb": ["?", ""], "sl": ["?", ""], "wy": ["?", ""], "fb": [0, "boat ramps and tackle shops"]}}
-  ]},
-  {"name": "Community and live views", "rows": [
-   {"f": "Reports from other visitors", "c": {"dm": [0, "not yet"], "wow": [2, "40,000+ community reports"], "sg": [1, "report pollution"], "sas": [1, "health reports"], "dip": ["?", ""], "wsb": ["?", ""], "sl": ["?", ""], "wy": ["?", ""], "fb": [2, "community of anglers"]}},
-   {"f": "Live webcams", "c": {"dm": [0, "not offered"], "wow": ["?", ""], "sg": ["?", ""], "sas": ["?", ""], "dip": ["?", ""], "wsb": ["?", ""], "sl": ["paid", "1,000+ cams in Premium"], "wy": [2, "67K+ webcams"], "fb": ["?", ""]}}
-  ]},
-  {"name": "Reach and price", "rows": [
-   {"f": "Worldwide", "c": {"dm": [2, "{experience_countries} countries"], "wow": [1, "UK, Ireland and Europe"], "sg": [1, "six countries"], "sas": [1, "UK"], "dip": [2, "six continents"], "wsb": [1, "Britain"], "sl": [2, "worldwide"], "wy": [2, "worldwide"], "fb": [2, "worldwide"]}},
-   {"f": "Works in the browser, nothing to install", "c": {"dm": [2, "any phone or computer"], "wow": [2, "website"], "sg": [2, "website and app"], "sas": [1, "map on the web, alerts in the app"], "dip": [0, "iPhone only"], "wsb": [0, "app only"], "sl": [2, "website and app"], "wy": [2, "website and app"], "fb": [1, "app first"]}},
-   {"f": "Free to use", "c": {"dm": [2, "everything free, no account"], "wow": ["?", ""], "sg": [2, "free, run by a charity"], "sas": [2, "free"], "dip": [1, "free with in-app purchases"], "wsb": [0, "paid app"], "sl": [1, "Premium for cams and long forecasts"], "wy": [1, "Premium for more models"], "fb": [1, "Pro for exact spots and rules"]}}
-  ]}
+  {
+   "name": "Finding water",
+   "rows": [
+    {
+     "f": "Swim spots on a map",
+     "c": {
+      "dm": [
+       2,
+       "{swim_places} beaches and bathing places, lakes, pools and river spots"
+      ],
+      "wow": [
+       2,
+       "23,000+ beaches, lakes and rivers"
+      ],
+      "sg": [
+       2,
+       "7,000+ beaches and swimming sites on a map"
+      ],
+      "sas": [
+       1,
+       "850 UK locations, pollution first"
+      ],
+      "dip": [
+       2,
+       "1,200 hand-picked spots"
+      ],
+      "wsb": [
+       "paid",
+       "almost 400 places, paid app"
+      ],
+      "sl": [
+       0,
+       "surf breaks, not swim spots"
+      ],
+      "wy": [
+       0,
+       "weather map; surf and kite spots"
+      ],
+      "fb": [
+       0,
+       "fishing waters"
+      ]
+     }
+    },
+    {
+     "f": "Official bathing-water quality",
+     "c": {
+      "dm": [
+       2,
+       "all {eu_bathing} EU bathing waters with their rating"
+      ],
+      "wow": [
+       2,
+       "official data from 6 agencies"
+      ],
+      "sg": [
+       2,
+       "green or red after the latest test"
+      ],
+      "sas": [
+       2,
+       "real-time sewage alerts"
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "?",
+       ""
+      ],
+      "wy": [
+       "?",
+       ""
+      ],
+      "fb": [
+       "?",
+       ""
+      ]
+     }
+    },
+    {
+     "f": "Water temperature",
+     "c": {
+      "dm": [
+       2,
+       "sea temperature from NOAA; wetsuit advice"
+      ],
+      "wow": [
+       2,
+       "modelled range at lakes, band at rivers"
+      ],
+      "sg": [
+       1,
+       "where a gauge is installed"
+      ],
+      "sas": [
+       2,
+       "water temperature"
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "?",
+       ""
+      ],
+      "wy": [
+       2,
+       "sea temperature layer"
+      ],
+      "fb": [
+       "?",
+       ""
+      ]
+     }
+    },
+    {
+     "f": "Seven days of wind and waves",
+     "c": {
+      "dm": [
+       2,
+       "waves, wind and rain for 7 days"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       "?",
+       ""
+      ],
+      "sas": [
+       2,
+       "wave height and wind speed"
+      ],
+      "dip": [
+       2,
+       "7-day forecast scored for swimming"
+      ],
+      "wsb": [
+       0,
+       ""
+      ],
+      "sl": [
+       1,
+       "16-day forecast in Premium"
+      ],
+      "wy": [
+       2,
+       "waves, swell, 15 days in Premium"
+      ],
+      "fb": [
+       1,
+       "weather conditions"
+      ]
+     }
+    },
+    {
+     "f": "Tides",
+     "c": {
+      "dm": [
+       1,
+       "modelled tides for the coasts covered"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       "?",
+       ""
+      ],
+      "sas": [
+       2,
+       "tide times"
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       0,
+       ""
+      ],
+      "sl": [
+       2,
+       "tide"
+      ],
+      "wy": [
+       2,
+       "tide forecast"
+      ],
+      "fb": [
+       2,
+       "tide charts"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Things to do",
+   "rows": [
+    {
+     "f": "Water experiences ranked by season",
+     "c": {
+      "dm": [
+       2,
+       "{experiences} in {experience_countries} countries, in season first"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       "?",
+       ""
+      ],
+      "sas": [
+       "?",
+       ""
+      ],
+      "dip": [
+       1,
+       "trip days: where to swim and stay"
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "?",
+       ""
+      ],
+      "wy": [
+       "?",
+       ""
+      ],
+      "fb": [
+       "?",
+       ""
+      ]
+     }
+    },
+    {
+     "f": "Dive and snorkel sites with conditions",
+     "c": {
+      "dm": [
+       2,
+       "7-day waves, wind, water temperature, tide, sightings"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       "?",
+       ""
+      ],
+      "sas": [
+       "?",
+       ""
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "?",
+       ""
+      ],
+      "wy": [
+       "?",
+       ""
+      ],
+      "fb": [
+       "?",
+       ""
+      ]
+     }
+    },
+    {
+     "f": "Surf, kite and sailing spots",
+     "c": {
+      "dm": [
+       2,
+       "{surf} surf, {wind} kite and windsurf, {sail} sailing places"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       "?",
+       ""
+      ],
+      "sas": [
+       "?",
+       ""
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       1,
+       "surf only"
+      ],
+      "wy": [
+       2,
+       "4.5K+ surf and 4.3K+ kite spots"
+      ],
+      "fb": [
+       "?",
+       ""
+      ]
+     }
+    },
+    {
+     "f": "Sea-life calendar",
+     "c": {
+      "dm": [
+       2,
+       "{sealife_seasons} wildlife seasons, month by month"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       "?",
+       ""
+      ],
+      "sas": [
+       "?",
+       ""
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "?",
+       ""
+      ],
+      "wy": [
+       "?",
+       ""
+      ],
+      "fb": [
+       "?",
+       ""
+      ]
+     }
+    },
+    {
+     "f": "Fishing rules and licences",
+     "c": {
+      "dm": [
+       2,
+       "licence rules in {licence_countries} countries"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       "?",
+       ""
+      ],
+      "sas": [
+       "?",
+       ""
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "?",
+       ""
+      ],
+      "wy": [
+       "?",
+       ""
+      ],
+      "fb": [
+       "paid",
+       "local regulations in Pro"
+      ]
+     }
+    },
+    {
+     "f": "Places to eat, drink and stay by the water",
+     "c": {
+      "dm": [
+       2,
+       "on the live map, every mapped one when zoomed in"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       1,
+       "amenities in beach descriptions"
+      ],
+      "sas": [
+       "?",
+       ""
+      ],
+      "dip": [
+       1,
+       "where to stay on trip days"
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "?",
+       ""
+      ],
+      "wy": [
+       "?",
+       ""
+      ],
+      "fb": [
+       0,
+       "boat ramps and tackle shops"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Community and live views",
+   "rows": [
+    {
+     "f": "Reports from other visitors",
+     "c": {
+      "dm": [
+       0,
+       "not yet"
+      ],
+      "wow": [
+       2,
+       "40,000+ community reports"
+      ],
+      "sg": [
+       1,
+       "report pollution"
+      ],
+      "sas": [
+       1,
+       "health reports"
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "?",
+       ""
+      ],
+      "wy": [
+       "?",
+       ""
+      ],
+      "fb": [
+       2,
+       "community of anglers"
+      ]
+     }
+    },
+    {
+     "f": "Live webcams",
+     "c": {
+      "dm": [
+       0,
+       "not offered"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       "?",
+       ""
+      ],
+      "sas": [
+       "?",
+       ""
+      ],
+      "dip": [
+       "?",
+       ""
+      ],
+      "wsb": [
+       "?",
+       ""
+      ],
+      "sl": [
+       "paid",
+       "1,000+ cams in Premium"
+      ],
+      "wy": [
+       2,
+       "67K+ webcams"
+      ],
+      "fb": [
+       "?",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Reach and price",
+   "rows": [
+    {
+     "f": "Worldwide",
+     "c": {
+      "dm": [
+       2,
+       "{experience_countries} countries"
+      ],
+      "wow": [
+       1,
+       "UK, Ireland and Europe"
+      ],
+      "sg": [
+       1,
+       "six countries"
+      ],
+      "sas": [
+       1,
+       "UK"
+      ],
+      "dip": [
+       2,
+       "six continents"
+      ],
+      "wsb": [
+       1,
+       "Britain"
+      ],
+      "sl": [
+       2,
+       "worldwide"
+      ],
+      "wy": [
+       2,
+       "worldwide"
+      ],
+      "fb": [
+       2,
+       "worldwide"
+      ]
+     }
+    },
+    {
+     "f": "Works in the browser, nothing to install",
+     "c": {
+      "dm": [
+       2,
+       "any phone or computer"
+      ],
+      "wow": [
+       2,
+       "website"
+      ],
+      "sg": [
+       2,
+       "website and app"
+      ],
+      "sas": [
+       1,
+       "map on the web, alerts in the app"
+      ],
+      "dip": [
+       0,
+       "iPhone only"
+      ],
+      "wsb": [
+       0,
+       "app only"
+      ],
+      "sl": [
+       2,
+       "website and app"
+      ],
+      "wy": [
+       2,
+       "website and app"
+      ],
+      "fb": [
+       1,
+       "app first"
+      ]
+     }
+    },
+    {
+     "f": "Free to use",
+     "c": {
+      "dm": [
+       2,
+       "everything free, no account"
+      ],
+      "wow": [
+       "?",
+       ""
+      ],
+      "sg": [
+       2,
+       "free, run by a charity"
+      ],
+      "sas": [
+       2,
+       "free"
+      ],
+      "dip": [
+       1,
+       "free with in-app purchases"
+      ],
+      "wsb": [
+       0,
+       "paid app"
+      ],
+      "sl": [
+       1,
+       "Premium for cams and long forecasts"
+      ],
+      "wy": [
+       1,
+       "Premium for more models"
+      ],
+      "fb": [
+       1,
+       "Pro for exact spots and rules"
+      ]
+     }
+    }
+   ]
+  }
  ],
- "size": {"label": "Swim places in the catalogue", "note": "DipMapper counts every mapped beach, bathing place, lake and river bath; the others count the spots they list. The units are close but not the same.",
-  "ours": {"key": "swim_places", "label": "beaches and bathing places on the map, plus all {eu_bathing} official EU bathing waters", "url": "/coverage"},
+ "size": {
+  "label": "Swim places in the catalogue",
+  "note": "DipMapper counts every mapped beach, bathing place, lake and river bath; the others count the spots they list. The units are close but not the same.",
+  "ours": {
+   "key": "swim_places",
+   "label": "beaches and bathing places on the map, plus all {eu_bathing} official EU bathing waters",
+   "url": "#categories"
+  },
   "rows": [
-   {"name": "Wild Open Water", "n": 23000, "label": "beaches, lakes and rivers (published as 23,000+)", "url": "https://wildopenwater.com/"},
-   {"name": "Swim Guide", "n": 10000, "label": "beaches, lakes, rivers and swimming holes (published as over 10,000)", "url": "https://www.swimdrinkfish.ca/swim-guide"},
-   {"name": "Dip (app)", "n": 1200, "label": "hand-picked swimming spots", "url": "https://apps.apple.com/app/id6777038768"},
-   {"name": "Safer Seas & Rivers", "n": 850, "label": "UK locations", "url": "https://datahq.sas.org.uk/sewage-data-hq/is-it-safe-to-swim/"},
-   {"name": "Wild Swimming Britain", "n": 400, "label": "places (published as almost 400)", "url": "https://apps.apple.com/gb/app/id493557073"}
-  ]},
+   {
+    "name": "Wild Open Water",
+    "n": 23000,
+    "label": "beaches, lakes and rivers (published as 23,000+)",
+    "url": "https://wildopenwater.com/"
+   },
+   {
+    "name": "Swim Guide",
+    "n": 10000,
+    "label": "beaches, lakes, rivers and swimming holes (published as over 10,000)",
+    "url": "https://www.swimdrinkfish.ca/swim-guide"
+   },
+   {
+    "name": "Dip (app)",
+    "n": 1200,
+    "label": "hand-picked swimming spots",
+    "url": "https://apps.apple.com/app/id6777038768"
+   },
+   {
+    "name": "Safer Seas & Rivers",
+    "n": 850,
+    "label": "UK locations",
+    "url": "https://datahq.sas.org.uk/sewage-data-hq/is-it-safe-to-swim/"
+   },
+   {
+    "name": "Wild Swimming Britain",
+    "n": 400,
+    "label": "places (published as almost 400)",
+    "url": "https://apps.apple.com/gb/app/id493557073"
+   }
+  ]
+ },
  "lead": [
-  ["Official water quality for every EU bathing water – {eu_bathing} of them – next to the weather and the water temperature.", "/coverage"],
-  ["One map for swimming, diving, surfing, kiting, sailing, fishing and sea life, worldwide, free and with no account.", "/spots"],
-  ["Seven-day conditions for every dive and snorkel site.", "/pick-dive-koh-tao"],
-  ["{experiences} ranked water experiences in {experience_countries} countries, the ones in season first.", "/explore"],
-  ["Fishing licence rules in {licence_countries} countries and the sea-life calendar month by month.", "/fishing"]],
+  [
+   "Official water quality for every EU bathing water – {eu_bathing} of them – next to the weather and the water temperature.",
+   "#categories"
+  ],
+  [
+   "One map for swimming, diving, surfing, kiting, sailing, fishing and sea life, worldwide, free and with no account.",
+   "/spots"
+  ],
+  [
+   "Seven-day conditions for every dive and snorkel site.",
+   "/pick-dive-koh-tao"
+  ],
+  [
+   "{experiences} ranked water experiences in {experience_countries} countries, the ones in season first.",
+   "/explore"
+  ],
+  [
+   "Fishing licence rules in {licence_countries} countries and the sea-life calendar month by month.",
+   "/fishing"
+  ]
+ ],
  "behind": [
   "Community: no reviews or reports from other visitors yet – Wild Open Water lists 40,000+ and Fishbrain is built on its anglers.",
   "Live webcams: none – Windy shows 67,000+ and Surfline 1,000+ in Premium.",
-  "No app-store app: DipMapper runs in the browser and can be added to the home screen."]
+  "No app-store app: DipMapper runs in the browser and can be added to the home screen."
+ ]
 }

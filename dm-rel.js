@@ -210,3 +210,19 @@ if(Math.abs(m.offsetHeight-h)>4){m.style.setProperty('height',h+'px','important'
 function later(){clearTimeout(t);t=setTimeout(fit,120)}
 addEventListener('resize',function(e){if(e.isTrusted)later()});addEventListener('load',fit);[300,1200,3000,6000].forEach(function(x){setTimeout(fit,x)});
 try{new ResizeObserver(later).observe(D.querySelector('.dmMapBar')||m.parentElement)}catch(e){}})();
+
+/* 24.9.54: a map that is the core of a page never runs past the bottom of the screen on PC and tablet – it takes the room that is left */
+(function(){var D=document,t=0;function fit(){var mob=innerWidth<861;var L=[].slice.call(D.querySelectorAll('main .dmTabMap .tmMap,#xMap'));L.forEach(function(m){if(m.closest('[hidden]'))return;
+var top=Math.max(mob?57:71,m.getBoundingClientRect().top),h=Math.round(mob?Math.max(200,Math.min(innerHeight*0.45,innerHeight-top-72)):Math.max(240,Math.min(innerHeight-80,innerHeight-top-14)));if(Math.abs(m.offsetHeight-h)>16){m.style.setProperty('height',h+'px','important');m.style.setProperty('min-height','0','important');m.style.setProperty('max-height','none','important');
+try{var g=m.querySelector('.maplibregl-map')||m;g.dispatchEvent(new Event('resize'))}catch(e){}dispatchEvent(new Event('resize'))}})}
+function later(){clearTimeout(t);t=setTimeout(fit,150)}addEventListener('load',fit);[400,1500,4000].forEach(function(x){setTimeout(fit,x)});addEventListener('resize',function(e){if(e.isTrusted)later()});
+var q=0;addEventListener('scroll',function(){if(q)return;q=requestAnimationFrame(function(){q=0;fit()})},{passive:true})})();   /* as the page scrolls the map grows into the room it gets, and shrinks back on the way up */
+
+/* 24.9.54: on pages built around a map, the extra paragraphs of the page header move just below the map on PC and tablet –
+   the text stays on the page, the map comes up onto the first screen */
+(function(){var D=document;var core=D.querySelector('main .dmTabMap .tmMap,#xMap');if(!core)return;var tm=core.closest('.dmTabMap');if(tm){var pr=tm.previousElementSibling;if(pr&&pr.classList.contains('wgLink'))tm.parentNode.insertBefore(pr,tm.nextSibling)}var h=D.querySelector('section.thero.dmPHx .wrap');if(!h)return;
+var sec=core.closest('section')||core;var first=h.querySelector('.lede');var mv=[].slice.call(h.children).filter(function(e){return e.tagName==='P'&&e!==first&&!e.classList.contains('eyebrow')&&!e.classList.contains('dmCrumb')&&!/credit|Cred|phC/i.test(e.className)&&!e.querySelector('.dmCred,.tCred')});
+if(!mv.length)return;var box=D.createElement('div');box.className='heroMore';mv.forEach(function(e){box.appendChild(e)});sec.parentNode.insertBefore(box,sec.nextSibling);if(window.dispatchEvent)setTimeout(function(){dispatchEvent(new Event('resize'))},50)})();
+
+/* 24.9.54 phones: on Things to do the map comes first and its filters sit right under it */
+(function(){if(innerWidth>860)return;var D=document,w=D.querySelector('.xgrid>.xmapw'),t=D.querySelector('.xtools');if(!w||!t)return;w.parentNode.insertBefore(t,w.nextSibling);setTimeout(function(){dispatchEvent(new Event('resize'))},60)})();
