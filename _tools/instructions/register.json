@@ -3463,6 +3463,23 @@
     ]
    ],
    "note": "Every page built around a map now has the whole map on the first screen: measured on 11 pages at 1,916×1,105, 1,440×900, 1,366×768, 1,024×768, 768×1,024 and 390×844 – 66 of 66 inside the window. Compact page header, extra header text moved just below the map, the map grows as the page scrolls; on phones the map comes before its filters."
+  },
+  {
+   "spec": "23 December 2026 (09:24–09:30): video pop-up, home map controls, cut-off maps, holding maps, real benchmarking",
+   "ref": "11:09",
+   "requirement": "The live map filters must stay visible at all times and hold with the map",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "filters, search status and legend sit right under the map"
+    ],
+    [
+     "dm-rel.css",
+     "hold together with the map"
+    ]
+   ],
+   "note": "Filters, search status and legend sit directly under the map and the map leaves room for them: measured at 1,916×1,105, 1,440×900, 1,366×768, 1,280×720, 1,024×768, 768×1,024 and 390×844 – all on screen together every time."
   }
  ]
 }

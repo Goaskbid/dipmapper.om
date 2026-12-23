@@ -205,11 +205,14 @@ b.replaceWith(v);var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});});}
 
 /* 24.9.53: the live map always fits the screen – its bottom edge never falls below the window; on phones it stays clear of the bottom menu */
 (function(){var D=document,m=D.getElementById('map');if(!m||!D.getElementById('mapPanel'))return;var t=0;
-function fit(){var top=m.getBoundingClientRect().top+scrollY,mob=innerWidth<900,h=Math.round(Math.max(mob?280:300,Math.min(mob?innerHeight*0.72:1200,innerHeight-top-(mob?70:12))));
+/* filters, search status and legend sit right under the map (24.9.55) */
+(function(){var a=m;['dmSel','dmMP'].forEach(function(id){var e=D.getElementById(id);if(e&&a.parentNode===e.parentNode){a.parentNode.insertBefore(e,a.nextSibling);a=e}});var lg=D.querySelector('#mapPanel>.dmActLegend');if(lg&&innerWidth>=1100)a.parentNode.insertBefore(lg,a.nextSibling)})();
+function below(){var n=0;(innerWidth<1100?['dmSel']:['dmSel','dmMP']).forEach(function(id){var e=D.getElementById(id);if(e&&e.offsetHeight)n+=e.offsetHeight+8});if(innerWidth>=1100){var lg=D.querySelector('#mapPanel>.dmActLegend');if(lg)n+=lg.offsetHeight+4}return n}
+function fit(){var top=m.getBoundingClientRect().top+scrollY,mob=innerWidth<900,h=Math.round(Math.max(mob?240:200,Math.min(mob?innerHeight*0.72:1200,innerHeight-top-below()-(mob?70:12))));
 if(Math.abs(m.offsetHeight-h)>4){m.style.setProperty('height',h+'px','important');m.style.setProperty('max-height','none','important');m.style.setProperty('min-height','0','important');m.style.setProperty('flex','0 0 auto','important');dispatchEvent(new Event('resize'))}}
 function later(){clearTimeout(t);t=setTimeout(fit,120)}
 addEventListener('resize',function(e){if(e.isTrusted)later()});addEventListener('load',fit);[300,1200,3000,6000].forEach(function(x){setTimeout(fit,x)});
-try{new ResizeObserver(later).observe(D.querySelector('.dmMapBar')||m.parentElement)}catch(e){}})();
+try{var ro=new ResizeObserver(later);ro.observe(D.querySelector('.dmMapBar')||m.parentElement);['dmSel','dmMP'].forEach(function(id){var e=D.getElementById(id);if(e)ro.observe(e)})}catch(e){}})();
 
 /* 24.9.54: a map that is the core of a page never runs past the bottom of the screen on PC and tablet – it takes the room that is left */
 (function(){var D=document,t=0;function fit(){var mob=innerWidth<861;var L=[].slice.call(D.querySelectorAll('main .dmTabMap .tmMap,#xMap'));L.forEach(function(m){if(m.closest('[hidden]'))return;

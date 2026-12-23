@@ -2921,3 +2921,10 @@ html body .dmMapBar{align-content:flex-start!important;flex:0 0 auto!important;h
  html body .dmTabMap.dxS>.tmHd p{display:none}
 }
 @media (max-width:860px){html body .xgrid>.xtools{margin:8px 0}html body .xgrid>.xmapw{position:sticky;top:57px;z-index:6}}
+/* 24.9.55: the live map's filters, search status and legend hold together with the map – always on screen with it */
+@media (max-width:1099px){html body #mapPanel>#dmSel{order:1!important}html body #mapPanel>#dmMapBar{order:2!important}}
+html body #mapPanel>#dmSel{margin-top:6px!important}
+@media (min-width:1100px){html body #mapPanel{display:flex!important;flex-direction:column}html body #mapPanel>*{order:6}
+ html body #mapPanel>.mapHead{order:-1}html body #mapPanel>#dmMapBar{order:0}html body #mapPanel>#map{order:1;flex:0 0 auto!important}html body #mapPanel>#dmSel{order:2}html body #mapPanel>#dmMP{order:3}html body #mapPanel>.dmActLegend{order:4}}
+@media (min-width:1100px){html body section#mapPanel.mapPanel>.mapHead{order:-1!important}html body section#mapPanel.mapPanel>#dmMapBar{order:0!important}html body section#mapPanel.mapPanel>#map{order:1!important}html body section#mapPanel.mapPanel>#dmSel{order:2!important}html body section#mapPanel.mapPanel>#dmMP{order:3!important}html body section#mapPanel.mapPanel>.dmActLegend{order:4!important}html body section#mapPanel.mapPanel>#dmPicksBar{order:7!important}}
+@media (min-width:1100px){html body .dmMapBar>.dmCoast{order:1!important;flex:0 1 auto!important}html body .dmMapBar>.rkBox{order:1!important;flex:0 1 auto!important;margin:0!important}html body .dmMapBar>.eaBar{order:2!important;flex:1 1 100%!important;margin-left:0!important}}
