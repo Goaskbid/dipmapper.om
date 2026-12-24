@@ -10,6 +10,9 @@ Every other day, about 20 minutes: a rotating share of the data, so everything i
 Polite: identifying User-Agent, one request at a time per server, pauses, hard deadlines inside the job limit."""
 import json, os, sys, time, subprocess, urllib.request
 T0 = time.time()
+JOB0 = T0   # 24.9.60: the whole job's start – every budget below is also capped by it, so the job always ends well inside its 90-minute limit (on 23 Dec it ran into the limit and was cancelled)
+def job_left(cap_from_start):
+    return max(0, (JOB0 + cap_from_start * 60 - time.time()) / 60)
 STATUS = {'started': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'stages': {}}
 def stage(name, ok, note=''):
     """24.9.28: every night leaves its own log in the repository (water/nightly-status.json), so failures are visible without Actions access."""
@@ -104,7 +107,7 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     try:
         import type_scale; add(*type_scale.run())  # 24.9.57: every page on the one type scale (sizes written inside pages are moved here, night by night)
     except Exception as e: print('type scale skipped -', e)  # 24.9.48: one place once, area positions marked  # 24.9.48: hub maps bound to their own records; home journey
-    add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%d places on %d pages; graph %d instances, %d links' % (cu['places'], len(cu['pages']), kg['instances'], kg['links']))
+    add('curated', '_tools/curated'); stage('curated-places', cu['places'] > 0, '%s places on %s pages; graph %s instances, %s links' % (cu.get('places'), len(cu.get('pages') or []), kg.get('instances'), kg.get('links')))
 except Exception as e: stage('curated-places', False, e)
 try:  # 24.9.31: data-quality dashboard with defined denominators; monthly ontology/data-utilisation audit (1st of month)
     import quality_dashboard
@@ -138,7 +141,7 @@ try:  # 24.9.53: the explainer video is filmed again when the site changes in a 
 except Exception as e: print('video not checked:', e)
 try:  # 24.9.17: preload first (50 minutes at most since 24.9.51) so the busy public map servers are never the only source
     import preload
-    preload.main(max(10, 50 - VID_MIN))  # 24.9.51: 50 minutes (was 28) so the worldwide pass finishes in about half the time; the job limit stays 90
+    preload.main(max(5, min(50 - VID_MIN, job_left(55))))  # 24.9.60: 50 minutes at most as before, but never past minute 55 of the job  # 24.9.51: 50 minutes (was 28) so the worldwide pass finishes in about half the time; the job limit stays 90
     try:
         import world; world.seed('.'); add(*world.pagelinks('.'))  # 24.9.53: the world layer – town venue files and preloaded places at once; the extract passes add the rest
     except Exception as e: print('world seed skipped -', e)
@@ -147,7 +150,7 @@ try:  # 24.9.17: preload first (50 minutes at most since 24.9.51) so the busy pu
     stage('preload', os.path.isdir('water/pre'), '%d tile files' % sum(len(f) for _, _, f in os.walk('water/pre')) if os.path.isdir('water/pre') else 'no tiles written')
 except Exception as e: stage('preload', False, e)
 T0 = time.time()
-C.DEADLINE = time.time() + 18 * 60
+C.DEADLINE = time.time() + min(18, max(3, job_left(70))) * 60
 OUT = 'water/osm'; os.makedirs(OUT, exist_ok=True)
 targets = json.load(open('_tools/crawl-targets.json', encoding='utf8'))
 def path(t): return os.path.join(OUT, '%.2f_%.2f.json' % (t['la'], t['lo']))
@@ -186,7 +189,7 @@ try:  # 24.8: restaurants and bars live on the swim map ("Eat & drink" layer), w
     print('venue index:', len(ks), 'areas')
 except Exception as e: print('venue index not written:', e)
 def left(cap):  # minutes this step may use, always inside the 90-minute job limit
-    return max(0, min(cap, (T0 + 78 * 60 - time.time()) / 60))
+    return max(0, min(cap, (T0 + 78 * 60 - time.time()) / 60, job_left(80)))
 try:  # 24.9.53: the coverage page – DipMapper's reach counted every night, next to the leaders' published figures
     import coverage_build; add('_tools/coverage-history.json', *coverage_build.run())  # /coverage forwards to /benchmark since 24.9.54
     import benchmark_build; add(*benchmark_build.run())  # 24.9.53: feature-by-feature benchmark with sources

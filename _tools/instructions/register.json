@@ -2965,7 +2965,7 @@
     ],
     [
      "_tools/daily.py",
-     "preload.main(max(10, 50 - VID_MIN))"
+     "preload.main(max(5, min(50 - VID_MIN, job_left(55))))"
     ]
    ],
    "note": "Directory repaired (failed nightly) and widened: 10,501 places in 56 countries today, growing every night as the world pass covers more regions; restaurants, bars and wildlife arrive region by region."
@@ -3620,6 +3620,19 @@
     ]
    ],
    "note": "Opens on a world map of 1,000 water experiences (283 linked), six colour-coded doors with distinct icons."
+  },
+  {
+   "spec": "23 December 2026 (13:33–13:46): human visitor counter, open items",
+   "ref": "12:34",
+   "requirement": "Remind me when the repository can go private; GitHub limits must hold",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/daily.py",
+     "job_left"
+    ]
+   ],
+   "note": "Daily job capped to finish inside 80 of its 90 minutes after the 23 Dec timeout; private repository only after Cloudflare serving and an Actions-minutes budget under the 2,000 shared private minutes."
   }
  ]
 }
