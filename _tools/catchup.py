@@ -39,7 +39,7 @@ def plan(n):
     reread = {i for i, ks in srcs.items() if capped & set(ks)}
     due = [(r, i, u) for r, i, u in L if not st['done'].get(i) or not st.get('world', {}).get(i) or i in reread]
     # never-read regions first, then regions without the world layer; spread continents across chunks
-    due.sort(key=lambda x: (bool(st['done'].get(x[1])), x[0], x[1]))
+    due.sort(key=lambda x: (x[1] not in reread, bool(st['done'].get(x[1])), x[0], x[1]))   # 24.9.70: the cut-off regions first (badis missing there)
     n = 1   # 24.9.66: one polite job – Geofabrik refuses parallel downloads (12 jobs were all refused on 26 Dec)
     chunks = [[] for _ in range(n)]
     for k, d in enumerate(due): chunks[k % n].append([d[1], d[2]])
