@@ -4486,6 +4486,249 @@
     ]
    ],
    "note": "On PCs the places ribbon is a glass column on the left, next to the map, and never covers text; on tablets it sits in the page; on phones it stays locked to the map as agreed."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "11:45",
+   "requirement": "Start page: the map zooms in on opening, with all major places and activities",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-home.js",
+     "no saved place yet – the map still flies in"
+    ]
+   ],
+   "note": "With no saved location the map flies from the globe to the visitor’s region (from the device time zone; nothing is sent anywhere), drawing every place, activity and swim spot on the way. Tested: zoom 1.1 → 8 over Zurich in 5 s."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "11:45",
+   "requirement": "Greifensee has badis – fix the root cause, not Greifensee",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/preload.py",
+     "TILE_CAP was 2500"
+    ],
+    [
+     "_tools/catchup.py",
+     "cut by the old 2500 cap are read again"
+    ],
+    [
+     "dm-rel.js",
+     "bathing places live in the preload"
+    ]
+   ],
+   "note": "Root cause: each 5° tile of our OpenStreetMap copy was capped at 2,500 places, so dense regions (Switzerland, northern Italy, Germany, France …) lost bathing places. Cap raised to 8,000 with bathing places ranked first; the 21 affected regions are queued to be read again; the start map gets a swim layer from zoom 7."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "11:48",
+   "requirement": "Pumpwerk Meilen card said “Uetikon am See” as the water and “Zurich” as the town",
+   "status": "done",
+   "evidence": [
+    [
+     "js/act-dir.js",
+     "municipality|town|village"
+    ]
+   ],
+   "note": "Root cause: the water name came from a Wikipedia article whose title contains “See”, and the town from a coarse reverse lookup. Towns and villages named “… am See” are no longer taken as water; the town now comes from the village level (Meilen)."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "11:48",
+   "requirement": "Are the dive spots redundant?",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "11:48"
+    ]
+   ],
+   "note": "Checked: the 21 dive pins between Horgen and Männedorf are 21 different named entry points in OpenStreetMap (Pumpwerk Meilen, Vordere Au, Halbinsel, Seegüetli …), most 300 m or more apart – no duplicates."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "11:50",
+   "requirement": "No link lists anywhere (marinas)",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/marinas_build.py",
+     "the real region, not the name of the data extract"
+    ],
+    [
+     "dm-gal3.js",
+     "only photos of the place itself or its town"
+    ],
+    [
+     "dm-rel.css",
+     "marinas – the map is held"
+    ]
+   ],
+   "note": "Marinas open from the map and its list (berths, facilities, operator, flag and region on every row); the 400 detail cards fold away under the map. Wrong region (“Alps” for Saint-Raphaël) fixed at the root; generic photos (the same “Alps” clouds on every card) are gone – a photo shows on one card of a page only."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "11:51",
+   "requirement": "The whole interface: keep complexity in check",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "the start page stays simple"
+    ],
+    [
+     "dm-rel.js",
+     "the live-map panel stays simple"
+    ],
+    [
+     "dm-rel.js",
+     "on phones the activity filter folds"
+    ]
+   ],
+   "note": "Start page: extra entries and map controls fold into two quiet bars. Live map: radius and sort fold into one “Options” line. Things to do on phones: the activity filter is one line that opens on tap."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "12:07",
+   "requirement": "90% of the GitHub Actions minutes used – optimize",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/daily.py",
+     "publish here, robustly"
+    ],
+    [
+     "_tools/rgload.py",
+     "the offline GeoNames lookup"
+    ]
+   ],
+   "note": "DipMapper is a public repository, so its runs do not use the included minutes (GitHub reports 0 billable minutes for its daily run). The minutes are used by the private repositories (CurveScout, Stoffknacker, Nestlyzer) – handled in their threads. On DipMapper the daily refresh no longer loses its work when a release lands during it, so no run is wasted."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "12:42",
+   "requirement": "A total design change and massive improvement",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/tide.css",
+     "Tide"
+    ],
+    [
+     "_tools/tide.py",
+     "Tide design"
+    ]
+   ],
+   "note": "New “Tide” design on every page: floating glass header with a wave under the active section, sea-glass cards with layered shadows, leaf-cut corners on every chip and button (no round standard pills), Fraunces titles with a coral wave rule, calmer type sizes, deep-ink heroes with three clear next steps, dark ink footer."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "12:55",
+   "requirement": "Live map not professional: ribbon over the list, list over the bar below the map",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "the category ribbon sits next to the list"
+    ],
+    [
+     "dm-rel.css",
+     "everything under the map starts beside the list"
+    ]
+   ],
+   "note": "The category ribbon now starts beside the list; the filter row, progress bar, legend and picks under the map start beside the list too, so nothing sits under it. Tested at 1440 px: list right edge 462 px, everything under the map starts at 479 px."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "12:56",
+   "requirement": "Wildlife calendar: link list with crazy font sizes",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "wildlife cards: calm type scale"
+    ],
+    [
+     "dm-gal3.js",
+     "aside .results, #mapPanel .results"
+    ]
+   ],
+   "note": "Card titles now 18–21 px (were 34 px); the cards get pictures like every other card; the hero title spacing fixed (“Find wildlife. Understand the encounter.”); the first-visit guide sits after the hero, never inside it."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "12:56",
+   "requirement": "Places: move the selection next to the map",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "the place-type switch sits right beside the map"
+    ]
+   ],
+   "note": "On wide screens the Beach towns / Fish & bars / Reef hotels … switch is a column directly beside the map it filters, not at the window edge."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "12:57",
+   "requirement": "Diving cards: no pictures, the same text on every card",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-gal3.js",
+     "the place itself from space"
+    ],
+    [
+     "_tools/card_prose.py",
+     "a tip appears once per page"
+    ]
+   ],
+   "note": "A place without a photo now shows itself from space (Sentinel-2 cloudless, CC BY 4.0, credit inside the picture). The repeated filler paragraph is gone: season and place are already on the card; a general tip appears once per page at most."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "12:58",
+   "requirement": "Two maps on the Sail page – a toggle at most",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/marinas_build.py",
+     "one map for sailing spots and harbours"
+    ],
+    [
+     "dm-place.js",
+     "a second layer (data-src2) joins the same map"
+    ]
+   ],
+   "note": "One map: the sailing spots, with the 4,057 marinas as three extra layers switched off until you turn them on. Sail spots no longer show marina details (“Marina · Alps” for the Bay of Islands) – an id clash, fixed."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "12:58",
+   "requirement": "A plausible total redesign",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "Tide"
+    ]
+   ],
+   "note": "See the design change above; every page shares it, and the page structure follows the same order: hero → map → filters → list → story."
+  },
+  {
+   "spec": "26 Dec 2026 11:16–12:58",
+   "ref": "11:40",
+   "requirement": "No updates for 8 hours; one complete report",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "19:30"
+    ]
+   ],
+   "note": "Kept: one report at 19:30."
   }
  ]
 }

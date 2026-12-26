@@ -23,7 +23,8 @@ if not getattr(_so, '_dm4', False):
 OUT = 'water/pre'; STATE = os.path.join(OUT, 'state.json'); INDEX = os.path.join(OUT, 'index.json')
 UA = 'DipMapper-preload/1.0 (+https://dipmapper.com/about; info@dipmapper.com)'
 GEOFABRIK = 'https://download.geofabrik.de/index-v1-nogeom.json'
-REFRESH_DAYS = 28; TILE_CAP = 2500; MAX_BYTES = 2_600_000_000
+# 24.9.70: TILE_CAP was 2500 - dense 5-degree tiles (Switzerland, Italy, Germany ...) were cut and lost bathing places
+REFRESH_DAYS = 28; TILE_CAP = 8000; MAX_BYTES = 2_600_000_000
 SPEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preload-spec.json'), encoding='utf8'))
 STMTS = [s for s in SPEC['s'] if s.get('pre')]
 KEEP = {'name', 'name:en', 'natural', 'leisure', 'amenity', 'sport', 'canoe', 'rental', 'shop', 'historic', 'seamark:type', 'club',
@@ -98,7 +99,7 @@ def audit(t, tags):
 
 def score(e):
     g = e[4]
-    return (2 if g.get('name') else 0) + (2 if g.get('wikidata') else 0) + (1 if g.get('wikimedia_commons') or g.get('image') else 0) + \
+    return (4 if g.get('leisure') in ('bathing_place', 'swimming_area', 'beach_resort') or g.get('amenity') == 'public_bath' else 0) + (2 if g.get('name') else 0) + (2 if g.get('wikidata') else 0) + (1 if g.get('wikimedia_commons') or g.get('image') else 0) + \
            (1 if g.get('website') or g.get('contact:website') else 0) + (1 if g.get('opening_hours') else 0) - \
            (3 if g.get('amenity') in ('restaurant', 'fast_food', 'bar', 'pub', 'cafe', 'biergarten') or g.get('tourism') in ('attraction', 'viewpoint') else 0)  # 24.9.51: food and viewpoints never crowd out water places
 

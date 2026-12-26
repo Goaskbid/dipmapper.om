@@ -384,7 +384,7 @@ function start(){
   :hub?[['filter','Filter or search the list','by kind, season or name'],['map','Rest on a card','the map zooms to it (tap on a phone)'],['trip','Add to my trip','plan days and share with friends']]
   :[['search','Search any place or activity','the magnifier at the top'],['map','Open the live map','see what is around you'],['trip','Add to my trip','plan days and share with friends']];
  if(!trip)st[2]=['more','Scroll for the details','every section has its sources'];
- var host=D.querySelector('.thero .wrap')?D.querySelector('.thero'):D.querySelector('main h1')||D.querySelector('main');if(!host)return;
+ var host=D.querySelector('.thero .wrap')?D.querySelector('.thero'):D.querySelector('main h1')||D.querySelector('main');if(!host)return;if(host.tagName==='H1'){var hz=host.closest('section,header,[class*=hero],[class*=Hero]');if(hz&&!hz.matches('main'))host=hz}   /* 24.9.70: after the hero, never inside it */
  var c=D.createElement('aside');c.className='dmPgG';c.setAttribute('aria-label','How this page works');
  c.innerHTML='<p class="dmPgGt">'+ic('sparkle')+'<b>New here?</b> Three things this page does</p><ol>'+st.map(function(x,i){return '<li data-k="'+x[0]+'"><span>'+(i+1)+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></li>'}).join('')+'</ol><button type="button" class="dmPgGx">Skip</button>';
  if(host.classList&&host.classList.contains('thero'))host.parentNode.insertBefore(c,host.nextSibling);else host.parentNode.insertBefore(c,host.nextSibling);
@@ -424,6 +424,21 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()}
 var IX=null,TC={},M=null,last='',busy=0,t=0;
 function ix(){return IX||(IX=fetch('/water/world/index.json').then(function(r){return r.json()}).then(function(j){var G={},C={},L={},have={};(j.groups||[]).forEach(function(g){G[g[0]]=g[3]});(j.classes||[]).forEach(function(c){C[c[0]]=c[1];L[c[0]]=c[2]});(j.tiles||[]).forEach(function(k){have[k]=1});return{G:G,C:C,L:L,have:have}}).catch(function(){return null}))}
 function tile(k){return TC[k]||(TC[k]=fetch('/water/world/'+k.split('_')[0]+'/'+k+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}))}
+/* 24.9.70: swim layer – bathing places live in the preload, so badis, lidos and bathing spots show on the start map from zoom 7 */var PX=null,PT={};
+function pix(){return PX||(PX=fetch('/water/pre/index.json').then(function(r){return r.json()}).then(function(j){var h={};(j.tiles||[]).forEach(function(k){h[k]=1});return h}).catch(function(){return null}))}
+function ptile(k){return PT[k]||(PT[k]=fetch('/water/pre/'+k.split('_')[0]+'/'+k+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}))}
+function swimKind(t){if(!t)return'';if(t.leisure==='bathing_place'||t.leisure==='swimming_area')return'Bathing place';if(t.leisure==='beach_resort')return'Lido';if(t.amenity==='public_bath')return'Public bath';if(t.leisure==='water_park')return'Water park';if(t.natural==='beach'&&t.name)return'Beach';return''}
+var lastS='';
+function swim(){if(!M)return;var z=M.getZoom();if(z<7){if(M.getSource('hs'))M.getSource('hs').setData({type:'FeatureCollection',features:[]});lastS='';return}
+ var b=M.getBounds(),s5=Math.floor(b.getSouth()/5)*5,n5=Math.floor(b.getNorth()/5)*5,w5=Math.floor(b.getWest()/5)*5,e5=Math.floor(b.getEast()/5)*5,key=[s5,w5,n5,e5].join(',');if(key===lastS)return;lastS=key;
+ pix().then(function(H){if(!H)return;var ks=[];for(var a=s5;a<=n5;a+=5)for(var o=w5;o<=e5;o+=5){var k=a+'_'+o;if(H[k])ks.push(k)}if(ks.length>6)return;
+  return Promise.all(ks.map(ptile)).then(function(ts){var f=[],seen={};ts.forEach(function(d){((d&&d.e)||[]).forEach(function(r){var t=r[4]||{},k=swimKind(t);if(!k)return;var nm=t.name||'';var id=(nm||k)+'|'+r[2].toFixed(3)+'|'+r[3].toFixed(3);if(seen[id])return;seen[id]=1;f.push({type:'Feature',geometry:{type:'Point',coordinates:[r[3],r[2]]},properties:{n:nm||k,l:k}})})});
+   var fc={type:'FeatureCollection',features:f};if(M.getSource('hs')){M.getSource('hs').setData(fc);return}
+   M.addSource('hs',{type:'geojson',data:fc});
+   M.addLayer({id:'hs',type:'circle',source:'hs',paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,3.2,10,6,14,9],'circle-color':'#0891b2','circle-stroke-color':'#fff','circle-stroke-width':['interpolate',['linear'],['zoom'],7,1,12,2]}});
+   M.addLayer({id:'hsl',type:'symbol',source:'hs',minzoom:10.5,layout:{'text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':11,'text-offset':[0,1.1],'text-anchor':'top','text-optional':true},paint:{'text-color':'#06343c','text-halo-color':'rgba(255,255,255,.95)','text-halo-width':1.4}});
+   M.on('click','hs',function(ev){var p=ev.features&&ev.features[0];if(!p)return;ev.originalEvent._dm=1;var q=p.properties,c=p.geometry.coordinates;if(W.dmPreviewOpen)W.dmPreviewOpen({n:q.n,a:q.l,la:c[1],lo:c[0]})});
+   M.on('mouseenter','hs',function(){M.getCanvas().style.cursor='pointer'});M.on('mouseleave','hs',function(){M.getCanvas().style.cursor=''})})})}
 function upd(){if(!M||busy)return;var z=M.getZoom();var src=M.getSource('hw');if(z<6){if(src)src.setData({type:'FeatureCollection',features:[]});last='';return}
  var b=M.getBounds(),s=Math.floor(b.getSouth()),n=Math.floor(b.getNorth()),w=Math.floor(b.getWest()),e=Math.floor(b.getEast());var key=[s,w,n,e].join(',');if(key===last)return;
  busy=1;ix().then(function(I){if(!I){busy=0;return}var ks=[];for(var a=s;a<=n;a++)for(var o=w;o<=e;o++){var k=a+'_'+o;if(I.have[k])ks.push(k)}
@@ -435,7 +450,7 @@ function upd(){if(!M||busy)return;var z=M.getZoom();var src=M.getSource('hw');if
     M.on('click','hw',function(ev){var p=ev.features&&ev.features[0];if(!p)return;ev.originalEvent._dm=1;var q=p.properties,c=p.geometry.coordinates;if(W.dmPreviewOpen)W.dmPreviewOpen({n:q.n,a:q.l,la:c[1],lo:c[0]});else new maplibregl.Popup({offset:6}).setLngLat(c).setHTML('<b>'+String(q.n).replace(/</g,'&lt;')+'</b><br><small>'+String(q.l).replace(/</g,'&lt;')+'</small><br><a href="/spots?lat='+c[1].toFixed(4)+'&lon='+c[0].toFixed(4)+'">Open on the live map →</a>').addTo(M)});
     M.on('mouseenter','hw',function(){M.getCanvas().style.cursor='pointer'});M.on('mouseleave','hw',function(){M.getCanvas().style.cursor=''})}
    busy=0})}).catch(function(){busy=0})}
-function bind(m){if(M===m)return;M=m;var go=function(){var n=Date.now();if(n-t<300)return;t=n;upd()};m.on('move',go);m.on('moveend',function(){t=0;upd()});if(m.loaded())upd();else m.once('load',upd)}
+function bind(m){if(M===m)return;M=m;var go=function(){var n=Date.now();if(n-t<300)return;t=n;upd();swim()};m.on('move',go);m.on('moveend',function(){t=0;upd();swim()});if(m.loaded()){upd();swim()}else m.once('load',function(){upd();swim()})}
 var tries=0,iv=setInterval(function(){var m=(W.__dmGL||[]).filter(function(x){try{return box.contains(x.getContainer())}catch(e){return false}})[0];if(m){clearInterval(iv);bind(m)}else if(++tries>80)clearInterval(iv)},250);
 })();
 
@@ -512,3 +527,23 @@ D.addEventListener('click',function(e){var t=e.target;if(!t.closest||t.closest('
  e.preventDefault();W.dmPreviewOpen({n:n,a:k,la:la,lo:lo,u:u,w:w,d:w})},false);
 var st=D.createElement('style');st.textContent=SEL.split(',').map(function(s){return s+'[data-la],'+s+':has([data-la])'}).join(',')+'{cursor:pointer}';D.head.appendChild(st);
 })();
+
+/* 24.9.70: the live-map panel stays simple – search, activity and location first; radius and sort open on demand */
+(function(){var D=document;function go(){var pad=D.querySelector('aside.panel>.pad'),r=D.getElementById('dmRadius'),c=pad&&pad.querySelector(':scope>.controls'),ab=D.getElementById('dmActBar');if(!pad||!r||!ab||pad.querySelector('.dmOpt'))return;
+var d=D.createElement('details');d.className='dmOpt';var s=D.createElement('summary');d.appendChild(s);
+function lab(){var b=r.querySelector('[aria-pressed="true"],.on,.active,[aria-checked="true"]'),sels=c?c.querySelectorAll('select'):[],sel=sels[sels.length-1];s.innerHTML='<b>Options</b><span>'+(b?b.textContent.replace(/\s+/g,' ').trim():'Radius')+(sel&&sel.selectedIndex>=0?' · '+sel.options[sel.selectedIndex].text:'')+'</span>'}
+ab.after(d);d.appendChild(r);if(c)d.appendChild(c);lab();d.addEventListener('click',function(){setTimeout(lab,60)});d.addEventListener('change',function(){setTimeout(lab,60)});setInterval(lab,2000)}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',function(){setTimeout(go,300)});else setTimeout(go,300)})();
+
+/* 24.9.70: Things to do opens with the map; the filters sit right under it, locked to it */
+(function(){var D=document;function go(){var t=D.querySelector('.xtools'),m=D.querySelector('.xmapw'),c=m&&m.nextElementSibling;if(!t||!c||c.contains(t))return;t.classList.add('xtoolsM');c.insertBefore(t,c.firstChild)}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();
+/* 24.9.70: on phones the activity filter folds into one line ("Activity: All") and opens on tap */
+(function(){var D=document;function go(){var c=D.querySelector('.xtools .xchips');if(!c||c.parentNode.tagName==='DETAILS')return;var d=D.createElement('details');d.className='xchD';var s=D.createElement('summary');d.appendChild(s);c.parentNode.insertBefore(d,c);d.appendChild(c);
+function lab(){var on=c.querySelector('.on,[aria-pressed="true"]');s.innerHTML='<b>Activity</b><span>'+(on?on.textContent.trim():'All')+'</span>'}lab();c.addEventListener('click',function(){setTimeout(function(){lab();if(innerWidth<761)d.open=false},50)});if(innerWidth>760)d.open=true;addEventListener('resize',function(){if(innerWidth>760)d.open=true})}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();
+/* 24.9.70: the place-type switch sits right beside the map it filters (wide screens), not at the window edge */
+(function(){var D=document,W=window;function go(){var s=D.querySelector('.dmPlSw'),g=D.querySelector('.dmTabMap .dxGrid');if(!s||!g)return;
+ if(W.innerWidth>=1280){if(s.parentNode!==g){s.__home=s.__home||{p:s.parentNode,n:s.nextSibling};g.insertBefore(s,g.firstChild);g.classList.add('dxGridSw')}}
+ else if(s.__home&&s.parentNode===g){s.__home.p.insertBefore(s,s.__home.n);g.classList.remove('dxGridSw')}}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();W.addEventListener('load',function(){setTimeout(go,300)});W.addEventListener('resize',go)})();

@@ -256,3 +256,24 @@ if os.environ.get('GITHUB_ACTIONS'):
             print('not published (changed but not staged): %d files, e.g. %s' % (len(left_over), ', '.join(left_over[:20])))
             subprocess.run(['git', 'stash', 'push', '--keep-index', '-q', '-m', 'unpublished'], check=False)
     except Exception as e: print('could not set aside unstaged files -', e)
+# 24.9.70: publish here, robustly. Twice on 26 Dec a release deployed while the refresh ran and the workflow's plain
+# "git pull --rebase" stopped on a conflict, so the whole refresh (the curated directory included) was lost. Now a
+# conflicting hunk keeps the newer deployed version (-X ours = upstream during a rebase) and everything else publishes;
+# what was skipped is rebuilt the next night. The workflow's own Publish step then finds nothing left to do.
+if os.environ.get('GITHUB_ACTIONS'):
+    def _g(*a, **k): return subprocess.run(['git'] + list(a), capture_output=True, text=True, **k)
+    _g('config', 'user.name', 'dipmapper-bot'); _g('config', 'user.email', 'actions@users.noreply.github.com')
+    if _g('diff', '--cached', '--quiet').returncode:
+        _g('commit', '-q', '-m', 'Daily refresh')
+        for _i in range(6):
+            r = _g('pull', '--rebase', '-X', 'ours', '-q', 'origin', 'main')
+            if r.returncode:
+                print('publish: rebase stopped -', (r.stderr or r.stdout)[-300:])
+                # a file deleted on one side: keep the deployed state and go on
+                for _f in _g('diff', '--name-only', '--diff-filter=U').stdout.split(): _g('checkout', '--ours', '--', _f); _g('add', '--', _f)
+                c = _g('-c', 'core.editor=true', 'rebase', '--continue')
+                if c.returncode: _g('rebase', '--abort'); time.sleep(15); continue
+            p = _g('push', '-q', 'origin', 'HEAD:main')
+            if p.returncode == 0: print('publish: pushed the daily refresh'); break
+            print('publish: push refused, retrying -', p.stderr[-200:]); time.sleep(15)
+        else: print('publish: FAILED after 6 attempts')

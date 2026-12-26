@@ -176,10 +176,7 @@ def build():
     todo = [r for r in rows.values() if r['id'] not in G]
     if todo:
         try:
-            try: import reverse_geocoder as rg
-            except ImportError:  # GitHub runner: install once per run (bounded to 3 minutes)
-                import subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'reverse_geocoder'], timeout=180)
-                import reverse_geocoder as rg
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rgload; rg = rgload.load()
             res = rg.search([(r['la'], r['lo']) for r in todo], mode=1)
             for r, g in zip(todo, res): G[r['id']] = [g['cc'].lower(), g['name'].split(' (')[0].split(' / ')[0], g.get('admin1', '')]
         except Exception as ex:

@@ -76,7 +76,7 @@
   function paint(b) {
     var on = has(load(), clean(b._it) || {n: '', u: ''});
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.innerHTML = ic('heart') + '<span>' + (on ? 'Saved' : 'Save') + '</span>';
+    b.innerHTML = b.classList.contains('page') && !b.classList.contains('hero') ? ic('suitcase') + '<span>' + (on ? 'In my trip' : 'Add to trip') + '</span>' : ic('heart') + '<span>' + (on ? 'Saved' : 'Save') + '</span>';
     b.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + b._it.n + (on ? ' from your trip' : ' to your trip'));
   }
   function sync() { [].forEach.call(D.querySelectorAll('.dmTA'), function (b) { if (b._it) paint(b); }); dock(); if (W.__dmTripsRender) W.__dmTripsRender(); }
@@ -95,6 +95,7 @@
       var b = button(it, false); b.classList.add('page');
       var sv = D.querySelector('.svB');
       if (sv) { b.classList.add('hero'); sv.insertAdjacentElement('beforebegin', b); sv.remove(); }   /* 24.9.44: one save action – the old list button hands over to trips */
+      else if (D.querySelector('.thero .dmActs')) { D.querySelector('.thero .dmActs').appendChild(b); }   /* 24.9.70: sits with Save and Share in the hero, not as a second 'Save' under it */
       else { var anchor = D.querySelector('main .lede') || hero; anchor.insertAdjacentElement('afterend', b); }
       paint(b);
     }

@@ -656,6 +656,24 @@
    "commercial": true,
    "attribution": "Only time-zone names are stored (water/kg/tz.json); used to show local sunset times",
    "status": "APPROVED"
+  },
+  {
+   "id": "eox-s2cloudless-2016",
+   "name": "Sentinel-2 cloudless 2016 (satellite mosaic)",
+   "holder": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017)",
+   "hosts": [
+    "tiles.maps.eox.at"
+   ],
+   "type": "imagery tiles (WMTS)",
+   "licence": "CC BY 4.0 (the 2016 layer; later years are non-commercial and not used)",
+   "licence_url": "https://s2maps.eu",
+   "commercial": true,
+   "modify": true,
+   "redistribute": true,
+   "attribution": "“Satellite · Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 & 2017) · CC BY 4.0”, linked to s2maps.eu, inside every satellite picture",
+   "status": "APPROVED_WITH_CONDITIONS",
+   "checked": "2026-12-26",
+   "note": "Used only as the picture of a place that has no photo; s2maps.eu invites direct use of its WMTS endpoint."
   }
  ],
  "aggregator_only_cap": 0

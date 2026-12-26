@@ -11,7 +11,7 @@ still waiting. This script lets one workflow run read all of them at once, split
                                           the nightly refresh does, and records each region as read in water/pre/state.json
 
 The same audits, caps and GitHub size guards as the nightly run apply (preload TILE_CAP and 180 MB guard, world 60 MB budget)."""
-import gzip, json, os, shutil, sys, tempfile, time, urllib.request
+import glob, gzip, json, os, shutil, sys, tempfile, time, urllib.request
 import socket
 # 24.9.64: GitHub runners resolve Geofabrik to IPv6 first and have no IPv6 route ("Network is unreachable") – use IPv4
 _gai = socket.getaddrinfo
@@ -29,7 +29,15 @@ def plan(n):
         try: L = preload.leaves(); break
         except Exception as e: sys.stderr.write('catch-up: region index not reachable (%s), retry %d\n' % (str(e)[:80], t + 1)); time.sleep(20 * (t + 1))
     if L is None: raise SystemExit('catch-up: Geofabrik region index unreachable')
-    due = [(r, i, u) for r, i, u in L if not st['done'].get(i) or not st.get('world', {}).get(i)]
+    # 24.9.70: regions whose tiles were cut by the old 2500 cap are read again, so nothing is missing in dense areas
+    capped = set()
+    for f in glob.glob(os.path.join(os.path.dirname(STATE), '*', '*.json')):
+        try:
+            if len(json.load(open(f, encoding='utf8')).get('e', [])) >= 2500: capped.add(os.path.basename(f)[:-5])
+        except Exception: pass
+    srcs = preload.load_index().get('src', {})
+    reread = {i for i, ks in srcs.items() if capped & set(ks)}
+    due = [(r, i, u) for r, i, u in L if not st['done'].get(i) or not st.get('world', {}).get(i) or i in reread]
     # never-read regions first, then regions without the world layer; spread continents across chunks
     due.sort(key=lambda x: (bool(st['done'].get(x[1])), x[0], x[1]))
     n = 1   # 24.9.66: one polite job – Geofabrik refuses parallel downloads (12 jobs were all refused on 26 Dec)

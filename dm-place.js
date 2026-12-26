@@ -1,4 +1,13 @@
 /*! DipMapper 23.87 – place minimaps, month marks, one filter row for every activity, fish and hotel list pictures. dipmapper.com/terms */
+/* 24.9.70: a second layer (data-src2) joins the same map, switched off until the visitor turns it on – one map, not two */
+window.dmTabData = window.dmTabData || function (box) {
+  if (box._jp) return box._jp;
+  box._jp = fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    if (!box.dataset.src2) return j;
+    return fetch(box.dataset.src2).then(function (r) { return r.json(); }).then(function (k) { (k.cats || []).forEach(function (c) { c = c.slice(); c[4] = 'off'; (j.cats = j.cats || []).push(c); box._on = box._on || {}; box._on[c[0]] = false; }); j.pts = (j.pts || []).concat(k.pts || []); return j; }).catch(function () { return j; });
+  });
+  return box._jp;
+};
 (function (W, D) {
   'use strict';
   var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -105,15 +114,15 @@
   }
   function tabMap(box) {
     var el = box.querySelector('.tmMap'), bar = box.querySelector('.tmBar'); if (!el) return;
-    (box._j ? Promise.resolve(box._j) : fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); })).then(function (j) {
+    (box._j ? Promise.resolve(box._j) : window.dmTabData(box)).then(function (j) {
       var MO = new Date().getMonth() + 1, MNS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       function inS(p) { return Array.isArray(p[6]) && p[6].indexOf(MO) >= 0; }   /* 23.99 ring = in season this month */
       var pts = j.pts || [], on = {}, cats = (j.cats || []).filter(function (c) { return pts.some(function (p) { return p[4] === c[0]; }); });
-      cats.forEach(function (c) { on[c[0]] = true; });
+      cats.forEach(function (c) { on[c[0]] = c[4] !== 'off'; });
       el.innerHTML = tmSvg(box, j);
       el.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.tmSvg circle'); if (!c) return; var pt = pts.filter(function (p) { return p[3] === c.getAttribute('data-u'); })[0]; if (W.dmPreviewOpen && pt) W.dmPreviewOpen({ n: pt[0], u: pt[3], a: pt[5], la: pt[1], lo: pt[2], m: pt[6] }); else location.href = c.getAttribute('data-u'); });
       if (bar) {
-        bar.innerHTML = (cats.length > 1 ? cats.map(function (c) { var n = pts.filter(function (p) { return p[4] === c[0]; }).length; return '<button type="button" class="on" aria-pressed="true" data-c="' + c[0] + '"><i style="background:' + c[2] + '"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + (c[3] || j.ic || 'pin') + '"/></svg></i>' + c[1] + ' <small>' + n + '</small></button>'; }).join('') : '') +
+        bar.innerHTML = (cats.length > 1 ? cats.map(function (c) { var n = pts.filter(function (p) { return p[4] === c[0]; }).length; return '<button type="button" class="' + (on[c[0]] ? 'on' : '') + '" aria-pressed="' + (on[c[0]] ? 'true' : 'false') + '" data-c="' + c[0] + '"><i style="background:' + c[2] + '"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-' + (c[3] || j.ic || 'pin') + '"/></svg></i>' + c[1] + ' <small>' + n + '</small></button>'; }).join('') : '') +
           (pts.some(inS) ? '<span class="tmInsK"><i aria-hidden="true"></i> In season now (' + MNS[MO - 1] + ') <small>' + pts.filter(inS).length + '</small></span>' : '') +
           '<button type="button" class="tmNear"><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-locate"/></svg> Near me</button>';
         /* 24.9.44: long filter rows fold after five kinds, so the map and the guide below stay in view */

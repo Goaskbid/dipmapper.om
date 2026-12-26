@@ -1,0 +1,158 @@
+/* ==== DipMapper "Tide" design (24.9.70) – one new look for every page: sea-glass surfaces, ink and lagoon colours,
+   leaf-cut corners as the house signature (no round standard pills), Fraunces for titles, Manrope for everything else.
+   Appended to the end of dm-rel.css by _tools/tide.py so it wins over older layers on every page. ==== */
+:root{--t-ink:#04232b;--t-ink2:#0b3b43;--t-mut:#557079;--t-lag:#0d8a84;--t-lag2:#066a70;--t-deep:#05323b;--t-gl:#8fe0d6;--t-cor:#ff6b4a;--t-sun:#ffc24b;--t-sand:#f6efe4;
+ --t-glass:rgba(255,255,255,.74);--t-glass2:rgba(255,255,255,.9);--t-hair:rgba(4,35,43,.09);--t-hair2:rgba(4,35,43,.16);
+ --t-sh:0 1px 1px rgba(4,35,43,.04),0 6px 16px -6px rgba(4,35,43,.12),0 22px 48px -24px rgba(4,35,43,.22);
+ --t-sh2:0 2px 2px rgba(4,35,43,.05),0 14px 30px -10px rgba(4,35,43,.2),0 34px 70px -30px rgba(4,35,43,.32);
+ --t-leaf:18px 6px 18px 6px;--t-leafS:12px 4px 12px 4px;--t-r:24px}
+/* canvas: soft sea glass with light caustics */
+html body{background:
+ radial-gradient(1100px 620px at -8% -12%,rgba(143,224,214,.55),transparent 62%),
+ radial-gradient(900px 560px at 108% -6%,rgba(182,214,245,.55),transparent 60%),
+ radial-gradient(1000px 700px at 50% 120%,rgba(246,239,228,.9),transparent 70%),
+ linear-gradient(180deg,#eef7f6 0,#f4f6f2 46%,#f7f2ea 100%)!important;background-attachment:fixed!important;color:var(--t-ink)!important}
+html body h1,html body h2{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:-.018em!important;color:inherit}
+html body h3{letter-spacing:-.01em}
+html body ::selection{background:#bdf0e8}
+/* header: a floating glass capsule; the active section carries a wave, not a pill */
+html body header.bar{position:sticky!important;top:0;z-index:60;background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 12px 0!important}
+html body header.bar>.wrap{max-width:1440px;margin:0 auto;background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px -14px rgba(4,35,43,.28);padding:6px 10px 6px 14px!important;min-height:56px;display:flex;align-items:center;gap:8px}
+html body header.bar .nav a{position:relative;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--t-ink2)!important;border-radius:12px!important;padding:8px 10px!important;font-weight:700!important;transition:background .2s,color .2s}
+html body header.bar .nav a:hover{background:rgba(13,138,132,.08)!important;color:var(--t-lag2)!important}
+html body header.bar .nav a.on,html body header.bar .nav a[aria-current]{background:transparent!important;color:var(--t-lag2)!important}
+html body header.bar .nav a.on::after,html body header.bar .nav a[aria-current]::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:7px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 7'><path d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%230d8a84' stroke-width='2.2' stroke-linecap='round'/></svg>") repeat-x 0 0/20px 7px}
+html body header.bar .nav a.on i,html body header.bar .nav a[aria-current] i{color:var(--t-lag)!important}
+html body header.bar .dmCmdB,html body header.bar .dm-lang-btn,html body header.bar .dmMenuBtn{background:rgba(255,255,255,.85)!important;border:1px solid var(--t-hair)!important;border-radius:var(--t-leafS)!important;box-shadow:none!important;color:var(--t-ink2)!important}
+html body header.bar .dmMenuBtn{background:var(--t-ink)!important;color:#fff!important;border-color:var(--t-ink)!important}
+html body header.bar .dmMenuBtn svg{color:#fff;fill:currentColor}
+/* surfaces: every card is sea glass with a hairline and a layered shadow */
+html body .card,html body .tbox,html body .xc,html body article.hlC,html body article.enC,html body article.mrC,html body article.cuS,html body article.evC,html body article.atC,html body article.tpC,html body .hPlanC,html body .dxR,html body .dmButler,html body .dmCard,html body .hCard,html body .rgW,html body .dmChBox{background:var(--t-glass)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.85)!important;outline:1px solid var(--t-hair);outline-offset:-1px;border-radius:var(--t-r)!important;box-shadow:var(--t-sh)!important}
+html body article.hlC:hover,html body article.enC:hover,html body article.mrC:hover,html body .dxR:hover,html body .hPlanC:hover,html body .card:hover{box-shadow:var(--t-sh2)!important;transform:translateY(-2px)}
+html body .dxR.sel{outline:2px solid var(--t-lag)!important}
+html body .dmTabMap{background:var(--t-glass2)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:28px!important;box-shadow:var(--t-sh2)!important;overflow:hidden}
+html body .dmTabMap .tmHd h2{font-size:clamp(22px,2.2vw,28px)!important}
+/* the signature: leaf-cut corners on every chip, tag and button – no round standard pills anywhere */
+html body .tmBar button,html body .hQk a,html body .hQkB,html body .chip,html body .chip2,html body .pill,html body .dmTg,html body .tag,html body .hBadge,html body .dmMiniB,html body .rkBox button,html body .eaBar button,html body .dmHereTabs button,html body .hTab,html body .dmRadius button,html body #dmRadius button,html body .seg button,html body .dmSort button{border-radius:var(--t-leafS)!important}
+html body .tmBar button{background:#fff!important;color:var(--t-ink2)!important;border:1px solid var(--t-hair2)!important;box-shadow:0 1px 0 rgba(4,35,43,.05)!important;padding:7px 12px 7px 8px!important;font-weight:700!important}
+html body .tmBar button::after,html body .tmBar button::before{display:none!important}
+html body .tmBar button.on,html body .tmBar button[aria-pressed="true"]{background:linear-gradient(180deg,#fff,#eef8f7)!important;border-color:rgba(13,138,132,.45)!important;color:var(--t-deep)!important;box-shadow:inset 3px 0 0 var(--t-lag),0 1px 0 rgba(4,35,43,.05)!important}
+html body .tmBar button[aria-pressed="false"]{opacity:.55}
+html body .tmBar button i{border-radius:8px 3px 8px 3px!important}
+/* buttons */
+html body .btn,html body a.btn,html body button.primary,html body .dmTrip,html body .dsrTrip,html body .searchRow button,html body #hMapLoc,html body .quick button:first-child,html body .tmNear,html body .dzGo{border-radius:var(--t-leaf)!important;background:linear-gradient(135deg,#0f9a92 0,#066a70 100%)!important;color:#fff!important;border:0!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 22px -10px rgba(6,106,112,.7)!important;font-weight:800!important}
+html body .btn:hover,html body .dmTrip:hover,html body .dsrTrip:hover,html body .searchRow button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+html body .dmShB,html body .hMapBar a,html body .quick button+button,html body .hFold>summary,html body .mrAll>summary,html body .dmOpt>summary{border-radius:var(--t-leafS)!important}
+/* inputs */
+html body input[type=search],html body input[type=text],html body select,html body .searchRow input{border-radius:var(--t-leafS)!important;border:1px solid var(--t-hair2)!important;background:rgba(255,255,255,.92)!important;box-shadow:inset 0 1px 2px rgba(4,35,43,.05)!important}
+html body input:focus,html body select:focus{outline:3px solid rgba(13,138,132,.25)!important;border-color:var(--t-lag)!important}
+/* the start page */
+html body .hHero .hFind input,html body .hSearch input{border-radius:20px 6px 20px 6px!important}
+html body #hMapC,html body .hLive{border-radius:30px!important}
+html body .hLive{box-shadow:var(--t-sh2)!important;border:1px solid rgba(255,255,255,.85)!important;overflow:hidden}
+html body .dmStart a,html body .dmStart button{background:var(--t-glass2)!important;border:1px solid var(--t-hair)!important;border-radius:var(--t-leaf)!important;box-shadow:var(--t-sh)!important;transition:transform .2s,box-shadow .2s}
+html body .dmStart a:hover,html body .dmStart button:hover{transform:translateY(-3px);box-shadow:var(--t-sh2)!important}
+html body .dmStart i,html body .dmStart .ic2,html body .dmStart span:first-child{border-radius:14px 5px 14px 5px!important}
+html body .hNow{background:linear-gradient(100deg,#04232b,#063d47 60%,#0b5259)!important}
+html body .hNow b{font-family:Fraunces,Georgia,serif!important;color:var(--t-gl)!important}
+html body .hGrpK,html body .eyebrow,html body .kick{font:800 12px/1.2 Manrope,system-ui,sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--t-lag)!important}
+html body .hGrpT{font-family:Fraunces,Georgia,serif!important;font-size:clamp(20px,2vw,26px)!important;color:var(--t-ink)!important}
+html body .hBand.alt{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0))!important}
+/* section titles get a short wave rule */
+html body main h2:not(.vh)::after{content:"";display:block;width:46px;height:7px;margin-top:8px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 7'><path d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%23ff6b4a' stroke-width='2.4' stroke-linecap='round'/></svg>") no-repeat 0 0/46px 7px}
+html body main .tmHd h2::after,html body main .hNow h2::after,html body main .dmPv h2::after,html body main h2.vh::after,html body .dmChapter h2::after,html body .thero h2::after{display:none}
+/* dark page heroes: deeper ink with a lagoon glow */
+html body .thero,html body .dmPH{background-color:#04232b!important}
+html body .thero::after{background:linear-gradient(180deg,rgba(4,35,43,.15),rgba(4,35,43,.72))!important}
+html body .thero h1{font-size:clamp(32px,4.6vw,58px)!important;line-height:1.04!important}
+/* reading: Baedeker chapters read like a book page */
+html body .dmChapter,html body #dmStory{font-size:17.5px;line-height:1.72;color:#10333b}
+html body .dmChapter p:first-of-type::first-letter{font-family:Fraunces,Georgia,serif;float:left;font-size:3.3em;line-height:.9;margin:4px 10px 0 0;color:var(--t-lag2)}
+/* list rows and map panel */
+html body aside.panel{background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9)!important;border-radius:26px!important;box-shadow:var(--t-sh2)!important}
+html body #map,html body .tmMap,html body .maplibregl-map{border-radius:22px}
+html body .maplibregl-popup-content{border-radius:var(--t-leaf)!important;box-shadow:var(--t-sh2)!important;padding:14px 16px!important}
+/* preview / map card */
+html body #dmPv,html body .dmPv{border-radius:28px!important;box-shadow:0 30px 80px -30px rgba(4,35,43,.55)!important}
+/* footer */
+html body footer{background:linear-gradient(180deg,#05323b,#04232b)!important;color:#d6eeea!important;border:0!important}
+html body footer a{color:#bff1ea!important}
+/* the back-to-top button joins the look */
+html body .dmTop,html body #dmTop,html body .toTop{border-radius:var(--t-leafS)!important;background:var(--t-ink)!important;color:#fff!important}
+@media (max-width:760px){html body header.bar{padding:6px 8px 0!important}html body header.bar>.wrap{border-radius:18px;min-height:50px}html body .dmChapter,html body #dmStory{font-size:16.5px}}
+@media (prefers-reduced-motion:reduce){html body *{transition:none!important}}
+/* page heroes: three clear next steps, the rest as quiet small actions; no duplicate Share/Save rows */
+html body .thero .tCta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px!important}
+html body .thero .tCta a{background:#fff!important;color:var(--t-deep)!important;border:0!important;border-radius:var(--t-leaf)!important;padding:11px 18px!important;font-weight:800!important;box-shadow:0 12px 26px -14px rgba(0,0,0,.6)!important}
+html body .thero .tCta a:first-child{background:linear-gradient(135deg,#ffb04a,#ff6b4a)!important;color:#2a0f05!important}
+html body .thero .dmActs,html body .thero .ppB,html body .thero .lgB{display:inline-flex!important;vertical-align:middle;margin:4px 6px 0 0!important}
+html body .thero .dmActs{gap:6px}
+html body .thero .dmActs button,html body .thero .ppB,html body .thero .lgB{background:rgba(255,255,255,.08)!important;color:#e9fbf8!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:var(--t-leafS)!important;padding:6px 12px!important;font:700 13px Manrope,system-ui,sans-serif!important;box-shadow:none!important;min-height:0!important}
+html body .thero .dmActs button:hover,html body .thero .ppB:hover,html body .thero .lgB:hover{background:rgba(255,255,255,.18)!important}
+html body .thero:has(.dmActs) .dmShPage{display:none!important}
+
+html body .dmShPage{width:auto!important;display:inline-flex!important;border-radius:var(--t-leafS)!important;background:rgba(255,255,255,.12)!important;color:inherit!important;border:1px solid rgba(255,255,255,.3)!important;padding:6px 12px!important;font-size:13px!important}
+html body main .dmShPage{background:#fff!important;border-color:var(--t-hair2)!important;color:var(--t-ink2)!important}
+/* sub-section links under the tabs: one quiet line, not a row of pills */
+html body .t63Toc a,html body .dmTabSub a,html body .dmSecNav a{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:4px 2px!important;margin-right:14px;color:var(--t-lag2)!important;border-bottom:2px solid transparent!important}
+html body .t63Toc a:hover,html body .dmTabSub a:hover,html body .dmSecNav a:hover{border-bottom-color:var(--t-cor)!important}
+html body .thero .dmActs button,html body .thero .ppB,html body .thero .lgB{height:36px!important;align-items:center!important;gap:6px!important;line-height:1!important}
+html body .thero .dmActs button .ic,html body .thero .ppB .ic,html body .thero .lgB .ic{width:16px!important;height:16px!important;color:#8fe0d6!important;opacity:1!important}
+/* the live map's own header gets the same capsule */
+html body header.dmHdr{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 12px 0!important;position:sticky;top:0;z-index:60}
+html body header.dmHdr>.dmHdrIn{max-width:1440px;margin:0 auto;background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px -14px rgba(4,35,43,.28);padding:6px 10px 6px 14px!important;min-height:56px}
+html body header.dmHdr .dmHdrNav a{position:relative;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--t-ink2)!important;border-radius:12px!important;font-weight:700!important}
+html body header.dmHdr .dmHdrNav a:hover{background:rgba(13,138,132,.08)!important}
+html body header.dmHdr .dmHdrNav a.on{color:var(--t-lag2)!important;background:transparent!important}
+html body header.dmHdr .dmHdrNav a.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:7px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 7'><path d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%230d8a84' stroke-width='2.2' stroke-linecap='round'/></svg>") repeat-x 0 0/20px 7px}
+html body header.dmHdr .dmCmdB,html body header.dmHdr .dm-lang-btn{background:rgba(255,255,255,.85)!important;border:1px solid var(--t-hair)!important;border-radius:var(--t-leafS)!important}
+html body header.dmHdr .dmMenuBtn{background:var(--t-ink)!important;color:#fff!important;border-radius:var(--t-leafS)!important}
+html body .dmShPage{align-self:flex-start!important;max-width:max-content!important;flex:0 0 auto!important}
+html body .xgrid .xtoolsM{position:static!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:10px 0 0!important;margin:0!important}
+html body .xgrid .xtoolsM .wrap{padding:0!important;max-width:none!important}
+html body .xchips button,html body .xseg button,html body .xchips a{border-radius:var(--t-leafS)!important}
+@media (max-width:760px){
+html body .xtools .xchips,html body .xtools .xseg{gap:6px!important}
+html body .xtools .xchips button,html body .xtools .xchips a,html body .xtools .xseg button{font-size:13px!important;padding:6px 9px!important;min-height:0!important;margin:0!important}
+html body .xtools .xchips button .ic,html body .xtools .xseg button .ic{width:14px!important;height:14px!important}
+html body .xtools .xrow{display:flex!important;flex-wrap:wrap;gap:6px!important}
+html body .xtools select{max-width:48%!important;font-size:14px!important}
+}
+html body .xchD>summary{display:none}
+@media (max-width:760px){html body .xchD{border:1px solid var(--t-hair2);border-radius:var(--t-leafS);background:#fff;margin:8px 0}
+html body .xchD>summary{display:flex;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;list-style:none;font:700 14px Manrope,system-ui,sans-serif;color:var(--t-ink2)}
+html body .xchD>summary::-webkit-details-marker{display:none}
+html body .xchD>summary span{color:var(--t-lag2)}
+html body .xchD>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--t-lag);border-bottom:2px solid var(--t-lag);transform:rotate(45deg)}
+html body .xchD>.xchips{padding:0 10px 10px}}
+html:root body .tmBar button[data-c],html:root body .tmBar button{background:#fff!important;background-image:none!important;color:var(--t-ink2)!important;border:1px solid var(--t-hair2)!important}
+html:root body .tmBar button[data-c].on,html:root body .tmBar button[data-c][aria-pressed="true"]{background:linear-gradient(180deg,#fff,#eef8f7)!important;background-image:linear-gradient(180deg,#fff,#eef8f7)!important;background-size:auto!important;color:var(--t-deep)!important;border-color:rgba(13,138,132,.45)!important;box-shadow:inset 3px 0 0 var(--t-lag)!important}
+html:root body .tmBar button[data-c][aria-pressed="false"]{opacity:.55}
+html:root body .tmBar button small{color:var(--t-mut)!important;opacity:1!important}
+html:root body .tmBar .tmNear,html:root body .tmBar button.tmNear{background:linear-gradient(135deg,#0f9a92,#066a70)!important;color:#fff!important;border:0!important}
+html:root body .dxQ input,html:root body .hSearch input,html:root body .searchRow input,html:root body .xsrch input,html:root body .xdest input,html:root body label:has(> .ic) > input{border:0!important;box-shadow:none!important;background:transparent!important;outline:0!important}
+html:root body .dxQ{border-radius:var(--t-leafS)!important;border:1px solid var(--t-hair2)!important;background:#fff!important}
+html:root body .dxQ:focus-within{border-color:var(--t-lag)!important;box-shadow:0 0 0 3px rgba(13,138,132,.18)!important}
+html:root body .xdest{border-radius:var(--t-leafS)!important;border:1px solid var(--t-hair2)!important;background:#fff!important}
+@media (min-width:1280px){
+html:root body .dxGrid.dxGridSw{grid-template-columns:112px minmax(0,1.55fr) minmax(320px,1fr)!important}
+html:root body .dxGrid.dxGridSw>.dmPlSw{position:sticky!important;top:84px!important;left:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-height:calc(100vh - 100px);overflow-y:auto;margin:0!important;padding:8px!important;align-self:start;display:flex!important;flex-direction:column;gap:6px;background:rgba(255,255,255,.7)!important;border:1px solid var(--t-hair)!important;border-radius:20px!important;box-shadow:none!important;z-index:2}
+html:root body .dxGrid.dxGridSw>.dmPlSw a{border-radius:var(--t-leafS)!important;font-size:12px!important;padding:8px 4px!important}
+html:root body main:has(.dxGridSw){padding-left:0!important}
+}
+/* satellite picture for places without a photo */
+html body .g3Sat{position:relative;width:100%;height:100%;min-height:140px;overflow:hidden;background:#0b3b43}
+html body .g3SatT{position:absolute;left:0;top:0;width:768px;height:768px}
+html body .g3SatT img{position:absolute;width:256px!important;height:256px!important;max-width:none!important;object-fit:fill!important;border-radius:0!important}
+html body .g3SatP{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ff6b4a;border:2px solid #fff;box-shadow:0 0 0 6px rgba(255,107,74,.3)}
+html body .g3SatC{position:absolute;right:6px;bottom:5px;max-width:calc(100% - 12px);font:600 9px/1.2 Manrope,system-ui,sans-serif!important;color:#fff!important;background:rgba(4,35,43,.55);padding:2px 6px;border-radius:6px;text-decoration:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* wildlife cards: calm type scale */
+html:root body article.wild-card :is(h2,h3,.card-title,.title){font-size:clamp(18px,1.5vw,21px)!important;line-height:1.25!important;margin:4px 0 6px!important}
+html:root body article.wild-card{border-radius:var(--t-r)!important;overflow:hidden}
+html:root body article.wild-card .cardfoot{border-top:1px solid var(--t-hair)!important;padding:10px 16px!important}
+html:root body article.wild-card .cardfoot button,html:root body article.wild-card .cardfoot a{font-size:13px!important}
+/* live map: everything under the map starts beside the list, never under it */
+@media (min-width:1100px){html:root body:not(.dmListHidden) #mapPanel>:is(#dmSel,#dmMP,.dmActLegend,.dmPicksBar){margin-left:var(--dmPanelR,444px)!important;max-width:calc(100% - var(--dmPanelR,444px))!important;width:auto!important;box-sizing:border-box}}
+/* the weather strip in the live-map head: one tidy line, no stray rule */
+html:root body .mapHead{gap:14px!important;align-items:center!important}
+html:root body .mapHead>*{border-left:0!important;border-right:0!important}

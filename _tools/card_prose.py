@@ -44,7 +44,15 @@ def months(se):
     if len(out) == 2 and re.search(r'(?i)\b%s\w*\s*(to|–|-)\s*%s' % (MN[out[0]][:3], MN[out[1]][:3]), se):
         a, b = out; out = list(range(a, b + 1)) if a <= b else list(range(a, 12)) + list(range(0, b + 1))
     return out
+USED = set()   # 24.9.70: a tip appears once per page – never the same advice on every card
 def story(p):
+    # 24.9.70: only what the card does not already show. The month chips and the place line carry season and location,
+    # so those sentences are gone; general advice appears once per page at most.
+    k = h(p['id']); L = [t for t in pool(p.get('a')) if t not in USED]
+    if L:
+        t = L[k % len(L)]; USED.add(t); return t
+    return ''
+def story_old(p):
     k = h(p['id']); L = pool(p.get('a')); out = []
     ms = months(p.get('se')); now = dt.date.today().month - 1
     if len(ms) == 12: out.append(['It works all year round, so it fits any trip.', 'Any month will do – this one does not depend on a season.'][k % 2])
@@ -80,6 +88,7 @@ def run():
         rel = os.path.relpath(f, R)
         if rel.startswith(('_tools', 'sx', 'vendor', 'pick', 'p' + os.sep)): continue
         s0 = s = open(f, encoding='utf8').read()
+        USED.clear(); s = re.sub(r'<p class="dmMore" data-cp="1">.*?</p>', '', s, flags=re.S)
         if '/pick-' not in s and not os.path.basename(rel).startswith('ranking-'): continue
         def sub(m):
             nonlocal cards

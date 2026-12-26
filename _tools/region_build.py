@@ -144,13 +144,13 @@ def guide(cc, cname, D, page_has_map, ccs=None, intro=None):
     if spots: prac.append('<li><b>Wind and waves</b><span>%s</span></li>' % ', '.join('<a href="%s">%s</a>' % (E(u), E(n)) for u, n in spots[:6]))
     know = ''.join('<li><b>%s</b><span>%s Season: %s. %d of the places above lie in this zone. <a href="%s" target="_blank" rel="noopener nofollow">%s</a></span></li>' % (E(h[1]), E(h[5]), E(DS.mlist(h[3])), n, E(h[7]), E(h[6])) for h, n in hz[:4])
     sl = re.sub(r'[^a-z]+', '-', cname.lower())
-    body = ('<section class="rgG" data-dm-section="Overview"><div class="rgS">%s</div>%s%s'
+    body = ('<section class="rgG" data-dm-section="Overview">%s<div class="rgS">%s</div>%s'   # 24.9.70: the map comes first, then the story
             '<h2 class="rgH">%s The best of %s</h2>%s'
             '<div class="rgTw"><section class="rgW"><h2 class="rgH">%s When to go</h2><p>How many of the places above are in season, month by month%s.</p><span class="rgBars" aria-hidden="true">%s</span>%s</section>'
             '<section class="rgW"><h2 class="rgH">%s Getting around</h2><ul class="rgL">%s</ul></section></div>'
             '%s%s'
             '<p class="rgAll">%s</p></section><!--rg-->') % (
-        ''.join('<p>%s</p>' % (x if '<' in x else E(x)) for x in paras), kp, mapb,
+        mapb, ''.join('<p>%s</p>' % (x if '<' in x else E(x)) for x in paras), kp,
         ic('star'), E(cname), ''.join(rows),
         ic('calendar'), ' – the busiest is %s' % MN[best[0]], bars, ('<h3>Events</h3><ul class="dsrL">%s</ul>' % evs) if evs else '',
         ic('compass'), ''.join(prac) or '<li><span>Use the map above and each place’s own guide for access.</span></li>',

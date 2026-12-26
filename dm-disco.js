@@ -1,4 +1,13 @@
 /*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
+/* 24.9.70: a second layer (data-src2) joins the same map, switched off until the visitor turns it on – one map, not two */
+window.dmTabData = window.dmTabData || function (box) {
+  if (box._jp) return box._jp;
+  box._jp = fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    if (!box.dataset.src2) return j;
+    return fetch(box.dataset.src2).then(function (r) { return r.json(); }).then(function (k) { (k.cats || []).forEach(function (c) { c = c.slice(); c[4] = 'off'; (j.cats = j.cats || []).push(c); box._on = box._on || {}; box._on[c[0]] = false; }); j.pts = (j.pts || []).concat(k.pts || []); return j; }).catch(function () { return j; });
+  });
+  return box._jp;
+};
 /* 24.9.48 – the discovery shell: every page with a map of its places shows map and results as one system.
    Desktop: map and a searchable, sortable result list side by side; mobile: the map stays on top, the list follows.
    Picking a result flies the map to it and rings it; tapping a dot picks its result. Same component on every category. */
@@ -12,7 +21,7 @@
     if (!u) return {};
     var el = null, h = u.indexOf('#');
     if (h >= 0 && (h === 0 || u.slice(0, h).replace(/\.html$/, '') === location.pathname.replace(/\.html$/, ''))) el = D.getElementById(u.slice(h + 1));
-    if (!el) { var a = [].filter.call(D.querySelectorAll('main a[href="' + u.replace(/"/g, '') + '"]'), function (x) { return !x.closest('.dxS, nav, .dsr, .dmPlSw'); })[0]; if (a) el = a.closest('article, li, .card, tr') || a; }
+    if (!el) { var a = [].filter.call(D.querySelectorAll('main a[href="' + u.replace(/"/g, '') + '"]'), function (x) { return !x.closest('.dxS, nav, .dsr, .dmPlSw'); })[0]; if (a) { el = a.closest('article, li, .card, tr') || a; if (el !== a && (el.querySelectorAll('h2, h3').length > 2 || el.querySelectorAll('a[href]').length > 12)) el = a.closest('p, li') || a; } }   /* 24.9.70: never the whole page section – its first small line belonged to a marina card */
     if (!el) return {};
     var fl = el.querySelector('img[src*="/flags/"]');
     var p = [].filter.call(el.querySelectorAll('p'), function (x) { return x.textContent.trim().length > 50 && !x.closest('.scL, .dsrV, .g3'); })[0];
@@ -161,7 +170,7 @@
       if (q || sort === 'season') draw();
     }
     box.addEventListener('dm:tm-ready', link);
-    fetch(box.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
+    (window.dmTabData ? window.dmTabData(box) : fetch(box.dataset.src).then(function (r) { return r.json(); })).then(function (j) {
       box._j = j;
       var cats = {}; (j.cats || []).forEach(function (c) { cats[c[0]] = c; });
       P = (j.pts || []).map(function (p, i) { p._i = i; var c = cats[p[4]]; p._cn = c ? c[1] : ''; p._ic = c && c[3] || j.ic || 'pin'; return p; });

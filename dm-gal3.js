@@ -5,7 +5,7 @@
   'use strict';
   var SEL = 'main article:not(.gdArt):not(.rkArt):not(.dzArt):not(.khS):not(.fishPage):not(.wPage), li.card[data-la]';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
-  var Q = [], RUN = 0, tourP = null;
+  var Q = [], RUN = 0, tourP = null, USED = {};   // a photo appears on one card of a page only
   function tour() {
     if (W.dmTourPhoto) return Promise.resolve(W.dmTourPhoto);
     if (!tourP) tourP = new Promise(function (res) {
@@ -28,7 +28,8 @@
     var sm = txt(q1(c, 'small, .kind, .dmRpW')), region = sm.indexOf('·') >= 0 ? sm.split('·')[0].trim() : '';
     if (region === place || region === name) region = '';
     var act = sm.indexOf('·') >= 0 ? sm.split('·').pop().trim() : '';
-    var qs = [name, place && place !== name ? place : '', region, place && place !== name ? place + ' ' + flav : '', region ? region + ' ' + flav : '', name + ' ' + flav, act && (region || place) ? (region || place) + ' ' + act : ''].filter(function (x, i, a) { return x && x.length > 2 && a.indexOf(x) === i; });
+    /* 24.9.70: only photos of the place itself or its town – never a region-wide or generic picture (that put the same 'Alps' clouds on every marina) */
+    var qs = [name, place && place !== name ? name + ' ' + place : '', place && place !== name ? place : ''].filter(function (x, i, a) { return x && x.length > 2 && a.indexOf(x) === i; });
     return {name: name, place: place, ll: la && lo ? (+la).toFixed(4) + '|' + (+lo).toFixed(4) : '', qs: qs, la: la, lo: lo};
   }
   function have(c) {
@@ -46,10 +47,18 @@
     }
     return {html: '<div class="g3Art" style="--c:' + m[2] + '"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + m[1] + '"/></svg><b>' + esc(o.name) + '</b><img src="/img/logo25s-c8f765219f.webp" alt="" width="90" height="22"></div>', cap: o.name};
   }
+  /* 24.9.70: no photo of the place – show the place itself from space (Sentinel-2 cloudless 2016, CC BY 4.0), centred on it */
+  function sat(o) {
+    var la = +o.la, lo = +o.lo; if (!isFinite(la) || !isFinite(lo) || (!la && !lo)) return null;
+    var z = 13, n = Math.pow(2, z), x = (lo + 180) / 360 * n, r = la * Math.PI / 180, y = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
+    var tx = Math.floor(x), ty = Math.floor(y), fx = (x - tx) * 256, fy = (y - ty) * 256, h = '';
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) h += '<img src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/' + z + '/' + ((ty + dy + n) % n) + '/' + ((tx + dx + n) % n) + '.jpg" alt="" loading="lazy" decoding="async" style="left:' + ((dx + 1) * 256) + 'px;top:' + ((dy + 1) * 256) + 'px">';
+    return {html: '<div class="g3Sat"><div class="g3SatT" style="transform:translate(calc(-' + Math.round(256 + fx) + 'px + 50%),calc(-' + Math.round(256 + fy) + 'px + 50%))">' + h + '</div><i class="g3SatP"></i><a class="g3SatC" href="https://s2maps.eu" target="_blank" rel="noopener">Satellite · Sentinel-2 cloudless by EOX (Copernicus Sentinel data 2016 &amp; 2017) · CC BY 4.0</a></div>', cap: o.name};
+  }
   function draw(c, list, o) {
     var hv = have(c);
-    if (!hv) {   // nothing to look at yet: one designed tile, and a real map of where it is when the card has no map
-      if (!list.length) list.push(art(o, 0, c));
+    if (!hv) {   // nothing to look at yet: the place from space, one designed tile, and a real map of where it is when the card has no map
+      if (!list.length) { var st = o.la ? sat(o) : null; list.push(st || art(o, 0, c)); }
       if (list.length < 3 && o.la && !hasMap(c)) list.push(art(o, 1, c));
     }
     if (!list.length) return;
@@ -64,7 +73,7 @@
     var o = info(c); if (!o.name) return Promise.resolve();
     if (!navigator.onLine) { draw(c, [], o); return Promise.resolve(); }
     var got = [], seen = {};
-    function add(v, cap) { if (!v || !v.src || seen[v.src] || got.length >= need) return; seen[v.src] = 1; got.push({src: v.src, page: v.page, by: v.by, lic: v.lic, cap: cap}); }
+    function add(v, cap) { if (!v || !v.src || seen[v.src] || USED[v.src] || got.length >= need) return; seen[v.src] = 1; USED[v.src] = 1; got.push({src: v.src, page: v.page, by: v.by, lic: v.lic, cap: cap}); }
     var pre = (W.dmPre && W.dmPreKey && o.la) ? W.dmPre(W.dmPreKey(o.name, o.la, o.lo)).then(function (L) { (L || []).forEach(function (x) { if (x && x.s && x.a && x.l) add({src: x.s.replace(/\/1280px-/, '/640px-'), page: x.p, by: x.a, lic: x.l}, o.name); }); }).catch(function () {}) : Promise.resolve();
     return pre.then(function () { return tour(); }).then(function (P) {
       if (!P) return;
@@ -81,7 +90,7 @@
     while (RUN < 3 && Q.length) { var c = Q.shift(); RUN++; work(c).then(function () { RUN--; pump(); }, function () { RUN--; pump(); }); }
   }
   function scan() {
-    var cs = [].slice.call(D.querySelectorAll(SEL)).filter(function (c) { return !c.__g3 && !c.closest('#dmPv, nav, footer, .dsr, .g3, .dmIntro, .dmOnto, .dmDiveC, .cvRs, .cvHero, .cvT, .wlB, .eaSheet, .results, .result, #xList, .dxList, .onD, .dmHubC') && !c.classList.contains('result') && c.querySelector('h2, h3, b') && !c.querySelector('article') && (c.offsetWidth || 0) < 900; });
+    var cs = [].slice.call(D.querySelectorAll(SEL)).filter(function (c) { return !c.__g3 && !c.closest('#dmPv, nav, footer, .dsr, .g3, .dmIntro, .dmOnto, .dmDiveC, .cvRs, .cvHero, .cvT, .wlB, .eaSheet, aside .results, #mapPanel .results, .result, #xList, .dxList, .onD, .dmHubC') && !c.classList.contains('result') && c.querySelector('h2, h3, b') && !c.querySelector('article') && (c.offsetWidth || 0) < 900; });
     if (!cs.length) return;
     var io = 'IntersectionObserver' in W ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); Q.push(e.target); pump(); } }); }, {rootMargin: '400px'}) : null;
     cs.forEach(function (c) { c.__g3 = 1; if (io) io.observe(c); else Q.push(c); });
