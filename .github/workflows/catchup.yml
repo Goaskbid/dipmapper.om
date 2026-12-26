@@ -1,0 +1,57 @@
+name: World map catch-up
+# Reads every OpenStreetMap region the nightly refresh has not reached yet, in parallel jobs, then publishes once.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/catchup.yml']
+permissions:
+  contents: write
+concurrency: { group: world-catchup, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.p.outputs.chunks }}
+      plan: ${{ steps.p.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 _tools/catchup.py plan 12 >> "$GITHUB_OUTPUT"
+  work:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        k: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y osmium-tool
+      - env:
+          DM_PLAN: ${{ needs.plan.outputs.plan }}
+        run: python3 _tools/catchup.py work ${{ matrix.k }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.k }}
+          path: out/
+          retention-days: 2
+  merge:
+    needs: work
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts/
+      - run: python3 _tools/catchup.py merge parts
+      - run: |
+          git config user.name "DipMapper bot"
+          git config user.email "info@dipmapper.com"
+          git add water/pre water/world
+          git commit -qm "World map catch-up" || exit 0
+          git stash -q -u || true
+          git pull -q --rebase -X theirs origin main
+          git push -q origin HEAD:main
