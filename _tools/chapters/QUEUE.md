@@ -11,12 +11,12 @@
 ## Top 200 experiences (p/)
 - [x] pick-beach-whitehaven  (verified)
 - [x] pick-cruise-naeroyfjord  (verified)
-- [ ] pick-dive-galapagos
-- [ ] pick-dive-raja-ampat
-- [ ] pick-dive-tubbataha
-- [ ] pick-kayak-milford
-- [ ] pick-snorkel-astrolabe
-- [ ] pick-snorkel-hanifaru
+- [x] pick-dive-galapagos  (verified)
+- [x] pick-dive-raja-ampat  (verified)
+- [x] pick-dive-tubbataha  (verified)
+- [x] pick-kayak-milford  (verified)
+- [x] pick-snorkel-astrolabe  (verified)
+- [x] pick-snorkel-hanifaru  (verified)
 - [ ] pick-snorkel-komodo
 - [ ] pick-snorkel-silfra
 - [ ] pick-snorkel-wakatobi
@@ -229,14 +229,14 @@
 - [x] town-jomtien  (Jomtien, TH)  (verified)
 - [x] town-ao-nang  (Ao Nang, TH)  (verified)
 - [x] town-sanur  (Sanur, ID)  (verified)
-- [x] town-benoa  (Tanjung Benoa, ID)  (sources check pending)
+- [x] town-benoa  (Tanjung Benoa, ID)  (verified)
 - [x] town-da-nang  (Da Nang / My Khe, VN)
 - [x] town-nha-trang  (Nha Trang, VN)
 - [x] town-boracay  (Boracay / White Beach, PH)
-- [x] town-cascais  (Cascais, PT)  (sources check pending)
+- [x] town-cascais  (Cascais, PT)  (verified)
 - [x] town-albufeira  (Albufeira, PT)  (verified)
-- [x] town-bondi  (Bondi, AU)  (sources check pending)
-- [x] town-waikiki  (Waikiki, US)  (sources check pending)
+- [x] town-bondi  (Bondi, AU)  (verified)
+- [x] town-waikiki  (Waikiki, US)  (verified)
 - [x] town-perranporth  (Perranporth, GB)
 - [x] town-cairns  (Cairns Esplanade, AU)
 - [x] town-muizenberg  (Muizenberg, ZA)
