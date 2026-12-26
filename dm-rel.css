@@ -3474,4 +3474,44 @@ html:root body .thero .dmActs .dmTA{max-width:none!important;min-width:40px!impo
 html:root body .thero .dmActs{gap:6px!important;align-items:center!important}
 }
 html:root body .thero .dmActs .dmTA{margin:0!important;vertical-align:top!important}
+/* ==== 24.9.76 rich lists: map + photo cards with country, kind, season and teaser ==== */
+html:root body .dmRLsrc{display:none!important}
+html:root body .dmRL{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:16px 0 22px}
+@media (min-width:1000px){html:root body .dmRL{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}html:root body .dmRLmap{position:sticky;top:84px}}
+html:root body .dmRLmap{height:clamp(260px,42vh,460px);border-radius:22px;overflow:hidden;background:#dceeed;box-shadow:var(--t-sh)}
+html:root body .dmRLl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+html:root body .dmRLl li{margin:0;padding:0}
+html:root body .dmRLl a{display:flex;flex-direction:column;height:100%;text-decoration:none!important;color:var(--t-ink)!important;background:var(--t-glass2);border:1px solid rgba(255,255,255,.9);outline:1px solid var(--t-hair);outline-offset:-1px;border-radius:20px 6px 20px 6px;overflow:hidden;box-shadow:var(--t-sh);transition:transform .18s,box-shadow .18s}
+html:root body .dmRLl a:hover{transform:translateY(-2px);box-shadow:var(--t-sh2)}
+html:root body .dmRLp{position:relative;display:block;height:132px;background:#0b3b43;overflow:hidden}
+html:root body .dmRLp img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0!important}
+html:root body .dmRLp img:not(.ph){filter:saturate(1.15) contrast(1.05)}
+html:root body .dmRLp small{position:absolute;right:6px;bottom:5px;max-width:calc(100% - 50px);font:600 9px/1.2 Manrope,system-ui,sans-serif;color:#fff;background:rgba(4,35,43,.55);padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root body .dmRLn{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:9px 3px 9px 3px;background:var(--t-ink);color:#fff;font:800 13px/26px Manrope,system-ui,sans-serif;text-align:center}
+html:root body .dmRLb{display:flex;flex-direction:column;gap:5px;padding:10px 13px 13px}
+html:root body .dmRLb>b{font:700 16px/1.25 Manrope,system-ui,sans-serif}
+html:root body .dmRLm2{font-size:12.5px;color:var(--t-mut);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+html:root body .dmRLm2 .fl{width:18px;height:13px;border-radius:2px}
+html:root body .dmRLs{display:flex;gap:2px}
+html:root body .dmRLs i{flex:1;font:700 8.5px/14px Manrope,system-ui,sans-serif;text-align:center;font-style:normal;color:#8aa3a8;background:#eef3f2;border-radius:3px}
+html:root body .dmRLs i.on{background:#0d8a84;color:#fff}
+html:root body .dmRLs i.now{outline:2px solid var(--t-cor);outline-offset:-1px}
+html:root body .dmRLw{font-size:13.5px;line-height:1.45;color:#284a51;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html:root body .dmRLpin{width:24px;height:24px;border-radius:9px 3px 9px 3px;background:var(--t-ink);color:#fff!important;font:800 12px/24px Manrope,system-ui,sans-serif;text-align:center;text-decoration:none!important;box-shadow:0 4px 10px rgba(0,0,0,.3);border:2px solid #fff}
+html:root body .dmRL.dmRLn1{grid-template-columns:minmax(0,1fr)!important}
+html:root body .dmRL.dmRLn1 .dmRLl{grid-template-columns:minmax(0,1fr)}
+html:root body .dmRL.dmRLn1 .dmRLl a{flex-direction:row}
+html:root body .dmRL.dmRLn1 .dmRLp{width:92px;height:auto;min-height:92px;flex:none}
+html:root body .dmRL.dmRLn1 .dmRLp small{display:none}
+html:root body .dmRL.dmRLn1 .dmRLw{-webkit-line-clamp:2}
+html:root body .dmRLmore{grid-column:-2/-1;justify-self:start;margin-top:4px;border:1px solid var(--t-hair2)!important;background:#fff!important;border-radius:var(--t-leafS)!important;padding:8px 14px!important;font:700 14px Manrope,system-ui,sans-serif;color:var(--t-ink2);cursor:pointer}
+html:root body .dmRL>.dmRLl,html:root body .dmRL>.dmRLmore{grid-column:auto}
+/* readable minimum: meta lines never below 12 px (photo credits inside pictures stay small) */
+html:root body main :is(small,.kind,.dmCn,.dxAp,.wsN,.hTabH,.dmRLm2):not(figcaption *):not(.dmRLp small):not(.g3SatC){font-size:max(12.5px,.85em)!important}
+html:root body .dxR small,html:root body .tmBar button small{font-size:12.5px!important}
+html:root body .tpHead{padding:10px 16px!important;min-height:0!important;height:auto!important}html:root body .tpHead h2{margin:0!important}html:root body .tpHead h2::after{display:none!important}
+html:root body .dmRLs i{font-size:10px!important;line-height:15px!important}
+html:root body :is(#mapPanel,aside.panel) :is(small,.k,.muted,.dmHxChips a,.dmBwhy,.dmSub){font-size:max(12px,.85em)!important}
+html:root body :is(.dmAmeta,.dmAstat,.dmHelpers,.dmActLegend,.dmActFoot,.dmAth .dmArank) :is(span,b,small),html:root body :is(.dmAmeta,.dmAstat,.dmActFoot,.dmLgNote){font-size:12px!important}
+html:root body :is(.mstrip,.hlM,.dmRpC) i{font-size:10px!important}
 /*tide:end*/

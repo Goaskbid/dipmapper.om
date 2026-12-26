@@ -4944,6 +4944,53 @@
     ]
    ],
    "note": "Town and place pages: one slim tab bar instead of five large boxes, a compact hero, the hand-written guide right after the map set like a book page, a readable line length; on phones the secondary actions are a row of icons and the first-visit guide is one compact line."
+  },
+  {
+   "spec": "26 Dec 2026 23:13",
+   "ref": "23:13",
+   "requirement": "Present link lists with value: maps, seasons, countries, pictures and more",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "rich lists – any list of links to our place pages becomes a list worth reading"
+    ],
+    [
+     "_tools/links_index.py",
+     "one index of every place page"
+    ]
+   ],
+   "note": "Every list of links to our place pages (1,313 pages indexed) becomes a rich list: a map of all its places (hover a card and the map flies there), a photo of each place or the place from space, flag and country, what it is, the twelve-month season with this month marked, the distance from the page’s place and a teaser; long lists show 24 and a “Show all” button. Original links stay for search engines. Tested on Silfra (2 lists), Reynisfjara, the humpback page, night sky and the 185 beach towns."
+  },
+  {
+   "spec": "26 Dec 2026 23:27",
+   "ref": "23:27",
+   "requirement": "Identify the flaws and correct them",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "never leaves \"Checking …\" or \"Loading …\" on screen"
+    ],
+    [
+     "_tools/tide.css",
+     "readable minimum: meta lines never below 12 px"
+    ]
+   ],
+   "note": "Automatic audit of 18 page types on PC and phone (sideways scrolling, font sizes, boxes still loading, empty boxes, plain link lists, repeated text, floating boxes over content). Fixed: meta text below 12 px on 9 page types, “Checking …/Loading …” left on screen when a source does not answer, an empty 151 px trip header, rich lists that missed lists drawn after loading."
+  },
+  {
+   "spec": "26 Dec 2026 23:27",
+   "ref": "23:27",
+   "requirement": "Really nice texts anywhere – Baedeker",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/chapters/STANDARD.md",
+     "Baedeker"
+    ]
+   ],
+   "note": "Two hourly chapter runs now (one from the top of the queue, one from the end): up to 18 fact-checked chapters an hour."
   }
  ]
 }
