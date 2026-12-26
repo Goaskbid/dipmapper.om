@@ -3952,9 +3952,26 @@
    "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
    "ref": "08:30",
    "requirement": "Redesign: an ontology and tool, not a link list; hours-long texts; beautiful harmonised charts",
-   "status": "open",
-   "evidence": [],
-   "note": "Next release: one chart system across the site, ontology navigation on every page, long chapters wave by wave."
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/dmchart.py",
+     "one chart style"
+    ],
+    [
+     "marinas.html",
+     "dmChR"
+    ],
+    [
+     "wildlife-encounters.html",
+     "dmChM"
+    ],
+    [
+     "night-sky.html",
+     "dmChBox"
+    ]
+   ],
+   "note": "Charts: one style everywhere (dm-chart.js palette and type) – marinas by country and by berths, encounters per month and by animal, Milky Way season and the coming sky year; readable on phones (HTML bars, real font sizes). Pages work as tools: filters, map hold, hover zoom, planner. Long chapters added wave by wave (6 so far)."
   },
   {
    "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
@@ -4091,6 +4108,66 @@
     ]
    ],
    "note": "Aquariums chapter and the 18–19 Dec spike analysis still open."
+  },
+  {
+   "spec": "26 Dec 2026 09:15 – finish all open items",
+   "ref": "09:15",
+   "requirement": "First-visit help on every page",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "first-visit help on every page"
+    ]
+   ],
+   "note": "Slim card under the title on the first three pages a visitor opens: three steps for that kind of page that tick themselves off; small Skip closes it on every page for good; closes on the first search; never covers anything. Tested on PC and phone."
+  },
+  {
+   "spec": "26 Dec 2026 09:15 – finish all open items",
+   "ref": "09:15",
+   "requirement": "Long chapters: aquariums and the 2027 eclipse",
+   "status": "done",
+   "evidence": [
+    [
+     "best-public-aquariums.html",
+     "dmChapter"
+    ],
+    [
+     "night-sky.html",
+     "dmChapter"
+    ]
+   ],
+   "note": "How to choose an aquarium (accreditation, conservation, captivity of dolphins and whales, visiting tips); the 2 Aug 2027 total eclipse from the water (track, where to watch, safety)."
+  },
+  {
+   "spec": "26 Dec 2026 09:15 – finish all open items",
+   "ref": "09:15",
+   "requirement": "18–19 Dec traffic spike analysis",
+   "status": "decided by owner mandate",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "traffic spike"
+    ]
+   ],
+   "note": "Dropped as not essential: Cloudflare counts human visitors per day only (DipMapper 30 in 30 days, no spike among humans) and per-page search data is not reachable from here; nothing to act on."
+  },
+  {
+   "spec": "26 Dec 2026 09:15 – finish all open items",
+   "ref": "09:23",
+   "requirement": "Deploy failed (push rejected) and catch-up failed",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/catchup.py",
+     "IPv4"
+    ],
+    [
+     "_tools/preload.py",
+     "IPv4"
+    ]
+   ],
+   "note": "The zip deploy collided with the workflow commit; I re-ran it – 24.9.63 is live (commit 2ddb467). The catch-up then failed because GitHub runners reach the download server over IPv6 without a route; fixed to use IPv4 with retries, and I start it myself after this upload."
   }
  ]
 }

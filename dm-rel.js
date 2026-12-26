@@ -365,3 +365,40 @@ window.dmMarinaInfo=function(e,ch){
   else L.push('Contact the harbour master before arriving, keep to the harbour speed limit, and do not swim in the harbour or its entrance.');
   return L.join(' ');
 };
+
+/* 24.9.63: first-visit help on every page (not only home) – a slim card in the page under the title, never over anything;
+   three steps for this kind of page that tick themselves off; small "Skip" closes it for good on every page; closed for good
+   on the first search or when all steps are done; first visits only (three pages at most). */
+(function(){var W=window,D=document,K='dm_pg_guide',LS;try{LS=W.localStorage}catch(e){}
+function g(k){try{return LS&&LS.getItem(k)}catch(e){return null}}function s(k,v){try{LS&&LS.setItem(k,v)}catch(e){}}
+if(g(K)==='done'||D.getElementById('hForm'))return;   /* home has its own guide */
+var n=+(g(K+'_n')||0);if(n>=3){s(K,'done');return}
+function ic(i){return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+i+'"/></svg>'}
+function start(){
+ if(/^\/trips/.test(location.pathname))return;
+ var tabs=D.querySelector('.dmTabs,[role=tablist],[data-dm-section],.dmTabP'),hub=D.querySelector('.dmTabMap'),trip=D.querySelector('.dsrTrip,.dmTrip,[data-trip-items]');
+ var st=tabs?[['tab','Pick a tab','Overview, Things to do, Food, Conditions'],['map','Rest on a place','the map zooms to it (tap on a phone)'],['trip','Add to my trip','plan days and share with friends']]
+  :hub?[['filter','Filter or search the list','by kind, season or name'],['map','Rest on a card','the map zooms to it (tap on a phone)'],['trip','Add to my trip','plan days and share with friends']]
+  :[['search','Search any place or activity','the magnifier at the top'],['map','Open the live map','see what is around you'],['trip','Add to my trip','plan days and share with friends']];
+ if(!trip)st[2]=['more','Scroll for the details','every section has its sources'];
+ var host=D.querySelector('.thero .wrap')?D.querySelector('.thero'):D.querySelector('main h1')||D.querySelector('main');if(!host)return;
+ var c=D.createElement('aside');c.className='dmPgG';c.setAttribute('aria-label','How this page works');
+ c.innerHTML='<p class="dmPgGt">'+ic('sparkle')+'<b>New here?</b> Three things this page does</p><ol>'+st.map(function(x,i){return '<li data-k="'+x[0]+'"><span>'+(i+1)+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></li>'}).join('')+'</ol><button type="button" class="dmPgGx">Skip</button>';
+ if(host.classList&&host.classList.contains('thero'))host.parentNode.insertBefore(c,host.nextSibling);else host.parentNode.insertBefore(c,host.nextSibling);
+ s(K+'_n',String(n+1));
+ function close(){s(K,'done');c.remove()}
+ c.querySelector('.dmPgGx').onclick=close;
+ function tick(k){var li=c.querySelector('li[data-k="'+k+'"]');if(!li||li.classList.contains('ok'))return;li.classList.add('ok');li.querySelector('span').innerHTML=ic('check');if(c.querySelectorAll('li.ok').length===c.querySelectorAll('li').length)setTimeout(close,1600)}
+ D.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  if(t.closest('[role=tab],.dmTabs button,.dmTabs a'))tick('tab');
+  if(t.closest('.dsrTrip,.dmTrip,[data-trip-items],.tpAdd'))tick('trip');
+  if(t.closest('.maplibregl-map,.tmMap,#map,.dmMini,a[href^="/spots"]'))tick('map');
+  if(t.closest('.dxSort,.enBar button,.tmBar button,.dxS input'))tick('filter');
+  if(t.closest('[aria-label*="Search"],.hdrSearch,.dmSearch'))tick('search')},true);
+ D.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.dxS,.enBar'))tick('filter')},true);
+ D.addEventListener('submit',function(){close()},true);   /* first search: closed for good */
+ W.addEventListener('scroll',function sc(){if(scrollY>1400){tick('more')}},{passive:true});
+ var mo=new MutationObserver(function(){if(D.querySelector('.dmHovRing'))tick('map')});mo.observe(D.body,{childList:true,subtree:true});
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
+})();

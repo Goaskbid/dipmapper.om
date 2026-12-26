@@ -88,6 +88,12 @@ def hub(es, sp_names, template):
     fchips = ''.join('<button type="button" data-f="%s" aria-pressed="false" style="--c:%s">%s %s</button>' % (k, v[1], ic(v[2]), E(v[0])) for k, v in FLAG.items())
     mchips = ''.join('<option value="%d">%s</option>' % (i + 1, MF[i]) for i in range(12))
     body = ''.join(card(e, sp_names) for e in es)
+    import dmchart, datetime
+    mc = [sum(1 for e in es if e['wild'] and e['flag'] not in ('restricted', 'captive') and (i + 1) in e['months']) for i in range(12)]
+    gc = sorted(groups, key=lambda z: -z[1])
+    charts = '<div class="dmChRow">%s%s</div>' % (
+        dmchart.box('How many encounters are in season, month by month', dmchart.months(mc, 'Encounters in season per month', now=datetime.date.today().month - 1), 'Wild encounters only, without look-don\'t-swim and captive ones.'),
+        dmchart.box('Encounters by animal', dmchart.ranked(gc, 'Encounters by animal', n=10, color='#1971c2')))
     n_wild = sum(1 for e in es if e['wild'])
     intro = ('<section class="enIntro"><h2>%s How to choose an encounter you will not regret</h2>'
              '<p>Swimming beside a whale shark or a manta ray is one of the great experiences on Earth, and it is also where tourism can quietly harm the animals it depends on. The difference is rarely the place – it is how the encounter works. Three questions sort most of it out.</p>'
@@ -101,9 +107,9 @@ def hub(es, sp_names, template):
             ''
             '<p class="enLead">%d encounters with whale sharks, manta rays, dolphins, whales, seals, sharks, turtles and manatees – %d of them with wild animals. Each card tells you the months, how you meet the animals (snorkel, dive, cage or from the boat), who regulates it, the rules that matter and an honest flag: responsible, regulated, debated, look-don\'t-swim or captive.</p>'
             '<div class="enBar" role="group" aria-label="Filter encounters"><div class="enRow">%s</div><div class="enRow">%s</div><label class="enMo">%s In <select id="enMonth"><option value="">any month</option>%s</select></label><span class="enCount" aria-live="polite"></span></div>'
-            '<div class="enList">%s</div>%s'
+            '%s<div class="enList">%s</div>%s'
             '<p class="skC">Seasons are the usual months reported by the managing authorities and long-running operators; animals are wild and never guaranteed. Rules change – check the authority named on each card before you travel. No operator pays to be listed, and none is named.</p>'
-            '</div></main>') % (ic('map'), len(es), n_wild, chips, fchips, ic('calendar'), mchips, body, intro)
+            '</div></main>') % (ic('map'), len(es), n_wild, chips, fchips, ic('calendar'), mchips, charts, body, intro)
     js = ('<script>(function(){var D=document,st={g:"",f:"",m:""};function upd(){var n=0;D.querySelectorAll(".enC").forEach(function(c){var ok=(!st.g||c.dataset.g===st.g)&&(!st.f||c.dataset.f===st.f)&&(!st.m||(" "+c.dataset.mo+" ").indexOf(" "+st.m+" ")>=0);c.hidden=!ok;if(ok)n++});'
           'var e=D.querySelector(".enCount");if(e)e.textContent=n+" shown"}D.querySelectorAll(".enBar button").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.g!==undefined?"g":"f",v=b.dataset[k];st[k]=st[k]===v?"":v;'
           'D.querySelectorAll(".enBar button[data-"+k+"]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset[k]===st[k]?"true":"false")});upd()})});var s=D.getElementById("enMonth");if(s)s.addEventListener("change",function(){st.m=s.value;upd()});upd()})();</script>')

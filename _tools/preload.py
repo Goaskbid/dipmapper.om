@@ -14,6 +14,12 @@ changes, so unchanged regions add nothing to the repository.
 Usage: python3 _tools/preload.py [minutes]       (nightly from _tools/daily.py)
        python3 _tools/preload.py --file x.osm.pbf  (process one local extract, for tests)"""
 import json, os, re, sys, time, math, subprocess, tempfile, urllib.request, shutil
+import socket as _so
+# 24.9.64: GitHub runners resolve download servers to IPv6 first and have no IPv6 route ("Network is unreachable") – use IPv4
+if not getattr(_so, '_dm4', False):
+    _gai = _so.getaddrinfo
+    _so.getaddrinfo = lambda host, port, family=0, *a, **k: _gai(host, port, _so.AF_INET if family in (0, _so.AF_UNSPEC) else family, *a, **k)
+    _so._dm4 = True
 OUT = 'water/pre'; STATE = os.path.join(OUT, 'state.json'); INDEX = os.path.join(OUT, 'index.json')
 UA = 'DipMapper-preload/1.0 (+https://dipmapper.com/about; info@dipmapper.com)'
 GEOFABRIK = 'https://download.geofabrik.de/index-v1-nogeom.json'

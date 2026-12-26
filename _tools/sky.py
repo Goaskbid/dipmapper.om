@@ -201,9 +201,15 @@ def calendar_chapter(G, towns, per):
         where = [towns[k]['name'] for k, s in per.items() if any(e['k'] == g['k'] and e['d'][:10] in (g['d'][:10], (d + dt.timedelta(days=1)).isoformat(), (d - dt.timedelta(days=1)).isoformat()) and e.get('sub') == g.get('sub') for e in s['events'])]
         w = ('<span class="skWh">Seen from %d DipMapper destinations, e.g. %s</span>' % (len(where), E(', '.join(where[:8])))) if where else '<span class="skWh">Not visible from any DipMapper destination</span>'
         rows.append('<li class="skE k-%s hi"><span class="skD">%s</span><span class="skT">%s %s</span></li>' % (g['k'], E(ds(d)), E(g['txt']), w))
-    return ('<!--dm-skycal--><section class="tbox w dmSky" id="sky-calendar"><h2><span class="dmI">%s</span>Sky calendar: the big events and where to watch them</h2>'
+    import dmchart, collections
+    mwc = [sum(1 for k in per if (i + 1) in (per[k].get('mw') or [])) for i in range(12)]
+    kc = collections.Counter(g['k'] for g in G)
+    lab = {'planet': 'Planet events', 'meteors': 'Meteor showers', 'solar': 'Solar eclipses', 'lunar': 'Lunar eclipses', 'supermoon': 'Supermoons', 'opposition': 'Planet oppositions', 'conj': 'Planet pairs'}
+    charts = '<div class="dmChRow">%s%s</div>' % (dmchart.box('Milky Way season: destinations where the core is high enough, month by month', dmchart.months(mwc, 'Destinations with the Milky Way core per month', now=dt.date.today().month - 1, color='#3b3f8f')),
+        dmchart.box('The coming year in the sky', dmchart.ranked([(lab.get(k, k.title()), v) for k, v in kc.most_common()], 'Big sky events in the coming year', color='#3b3f8f')))
+    return ('<!--dm-skycal--><section class="tbox w dmSky" id="sky-calendar"><h2><span class="dmI">%s</span>Sky calendar: the big events and where to watch them</h2>%s'
             '<p>Eclipses, supermoons and planet meetings for the next years, with the DipMapper destinations that see each one. Open a destination to read its own night-sky chapter.</p>'
-            '<ul class="skL">%s</ul><p class="skC">Computed with Astronomy Engine (MIT licence). Eclipse visibility is checked for each destination\'s coordinates.</p></section><!--/dm-skycal-->') % (ic('moon'), ''.join(rows))
+            '<ul class="skL">%s</ul><p class="skC">Computed with Astronomy Engine (MIT licence). Eclipse visibility is checked for each destination\'s coordinates.</p></section><!--/dm-skycal-->') % (ic('moon'), charts, ''.join(rows))
 
 def put(path, block, marker, anchor_rx):
     s = open(path, encoding='utf8').read()

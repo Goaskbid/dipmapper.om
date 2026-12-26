@@ -12,6 +12,10 @@ still waiting. This script lets one workflow run read all of them at once, split
 
 The same audits, caps and GitHub size guards as the nightly run apply (preload TILE_CAP and 180 MB guard, world 60 MB budget)."""
 import gzip, json, os, shutil, sys, tempfile, time, urllib.request
+import socket
+# 24.9.64: GitHub runners resolve Geofabrik to IPv6 first and have no IPv6 route ("Network is unreachable") – use IPv4
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda host, port, family=0, *a, **k: _gai(host, port, socket.AF_INET if family in (0, socket.AF_UNSPEC) else family, *a, **k)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import preload, world
 
@@ -20,7 +24,11 @@ def state():
     return json.load(open(STATE)) if os.path.exists(STATE) else {'done': {}}
 
 def plan(n):
-    st = state(); L = preload.leaves()
+    st = state(); L = None
+    for t in range(5):   # the region index, with retries
+        try: L = preload.leaves(); break
+        except Exception as e: sys.stderr.write('catch-up: region index not reachable (%s), retry %d\n' % (str(e)[:80], t + 1)); time.sleep(20 * (t + 1))
+    if L is None: raise SystemExit('catch-up: Geofabrik region index unreachable')
     due = [(r, i, u) for r, i, u in L if not st['done'].get(i) or not st.get('world', {}).get(i)]
     # never-read regions first, then regions without the world layer; spread continents across chunks
     due.sort(key=lambda x: (bool(st['done'].get(x[1])), x[0], x[1]))

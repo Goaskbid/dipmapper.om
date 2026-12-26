@@ -43,7 +43,7 @@ def run():
     rows = sorted(M.values(), key=lambda m: (-num(m['t'].get('capacity')), m['n']))
     for i, m in enumerate(rows):
         t = m['t']; m['id'] = 'm%d' % i
-        m['cap'] = num(t.get('capacity')); m['vis'] = num(t.get('capacity:visitors')); m['f'] = facts(t)
+        m['cap'] = num(t.get('capacity')); m['cap'] = m['cap'] if m['cap'] <= 5000 else 0; m['vis'] = num(t.get('capacity:visitors')); m['f'] = facts(t)
         m['web'] = t.get('website') or t.get('contact:website') or ''
         m['wiki'] = t.get('wikipedia') or ''
         m['op'] = t.get('operator') or ''
@@ -55,6 +55,18 @@ def run():
     json.dump({'cats': cats, 'ic': 'ship', 'col': '#1e40af', 'pts': pts}, open(P('sx', 'm-marinas.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     json.dump([{k: m[k] for k in ('n', 'la', 'lo', 'cap', 'vis', 'f', 'web', 'wiki', 'op', 'city', 'r')} for m in rows], open(P('water', 'marinas.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     known = [m for m in rows if m['cap'] or m['wiki'] or len(m['f']) >= 2][:400]
+    import dmchart, collections
+    cc = collections.Counter()
+    try:
+        import reverse_geocoder as rg
+        for m, g in zip(rows, rg.search([(m['la'], m['lo']) for m in rows], mode=1)): m['cc'] = g['cc']; cc[g['cc']] += 1
+    except Exception: pass
+    CN = {'US': 'United States', 'GB': 'United Kingdom', 'FR': 'France', 'IT': 'Italy', 'ES': 'Spain', 'DE': 'Germany', 'NL': 'Netherlands', 'GR': 'Greece', 'HR': 'Croatia', 'SE': 'Sweden', 'NO': 'Norway', 'DK': 'Denmark', 'FI': 'Finland', 'CH': 'Switzerland', 'AT': 'Austria', 'PT': 'Portugal', 'TR': 'Turkey', 'AU': 'Australia', 'NZ': 'New Zealand', 'CA': 'Canada', 'BR': 'Brazil', 'JP': 'Japan', 'PL': 'Poland', 'BE': 'Belgium', 'IE': 'Ireland', 'MX': 'Mexico', 'AR': 'Argentina', 'CL': 'Chile', 'ZA': 'South Africa', 'TH': 'Thailand', 'ID': 'Indonesia', 'PH': 'Philippines', 'MY': 'Malaysia', 'EE': 'Estonia', 'LV': 'Latvia', 'LT': 'Lithuania', 'ME': 'Montenegro', 'SI': 'Slovenia', 'MT': 'Malta', 'CY': 'Cyprus', 'RU': 'Russia', 'UA': 'Ukraine', 'CN': 'China', 'IN': 'India', 'KR': 'South Korea', 'AE': 'United Arab Emirates', 'EG': 'Egypt', 'MA': 'Morocco', 'TN': 'Tunisia'}
+    charts = ''
+    if cc: charts += dmchart.box('Marinas by country', dmchart.ranked([(CN.get(k, k), v) for k, v in cc.most_common(12)], 'Marinas by country', n=12), 'Marinas and boat harbours on the map, by country.')
+    bigr = [(m['n'], m['cap']) for m in rows if m['cap']][:12]
+    if bigr: charts += dmchart.box('The largest marinas by berths', dmchart.ranked(bigr, 'Largest marinas by berths', n=12, color='#1e40af'), 'Berths as recorded in OpenStreetMap.')
+    charts = '<div class="dmChRow">%s</div>' % charts if charts else ''
     def card(m):
         L = []
         if m['cap']: L.append('<li>%s<b>%s</b> berths%s</li>' % (ic('ship'), format(m['cap'], ','), (', %d for visiting boats' % m['vis']) if m['vis'] else ''))
@@ -96,7 +108,7 @@ def run():
             ''
             ''
             '<p class="enLead">%s marinas and boat harbours – %s large ones with 300 berths or more, %s with their facilities mapped. The cards below are the marinas we know best: berths, guest berths, shore power, fuel, showers and who runs them. On the live map, choose <b>Sail</b> to see marinas, sailing schools and slipways around you.</p>'
-            '<div class="enList mrList">%s</div>%s</div></main>') % (ic('map'), format(len(rows), ','), format(nb, ','), format(nf, ','), ''.join(card(m) for m in known), guide)
+            '%s<div class="enList mrList">%s</div>%s</div></main>') % (ic('map'), format(len(rows), ','), format(nb, ','), format(nf, ','), charts, ''.join(card(m) for m in known), guide)
     open(P('marinas.html'), 'w', encoding='utf8').write(head + main + foot)
     # the Sail tab (sailing-explorer) gets every marina on its own map, the biggest ones, and the way into the marina guide
     sx = P('sailing-explorer.html')
@@ -106,8 +118,8 @@ def run():
         blk = ('<!--dm-mar--><section class="tbox w dmMar" id="marinas"><h2>%s Marinas and harbours: %s on the map</h2>'
                '<p>Every marina and boat harbour we know, with berths, guest berths, shore power, fuel and showers where they are recorded – and the rules for arriving by boat. Rest the mouse on a marina in the list and the map zooms to it.</p>'
                '<section class="dmTabMap" data-src="/sx/m-marinas.json" aria-label="Map of marinas"><div class="tmMap" role="region" aria-label="Map of marinas"><p class="tmLoad">Loading the map …</p></div><div class="tmBar"></div></section>'
-               '<div class="mrList">%s</div><p class="mrMore"><a class="dmMiniB" href="/marinas">%s All marinas, facilities and harbour rules</a></p></section><!--/dm-mar-->') % (
-            ic('ship'), format(len(rows), ','), ''.join(card(m) for m in big), ic('arrow'))
+               '%s<div class="mrList">%s</div><p class="mrMore"><a class="dmMiniB" href="/marinas">%s All marinas, facilities and harbour rules</a></p></section><!--/dm-mar-->') % (
+            ic('ship'), format(len(rows), ','), charts, ''.join(card(m) for m in big), ic('arrow'))
         i = t.find('id="where"'); m2 = re.search(r'<section class="dmTabMap.*?</section>', t, re.S)
         k = m2.end() if m2 else t.find('</main>')
         t = t[:k] + blk + t[k:]
