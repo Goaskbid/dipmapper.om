@@ -1,8 +1,8 @@
 {
  "https://dipmapper.com/": {
   "file": "index.html",
-  "lastmod": "2026-12-23",
-  "sig": "2adfc4decc025e01805f"
+  "lastmod": "2026-12-26",
+  "sig": "5776c1b7c21c56d9e9cb"
  },
  "https://dipmapper.com/about": {
   "file": "about.html",
@@ -41,8 +41,8 @@
  },
  "https://dipmapper.com/atlas/bay-angola": {
   "file": "atlas/bay-angola.html",
-  "lastmod": "2026-12-20",
-  "sig": "afcd2280f11efa467be0"
+  "lastmod": "2026-12-26",
+  "sig": "2ebbd236f990f52e00a4"
  },
  "https://dipmapper.com/atlas/bay-antigua-and-barbuda": {
   "file": "atlas/bay-antigua-and-barbuda.html",
@@ -51,13 +51,13 @@
  },
  "https://dipmapper.com/atlas/bay-argentina": {
   "file": "atlas/bay-argentina.html",
-  "lastmod": "2026-12-20",
-  "sig": "c068d21bbe1c7c548284"
+  "lastmod": "2026-12-26",
+  "sig": "50ba6ccdb838e701b7df"
  },
  "https://dipmapper.com/atlas/bay-australia": {
   "file": "atlas/bay-australia.html",
-  "lastmod": "2026-12-20",
-  "sig": "5102d3fe7cf598356581"
+  "lastmod": "2026-12-26",
+  "sig": "1910d9557e71be2f97d8"
  },
  "https://dipmapper.com/atlas/bay-azerbaijan": {
   "file": "atlas/bay-azerbaijan.html",
@@ -66,13 +66,13 @@
  },
  "https://dipmapper.com/atlas/bay-barbados": {
   "file": "atlas/bay-barbados.html",
-  "lastmod": "2026-12-20",
-  "sig": "3a5d187be0642f7bf55c"
+  "lastmod": "2026-12-26",
+  "sig": "e0850e1e730dbba3bbb3"
  },
  "https://dipmapper.com/atlas/bay-brazil": {
   "file": "atlas/bay-brazil.html",
-  "lastmod": "2026-12-20",
-  "sig": "01b21a56fa6f839db580"
+  "lastmod": "2026-12-26",
+  "sig": "5a5d7380a1f79eab2a45"
  },
  "https://dipmapper.com/atlas/bay-bulgaria": {
   "file": "atlas/bay-bulgaria.html",
@@ -81,8 +81,8 @@
  },
  "https://dipmapper.com/atlas/bay-canada": {
   "file": "atlas/bay-canada.html",
-  "lastmod": "2026-12-20",
-  "sig": "0f00bfa7fc1ff9dab3db"
+  "lastmod": "2026-12-26",
+  "sig": "f9c119d74606369ca285"
  },
  "https://dipmapper.com/atlas/bay-cape-verde": {
   "file": "atlas/bay-cape-verde.html",
@@ -91,18 +91,18 @@
  },
  "https://dipmapper.com/atlas/bay-chile": {
   "file": "atlas/bay-chile.html",
-  "lastmod": "2026-12-20",
-  "sig": "a568d7bc4f0a1a401a0f"
+  "lastmod": "2026-12-26",
+  "sig": "8341d70e383aa2786c28"
  },
  "https://dipmapper.com/atlas/bay-china": {
   "file": "atlas/bay-china.html",
-  "lastmod": "2026-12-20",
-  "sig": "3c260b27cbbcb91198bf"
+  "lastmod": "2026-12-26",
+  "sig": "783b0d14dd8021f5d1bb"
  },
  "https://dipmapper.com/atlas/bay-colombia": {
   "file": "atlas/bay-colombia.html",
-  "lastmod": "2026-12-20",
-  "sig": "4fd8f50b7e61e78267cd"
+  "lastmod": "2026-12-26",
+  "sig": "b250b956dbacd7313ac5"
  },
  "https://dipmapper.com/atlas/bay-costa-rica": {
   "file": "atlas/bay-costa-rica.html",
@@ -116,8 +116,8 @@
  },
  "https://dipmapper.com/atlas/bay-cuba": {
   "file": "atlas/bay-cuba.html",
-  "lastmod": "2026-12-20",
-  "sig": "4cc2a49c45eb21d1cad7"
+  "lastmod": "2026-12-26",
+  "sig": "b39941a334a03b5e620c"
  },
  "https://dipmapper.com/atlas/bay-curacao": {
   "file": "atlas/bay-curacao.html",
@@ -126,8 +126,8 @@
  },
  "https://dipmapper.com/atlas/bay-cyprus": {
   "file": "atlas/bay-cyprus.html",
-  "lastmod": "2026-12-23",
-  "sig": "c29784d9a93c27ad91ab"
+  "lastmod": "2026-12-26",
+  "sig": "ca5ab216ad2f48b9152d"
  },
  "https://dipmapper.com/atlas/bay-denmark": {
   "file": "atlas/bay-denmark.html",
@@ -141,18 +141,18 @@
  },
  "https://dipmapper.com/atlas/bay-egypt": {
   "file": "atlas/bay-egypt.html",
-  "lastmod": "2026-12-20",
-  "sig": "563ed12cd4d79b22a25c"
+  "lastmod": "2026-12-26",
+  "sig": "15d52398f3ccab36c14d"
  },
  "https://dipmapper.com/atlas/bay-estonia": {
   "file": "atlas/bay-estonia.html",
-  "lastmod": "2026-12-23",
-  "sig": "b855b5db57f5716e240a"
+  "lastmod": "2026-12-26",
+  "sig": "d188a84120af9d3143c9"
  },
  "https://dipmapper.com/atlas/bay-falkland-islands": {
   "file": "atlas/bay-falkland-islands.html",
-  "lastmod": "2026-12-20",
-  "sig": "a970fe8edd9edfc52de2"
+  "lastmod": "2026-12-26",
+  "sig": "211f98eb134fc58c2863"
  },
  "https://dipmapper.com/atlas/bay-faroe-islands": {
   "file": "atlas/bay-faroe-islands.html",
@@ -171,23 +171,23 @@
  },
  "https://dipmapper.com/atlas/bay-gabon": {
   "file": "atlas/bay-gabon.html",
-  "lastmod": "2026-12-20",
-  "sig": "96c9a00e4960b6b78da8"
+  "lastmod": "2026-12-26",
+  "sig": "301f0db07473b44274ff"
  },
  "https://dipmapper.com/atlas/bay-germany": {
   "file": "atlas/bay-germany.html",
-  "lastmod": "2026-12-20",
-  "sig": "7d2818acc19227632b09"
+  "lastmod": "2026-12-26",
+  "sig": "a2027d895594358aef91"
  },
  "https://dipmapper.com/atlas/bay-greece": {
   "file": "atlas/bay-greece.html",
-  "lastmod": "2026-12-20",
-  "sig": "3b147514118e51aa2d6a"
+  "lastmod": "2026-12-26",
+  "sig": "c2e2a3da61752021cb0f"
  },
  "https://dipmapper.com/atlas/bay-greenland": {
   "file": "atlas/bay-greenland.html",
-  "lastmod": "2026-12-20",
-  "sig": "20e513e40cbfb79f3886"
+  "lastmod": "2026-12-26",
+  "sig": "1d00b33d3e46452a3805"
  },
  "https://dipmapper.com/atlas/bay-haiti": {
   "file": "atlas/bay-haiti.html",
@@ -196,23 +196,23 @@
  },
  "https://dipmapper.com/atlas/bay-iceland": {
   "file": "atlas/bay-iceland.html",
-  "lastmod": "2026-12-20",
-  "sig": "aae8f9d79a828b40c89d"
+  "lastmod": "2026-12-26",
+  "sig": "4e4c1f15227b0dd9e4e7"
  },
  "https://dipmapper.com/atlas/bay-indonesia": {
   "file": "atlas/bay-indonesia.html",
-  "lastmod": "2026-12-20",
-  "sig": "54308fc283474ee69978"
+  "lastmod": "2026-12-26",
+  "sig": "ed53660b334ecf4bec26"
  },
  "https://dipmapper.com/atlas/bay-iran": {
   "file": "atlas/bay-iran.html",
-  "lastmod": "2026-12-20",
-  "sig": "4adaa6883cc2a2b79f87"
+  "lastmod": "2026-12-26",
+  "sig": "e1e2616b852efbd1143d"
  },
  "https://dipmapper.com/atlas/bay-ireland": {
   "file": "atlas/bay-ireland.html",
-  "lastmod": "2026-12-23",
-  "sig": "03a533730784715529da"
+  "lastmod": "2026-12-26",
+  "sig": "8c385ec7875b6500c1b8"
  },
  "https://dipmapper.com/atlas/bay-isle-of-man": {
   "file": "atlas/bay-isle-of-man.html",
@@ -221,8 +221,8 @@
  },
  "https://dipmapper.com/atlas/bay-italy": {
   "file": "atlas/bay-italy.html",
-  "lastmod": "2026-12-23",
-  "sig": "ac87db96d34f1e129b3f"
+  "lastmod": "2026-12-26",
+  "sig": "285e64bdaa1168d541c8"
  },
  "https://dipmapper.com/atlas/bay-jamaica": {
   "file": "atlas/bay-jamaica.html",
@@ -231,13 +231,13 @@
  },
  "https://dipmapper.com/atlas/bay-japan": {
   "file": "atlas/bay-japan.html",
-  "lastmod": "2026-12-20",
-  "sig": "e1352a86dd4db5992785"
+  "lastmod": "2026-12-26",
+  "sig": "5ec6b253eb84a17b9a14"
  },
  "https://dipmapper.com/atlas/bay-kazakhstan": {
   "file": "atlas/bay-kazakhstan.html",
-  "lastmod": "2026-12-20",
-  "sig": "9fb9b0eb1447ec20defd"
+  "lastmod": "2026-12-26",
+  "sig": "e095480ef1cfac3184e3"
  },
  "https://dipmapper.com/atlas/bay-madagascar": {
   "file": "atlas/bay-madagascar.html",
@@ -266,13 +266,13 @@
  },
  "https://dipmapper.com/atlas/bay-netherlands": {
   "file": "atlas/bay-netherlands.html",
-  "lastmod": "2026-12-23",
-  "sig": "185971e7c5237751954f"
+  "lastmod": "2026-12-26",
+  "sig": "a7bc128f7c45882b7769"
  },
  "https://dipmapper.com/atlas/bay-new-zealand": {
   "file": "atlas/bay-new-zealand.html",
-  "lastmod": "2026-12-20",
-  "sig": "282fcb10fa9cd2ad4e69"
+  "lastmod": "2026-12-26",
+  "sig": "83c64a20eaeee83baaa6"
  },
  "https://dipmapper.com/atlas/bay-north-korea": {
   "file": "atlas/bay-north-korea.html",
@@ -286,28 +286,28 @@
  },
  "https://dipmapper.com/atlas/bay-pakistan": {
   "file": "atlas/bay-pakistan.html",
-  "lastmod": "2026-12-20",
-  "sig": "58eb898b5c5cdccf9fec"
+  "lastmod": "2026-12-26",
+  "sig": "86aaa48fe9dbca93cbb2"
  },
  "https://dipmapper.com/atlas/bay-panama": {
   "file": "atlas/bay-panama.html",
-  "lastmod": "2026-12-20",
-  "sig": "0357e41fffb72b95a5a0"
+  "lastmod": "2026-12-26",
+  "sig": "caa734cc1cf7efdafbff"
  },
  "https://dipmapper.com/atlas/bay-papua-new-guinea": {
   "file": "atlas/bay-papua-new-guinea.html",
-  "lastmod": "2026-12-20",
-  "sig": "74ff227274fef49f1032"
+  "lastmod": "2026-12-26",
+  "sig": "26d150518dd55b1220d6"
  },
  "https://dipmapper.com/atlas/bay-peru": {
   "file": "atlas/bay-peru.html",
-  "lastmod": "2026-12-20",
-  "sig": "60c79d54a0b419a6b5c8"
+  "lastmod": "2026-12-26",
+  "sig": "f0ae6b216ef2f13df13a"
  },
  "https://dipmapper.com/atlas/bay-philippines": {
   "file": "atlas/bay-philippines.html",
-  "lastmod": "2026-12-20",
-  "sig": "342651f7bc19ae159fc4"
+  "lastmod": "2026-12-26",
+  "sig": "23d04c079c91980588d8"
  },
  "https://dipmapper.com/atlas/bay-poland": {
   "file": "atlas/bay-poland.html",
@@ -321,8 +321,8 @@
  },
  "https://dipmapper.com/atlas/bay-russia": {
   "file": "atlas/bay-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "ad3373f74219abbf943e"
+  "lastmod": "2026-12-26",
+  "sig": "05dca67fdaa77e43a76f"
  },
  "https://dipmapper.com/atlas/bay-saint-kitts-and-nevis": {
   "file": "atlas/bay-saint-kitts-and-nevis.html",
@@ -346,8 +346,8 @@
  },
  "https://dipmapper.com/atlas/bay-south-africa": {
   "file": "atlas/bay-south-africa.html",
-  "lastmod": "2026-12-20",
-  "sig": "2bfb3c5fc4928807b6a1"
+  "lastmod": "2026-12-26",
+  "sig": "d3b5a4317760b3644b5e"
  },
  "https://dipmapper.com/atlas/bay-south-georgia": {
   "file": "atlas/bay-south-georgia.html",
@@ -356,8 +356,8 @@
  },
  "https://dipmapper.com/atlas/bay-south-korea": {
   "file": "atlas/bay-south-korea.html",
-  "lastmod": "2026-12-20",
-  "sig": "582e05a4bd670c825f8c"
+  "lastmod": "2026-12-26",
+  "sig": "e54d4c2673c6440f49e7"
  },
  "https://dipmapper.com/atlas/bay-spain": {
   "file": "atlas/bay-spain.html",
@@ -366,13 +366,13 @@
  },
  "https://dipmapper.com/atlas/bay-sri-lanka": {
   "file": "atlas/bay-sri-lanka.html",
-  "lastmod": "2026-12-20",
-  "sig": "ef057068baebf294ab41"
+  "lastmod": "2026-12-26",
+  "sig": "f97718ef932db15e5834"
  },
  "https://dipmapper.com/atlas/bay-sweden": {
   "file": "atlas/bay-sweden.html",
-  "lastmod": "2026-12-23",
-  "sig": "e139db78ec91cfd4f9c8"
+  "lastmod": "2026-12-26",
+  "sig": "ca247a96caacad521451"
  },
  "https://dipmapper.com/atlas/bay-taiwan": {
   "file": "atlas/bay-taiwan.html",
@@ -386,8 +386,8 @@
  },
  "https://dipmapper.com/atlas/bay-thailand": {
   "file": "atlas/bay-thailand.html",
-  "lastmod": "2026-12-20",
-  "sig": "e05e5bf3e5151b2198c8"
+  "lastmod": "2026-12-26",
+  "sig": "0e3599e1f9590b0442d2"
  },
  "https://dipmapper.com/atlas/bay-trinidad-and-tobago": {
   "file": "atlas/bay-trinidad-and-tobago.html",
@@ -396,28 +396,28 @@
  },
  "https://dipmapper.com/atlas/bay-turkiye": {
   "file": "atlas/bay-turkiye.html",
-  "lastmod": "2026-12-20",
-  "sig": "6e7c26126cc0a967d399"
+  "lastmod": "2026-12-26",
+  "sig": "27f4ab8d302432aa21a1"
  },
  "https://dipmapper.com/atlas/bay-turkmenistan": {
   "file": "atlas/bay-turkmenistan.html",
-  "lastmod": "2026-12-20",
-  "sig": "d024488af7744e22d520"
+  "lastmod": "2026-12-26",
+  "sig": "d34017dc928ad5b97d9a"
  },
  "https://dipmapper.com/atlas/bay-ukraine": {
   "file": "atlas/bay-ukraine.html",
-  "lastmod": "2026-12-20",
-  "sig": "d643d512c9996db00194"
+  "lastmod": "2026-12-26",
+  "sig": "823f0329a82427329b22"
  },
  "https://dipmapper.com/atlas/bay-united-kingdom": {
   "file": "atlas/bay-united-kingdom.html",
-  "lastmod": "2026-12-20",
-  "sig": "0cf1ca06d8bc6bad7b08"
+  "lastmod": "2026-12-26",
+  "sig": "c8ab21d6af7439c3155c"
  },
  "https://dipmapper.com/atlas/bay-united-states": {
   "file": "atlas/bay-united-states.html",
-  "lastmod": "2026-12-20",
-  "sig": "d40b6ef493c98a72ed86"
+  "lastmod": "2026-12-26",
+  "sig": "f2dd2d7371ae01adca47"
  },
  "https://dipmapper.com/atlas/bay-vietnam": {
   "file": "atlas/bay-vietnam.html",
@@ -466,8 +466,8 @@
  },
  "https://dipmapper.com/atlas/beach-australia": {
   "file": "atlas/beach-australia.html",
-  "lastmod": "2026-12-20",
-  "sig": "4a979967bc661996eb96"
+  "lastmod": "2026-12-26",
+  "sig": "ebcc797c2fbc351d2094"
  },
  "https://dipmapper.com/atlas/beach-bahamas": {
   "file": "atlas/beach-bahamas.html",
@@ -486,13 +486,13 @@
  },
  "https://dipmapper.com/atlas/beach-bolivia": {
   "file": "atlas/beach-bolivia.html",
-  "lastmod": "2026-12-20",
-  "sig": "fda581d42e7dc273a8da"
+  "lastmod": "2026-12-26",
+  "sig": "17e8320be9762622e971"
  },
  "https://dipmapper.com/atlas/beach-brazil": {
   "file": "atlas/beach-brazil.html",
-  "lastmod": "2026-12-20",
-  "sig": "3dda4672d3834ef05547"
+  "lastmod": "2026-12-26",
+  "sig": "4bd2d01a6bcc4bc69c26"
  },
  "https://dipmapper.com/atlas/beach-brunei": {
   "file": "atlas/beach-brunei.html",
@@ -511,8 +511,8 @@
  },
  "https://dipmapper.com/atlas/beach-canada": {
   "file": "atlas/beach-canada.html",
-  "lastmod": "2026-12-20",
-  "sig": "b0220e15e3f132677428"
+  "lastmod": "2026-12-26",
+  "sig": "6e29b2013ebaaa93bb94"
  },
  "https://dipmapper.com/atlas/beach-cape-verde": {
   "file": "atlas/beach-cape-verde.html",
@@ -521,8 +521,8 @@
  },
  "https://dipmapper.com/atlas/beach-chile": {
   "file": "atlas/beach-chile.html",
-  "lastmod": "2026-12-20",
-  "sig": "1269f77cece0b8b8d659"
+  "lastmod": "2026-12-26",
+  "sig": "a12d5b5d2f3f8e52c2a8"
  },
  "https://dipmapper.com/atlas/beach-china": {
   "file": "atlas/beach-china.html",
@@ -531,8 +531,8 @@
  },
  "https://dipmapper.com/atlas/beach-colombia": {
   "file": "atlas/beach-colombia.html",
-  "lastmod": "2026-12-20",
-  "sig": "9953cbe210c4f297ef74"
+  "lastmod": "2026-12-26",
+  "sig": "66d4bddf5ffae77cf36f"
  },
  "https://dipmapper.com/atlas/beach-comoros": {
   "file": "atlas/beach-comoros.html",
@@ -566,8 +566,8 @@
  },
  "https://dipmapper.com/atlas/beach-denmark": {
   "file": "atlas/beach-denmark.html",
-  "lastmod": "2026-12-23",
-  "sig": "d943d71a1a5a9b631762"
+  "lastmod": "2026-12-26",
+  "sig": "8edbda7bcf9ba5e18adb"
  },
  "https://dipmapper.com/atlas/beach-djibouti": {
   "file": "atlas/beach-djibouti.html",
@@ -616,8 +616,8 @@
  },
  "https://dipmapper.com/atlas/beach-france": {
   "file": "atlas/beach-france.html",
-  "lastmod": "2026-12-20",
-  "sig": "2a366ee40b9672640772"
+  "lastmod": "2026-12-26",
+  "sig": "e61e523f1aec440d43f3"
  },
  "https://dipmapper.com/atlas/beach-gambia": {
   "file": "atlas/beach-gambia.html",
@@ -631,8 +631,8 @@
  },
  "https://dipmapper.com/atlas/beach-greece": {
   "file": "atlas/beach-greece.html",
-  "lastmod": "2026-12-20",
-  "sig": "0145dd1651e1a3243402"
+  "lastmod": "2026-12-26",
+  "sig": "8db626ec0f4629921b67"
  },
  "https://dipmapper.com/atlas/beach-greenland": {
   "file": "atlas/beach-greenland.html",
@@ -681,8 +681,8 @@
  },
  "https://dipmapper.com/atlas/beach-indonesia": {
   "file": "atlas/beach-indonesia.html",
-  "lastmod": "2026-12-20",
-  "sig": "084372e75716e94beccb"
+  "lastmod": "2026-12-26",
+  "sig": "9e0b9d8fa0ada75555c8"
  },
  "https://dipmapper.com/atlas/beach-ireland": {
   "file": "atlas/beach-ireland.html",
@@ -706,8 +706,8 @@
  },
  "https://dipmapper.com/atlas/beach-japan": {
   "file": "atlas/beach-japan.html",
-  "lastmod": "2026-12-20",
-  "sig": "ec9b92e59f77b0e6e0d9"
+  "lastmod": "2026-12-26",
+  "sig": "650c80d94cf069c522a8"
  },
  "https://dipmapper.com/atlas/beach-kenya": {
   "file": "atlas/beach-kenya.html",
@@ -726,8 +726,8 @@
  },
  "https://dipmapper.com/atlas/beach-malaysia": {
   "file": "atlas/beach-malaysia.html",
-  "lastmod": "2026-12-20",
-  "sig": "79a6b43093cca271546c"
+  "lastmod": "2026-12-26",
+  "sig": "77f050b72534c15a53aa"
  },
  "https://dipmapper.com/atlas/beach-malta": {
   "file": "atlas/beach-malta.html",
@@ -776,8 +776,8 @@
  },
  "https://dipmapper.com/atlas/beach-new-zealand": {
   "file": "atlas/beach-new-zealand.html",
-  "lastmod": "2026-12-20",
-  "sig": "0d74766645568deb5fff"
+  "lastmod": "2026-12-26",
+  "sig": "04af4f8876dea2fca262"
  },
  "https://dipmapper.com/atlas/beach-nicaragua": {
   "file": "atlas/beach-nicaragua.html",
@@ -791,13 +791,13 @@
  },
  "https://dipmapper.com/atlas/beach-norway": {
   "file": "atlas/beach-norway.html",
-  "lastmod": "2026-12-20",
-  "sig": "d7fd65180dd925d771f1"
+  "lastmod": "2026-12-26",
+  "sig": "1095bdd64eabafd98d18"
  },
  "https://dipmapper.com/atlas/beach-pakistan": {
   "file": "atlas/beach-pakistan.html",
-  "lastmod": "2026-12-20",
-  "sig": "843cd4fece5cb881fc4e"
+  "lastmod": "2026-12-26",
+  "sig": "cf3ecd789be7ee3603ff"
  },
  "https://dipmapper.com/atlas/beach-paraguay": {
   "file": "atlas/beach-paraguay.html",
@@ -821,8 +821,8 @@
  },
  "https://dipmapper.com/atlas/beach-portugal": {
   "file": "atlas/beach-portugal.html",
-  "lastmod": "2026-12-20",
-  "sig": "83a7a515c123ab1ae308"
+  "lastmod": "2026-12-26",
+  "sig": "8b6787c97e3aca49fe96"
  },
  "https://dipmapper.com/atlas/beach-russia": {
   "file": "atlas/beach-russia.html",
@@ -851,13 +851,13 @@
  },
  "https://dipmapper.com/atlas/beach-seychelles": {
   "file": "atlas/beach-seychelles.html",
-  "lastmod": "2026-12-20",
-  "sig": "5bc5360d06756ea1a156"
+  "lastmod": "2026-12-26",
+  "sig": "d93e9cf0bc489e2cc5bf"
  },
  "https://dipmapper.com/atlas/beach-singapore": {
   "file": "atlas/beach-singapore.html",
-  "lastmod": "2026-12-20",
-  "sig": "fffe91a745f84f06bef0"
+  "lastmod": "2026-12-26",
+  "sig": "ec96ad2f08978384e968"
  },
  "https://dipmapper.com/atlas/beach-sint-maarten": {
   "file": "atlas/beach-sint-maarten.html",
@@ -896,8 +896,8 @@
  },
  "https://dipmapper.com/atlas/beach-sweden": {
   "file": "atlas/beach-sweden.html",
-  "lastmod": "2026-12-23",
-  "sig": "3fc41759e64f5d7a56fc"
+  "lastmod": "2026-12-26",
+  "sig": "81513b7106e0a86ae062"
  },
  "https://dipmapper.com/atlas/beach-taiwan": {
   "file": "atlas/beach-taiwan.html",
@@ -931,8 +931,8 @@
  },
  "https://dipmapper.com/atlas/beach-united-kingdom": {
   "file": "atlas/beach-united-kingdom.html",
-  "lastmod": "2026-12-20",
-  "sig": "ca65c0a7ecc082f6221d"
+  "lastmod": "2026-12-26",
+  "sig": "9ae8416cb6772dd31237"
  },
  "https://dipmapper.com/atlas/beach-united-states": {
   "file": "atlas/beach-united-states.html",
@@ -941,8 +941,8 @@
  },
  "https://dipmapper.com/atlas/beach-uruguay": {
   "file": "atlas/beach-uruguay.html",
-  "lastmod": "2026-12-20",
-  "sig": "ae8aecb14b8e4e5d6e6f"
+  "lastmod": "2026-12-26",
+  "sig": "0ba975c4ce831e6a9fec"
  },
  "https://dipmapper.com/atlas/beach-vanuatu": {
   "file": "atlas/beach-vanuatu.html",
@@ -1016,8 +1016,8 @@
  },
  "https://dipmapper.com/atlas/cove-russia": {
   "file": "atlas/cove-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "1ee7ce1c9b47c369790f"
+  "lastmod": "2026-12-26",
+  "sig": "ada55691add329f5e52b"
  },
  "https://dipmapper.com/atlas/cove-south-georgia": {
   "file": "atlas/cove-south-georgia.html",
@@ -1026,8 +1026,8 @@
  },
  "https://dipmapper.com/atlas/cove-spain": {
   "file": "atlas/cove-spain.html",
-  "lastmod": "2026-12-20",
-  "sig": "314facb1e81b819f7d88"
+  "lastmod": "2026-12-26",
+  "sig": "d793047eea8058653b05"
  },
  "https://dipmapper.com/atlas/cove-sweden": {
   "file": "atlas/cove-sweden.html",
@@ -1056,18 +1056,18 @@
  },
  "https://dipmapper.com/atlas/fjord-canada": {
   "file": "atlas/fjord-canada.html",
-  "lastmod": "2026-12-20",
-  "sig": "ddb6c6eb395fa5be001e"
+  "lastmod": "2026-12-26",
+  "sig": "fab692e6ca49fe47d133"
  },
  "https://dipmapper.com/atlas/fjord-chile": {
   "file": "atlas/fjord-chile.html",
-  "lastmod": "2026-12-20",
-  "sig": "58962beff92ce3fc6526"
+  "lastmod": "2026-12-26",
+  "sig": "cb0fe0fcc57157bc13fb"
  },
  "https://dipmapper.com/atlas/fjord-denmark": {
   "file": "atlas/fjord-denmark.html",
-  "lastmod": "2026-12-23",
-  "sig": "6e9205e72c698391c9d1"
+  "lastmod": "2026-12-26",
+  "sig": "13347423104acfec0154"
  },
  "https://dipmapper.com/atlas/fjord-faroe-islands": {
   "file": "atlas/fjord-faroe-islands.html",
@@ -1086,8 +1086,8 @@
  },
  "https://dipmapper.com/atlas/fjord-greenland": {
   "file": "atlas/fjord-greenland.html",
-  "lastmod": "2026-12-20",
-  "sig": "810dadf972037b34a611"
+  "lastmod": "2026-12-26",
+  "sig": "7abc4b88d18a5c44539d"
  },
  "https://dipmapper.com/atlas/fjord-iceland": {
   "file": "atlas/fjord-iceland.html",
@@ -1101,13 +1101,13 @@
  },
  "https://dipmapper.com/atlas/fjord-norway": {
   "file": "atlas/fjord-norway.html",
-  "lastmod": "2026-12-20",
-  "sig": "2fc2ed9157a16db921d8"
+  "lastmod": "2026-12-26",
+  "sig": "9615fa582619a2e4a90e"
  },
  "https://dipmapper.com/atlas/fjord-russia": {
   "file": "atlas/fjord-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "80f7e73bf679578e206c"
+  "lastmod": "2026-12-26",
+  "sig": "83f797135113ae106cbd"
  },
  "https://dipmapper.com/atlas/fjord-sweden": {
   "file": "atlas/fjord-sweden.html",
@@ -1136,8 +1136,8 @@
  },
  "https://dipmapper.com/atlas/hot-spring-canada": {
   "file": "atlas/hot-spring-canada.html",
-  "lastmod": "2026-12-20",
-  "sig": "314e2791a06fb044bfe7"
+  "lastmod": "2026-12-26",
+  "sig": "ef8a87e88f445f23c190"
  },
  "https://dipmapper.com/atlas/hot-spring-chile": {
   "file": "atlas/hot-spring-chile.html",
@@ -1256,8 +1256,8 @@
  },
  "https://dipmapper.com/atlas/island-antigua-and-barbuda": {
   "file": "atlas/island-antigua-and-barbuda.html",
-  "lastmod": "2026-12-20",
-  "sig": "ae07138ee661c7d9906a"
+  "lastmod": "2026-12-26",
+  "sig": "80250ae7b9cf9ed84e4d"
  },
  "https://dipmapper.com/atlas/island-argentina": {
   "file": "atlas/island-argentina.html",
@@ -1266,8 +1266,8 @@
  },
  "https://dipmapper.com/atlas/island-australia": {
   "file": "atlas/island-australia.html",
-  "lastmod": "2026-12-20",
-  "sig": "474a498e5da397f32b7a"
+  "lastmod": "2026-12-26",
+  "sig": "e38db9889680fa08b2c8"
  },
  "https://dipmapper.com/atlas/island-azerbaijan": {
   "file": "atlas/island-azerbaijan.html",
@@ -1276,43 +1276,43 @@
  },
  "https://dipmapper.com/atlas/island-bahamas": {
   "file": "atlas/island-bahamas.html",
-  "lastmod": "2026-12-20",
-  "sig": "fbada1de4671a0682706"
+  "lastmod": "2026-12-26",
+  "sig": "56f134448ef6acd6fb08"
  },
  "https://dipmapper.com/atlas/island-bahrain": {
   "file": "atlas/island-bahrain.html",
-  "lastmod": "2026-12-20",
-  "sig": "cf18d4cde615a7065b6d"
+  "lastmod": "2026-12-26",
+  "sig": "ced1165b9dec016c4a46"
  },
  "https://dipmapper.com/atlas/island-brazil": {
   "file": "atlas/island-brazil.html",
-  "lastmod": "2026-12-20",
-  "sig": "7feb0a19b2d0e74da033"
+  "lastmod": "2026-12-26",
+  "sig": "5d743e4da62da79c15bd"
  },
  "https://dipmapper.com/atlas/island-bulgaria": {
   "file": "atlas/island-bulgaria.html",
-  "lastmod": "2026-12-20",
-  "sig": "bfb7cbfab63904bf2d38"
+  "lastmod": "2026-12-26",
+  "sig": "f66dd7fb768c09912f3d"
  },
  "https://dipmapper.com/atlas/island-canada": {
   "file": "atlas/island-canada.html",
-  "lastmod": "2026-12-20",
-  "sig": "115522cc525a6b3945aa"
+  "lastmod": "2026-12-26",
+  "sig": "01bc566bb5c7e4146918"
  },
  "https://dipmapper.com/atlas/island-cape-verde": {
   "file": "atlas/island-cape-verde.html",
-  "lastmod": "2026-12-20",
-  "sig": "34f4ca6ca16706e5006b"
+  "lastmod": "2026-12-26",
+  "sig": "4aa4f59a16d83073f9a6"
  },
  "https://dipmapper.com/atlas/island-chile": {
   "file": "atlas/island-chile.html",
-  "lastmod": "2026-12-20",
-  "sig": "1b6a909e14bac2eb7e0a"
+  "lastmod": "2026-12-26",
+  "sig": "45be54400758f901ec13"
  },
  "https://dipmapper.com/atlas/island-china": {
   "file": "atlas/island-china.html",
-  "lastmod": "2026-12-20",
-  "sig": "b2bc516cb4354fa32875"
+  "lastmod": "2026-12-26",
+  "sig": "e3f6809fbca8bc8399a5"
  },
  "https://dipmapper.com/atlas/island-colombia": {
   "file": "atlas/island-colombia.html",
@@ -1321,23 +1321,23 @@
  },
  "https://dipmapper.com/atlas/island-cook-islands": {
   "file": "atlas/island-cook-islands.html",
-  "lastmod": "2026-12-20",
-  "sig": "edf52a15f37c9b7526ba"
+  "lastmod": "2026-12-26",
+  "sig": "4621bd50e0ae7ae48180"
  },
  "https://dipmapper.com/atlas/island-croatia": {
   "file": "atlas/island-croatia.html",
-  "lastmod": "2026-12-23",
-  "sig": "f5ad3ef6063c08eb7f96"
+  "lastmod": "2026-12-26",
+  "sig": "67a356293f0e6f94f369"
  },
  "https://dipmapper.com/atlas/island-cuba": {
   "file": "atlas/island-cuba.html",
-  "lastmod": "2026-12-20",
-  "sig": "0340cf71e7ad18e2694c"
+  "lastmod": "2026-12-26",
+  "sig": "86edcf6ee092f23b2233"
  },
  "https://dipmapper.com/atlas/island-denmark": {
   "file": "atlas/island-denmark.html",
-  "lastmod": "2026-12-23",
-  "sig": "1042c47b48bb9f227013"
+  "lastmod": "2026-12-26",
+  "sig": "53599f88c1c85f8fe333"
  },
  "https://dipmapper.com/atlas/island-dominican-republic": {
   "file": "atlas/island-dominican-republic.html",
@@ -1346,8 +1346,8 @@
  },
  "https://dipmapper.com/atlas/island-ecuador": {
   "file": "atlas/island-ecuador.html",
-  "lastmod": "2026-12-20",
-  "sig": "8dae7dc174a239fe059c"
+  "lastmod": "2026-12-26",
+  "sig": "c65d0573e2dfc73daadc"
  },
  "https://dipmapper.com/atlas/island-egypt": {
   "file": "atlas/island-egypt.html",
@@ -1356,58 +1356,58 @@
  },
  "https://dipmapper.com/atlas/island-equatorial-guinea": {
   "file": "atlas/island-equatorial-guinea.html",
-  "lastmod": "2026-12-20",
-  "sig": "83b5cad170729c85cec8"
+  "lastmod": "2026-12-26",
+  "sig": "3e30d3ac7711f87f34b8"
  },
  "https://dipmapper.com/atlas/island-eritrea": {
   "file": "atlas/island-eritrea.html",
-  "lastmod": "2026-12-20",
-  "sig": "0b8ac22191121126be4e"
+  "lastmod": "2026-12-26",
+  "sig": "f52ae1dbd7ff93d94b9d"
  },
  "https://dipmapper.com/atlas/island-estonia": {
   "file": "atlas/island-estonia.html",
-  "lastmod": "2026-12-20",
-  "sig": "8ca55eadbb1f2f01279b"
+  "lastmod": "2026-12-26",
+  "sig": "aa36b8c8286cc8a69bb6"
  },
  "https://dipmapper.com/atlas/island-faroe-islands": {
   "file": "atlas/island-faroe-islands.html",
-  "lastmod": "2026-12-20",
-  "sig": "841dbf24da5b386c3e90"
+  "lastmod": "2026-12-26",
+  "sig": "557ec929fa2eb35e6112"
  },
  "https://dipmapper.com/atlas/island-fiji": {
   "file": "atlas/island-fiji.html",
-  "lastmod": "2026-12-20",
-  "sig": "d01beb382fb834216dd0"
+  "lastmod": "2026-12-26",
+  "sig": "555223019b9a1c30b575"
  },
  "https://dipmapper.com/atlas/island-finland": {
   "file": "atlas/island-finland.html",
-  "lastmod": "2026-12-23",
-  "sig": "c281a23d79857ac000c0"
+  "lastmod": "2026-12-26",
+  "sig": "0198d962ff5fbaae6de3"
  },
  "https://dipmapper.com/atlas/island-france": {
   "file": "atlas/island-france.html",
-  "lastmod": "2026-12-20",
-  "sig": "8a8d058db31a2db0b764"
+  "lastmod": "2026-12-26",
+  "sig": "0038129c082d7861f1af"
  },
  "https://dipmapper.com/atlas/island-germany": {
   "file": "atlas/island-germany.html",
-  "lastmod": "2026-12-20",
-  "sig": "e0c03230f03ce58451c4"
+  "lastmod": "2026-12-26",
+  "sig": "990668f35423c0e9841b"
  },
  "https://dipmapper.com/atlas/island-greece": {
   "file": "atlas/island-greece.html",
-  "lastmod": "2026-12-20",
-  "sig": "3e4d6d1c2c448e1bfac7"
+  "lastmod": "2026-12-26",
+  "sig": "99f70528f7a4bf3e43f9"
  },
  "https://dipmapper.com/atlas/island-greenland": {
   "file": "atlas/island-greenland.html",
-  "lastmod": "2026-12-20",
-  "sig": "4d2e5301e6d70dadbd88"
+  "lastmod": "2026-12-26",
+  "sig": "0f02950b6021249b2b77"
  },
  "https://dipmapper.com/atlas/island-grenada": {
   "file": "atlas/island-grenada.html",
-  "lastmod": "2026-12-20",
-  "sig": "e754019e2e15b0fc7ebc"
+  "lastmod": "2026-12-26",
+  "sig": "8005a5ae88e9a1a7f30f"
  },
  "https://dipmapper.com/atlas/island-guernsey": {
   "file": "atlas/island-guernsey.html",
@@ -1416,8 +1416,8 @@
  },
  "https://dipmapper.com/atlas/island-haiti": {
   "file": "atlas/island-haiti.html",
-  "lastmod": "2026-12-20",
-  "sig": "0e3b160f30f16f6d7e00"
+  "lastmod": "2026-12-26",
+  "sig": "4d455e9e723a91396e0c"
  },
  "https://dipmapper.com/atlas/island-honduras": {
   "file": "atlas/island-honduras.html",
@@ -1431,18 +1431,18 @@
  },
  "https://dipmapper.com/atlas/island-india": {
   "file": "atlas/island-india.html",
-  "lastmod": "2026-12-20",
-  "sig": "d152444fc09902967660"
+  "lastmod": "2026-12-26",
+  "sig": "b6bf1123d5c3630992b4"
  },
  "https://dipmapper.com/atlas/island-indonesia": {
   "file": "atlas/island-indonesia.html",
-  "lastmod": "2026-12-20",
-  "sig": "04239486b7afbdea0f83"
+  "lastmod": "2026-12-26",
+  "sig": "5b2f9c0c83d8efff393b"
  },
  "https://dipmapper.com/atlas/island-iran": {
   "file": "atlas/island-iran.html",
-  "lastmod": "2026-12-20",
-  "sig": "aefb9cd2ca96507f4eab"
+  "lastmod": "2026-12-26",
+  "sig": "5588b55c185c3a47e4fc"
  },
  "https://dipmapper.com/atlas/island-ireland": {
   "file": "atlas/island-ireland.html",
@@ -1456,8 +1456,8 @@
  },
  "https://dipmapper.com/atlas/island-japan": {
   "file": "atlas/island-japan.html",
-  "lastmod": "2026-12-20",
-  "sig": "de41c6c4af70cbdc715d"
+  "lastmod": "2026-12-26",
+  "sig": "19a8c8107d06fccbc5c7"
  },
  "https://dipmapper.com/atlas/island-kenya": {
   "file": "atlas/island-kenya.html",
@@ -1466,28 +1466,28 @@
  },
  "https://dipmapper.com/atlas/island-kiribati": {
   "file": "atlas/island-kiribati.html",
-  "lastmod": "2026-12-20",
-  "sig": "da0b88d21cfe73548adc"
+  "lastmod": "2026-12-26",
+  "sig": "d78efcc800449837be74"
  },
  "https://dipmapper.com/atlas/island-kuwait": {
   "file": "atlas/island-kuwait.html",
-  "lastmod": "2026-12-20",
-  "sig": "4a09541422acd2e39d6a"
+  "lastmod": "2026-12-26",
+  "sig": "f8322634e520ae6176ac"
  },
  "https://dipmapper.com/atlas/island-madagascar": {
   "file": "atlas/island-madagascar.html",
-  "lastmod": "2026-12-20",
-  "sig": "4c056730ddbbffaa6b31"
+  "lastmod": "2026-12-26",
+  "sig": "2cd75d2d3a3f8f1c0db6"
  },
  "https://dipmapper.com/atlas/island-malaysia": {
   "file": "atlas/island-malaysia.html",
-  "lastmod": "2026-12-20",
-  "sig": "63b9f0ae8c2dfd19b64e"
+  "lastmod": "2026-12-26",
+  "sig": "c06800a813db813f9981"
  },
  "https://dipmapper.com/atlas/island-maldives": {
   "file": "atlas/island-maldives.html",
-  "lastmod": "2026-12-20",
-  "sig": "999e928cf1ad24480324"
+  "lastmod": "2026-12-26",
+  "sig": "582149121e46b6653c2b"
  },
  "https://dipmapper.com/atlas/island-malta": {
   "file": "atlas/island-malta.html",
@@ -1496,8 +1496,8 @@
  },
  "https://dipmapper.com/atlas/island-marshall-islands": {
   "file": "atlas/island-marshall-islands.html",
-  "lastmod": "2026-12-20",
-  "sig": "8beb5e30840f51d2c09e"
+  "lastmod": "2026-12-26",
+  "sig": "59a1866f72fc64f28f1e"
  },
  "https://dipmapper.com/atlas/island-mauritius": {
   "file": "atlas/island-mauritius.html",
@@ -1506,13 +1506,13 @@
  },
  "https://dipmapper.com/atlas/island-mexico": {
   "file": "atlas/island-mexico.html",
-  "lastmod": "2026-12-20",
-  "sig": "ccd7525f9c858c7f0258"
+  "lastmod": "2026-12-26",
+  "sig": "3b935cecc575bdf86346"
  },
  "https://dipmapper.com/atlas/island-micronesia": {
   "file": "atlas/island-micronesia.html",
-  "lastmod": "2026-12-20",
-  "sig": "4a4295c9ff089da63ae7"
+  "lastmod": "2026-12-26",
+  "sig": "de4db2b7e46da0647c97"
  },
  "https://dipmapper.com/atlas/island-montenegro": {
   "file": "atlas/island-montenegro.html",
@@ -1521,23 +1521,23 @@
  },
  "https://dipmapper.com/atlas/island-mozambique": {
   "file": "atlas/island-mozambique.html",
-  "lastmod": "2026-12-20",
-  "sig": "de3904d35f3a3db94e40"
+  "lastmod": "2026-12-26",
+  "sig": "25e33de905090aeb1d11"
  },
  "https://dipmapper.com/atlas/island-netherlands": {
   "file": "atlas/island-netherlands.html",
-  "lastmod": "2026-12-23",
-  "sig": "e20afbb8f59e82f5772f"
+  "lastmod": "2026-12-26",
+  "sig": "374d02675d047e93c60d"
  },
  "https://dipmapper.com/atlas/island-new-zealand": {
   "file": "atlas/island-new-zealand.html",
-  "lastmod": "2026-12-20",
-  "sig": "d073187cf207a0f2e407"
+  "lastmod": "2026-12-26",
+  "sig": "fc5017568ed02e919e5f"
  },
  "https://dipmapper.com/atlas/island-norway": {
   "file": "atlas/island-norway.html",
-  "lastmod": "2026-12-20",
-  "sig": "92447517e265c22cf8e5"
+  "lastmod": "2026-12-26",
+  "sig": "c2658dc7641acf177d83"
  },
  "https://dipmapper.com/atlas/island-palau": {
   "file": "atlas/island-palau.html",
@@ -1546,68 +1546,68 @@
  },
  "https://dipmapper.com/atlas/island-panama": {
   "file": "atlas/island-panama.html",
-  "lastmod": "2026-12-20",
-  "sig": "070a389b5941a2494d34"
+  "lastmod": "2026-12-26",
+  "sig": "10521c052e0d8ba63e0e"
  },
  "https://dipmapper.com/atlas/island-papua-new-guinea": {
   "file": "atlas/island-papua-new-guinea.html",
-  "lastmod": "2026-12-20",
-  "sig": "6ae5db210203a66bedcc"
+  "lastmod": "2026-12-26",
+  "sig": "62551a477ccbb572974f"
  },
  "https://dipmapper.com/atlas/island-philippines": {
   "file": "atlas/island-philippines.html",
-  "lastmod": "2026-12-20",
-  "sig": "4383ccd53aad4b44cdff"
+  "lastmod": "2026-12-26",
+  "sig": "89030ec0df278eb46b9b"
  },
  "https://dipmapper.com/atlas/island-portugal": {
   "file": "atlas/island-portugal.html",
-  "lastmod": "2026-12-20",
-  "sig": "ffadc467bfc5ab5d99bf"
+  "lastmod": "2026-12-26",
+  "sig": "6234374dd80e66717af8"
  },
  "https://dipmapper.com/atlas/island-russia": {
   "file": "atlas/island-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "cc0b79a7c3a32521320e"
+  "lastmod": "2026-12-26",
+  "sig": "fe9a5d5df052048e0379"
  },
  "https://dipmapper.com/atlas/island-saint-vincent-and-the-grenadines": {
   "file": "atlas/island-saint-vincent-and-the-grenadines.html",
-  "lastmod": "2026-12-20",
-  "sig": "e77349d63a194de7e46b"
+  "lastmod": "2026-12-26",
+  "sig": "cde8679e1063114851c7"
  },
  "https://dipmapper.com/atlas/island-samoa": {
   "file": "atlas/island-samoa.html",
-  "lastmod": "2026-12-20",
-  "sig": "e9f7653f38dc64355487"
+  "lastmod": "2026-12-26",
+  "sig": "d96b30fbd3f2c7b6db27"
  },
  "https://dipmapper.com/atlas/island-sao-tome-and-principe": {
   "file": "atlas/island-sao-tome-and-principe.html",
-  "lastmod": "2026-12-20",
-  "sig": "867b247a828f979c6526"
+  "lastmod": "2026-12-26",
+  "sig": "aa91fac64218a1ac5b09"
  },
  "https://dipmapper.com/atlas/island-saudi-arabia": {
   "file": "atlas/island-saudi-arabia.html",
-  "lastmod": "2026-12-20",
-  "sig": "72993c7215928f9adf36"
+  "lastmod": "2026-12-26",
+  "sig": "e06efcd7bf07656cfa3c"
  },
  "https://dipmapper.com/atlas/island-seychelles": {
   "file": "atlas/island-seychelles.html",
-  "lastmod": "2026-12-20",
-  "sig": "646266173915c7f654d7"
+  "lastmod": "2026-12-26",
+  "sig": "d23b50d608a53d30d4f6"
  },
  "https://dipmapper.com/atlas/island-singapore": {
   "file": "atlas/island-singapore.html",
-  "lastmod": "2026-12-20",
-  "sig": "37447f4e92b52a18d300"
+  "lastmod": "2026-12-26",
+  "sig": "2382a000dc67e7456890"
  },
  "https://dipmapper.com/atlas/island-solomon-islands": {
   "file": "atlas/island-solomon-islands.html",
-  "lastmod": "2026-12-20",
-  "sig": "a895de514e0a27c3308e"
+  "lastmod": "2026-12-26",
+  "sig": "04388957280e2519cfd0"
  },
  "https://dipmapper.com/atlas/island-south-africa": {
   "file": "atlas/island-south-africa.html",
-  "lastmod": "2026-12-20",
-  "sig": "fc71439028a0e93a3101"
+  "lastmod": "2026-12-26",
+  "sig": "6ee205fcad28b9bd9967"
  },
  "https://dipmapper.com/atlas/island-south-korea": {
   "file": "atlas/island-south-korea.html",
@@ -1616,23 +1616,23 @@
  },
  "https://dipmapper.com/atlas/island-spain": {
   "file": "atlas/island-spain.html",
-  "lastmod": "2026-12-20",
-  "sig": "0401103e406ce0e45109"
+  "lastmod": "2026-12-26",
+  "sig": "00f9d9023cd04d7d8587"
  },
  "https://dipmapper.com/atlas/island-sweden": {
   "file": "atlas/island-sweden.html",
-  "lastmod": "2026-12-23",
-  "sig": "3c6a9240d4510552db4f"
+  "lastmod": "2026-12-26",
+  "sig": "66ca27c937aaf5412511"
  },
  "https://dipmapper.com/atlas/island-taiwan": {
   "file": "atlas/island-taiwan.html",
-  "lastmod": "2026-12-20",
-  "sig": "6e5b41d9508c151c1522"
+  "lastmod": "2026-12-26",
+  "sig": "c77195cc478cdbcbfee9"
  },
  "https://dipmapper.com/atlas/island-tanzania": {
   "file": "atlas/island-tanzania.html",
-  "lastmod": "2026-12-20",
-  "sig": "36e912c1f8c96b9a1058"
+  "lastmod": "2026-12-26",
+  "sig": "0156208d0f71b2ed38be"
  },
  "https://dipmapper.com/atlas/island-thailand": {
   "file": "atlas/island-thailand.html",
@@ -1646,8 +1646,8 @@
  },
  "https://dipmapper.com/atlas/island-tonga": {
   "file": "atlas/island-tonga.html",
-  "lastmod": "2026-12-20",
-  "sig": "be166ed05f2d8fc7ece4"
+  "lastmod": "2026-12-26",
+  "sig": "a9fe45ce97f36fdca8cd"
  },
  "https://dipmapper.com/atlas/island-trinidad-and-tobago": {
   "file": "atlas/island-trinidad-and-tobago.html",
@@ -1656,8 +1656,8 @@
  },
  "https://dipmapper.com/atlas/island-tunisia": {
   "file": "atlas/island-tunisia.html",
-  "lastmod": "2026-12-20",
-  "sig": "3098b2fc453b2e1888b0"
+  "lastmod": "2026-12-26",
+  "sig": "81457b938784c376ebbd"
  },
  "https://dipmapper.com/atlas/island-turkiye": {
   "file": "atlas/island-turkiye.html",
@@ -1666,48 +1666,48 @@
  },
  "https://dipmapper.com/atlas/island-tuvalu": {
   "file": "atlas/island-tuvalu.html",
-  "lastmod": "2026-12-20",
-  "sig": "56fda8117d6408ba948d"
+  "lastmod": "2026-12-26",
+  "sig": "a561fa0f5be4f98abfea"
  },
  "https://dipmapper.com/atlas/island-ukraine": {
   "file": "atlas/island-ukraine.html",
-  "lastmod": "2026-12-20",
-  "sig": "c50b20831ac23acfcf0f"
+  "lastmod": "2026-12-26",
+  "sig": "9c12e33f4a4168158c4f"
  },
  "https://dipmapper.com/atlas/island-united-arab-emirates": {
   "file": "atlas/island-united-arab-emirates.html",
-  "lastmod": "2026-12-20",
-  "sig": "19b8a4e9064ad6ba6d97"
+  "lastmod": "2026-12-26",
+  "sig": "5d8307a96dc26253f805"
  },
  "https://dipmapper.com/atlas/island-united-kingdom": {
   "file": "atlas/island-united-kingdom.html",
-  "lastmod": "2026-12-20",
-  "sig": "fe80dbca8367ac7c492f"
+  "lastmod": "2026-12-26",
+  "sig": "6dbd355df7cbc89b9467"
  },
  "https://dipmapper.com/atlas/island-united-states": {
   "file": "atlas/island-united-states.html",
-  "lastmod": "2026-12-20",
-  "sig": "1c9000e225ca9ea546ce"
+  "lastmod": "2026-12-26",
+  "sig": "087c67aa917eea230325"
  },
  "https://dipmapper.com/atlas/island-vanuatu": {
   "file": "atlas/island-vanuatu.html",
-  "lastmod": "2026-12-20",
-  "sig": "ddf3953c00372d9f00e3"
+  "lastmod": "2026-12-26",
+  "sig": "b492fffe9f4af69d16c4"
  },
  "https://dipmapper.com/atlas/island-venezuela": {
   "file": "atlas/island-venezuela.html",
-  "lastmod": "2026-12-20",
-  "sig": "726932654818b6fa0207"
+  "lastmod": "2026-12-26",
+  "sig": "56e2a19bcc8d041d5f76"
  },
  "https://dipmapper.com/atlas/island-vietnam": {
   "file": "atlas/island-vietnam.html",
-  "lastmod": "2026-12-20",
-  "sig": "82a1a6ff990845e9fe7c"
+  "lastmod": "2026-12-26",
+  "sig": "250aec4cb8886f9d73d6"
  },
  "https://dipmapper.com/atlas/island-yemen": {
   "file": "atlas/island-yemen.html",
-  "lastmod": "2026-12-20",
-  "sig": "2571b8f91c99a03bd797"
+  "lastmod": "2026-12-26",
+  "sig": "ef15af5e163e06a0bc77"
  },
  "https://dipmapper.com/atlas/lagoon": {
   "file": "atlas/lagoon.html",
@@ -1751,8 +1751,8 @@
  },
  "https://dipmapper.com/atlas/lagoon-cameroon": {
   "file": "atlas/lagoon-cameroon.html",
-  "lastmod": "2026-12-20",
-  "sig": "7a3c9bf060be0b4db666"
+  "lastmod": "2026-12-26",
+  "sig": "5abca45473822e5cf90c"
  },
  "https://dipmapper.com/atlas/lagoon-canada": {
   "file": "atlas/lagoon-canada.html",
@@ -1801,8 +1801,8 @@
  },
  "https://dipmapper.com/atlas/lagoon-egypt": {
   "file": "atlas/lagoon-egypt.html",
-  "lastmod": "2026-12-20",
-  "sig": "dd049e389933b602f01e"
+  "lastmod": "2026-12-26",
+  "sig": "8ecad1e9927fe5b1e6b5"
  },
  "https://dipmapper.com/atlas/lagoon-el-salvador": {
   "file": "atlas/lagoon-el-salvador.html",
@@ -1826,8 +1826,8 @@
  },
  "https://dipmapper.com/atlas/lagoon-france": {
   "file": "atlas/lagoon-france.html",
-  "lastmod": "2026-12-20",
-  "sig": "6dab344dbf1f8120cc3f"
+  "lastmod": "2026-12-26",
+  "sig": "ab8bac00fe8b0c741c65"
  },
  "https://dipmapper.com/atlas/lagoon-gabon": {
   "file": "atlas/lagoon-gabon.html",
@@ -1871,8 +1871,8 @@
  },
  "https://dipmapper.com/atlas/lagoon-indonesia": {
   "file": "atlas/lagoon-indonesia.html",
-  "lastmod": "2026-12-20",
-  "sig": "1f0f86d11b264e1e0907"
+  "lastmod": "2026-12-26",
+  "sig": "d1bea21ac919d8688315"
  },
  "https://dipmapper.com/atlas/lagoon-iraq": {
   "file": "atlas/lagoon-iraq.html",
@@ -1891,13 +1891,13 @@
  },
  "https://dipmapper.com/atlas/lagoon-italy": {
   "file": "atlas/lagoon-italy.html",
-  "lastmod": "2026-12-23",
-  "sig": "ef14428571f33b0f9096"
+  "lastmod": "2026-12-26",
+  "sig": "b82f8aee37a712f8bb65"
  },
  "https://dipmapper.com/atlas/lagoon-japan": {
   "file": "atlas/lagoon-japan.html",
-  "lastmod": "2026-12-20",
-  "sig": "09f66dcaeafd046f6a2f"
+  "lastmod": "2026-12-26",
+  "sig": "4f041a24953c8c2ac699"
  },
  "https://dipmapper.com/atlas/lagoon-madagascar": {
   "file": "atlas/lagoon-madagascar.html",
@@ -1911,8 +1911,8 @@
  },
  "https://dipmapper.com/atlas/lagoon-mexico": {
   "file": "atlas/lagoon-mexico.html",
-  "lastmod": "2026-12-20",
-  "sig": "df5c21cd4bd8c1a8b682"
+  "lastmod": "2026-12-26",
+  "sig": "500052b436bc81ab48d0"
  },
  "https://dipmapper.com/atlas/lagoon-micronesia": {
   "file": "atlas/lagoon-micronesia.html",
@@ -1921,8 +1921,8 @@
  },
  "https://dipmapper.com/atlas/lagoon-new-zealand": {
   "file": "atlas/lagoon-new-zealand.html",
-  "lastmod": "2026-12-20",
-  "sig": "8957c592406bbecd1635"
+  "lastmod": "2026-12-26",
+  "sig": "95275d7597cba2b8599b"
  },
  "https://dipmapper.com/atlas/lagoon-nicaragua": {
   "file": "atlas/lagoon-nicaragua.html",
@@ -1961,8 +1961,8 @@
  },
  "https://dipmapper.com/atlas/lagoon-russia": {
   "file": "atlas/lagoon-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "1feb7adeec6c14f04153"
+  "lastmod": "2026-12-26",
+  "sig": "0f516fc25fcc9f9da120"
  },
  "https://dipmapper.com/atlas/lagoon-serbia": {
   "file": "atlas/lagoon-serbia.html",
@@ -1981,8 +1981,8 @@
  },
  "https://dipmapper.com/atlas/lagoon-south-africa": {
   "file": "atlas/lagoon-south-africa.html",
-  "lastmod": "2026-12-20",
-  "sig": "ecc37829b51949ce80c6"
+  "lastmod": "2026-12-26",
+  "sig": "8140a6ff6b0d8bee515a"
  },
  "https://dipmapper.com/atlas/lagoon-spain": {
   "file": "atlas/lagoon-spain.html",
@@ -2021,13 +2021,13 @@
  },
  "https://dipmapper.com/atlas/lagoon-united-kingdom": {
   "file": "atlas/lagoon-united-kingdom.html",
-  "lastmod": "2026-12-20",
-  "sig": "53092a326f54f82830f2"
+  "lastmod": "2026-12-26",
+  "sig": "f6595e0587fcbe074e15"
  },
  "https://dipmapper.com/atlas/lagoon-united-states": {
   "file": "atlas/lagoon-united-states.html",
-  "lastmod": "2026-12-20",
-  "sig": "185ebbfd59b28fac1810"
+  "lastmod": "2026-12-26",
+  "sig": "3be7e3da2c02338b9ab9"
  },
  "https://dipmapper.com/atlas/lagoon-uruguay": {
   "file": "atlas/lagoon-uruguay.html",
@@ -2081,8 +2081,8 @@
  },
  "https://dipmapper.com/atlas/lighthouse-azerbaijan": {
   "file": "atlas/lighthouse-azerbaijan.html",
-  "lastmod": "2026-12-20",
-  "sig": "ef7c28027b3051ee8dff"
+  "lastmod": "2026-12-26",
+  "sig": "84f3b3a850428fb3e1bb"
  },
  "https://dipmapper.com/atlas/lighthouse-bahamas": {
   "file": "atlas/lighthouse-bahamas.html",
@@ -2106,8 +2106,8 @@
  },
  "https://dipmapper.com/atlas/lighthouse-brazil": {
   "file": "atlas/lighthouse-brazil.html",
-  "lastmod": "2026-12-20",
-  "sig": "82f55b9f64b3d6cb9eca"
+  "lastmod": "2026-12-26",
+  "sig": "908feddc651f2a6c00a5"
  },
  "https://dipmapper.com/atlas/lighthouse-bulgaria": {
   "file": "atlas/lighthouse-bulgaria.html",
@@ -2116,28 +2116,28 @@
  },
  "https://dipmapper.com/atlas/lighthouse-canada": {
   "file": "atlas/lighthouse-canada.html",
-  "lastmod": "2026-12-20",
-  "sig": "20f31f57f50d9dce07c0"
+  "lastmod": "2026-12-26",
+  "sig": "e48b805dbb13ad54d810"
  },
  "https://dipmapper.com/atlas/lighthouse-cape-verde": {
   "file": "atlas/lighthouse-cape-verde.html",
-  "lastmod": "2026-12-20",
-  "sig": "7de2b06c1ccc1511115e"
+  "lastmod": "2026-12-26",
+  "sig": "a2112a6c82a8eb6f63e9"
  },
  "https://dipmapper.com/atlas/lighthouse-chile": {
   "file": "atlas/lighthouse-chile.html",
-  "lastmod": "2026-12-20",
-  "sig": "5a65634e65b64600dbeb"
+  "lastmod": "2026-12-26",
+  "sig": "c18715220cce953fdb7e"
  },
  "https://dipmapper.com/atlas/lighthouse-china": {
   "file": "atlas/lighthouse-china.html",
-  "lastmod": "2026-12-20",
-  "sig": "4930f1709d3d598fbef0"
+  "lastmod": "2026-12-26",
+  "sig": "1a8fb6eabfe4d883b851"
  },
  "https://dipmapper.com/atlas/lighthouse-croatia": {
   "file": "atlas/lighthouse-croatia.html",
-  "lastmod": "2026-12-23",
-  "sig": "43ec7f66c03c331d1862"
+  "lastmod": "2026-12-26",
+  "sig": "c020c549e0f8a3442056"
  },
  "https://dipmapper.com/atlas/lighthouse-cuba": {
   "file": "atlas/lighthouse-cuba.html",
@@ -2151,23 +2151,23 @@
  },
  "https://dipmapper.com/atlas/lighthouse-denmark": {
   "file": "atlas/lighthouse-denmark.html",
-  "lastmod": "2026-12-23",
-  "sig": "7955336d58d475cfc2eb"
+  "lastmod": "2026-12-26",
+  "sig": "74aa25367357053da0d0"
  },
  "https://dipmapper.com/atlas/lighthouse-egypt": {
   "file": "atlas/lighthouse-egypt.html",
-  "lastmod": "2026-12-20",
-  "sig": "e2b485895bf01afdd3a8"
+  "lastmod": "2026-12-26",
+  "sig": "8fe317e5d599f4cc3600"
  },
  "https://dipmapper.com/atlas/lighthouse-estonia": {
   "file": "atlas/lighthouse-estonia.html",
-  "lastmod": "2026-12-23",
-  "sig": "2aa99b43d96bc5564775"
+  "lastmod": "2026-12-26",
+  "sig": "9252cd257b7204f47371"
  },
  "https://dipmapper.com/atlas/lighthouse-finland": {
   "file": "atlas/lighthouse-finland.html",
-  "lastmod": "2026-12-23",
-  "sig": "6a73125ae6770f84faaa"
+  "lastmod": "2026-12-26",
+  "sig": "eab4ecc40ca87e5353be"
  },
  "https://dipmapper.com/atlas/lighthouse-france": {
   "file": "atlas/lighthouse-france.html",
@@ -2176,8 +2176,8 @@
  },
  "https://dipmapper.com/atlas/lighthouse-germany": {
   "file": "atlas/lighthouse-germany.html",
-  "lastmod": "2026-12-20",
-  "sig": "9d93625a618a2105736e"
+  "lastmod": "2026-12-26",
+  "sig": "f06d6338e434c6043073"
  },
  "https://dipmapper.com/atlas/lighthouse-ghana": {
   "file": "atlas/lighthouse-ghana.html",
@@ -2186,8 +2186,8 @@
  },
  "https://dipmapper.com/atlas/lighthouse-greece": {
   "file": "atlas/lighthouse-greece.html",
-  "lastmod": "2026-12-20",
-  "sig": "83e6c1dd172cbe4541eb"
+  "lastmod": "2026-12-26",
+  "sig": "bc06d15fd0846bce6ec6"
  },
  "https://dipmapper.com/atlas/lighthouse-guernsey": {
   "file": "atlas/lighthouse-guernsey.html",
@@ -2196,23 +2196,23 @@
  },
  "https://dipmapper.com/atlas/lighthouse-iceland": {
   "file": "atlas/lighthouse-iceland.html",
-  "lastmod": "2026-12-20",
-  "sig": "4b05ab90a8cf6eedae9c"
+  "lastmod": "2026-12-26",
+  "sig": "a60453bcd31c03d007f6"
  },
  "https://dipmapper.com/atlas/lighthouse-india": {
   "file": "atlas/lighthouse-india.html",
-  "lastmod": "2026-12-20",
-  "sig": "fa2e92d731a9688117d0"
+  "lastmod": "2026-12-26",
+  "sig": "4451a1051ab73d8078ce"
  },
  "https://dipmapper.com/atlas/lighthouse-indonesia": {
   "file": "atlas/lighthouse-indonesia.html",
-  "lastmod": "2026-12-20",
-  "sig": "0f3a694ecd8d74d63d87"
+  "lastmod": "2026-12-26",
+  "sig": "13edd2af7a08d5dcb623"
  },
  "https://dipmapper.com/atlas/lighthouse-ireland": {
   "file": "atlas/lighthouse-ireland.html",
-  "lastmod": "2026-12-23",
-  "sig": "87f877e33ca3656e46f4"
+  "lastmod": "2026-12-26",
+  "sig": "369def443ca3003fcbec"
  },
  "https://dipmapper.com/atlas/lighthouse-isle-of-man": {
   "file": "atlas/lighthouse-isle-of-man.html",
@@ -2221,13 +2221,13 @@
  },
  "https://dipmapper.com/atlas/lighthouse-israel": {
   "file": "atlas/lighthouse-israel.html",
-  "lastmod": "2026-12-20",
-  "sig": "d2f88a5752a60c955bed"
+  "lastmod": "2026-12-26",
+  "sig": "16b73d0a08f374887183"
  },
  "https://dipmapper.com/atlas/lighthouse-italy": {
   "file": "atlas/lighthouse-italy.html",
-  "lastmod": "2026-12-20",
-  "sig": "9979a8c1c4331e72a587"
+  "lastmod": "2026-12-26",
+  "sig": "44eead41d37793047763"
  },
  "https://dipmapper.com/atlas/lighthouse-jamaica": {
   "file": "atlas/lighthouse-jamaica.html",
@@ -2236,8 +2236,8 @@
  },
  "https://dipmapper.com/atlas/lighthouse-japan": {
   "file": "atlas/lighthouse-japan.html",
-  "lastmod": "2026-12-20",
-  "sig": "940c65130c207edf3796"
+  "lastmod": "2026-12-26",
+  "sig": "804a9db1abdd591cd188"
  },
  "https://dipmapper.com/atlas/lighthouse-jersey": {
   "file": "atlas/lighthouse-jersey.html",
@@ -2251,13 +2251,13 @@
  },
  "https://dipmapper.com/atlas/lighthouse-lithuania": {
   "file": "atlas/lighthouse-lithuania.html",
-  "lastmod": "2026-12-23",
-  "sig": "b57c4f5d13628db805f3"
+  "lastmod": "2026-12-26",
+  "sig": "84eba0b00c76ce4c186d"
  },
  "https://dipmapper.com/atlas/lighthouse-malaysia": {
   "file": "atlas/lighthouse-malaysia.html",
-  "lastmod": "2026-12-20",
-  "sig": "86acffc11bf995b3c2ee"
+  "lastmod": "2026-12-26",
+  "sig": "c348b32b2d67db025dfa"
  },
  "https://dipmapper.com/atlas/lighthouse-malta": {
   "file": "atlas/lighthouse-malta.html",
@@ -2271,8 +2271,8 @@
  },
  "https://dipmapper.com/atlas/lighthouse-morocco": {
   "file": "atlas/lighthouse-morocco.html",
-  "lastmod": "2026-12-20",
-  "sig": "99bad30090ff006693cb"
+  "lastmod": "2026-12-26",
+  "sig": "8b85606b88a2656cbb93"
  },
  "https://dipmapper.com/atlas/lighthouse-mozambique": {
   "file": "atlas/lighthouse-mozambique.html",
@@ -2296,13 +2296,13 @@
  },
  "https://dipmapper.com/atlas/lighthouse-norway": {
   "file": "atlas/lighthouse-norway.html",
-  "lastmod": "2026-12-20",
-  "sig": "4bcfa87d415b1aacd760"
+  "lastmod": "2026-12-26",
+  "sig": "f20171c6b5002cbe1bb4"
  },
  "https://dipmapper.com/atlas/lighthouse-philippines": {
   "file": "atlas/lighthouse-philippines.html",
-  "lastmod": "2026-12-20",
-  "sig": "6f3656c56acb7b8c5cf6"
+  "lastmod": "2026-12-26",
+  "sig": "302991d895d7b058f4ba"
  },
  "https://dipmapper.com/atlas/lighthouse-poland": {
   "file": "atlas/lighthouse-poland.html",
@@ -2321,8 +2321,8 @@
  },
  "https://dipmapper.com/atlas/lighthouse-russia": {
   "file": "atlas/lighthouse-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "fd6452d77fe34fc6d25e"
+  "lastmod": "2026-12-26",
+  "sig": "00297107c6a1d1a01eec"
  },
  "https://dipmapper.com/atlas/lighthouse-singapore": {
   "file": "atlas/lighthouse-singapore.html",
@@ -2336,23 +2336,23 @@
  },
  "https://dipmapper.com/atlas/lighthouse-spain": {
   "file": "atlas/lighthouse-spain.html",
-  "lastmod": "2026-12-20",
-  "sig": "18ffbef8a22a4428bcb6"
+  "lastmod": "2026-12-26",
+  "sig": "b8f8f1566ef81cc8219c"
  },
  "https://dipmapper.com/atlas/lighthouse-sri-lanka": {
   "file": "atlas/lighthouse-sri-lanka.html",
-  "lastmod": "2026-12-20",
-  "sig": "8303b53cd9ca814ab997"
+  "lastmod": "2026-12-26",
+  "sig": "3d205c96f6308a05e170"
  },
  "https://dipmapper.com/atlas/lighthouse-sweden": {
   "file": "atlas/lighthouse-sweden.html",
-  "lastmod": "2026-12-23",
-  "sig": "aedd6ab9cdaae3c4dd45"
+  "lastmod": "2026-12-26",
+  "sig": "a3b1948d9998daf389b8"
  },
  "https://dipmapper.com/atlas/lighthouse-taiwan": {
   "file": "atlas/lighthouse-taiwan.html",
-  "lastmod": "2026-12-20",
-  "sig": "dd2fda169fc795607bd4"
+  "lastmod": "2026-12-26",
+  "sig": "641ca0c79baf5552a2b1"
  },
  "https://dipmapper.com/atlas/lighthouse-tanzania": {
   "file": "atlas/lighthouse-tanzania.html",
@@ -2366,13 +2366,13 @@
  },
  "https://dipmapper.com/atlas/lighthouse-turkiye": {
   "file": "atlas/lighthouse-turkiye.html",
-  "lastmod": "2026-12-20",
-  "sig": "31c53465b62b1584c693"
+  "lastmod": "2026-12-26",
+  "sig": "4f99583311736289e06d"
  },
  "https://dipmapper.com/atlas/lighthouse-ukraine": {
   "file": "atlas/lighthouse-ukraine.html",
-  "lastmod": "2026-12-20",
-  "sig": "5e1d8265423b88e95ef1"
+  "lastmod": "2026-12-26",
+  "sig": "8f65bdb1b4f35632ea2b"
  },
  "https://dipmapper.com/atlas/lighthouse-united-kingdom": {
   "file": "atlas/lighthouse-united-kingdom.html",
@@ -2381,13 +2381,13 @@
  },
  "https://dipmapper.com/atlas/lighthouse-united-states": {
   "file": "atlas/lighthouse-united-states.html",
-  "lastmod": "2026-12-20",
-  "sig": "319c8841ff620ed95db6"
+  "lastmod": "2026-12-26",
+  "sig": "ac3b54c22ad7d9fe9b14"
  },
  "https://dipmapper.com/atlas/lighthouse-uruguay": {
   "file": "atlas/lighthouse-uruguay.html",
-  "lastmod": "2026-12-20",
-  "sig": "50d2fa9dc2b79463a1c2"
+  "lastmod": "2026-12-26",
+  "sig": "3a13770069471a302e0f"
  },
  "https://dipmapper.com/atlas/lighthouse-venezuela": {
   "file": "atlas/lighthouse-venezuela.html",
@@ -2411,8 +2411,8 @@
  },
  "https://dipmapper.com/atlas/marina-belgium": {
   "file": "atlas/marina-belgium.html",
-  "lastmod": "2026-12-20",
-  "sig": "5ec737ba708627b50555"
+  "lastmod": "2026-12-26",
+  "sig": "c031147e95b6a2dbebfb"
  },
  "https://dipmapper.com/atlas/marina-canada": {
   "file": "atlas/marina-canada.html",
@@ -2431,8 +2431,8 @@
  },
  "https://dipmapper.com/atlas/marina-denmark": {
   "file": "atlas/marina-denmark.html",
-  "lastmod": "2026-12-23",
-  "sig": "a1e9ee36b1250142d1af"
+  "lastmod": "2026-12-26",
+  "sig": "23933a311d57d144041b"
  },
  "https://dipmapper.com/atlas/marina-finland": {
   "file": "atlas/marina-finland.html",
@@ -2446,8 +2446,8 @@
  },
  "https://dipmapper.com/atlas/marina-germany": {
   "file": "atlas/marina-germany.html",
-  "lastmod": "2026-12-20",
-  "sig": "e4367190ac34739b6b91"
+  "lastmod": "2026-12-26",
+  "sig": "29f72ae54e64809dc0df"
  },
  "https://dipmapper.com/atlas/marina-greece": {
   "file": "atlas/marina-greece.html",
@@ -2496,8 +2496,8 @@
  },
  "https://dipmapper.com/atlas/marina-spain": {
   "file": "atlas/marina-spain.html",
-  "lastmod": "2026-12-20",
-  "sig": "d36098f2d29e83784104"
+  "lastmod": "2026-12-26",
+  "sig": "8fd04b44c3fc14e3a0f9"
  },
  "https://dipmapper.com/atlas/marina-sweden": {
   "file": "atlas/marina-sweden.html",
@@ -2516,8 +2516,8 @@
  },
  "https://dipmapper.com/atlas/marina-united-states": {
   "file": "atlas/marina-united-states.html",
-  "lastmod": "2026-12-20",
-  "sig": "a3ecbcf6a2b258f6fd15"
+  "lastmod": "2026-12-26",
+  "sig": "b973708ccc4b142aa864"
  },
  "https://dipmapper.com/atlas/marina-uruguay": {
   "file": "atlas/marina-uruguay.html",
@@ -2536,18 +2536,18 @@
  },
  "https://dipmapper.com/atlas/reservoir-argentina": {
   "file": "atlas/reservoir-argentina.html",
-  "lastmod": "2026-12-20",
-  "sig": "36c8c89e69451fd3cd53"
+  "lastmod": "2026-12-26",
+  "sig": "d6746f62ae30b7de7c37"
  },
  "https://dipmapper.com/atlas/reservoir-armenia": {
   "file": "atlas/reservoir-armenia.html",
-  "lastmod": "2026-12-20",
-  "sig": "b3c31d823eddd384ca1b"
+  "lastmod": "2026-12-26",
+  "sig": "19d306f3bd617701ca37"
  },
  "https://dipmapper.com/atlas/reservoir-australia": {
   "file": "atlas/reservoir-australia.html",
-  "lastmod": "2026-12-20",
-  "sig": "678335f2ef5ea07cd3ee"
+  "lastmod": "2026-12-26",
+  "sig": "8fffe2d0aa5563ee0aa7"
  },
  "https://dipmapper.com/atlas/reservoir-austria": {
   "file": "atlas/reservoir-austria.html",
@@ -2566,8 +2566,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-belarus": {
   "file": "atlas/reservoir-belarus.html",
-  "lastmod": "2026-12-20",
-  "sig": "80b7a71981f21d2b79d4"
+  "lastmod": "2026-12-26",
+  "sig": "62e7067bd4a0be72c86b"
  },
  "https://dipmapper.com/atlas/reservoir-belgium": {
   "file": "atlas/reservoir-belgium.html",
@@ -2586,8 +2586,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-bulgaria": {
   "file": "atlas/reservoir-bulgaria.html",
-  "lastmod": "2026-12-20",
-  "sig": "82ba87fb0975d507a17e"
+  "lastmod": "2026-12-26",
+  "sig": "89d1543dd9c081746d2f"
  },
  "https://dipmapper.com/atlas/reservoir-cambodia": {
   "file": "atlas/reservoir-cambodia.html",
@@ -2601,8 +2601,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-canada": {
   "file": "atlas/reservoir-canada.html",
-  "lastmod": "2026-12-20",
-  "sig": "5bfc02945c29e29fa6ec"
+  "lastmod": "2026-12-26",
+  "sig": "b3b731c38cc02d5ff0ce"
  },
  "https://dipmapper.com/atlas/reservoir-chile": {
   "file": "atlas/reservoir-chile.html",
@@ -2611,8 +2611,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-china": {
   "file": "atlas/reservoir-china.html",
-  "lastmod": "2026-12-20",
-  "sig": "0f57967b07142335d45c"
+  "lastmod": "2026-12-26",
+  "sig": "e70d3798e2475a0ebd93"
  },
  "https://dipmapper.com/atlas/reservoir-colombia": {
   "file": "atlas/reservoir-colombia.html",
@@ -2621,8 +2621,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-croatia": {
   "file": "atlas/reservoir-croatia.html",
-  "lastmod": "2026-12-23",
-  "sig": "b4a5f57b4865059941eb"
+  "lastmod": "2026-12-26",
+  "sig": "429f5da54b230f76ed77"
  },
  "https://dipmapper.com/atlas/reservoir-cuba": {
   "file": "atlas/reservoir-cuba.html",
@@ -2636,8 +2636,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-czechia": {
   "file": "atlas/reservoir-czechia.html",
-  "lastmod": "2026-12-20",
-  "sig": "1babe589129dd6e11a9e"
+  "lastmod": "2026-12-26",
+  "sig": "3eaad6804ca6aa9ac1c0"
  },
  "https://dipmapper.com/atlas/reservoir-estonia": {
   "file": "atlas/reservoir-estonia.html",
@@ -2646,8 +2646,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-ethiopia": {
   "file": "atlas/reservoir-ethiopia.html",
-  "lastmod": "2026-12-20",
-  "sig": "a072c6b72005cf7484e6"
+  "lastmod": "2026-12-26",
+  "sig": "a27a0d44191c3fd868d6"
  },
  "https://dipmapper.com/atlas/reservoir-finland": {
   "file": "atlas/reservoir-finland.html",
@@ -2661,18 +2661,18 @@
  },
  "https://dipmapper.com/atlas/reservoir-georgia": {
   "file": "atlas/reservoir-georgia.html",
-  "lastmod": "2026-12-20",
-  "sig": "00def907d1b4439135f6"
+  "lastmod": "2026-12-26",
+  "sig": "80a9ff85e64e0ef7aed1"
  },
  "https://dipmapper.com/atlas/reservoir-germany": {
   "file": "atlas/reservoir-germany.html",
-  "lastmod": "2026-12-20",
-  "sig": "2c1f985011f068d26348"
+  "lastmod": "2026-12-26",
+  "sig": "538942137d31dbdc858d"
  },
  "https://dipmapper.com/atlas/reservoir-greece": {
   "file": "atlas/reservoir-greece.html",
-  "lastmod": "2026-12-20",
-  "sig": "e7c84d21eef94c1a9919"
+  "lastmod": "2026-12-26",
+  "sig": "d5055f6764efa9876424"
  },
  "https://dipmapper.com/atlas/reservoir-hungary": {
   "file": "atlas/reservoir-hungary.html",
@@ -2686,8 +2686,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-india": {
   "file": "atlas/reservoir-india.html",
-  "lastmod": "2026-12-20",
-  "sig": "4c2fd29fa239ebb9e485"
+  "lastmod": "2026-12-26",
+  "sig": "0aeb7d7b9434f9ea14f9"
  },
  "https://dipmapper.com/atlas/reservoir-indonesia": {
   "file": "atlas/reservoir-indonesia.html",
@@ -2716,18 +2716,18 @@
  },
  "https://dipmapper.com/atlas/reservoir-italy": {
   "file": "atlas/reservoir-italy.html",
-  "lastmod": "2026-12-20",
-  "sig": "54055e6f0663689840e4"
+  "lastmod": "2026-12-26",
+  "sig": "891bc7a74765d5137b24"
  },
  "https://dipmapper.com/atlas/reservoir-japan": {
   "file": "atlas/reservoir-japan.html",
-  "lastmod": "2026-12-20",
-  "sig": "b8d6cb78170c9629402d"
+  "lastmod": "2026-12-26",
+  "sig": "bdf67d1db83f5483c301"
  },
  "https://dipmapper.com/atlas/reservoir-kazakhstan": {
   "file": "atlas/reservoir-kazakhstan.html",
-  "lastmod": "2026-12-20",
-  "sig": "41d36c3ddb3da936ac2a"
+  "lastmod": "2026-12-26",
+  "sig": "bb1d2176abbf06b7f7c8"
  },
  "https://dipmapper.com/atlas/reservoir-kyrgyzstan": {
   "file": "atlas/reservoir-kyrgyzstan.html",
@@ -2806,23 +2806,23 @@
  },
  "https://dipmapper.com/atlas/reservoir-poland": {
   "file": "atlas/reservoir-poland.html",
-  "lastmod": "2026-12-23",
-  "sig": "e463e0ae12ead31cd33c"
+  "lastmod": "2026-12-26",
+  "sig": "c93290947ce94e25e313"
  },
  "https://dipmapper.com/atlas/reservoir-romania": {
   "file": "atlas/reservoir-romania.html",
-  "lastmod": "2026-12-20",
-  "sig": "6d97dfbbf4f9dd046db5"
+  "lastmod": "2026-12-26",
+  "sig": "179d1f8f02ae5bb7ffe3"
  },
  "https://dipmapper.com/atlas/reservoir-russia": {
   "file": "atlas/reservoir-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "e279ddafb07d438660c7"
+  "lastmod": "2026-12-26",
+  "sig": "008fbc20258ddb1495d3"
  },
  "https://dipmapper.com/atlas/reservoir-serbia": {
   "file": "atlas/reservoir-serbia.html",
-  "lastmod": "2026-12-20",
-  "sig": "58521201ac0a50700dbd"
+  "lastmod": "2026-12-26",
+  "sig": "116fda50e081939b194b"
  },
  "https://dipmapper.com/atlas/reservoir-singapore": {
   "file": "atlas/reservoir-singapore.html",
@@ -2831,8 +2831,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-slovakia": {
   "file": "atlas/reservoir-slovakia.html",
-  "lastmod": "2026-12-23",
-  "sig": "9dc343f389a48cdd68a1"
+  "lastmod": "2026-12-26",
+  "sig": "e02fde2399da2ca85dce"
  },
  "https://dipmapper.com/atlas/reservoir-slovenia": {
   "file": "atlas/reservoir-slovenia.html",
@@ -2846,13 +2846,13 @@
  },
  "https://dipmapper.com/atlas/reservoir-spain": {
   "file": "atlas/reservoir-spain.html",
-  "lastmod": "2026-12-20",
-  "sig": "031f48fe332f35b6348f"
+  "lastmod": "2026-12-26",
+  "sig": "6ec5331ef9469a18a115"
  },
  "https://dipmapper.com/atlas/reservoir-sri-lanka": {
   "file": "atlas/reservoir-sri-lanka.html",
-  "lastmod": "2026-12-20",
-  "sig": "bfcecee57069c008e633"
+  "lastmod": "2026-12-26",
+  "sig": "0b4e9ea927bee4a14b92"
  },
  "https://dipmapper.com/atlas/reservoir-sweden": {
   "file": "atlas/reservoir-sweden.html",
@@ -2861,18 +2861,18 @@
  },
  "https://dipmapper.com/atlas/reservoir-switzerland": {
   "file": "atlas/reservoir-switzerland.html",
-  "lastmod": "2026-12-20",
-  "sig": "0944b83e477246894220"
+  "lastmod": "2026-12-26",
+  "sig": "e9a19a1d96c2a7e21be1"
  },
  "https://dipmapper.com/atlas/reservoir-syria": {
   "file": "atlas/reservoir-syria.html",
-  "lastmod": "2026-12-20",
-  "sig": "1d4eb641d3c48d9cbcec"
+  "lastmod": "2026-12-26",
+  "sig": "17ce852bb1a3d02bab57"
  },
  "https://dipmapper.com/atlas/reservoir-taiwan": {
   "file": "atlas/reservoir-taiwan.html",
-  "lastmod": "2026-12-20",
-  "sig": "3b2d5c2be00b603907db"
+  "lastmod": "2026-12-26",
+  "sig": "97ec4b2ec2b9e83a8532"
  },
  "https://dipmapper.com/atlas/reservoir-tajikistan": {
   "file": "atlas/reservoir-tajikistan.html",
@@ -2891,23 +2891,23 @@
  },
  "https://dipmapper.com/atlas/reservoir-ukraine": {
   "file": "atlas/reservoir-ukraine.html",
-  "lastmod": "2026-12-20",
-  "sig": "a4953d8322a7916b15e4"
+  "lastmod": "2026-12-26",
+  "sig": "49f2cdcbb8fb18cf456d"
  },
  "https://dipmapper.com/atlas/reservoir-united-kingdom": {
   "file": "atlas/reservoir-united-kingdom.html",
-  "lastmod": "2026-12-20",
-  "sig": "9f5f78d4bd3e995bccb1"
+  "lastmod": "2026-12-26",
+  "sig": "3e829e112d66d7af2f37"
  },
  "https://dipmapper.com/atlas/reservoir-united-states": {
   "file": "atlas/reservoir-united-states.html",
-  "lastmod": "2026-12-20",
-  "sig": "41cecd97e24aef088600"
+  "lastmod": "2026-12-26",
+  "sig": "42df99492dda765ad25e"
  },
  "https://dipmapper.com/atlas/reservoir-uzbekistan": {
   "file": "atlas/reservoir-uzbekistan.html",
-  "lastmod": "2026-12-20",
-  "sig": "6ba27840c559290d6a76"
+  "lastmod": "2026-12-26",
+  "sig": "390e517c9f48a2995803"
  },
  "https://dipmapper.com/atlas/reservoir-venezuela": {
   "file": "atlas/reservoir-venezuela.html",
@@ -2916,8 +2916,8 @@
  },
  "https://dipmapper.com/atlas/reservoir-vietnam": {
   "file": "atlas/reservoir-vietnam.html",
-  "lastmod": "2026-12-20",
-  "sig": "a95292aed55f77d3e214"
+  "lastmod": "2026-12-26",
+  "sig": "83816562b57bb303cc4f"
  },
  "https://dipmapper.com/atlas/reservoir-zimbabwe": {
   "file": "atlas/reservoir-zimbabwe.html",
@@ -2941,8 +2941,8 @@
  },
  "https://dipmapper.com/atlas/spring-austria": {
   "file": "atlas/spring-austria.html",
-  "lastmod": "2026-12-20",
-  "sig": "377bbe92424ae2f695be"
+  "lastmod": "2026-12-26",
+  "sig": "d3111dabfdef080a0d83"
  },
  "https://dipmapper.com/atlas/spring-azerbaijan": {
   "file": "atlas/spring-azerbaijan.html",
@@ -2956,8 +2956,8 @@
  },
  "https://dipmapper.com/atlas/spring-bosnia-and-herzegovina": {
   "file": "atlas/spring-bosnia-and-herzegovina.html",
-  "lastmod": "2026-12-20",
-  "sig": "917b5ad4795043330e10"
+  "lastmod": "2026-12-26",
+  "sig": "f46fbeb4dcf148c4ce2e"
  },
  "https://dipmapper.com/atlas/spring-canada": {
   "file": "atlas/spring-canada.html",
@@ -3006,8 +3006,8 @@
  },
  "https://dipmapper.com/atlas/spring-germany": {
   "file": "atlas/spring-germany.html",
-  "lastmod": "2026-12-20",
-  "sig": "09428674f9eb3bb89d2a"
+  "lastmod": "2026-12-26",
+  "sig": "337eca6f0ee98651cede"
  },
  "https://dipmapper.com/atlas/spring-greece": {
   "file": "atlas/spring-greece.html",
@@ -3041,8 +3041,8 @@
  },
  "https://dipmapper.com/atlas/spring-israel": {
   "file": "atlas/spring-israel.html",
-  "lastmod": "2026-12-20",
-  "sig": "8fe3a838c4506ce0f9d4"
+  "lastmod": "2026-12-26",
+  "sig": "866d37e327d07b84b959"
  },
  "https://dipmapper.com/atlas/spring-italy": {
   "file": "atlas/spring-italy.html",
@@ -3056,8 +3056,8 @@
  },
  "https://dipmapper.com/atlas/spring-lithuania": {
   "file": "atlas/spring-lithuania.html",
-  "lastmod": "2026-12-23",
-  "sig": "b82379479ec2e14c7110"
+  "lastmod": "2026-12-26",
+  "sig": "90a4c30e8476958e14fc"
  },
  "https://dipmapper.com/atlas/spring-moldova": {
   "file": "atlas/spring-moldova.html",
@@ -3086,8 +3086,8 @@
  },
  "https://dipmapper.com/atlas/spring-russia": {
   "file": "atlas/spring-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "c1457bc6537566c1bbed"
+  "lastmod": "2026-12-26",
+  "sig": "2195aaa376ee9a47d89a"
  },
  "https://dipmapper.com/atlas/spring-serbia": {
   "file": "atlas/spring-serbia.html",
@@ -3101,8 +3101,8 @@
  },
  "https://dipmapper.com/atlas/spring-somalia": {
   "file": "atlas/spring-somalia.html",
-  "lastmod": "2026-12-20",
-  "sig": "65c7ea1f6007dd589d66"
+  "lastmod": "2026-12-26",
+  "sig": "c21b2706af9206130016"
  },
  "https://dipmapper.com/atlas/spring-south-africa": {
   "file": "atlas/spring-south-africa.html",
@@ -3111,8 +3111,8 @@
  },
  "https://dipmapper.com/atlas/spring-spain": {
   "file": "atlas/spring-spain.html",
-  "lastmod": "2026-12-20",
-  "sig": "bb33c7f73fa1a1c76286"
+  "lastmod": "2026-12-26",
+  "sig": "bdfd844b93360a008d3f"
  },
  "https://dipmapper.com/atlas/spring-sweden": {
   "file": "atlas/spring-sweden.html",
@@ -3141,8 +3141,8 @@
  },
  "https://dipmapper.com/atlas/spring-united-states": {
   "file": "atlas/spring-united-states.html",
-  "lastmod": "2026-12-20",
-  "sig": "475a52fb5fa35b4c0bf1"
+  "lastmod": "2026-12-26",
+  "sig": "ad7486344878b2444138"
  },
  "https://dipmapper.com/atlas/waterfall": {
   "file": "atlas/waterfall.html",
@@ -3166,8 +3166,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-australia": {
   "file": "atlas/waterfall-australia.html",
-  "lastmod": "2026-12-20",
-  "sig": "371abf067c68ccb9d800"
+  "lastmod": "2026-12-26",
+  "sig": "361cf1fdeec5ca7aa023"
  },
  "https://dipmapper.com/atlas/waterfall-austria": {
   "file": "atlas/waterfall-austria.html",
@@ -3191,8 +3191,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-belize": {
   "file": "atlas/waterfall-belize.html",
-  "lastmod": "2026-12-20",
-  "sig": "a1923a184cddbc9bfad7"
+  "lastmod": "2026-12-26",
+  "sig": "82485609d830deaf7607"
  },
  "https://dipmapper.com/atlas/waterfall-benin": {
   "file": "atlas/waterfall-benin.html",
@@ -3201,8 +3201,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-bolivia": {
   "file": "atlas/waterfall-bolivia.html",
-  "lastmod": "2026-12-20",
-  "sig": "a3f1a625cd7c9dd11037"
+  "lastmod": "2026-12-26",
+  "sig": "8491f1a07227873f7ea3"
  },
  "https://dipmapper.com/atlas/waterfall-bosnia-and-herzegovina": {
   "file": "atlas/waterfall-bosnia-and-herzegovina.html",
@@ -3231,8 +3231,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-canada": {
   "file": "atlas/waterfall-canada.html",
-  "lastmod": "2026-12-20",
-  "sig": "4945c891a6edaa788d66"
+  "lastmod": "2026-12-26",
+  "sig": "40b60b11ca1ecf294a2c"
  },
  "https://dipmapper.com/atlas/waterfall-central-african-republic": {
   "file": "atlas/waterfall-central-african-republic.html",
@@ -3306,8 +3306,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-ethiopia": {
   "file": "atlas/waterfall-ethiopia.html",
-  "lastmod": "2026-12-20",
-  "sig": "14a17ab44d70d92b446f"
+  "lastmod": "2026-12-26",
+  "sig": "7e8605815ada3a907a68"
  },
  "https://dipmapper.com/atlas/waterfall-faroe-islands": {
   "file": "atlas/waterfall-faroe-islands.html",
@@ -3321,13 +3321,13 @@
  },
  "https://dipmapper.com/atlas/waterfall-finland": {
   "file": "atlas/waterfall-finland.html",
-  "lastmod": "2026-12-20",
-  "sig": "aae98a2a25300c6505db"
+  "lastmod": "2026-12-26",
+  "sig": "a0177041c082ba9e100d"
  },
  "https://dipmapper.com/atlas/waterfall-france": {
   "file": "atlas/waterfall-france.html",
-  "lastmod": "2026-12-20",
-  "sig": "897c56865494b4544bd4"
+  "lastmod": "2026-12-26",
+  "sig": "bf76debfba039b0097c6"
  },
  "https://dipmapper.com/atlas/waterfall-gabon": {
   "file": "atlas/waterfall-gabon.html",
@@ -3341,13 +3341,13 @@
  },
  "https://dipmapper.com/atlas/waterfall-germany": {
   "file": "atlas/waterfall-germany.html",
-  "lastmod": "2026-12-20",
-  "sig": "c3d3693a3f86db3ea454"
+  "lastmod": "2026-12-26",
+  "sig": "c80346bd111dcf64a209"
  },
  "https://dipmapper.com/atlas/waterfall-ghana": {
   "file": "atlas/waterfall-ghana.html",
-  "lastmod": "2026-12-20",
-  "sig": "a601445ba3a07715269a"
+  "lastmod": "2026-12-26",
+  "sig": "d7adf8922d7ab5cbe90a"
  },
  "https://dipmapper.com/atlas/waterfall-greece": {
   "file": "atlas/waterfall-greece.html",
@@ -3366,8 +3366,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-guyana": {
   "file": "atlas/waterfall-guyana.html",
-  "lastmod": "2026-12-20",
-  "sig": "f1b6bf2d91a8a1c846ac"
+  "lastmod": "2026-12-26",
+  "sig": "8870dead5eaa37930a8f"
  },
  "https://dipmapper.com/atlas/waterfall-haiti": {
   "file": "atlas/waterfall-haiti.html",
@@ -3381,8 +3381,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-india": {
   "file": "atlas/waterfall-india.html",
-  "lastmod": "2026-12-20",
-  "sig": "16d4792bdc222513612e"
+  "lastmod": "2026-12-26",
+  "sig": "2ea307e7ebe56455e74f"
  },
  "https://dipmapper.com/atlas/waterfall-indonesia": {
   "file": "atlas/waterfall-indonesia.html",
@@ -3391,13 +3391,13 @@
  },
  "https://dipmapper.com/atlas/waterfall-iran": {
   "file": "atlas/waterfall-iran.html",
-  "lastmod": "2026-12-20",
-  "sig": "b7b6d7b7777741cc943c"
+  "lastmod": "2026-12-26",
+  "sig": "da9037bee956c3274dae"
  },
  "https://dipmapper.com/atlas/waterfall-ireland": {
   "file": "atlas/waterfall-ireland.html",
-  "lastmod": "2026-12-23",
-  "sig": "5cf8e5fa5025e83db12b"
+  "lastmod": "2026-12-26",
+  "sig": "92b2c54cc9fd6edc9632"
  },
  "https://dipmapper.com/atlas/waterfall-isle-of-man": {
   "file": "atlas/waterfall-isle-of-man.html",
@@ -3411,8 +3411,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-italy": {
   "file": "atlas/waterfall-italy.html",
-  "lastmod": "2026-12-20",
-  "sig": "604b439887c1f5812edd"
+  "lastmod": "2026-12-26",
+  "sig": "e9f35660918bdbad8784"
  },
  "https://dipmapper.com/atlas/waterfall-japan": {
   "file": "atlas/waterfall-japan.html",
@@ -3461,8 +3461,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-malaysia": {
   "file": "atlas/waterfall-malaysia.html",
-  "lastmod": "2026-12-20",
-  "sig": "2ccd45a4045bfe7f19f1"
+  "lastmod": "2026-12-26",
+  "sig": "d8e75c4137fbe67c2275"
  },
  "https://dipmapper.com/atlas/waterfall-mali": {
   "file": "atlas/waterfall-mali.html",
@@ -3481,13 +3481,13 @@
  },
  "https://dipmapper.com/atlas/waterfall-nepal": {
   "file": "atlas/waterfall-nepal.html",
-  "lastmod": "2026-12-20",
-  "sig": "642916334db132e6c3bd"
+  "lastmod": "2026-12-26",
+  "sig": "58218d645dd4af686323"
  },
  "https://dipmapper.com/atlas/waterfall-new-zealand": {
   "file": "atlas/waterfall-new-zealand.html",
-  "lastmod": "2026-12-20",
-  "sig": "cbb7f27ce5b2ccd54d61"
+  "lastmod": "2026-12-26",
+  "sig": "2f185e2d78406cf07d89"
  },
  "https://dipmapper.com/atlas/waterfall-nicaragua": {
   "file": "atlas/waterfall-nicaragua.html",
@@ -3561,8 +3561,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-russia": {
   "file": "atlas/waterfall-russia.html",
-  "lastmod": "2026-12-20",
-  "sig": "56203d6b11f466b4e703"
+  "lastmod": "2026-12-26",
+  "sig": "0297c95198cc9333dc51"
  },
  "https://dipmapper.com/atlas/waterfall-rwanda": {
   "file": "atlas/waterfall-rwanda.html",
@@ -3591,8 +3591,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-slovakia": {
   "file": "atlas/waterfall-slovakia.html",
-  "lastmod": "2026-12-20",
-  "sig": "45ef925f2df39ee37e3e"
+  "lastmod": "2026-12-26",
+  "sig": "6d980b0c71275413cb6c"
  },
  "https://dipmapper.com/atlas/waterfall-slovenia": {
   "file": "atlas/waterfall-slovenia.html",
@@ -3621,28 +3621,28 @@
  },
  "https://dipmapper.com/atlas/waterfall-sri-lanka": {
   "file": "atlas/waterfall-sri-lanka.html",
-  "lastmod": "2026-12-22",
-  "sig": "ab0df2d00fe272c3cac9"
+  "lastmod": "2026-12-26",
+  "sig": "37886db78b8ba9f40646"
  },
  "https://dipmapper.com/atlas/waterfall-suriname": {
   "file": "atlas/waterfall-suriname.html",
-  "lastmod": "2026-12-22",
-  "sig": "944afa7e6f7cf5513b78"
+  "lastmod": "2026-12-26",
+  "sig": "ea50132591f77a3494e4"
  },
  "https://dipmapper.com/atlas/waterfall-sweden": {
   "file": "atlas/waterfall-sweden.html",
-  "lastmod": "2026-12-23",
-  "sig": "dd8e8ad1b30afeaa8727"
+  "lastmod": "2026-12-26",
+  "sig": "7b3b2a22898d61fff562"
  },
  "https://dipmapper.com/atlas/waterfall-switzerland": {
   "file": "atlas/waterfall-switzerland.html",
-  "lastmod": "2026-12-22",
-  "sig": "102c61fc2f0e1f68c9fa"
+  "lastmod": "2026-12-26",
+  "sig": "e55835db97086d3b26bc"
  },
  "https://dipmapper.com/atlas/waterfall-taiwan": {
   "file": "atlas/waterfall-taiwan.html",
-  "lastmod": "2026-12-22",
-  "sig": "a79ad6918be971bbf880"
+  "lastmod": "2026-12-26",
+  "sig": "02d856ca3ddce517d25c"
  },
  "https://dipmapper.com/atlas/waterfall-tanzania": {
   "file": "atlas/waterfall-tanzania.html",
@@ -3671,18 +3671,18 @@
  },
  "https://dipmapper.com/atlas/waterfall-ukraine": {
   "file": "atlas/waterfall-ukraine.html",
-  "lastmod": "2026-12-22",
-  "sig": "b622eb692eb4de3628ef"
+  "lastmod": "2026-12-26",
+  "sig": "b526b7966873b2c35418"
  },
  "https://dipmapper.com/atlas/waterfall-united-kingdom": {
   "file": "atlas/waterfall-united-kingdom.html",
-  "lastmod": "2026-12-22",
-  "sig": "a6d99c9a045bbc0eae22"
+  "lastmod": "2026-12-26",
+  "sig": "3efd734a6721325ec329"
  },
  "https://dipmapper.com/atlas/waterfall-united-states": {
   "file": "atlas/waterfall-united-states.html",
-  "lastmod": "2026-12-22",
-  "sig": "921641937b07a3775f99"
+  "lastmod": "2026-12-26",
+  "sig": "c66780fe7a2614c91e38"
  },
  "https://dipmapper.com/atlas/waterfall-venezuela": {
   "file": "atlas/waterfall-venezuela.html",
@@ -3691,8 +3691,8 @@
  },
  "https://dipmapper.com/atlas/waterfall-vietnam": {
   "file": "atlas/waterfall-vietnam.html",
-  "lastmod": "2026-12-22",
-  "sig": "5c9c64223faa1e5a91e4"
+  "lastmod": "2026-12-26",
+  "sig": "dadcc3f7bd1dcbea765c"
  },
  "https://dipmapper.com/atlas/waterfall-zambia": {
   "file": "atlas/waterfall-zambia.html",
@@ -4976,8 +4976,8 @@
  },
  "https://dipmapper.com/best-public-aquariums": {
   "file": "best-public-aquariums.html",
-  "lastmod": "2026-12-22",
-  "sig": "2ecedcdc19a0fe08a901"
+  "lastmod": "2026-12-26",
+  "sig": "f82948d0b40c01fbd61d"
  },
  "https://dipmapper.com/best-water-experiences-by-month": {
   "file": "best-water-experiences-by-month.html",
@@ -9244,6 +9244,11 @@
   "lastmod": "2026-12-22",
   "sig": "f34dafbfae253c13adc8"
  },
+ "https://dipmapper.com/marinas": {
+  "file": "marinas.html",
+  "lastmod": "2026-12-26",
+  "sig": "74c858739d01159e8f77"
+ },
  "https://dipmapper.com/marine-rescue-centres": {
   "file": "marine-rescue-centres.html",
   "lastmod": "2026-12-22",
@@ -9276,8 +9281,8 @@
  },
  "https://dipmapper.com/night-sky": {
   "file": "night-sky.html",
-  "lastmod": "2026-12-22",
-  "sig": "478247f7e327fa443b17"
+  "lastmod": "2026-12-26",
+  "sig": "561cfae589bec367bbf8"
  },
  "https://dipmapper.com/ocean-and-tidal-pools": {
   "file": "ocean-and-tidal-pools.html",
@@ -9296,8 +9301,8 @@
  },
  "https://dipmapper.com/palma": {
   "file": "palma.html",
-  "lastmod": "2026-12-22",
-  "sig": "e978158cdd9434b81fd5"
+  "lastmod": "2026-12-26",
+  "sig": "ee334ebb20ca2d1f0382"
  },
  "https://dipmapper.com/phuket": {
   "file": "phuket.html",
@@ -11951,8 +11956,8 @@
  },
  "https://dipmapper.com/sailing-explorer": {
   "file": "sailing-explorer.html",
-  "lastmod": "2026-12-22",
-  "sig": "b266487f0fbc92f9bb27"
+  "lastmod": "2026-12-26",
+  "sig": "383aa999d854cc747995"
  },
  "https://dipmapper.com/sailing-lake-zurich": {
   "file": "sailing-lake-zurich.html",
@@ -12656,928 +12661,928 @@
  },
  "https://dipmapper.com/town-albufeira": {
   "file": "town-albufeira.html",
-  "lastmod": "2026-12-23",
-  "sig": "69a28f9c10207069bbd9"
+  "lastmod": "2026-12-26",
+  "sig": "7add123ccd3a142b6ef8"
  },
  "https://dipmapper.com/town-alghero": {
   "file": "town-alghero.html",
-  "lastmod": "2026-12-23",
-  "sig": "5fd2375412711939c486"
+  "lastmod": "2026-12-26",
+  "sig": "b35fc2b936974a7f3333"
  },
  "https://dipmapper.com/town-amsterdam": {
   "file": "town-amsterdam.html",
-  "lastmod": "2026-12-23",
-  "sig": "ffae9b38a59ca93358fc"
+  "lastmod": "2026-12-26",
+  "sig": "643873541c1ccad92524"
  },
  "https://dipmapper.com/town-antalya": {
   "file": "town-antalya.html",
-  "lastmod": "2026-12-23",
-  "sig": "1ed60f99712c4fbf4b7f"
+  "lastmod": "2026-12-26",
+  "sig": "9bf48f3ba481618e60dd"
  },
  "https://dipmapper.com/town-ao-nang": {
   "file": "town-ao-nang.html",
-  "lastmod": "2026-12-23",
-  "sig": "513d7b195da08fe05ce7"
+  "lastmod": "2026-12-26",
+  "sig": "88112ea180b05c60e815"
  },
  "https://dipmapper.com/town-arcachon": {
   "file": "town-arcachon.html",
-  "lastmod": "2026-12-22",
-  "sig": "38bf184174d764635c57"
+  "lastmod": "2026-12-26",
+  "sig": "016f112edb85e4ccab74"
  },
  "https://dipmapper.com/town-arenal": {
   "file": "town-arenal.html",
-  "lastmod": "2026-12-22",
-  "sig": "b8a1fcd95df0f17e23f0"
+  "lastmod": "2026-12-26",
+  "sig": "0ab5bd0a93a6dcbbd35b"
  },
  "https://dipmapper.com/town-auckland": {
   "file": "town-auckland.html",
-  "lastmod": "2026-12-23",
-  "sig": "ab8d0f05bfcb32c2077b"
+  "lastmod": "2026-12-26",
+  "sig": "de7656281b2291e4b190"
  },
  "https://dipmapper.com/town-barcelona": {
   "file": "town-barcelona.html",
-  "lastmod": "2026-12-23",
-  "sig": "e5328d3970e080d6186e"
+  "lastmod": "2026-12-26",
+  "sig": "f6111de5ae2adc19581f"
  },
  "https://dipmapper.com/town-benidorm": {
   "file": "town-benidorm.html",
-  "lastmod": "2026-12-23",
-  "sig": "0a257c95cbfac4150576"
+  "lastmod": "2026-12-26",
+  "sig": "51afbcda159958769ea5"
  },
  "https://dipmapper.com/town-benoa": {
   "file": "town-benoa.html",
-  "lastmod": "2026-12-23",
-  "sig": "5c46e23a1dd5fbd0539b"
+  "lastmod": "2026-12-26",
+  "sig": "8108961b055ce593b186"
  },
  "https://dipmapper.com/town-bergen": {
   "file": "town-bergen.html",
-  "lastmod": "2026-12-23",
-  "sig": "3a833b1ed84cd158e5a9"
+  "lastmod": "2026-12-26",
+  "sig": "843784e5c9ab220c019f"
  },
  "https://dipmapper.com/town-biarritz": {
   "file": "town-biarritz.html",
-  "lastmod": "2026-12-22",
-  "sig": "05aea1270904c5e4ae0f"
+  "lastmod": "2026-12-26",
+  "sig": "cafc47be786597c46ecd"
  },
  "https://dipmapper.com/town-binz": {
   "file": "town-binz.html",
-  "lastmod": "2026-12-23",
-  "sig": "2c8754557dca1581d7f2"
+  "lastmod": "2026-12-26",
+  "sig": "fa2bf56881df7da0ac03"
  },
  "https://dipmapper.com/town-bodrum": {
   "file": "town-bodrum.html",
-  "lastmod": "2026-12-21",
-  "sig": "bead2746ec2fb221ba5e"
+  "lastmod": "2026-12-26",
+  "sig": "f8c34f7c1f36e0b790e2"
  },
  "https://dipmapper.com/town-bondi": {
   "file": "town-bondi.html",
-  "lastmod": "2026-12-23",
-  "sig": "8f733d6154de762de84f"
+  "lastmod": "2026-12-26",
+  "sig": "269e17dc1336373a1097"
  },
  "https://dipmapper.com/town-boracay": {
   "file": "town-boracay.html",
-  "lastmod": "2026-12-23",
-  "sig": "239648a6d6f8addb3c70"
+  "lastmod": "2026-12-26",
+  "sig": "f22c0fad4e3974940950"
  },
  "https://dipmapper.com/town-borkum": {
   "file": "town-borkum.html",
-  "lastmod": "2026-12-23",
-  "sig": "93a773e0ccd49dcb7487"
+  "lastmod": "2026-12-26",
+  "sig": "6b9de06c302a0088597b"
  },
  "https://dipmapper.com/town-bournemouth": {
   "file": "town-bournemouth.html",
-  "lastmod": "2026-12-23",
-  "sig": "64fdce5e9d8d93801633"
+  "lastmod": "2026-12-26",
+  "sig": "803433a92e74f2b22f5f"
  },
  "https://dipmapper.com/town-bridgetown": {
   "file": "town-bridgetown.html",
-  "lastmod": "2026-12-23",
-  "sig": "33ce8f395c289f6a389a"
+  "lastmod": "2026-12-26",
+  "sig": "ff4581c7a36039166218"
  },
  "https://dipmapper.com/town-brighton": {
   "file": "town-brighton.html",
-  "lastmod": "2026-12-23",
-  "sig": "b8bbc6289bc9c00a95b4"
+  "lastmod": "2026-12-26",
+  "sig": "165694d8d57170082e6c"
  },
  "https://dipmapper.com/town-byron-bay": {
   "file": "town-byron-bay.html",
-  "lastmod": "2026-12-22",
-  "sig": "e02912e074b70bc1d5ca"
+  "lastmod": "2026-12-26",
+  "sig": "ad5911d7f68ad9da4868"
  },
  "https://dipmapper.com/town-cabo-san-lucas": {
   "file": "town-cabo-san-lucas.html",
-  "lastmod": "2026-12-23",
-  "sig": "45e0075b06214f8d5cd1"
+  "lastmod": "2026-12-26",
+  "sig": "71d8698e3454b63a1c36"
  },
  "https://dipmapper.com/town-cairns": {
   "file": "town-cairns.html",
-  "lastmod": "2026-12-22",
-  "sig": "c129ad05d0a45c76f904"
+  "lastmod": "2026-12-26",
+  "sig": "8c80ecd7799d81b6d398"
  },
  "https://dipmapper.com/town-cala-major": {
   "file": "town-cala-major.html",
-  "lastmod": "2026-12-22",
-  "sig": "ab9309b47272975c6dce"
+  "lastmod": "2026-12-26",
+  "sig": "b1aabaa4fff7fe6d2aef"
  },
  "https://dipmapper.com/town-camps-bay": {
   "file": "town-camps-bay.html",
-  "lastmod": "2026-12-23",
-  "sig": "78204daa6362f73d79fb"
+  "lastmod": "2026-12-26",
+  "sig": "f6042aad764e115c9b75"
  },
  "https://dipmapper.com/town-can-pastilla": {
   "file": "town-can-pastilla.html",
-  "lastmod": "2026-12-22",
-  "sig": "d3f7107d002507916e04"
+  "lastmod": "2026-12-26",
+  "sig": "d116773d0073bc6fd290"
  },
  "https://dipmapper.com/town-cancun": {
   "file": "town-cancun.html",
-  "lastmod": "2026-12-23",
-  "sig": "12d792f39cafce865c83"
+  "lastmod": "2026-12-26",
+  "sig": "bcdc20a1949031896a62"
  },
  "https://dipmapper.com/town-canggu": {
   "file": "town-canggu.html",
-  "lastmod": "2026-12-23",
-  "sig": "0c5a885ab7650b8f2205"
+  "lastmod": "2026-12-26",
+  "sig": "d6a761c75df41fe0ae56"
  },
  "https://dipmapper.com/town-cannes": {
   "file": "town-cannes.html",
-  "lastmod": "2026-12-22",
-  "sig": "de052afcd5fc4f357ddc"
+  "lastmod": "2026-12-26",
+  "sig": "05431233725db17cf3f0"
  },
  "https://dipmapper.com/town-cape-may": {
   "file": "town-cape-may.html",
-  "lastmod": "2026-12-23",
-  "sig": "e289b601f55f3426250b"
+  "lastmod": "2026-12-26",
+  "sig": "c8d774f0d1b69746d251"
  },
  "https://dipmapper.com/town-cascais": {
   "file": "town-cascais.html",
-  "lastmod": "2026-12-23",
-  "sig": "fdf4868bae343527a430"
+  "lastmod": "2026-12-26",
+  "sig": "d0f4e374d79661affa7d"
  },
  "https://dipmapper.com/town-castries": {
   "file": "town-castries.html",
-  "lastmod": "2026-12-22",
-  "sig": "d548681042562311c576"
+  "lastmod": "2026-12-26",
+  "sig": "67944a230715ad883c76"
  },
  "https://dipmapper.com/town-chania": {
   "file": "town-chania.html",
-  "lastmod": "2026-12-23",
-  "sig": "004dea13641b11857c5b"
+  "lastmod": "2026-12-26",
+  "sig": "a9bdc12f4256064363ce"
  },
  "https://dipmapper.com/town-chaweng": {
   "file": "town-chaweng.html",
-  "lastmod": "2026-12-22",
-  "sig": "f2e7bd8e19a0d1e5307c"
+  "lastmod": "2026-12-26",
+  "sig": "bf1666390606ce9ccf9e"
  },
  "https://dipmapper.com/town-civitavecchia": {
   "file": "town-civitavecchia.html",
-  "lastmod": "2026-12-23",
-  "sig": "9fdaf35df06f5313a747"
+  "lastmod": "2026-12-26",
+  "sig": "147a9c77d9ae11d88a92"
  },
  "https://dipmapper.com/town-clearwater-beach": {
   "file": "town-clearwater-beach.html",
-  "lastmod": "2026-12-23",
-  "sig": "2dc5ea66a456a4084d2a"
+  "lastmod": "2026-12-26",
+  "sig": "1a96ae77f0bd84f4f868"
  },
  "https://dipmapper.com/town-copacabana": {
   "file": "town-copacabana.html",
-  "lastmod": "2026-12-22",
-  "sig": "209a94d975dea95d8b55"
+  "lastmod": "2026-12-26",
+  "sig": "00d2777a8422cfea4ff3"
  },
  "https://dipmapper.com/town-copenhagen": {
   "file": "town-copenhagen.html",
-  "lastmod": "2026-12-23",
-  "sig": "aed78d6130113f054e2e"
+  "lastmod": "2026-12-26",
+  "sig": "ef8b7f96ff973da66c16"
  },
  "https://dipmapper.com/town-costa-maya": {
   "file": "town-costa-maya.html",
-  "lastmod": "2026-12-23",
-  "sig": "ef6a0939fa6845133a32"
+  "lastmod": "2026-12-26",
+  "sig": "a9f542ccf5fda962d021"
  },
  "https://dipmapper.com/town-cozumel": {
   "file": "town-cozumel.html",
-  "lastmod": "2026-12-23",
-  "sig": "57c3ef3e4b85a09bc7e0"
+  "lastmod": "2026-12-26",
+  "sig": "a4d9f3d6e60e4fc62928"
  },
  "https://dipmapper.com/town-da-nang": {
   "file": "town-da-nang.html",
-  "lastmod": "2026-12-23",
-  "sig": "3f95863497a34e9bc85b"
+  "lastmod": "2026-12-26",
+  "sig": "0f06b1b6a8a329378d54"
  },
  "https://dipmapper.com/town-destin": {
   "file": "town-destin.html",
-  "lastmod": "2026-12-23",
-  "sig": "47a2e8246e3d1b29e43f"
+  "lastmod": "2026-12-26",
+  "sig": "53058f08c3d5c2634577"
  },
  "https://dipmapper.com/town-dubai": {
   "file": "town-dubai.html",
-  "lastmod": "2026-12-23",
-  "sig": "6be6fdd433c4b01f6bf7"
+  "lastmod": "2026-12-26",
+  "sig": "79af30a295f880471f76"
  },
  "https://dipmapper.com/town-dubrovnik": {
   "file": "town-dubrovnik.html",
-  "lastmod": "2026-12-22",
-  "sig": "24d99563153b768a2338"
+  "lastmod": "2026-12-26",
+  "sig": "e3e8c0975f58882a0511"
  },
  "https://dipmapper.com/town-el-nido": {
   "file": "town-el-nido.html",
-  "lastmod": "2026-12-23",
-  "sig": "fecc059651d2290b58c1"
+  "lastmod": "2026-12-26",
+  "sig": "f0ca269db169890973c1"
  },
  "https://dipmapper.com/town-ericeira": {
   "file": "town-ericeira.html",
-  "lastmod": "2026-12-23",
-  "sig": "c45097d1d1e9bb725a6d"
+  "lastmod": "2026-12-26",
+  "sig": "b6775113141c32b2c876"
  },
  "https://dipmapper.com/town-falmouth": {
   "file": "town-falmouth.html",
-  "lastmod": "2026-12-21",
-  "sig": "aca81a3a0677f415d6b8"
+  "lastmod": "2026-12-26",
+  "sig": "ce119a08c559747bbb8a"
  },
  "https://dipmapper.com/town-fort-lauderdale": {
   "file": "town-fort-lauderdale.html",
-  "lastmod": "2026-12-23",
-  "sig": "f852167e6f8ca91ca768"
+  "lastmod": "2026-12-26",
+  "sig": "effa764b4113ad63bf81"
  },
  "https://dipmapper.com/town-funchal": {
   "file": "town-funchal.html",
-  "lastmod": "2026-12-23",
-  "sig": "4b2885d720cbdddceaf9"
+  "lastmod": "2026-12-26",
+  "sig": "ee72c1f4b67568fbc416"
  },
  "https://dipmapper.com/town-galveston": {
   "file": "town-galveston.html",
-  "lastmod": "2026-12-23",
-  "sig": "3263d6b904401cab3a20"
+  "lastmod": "2026-12-26",
+  "sig": "d0b3ec297e6301d0c701"
  },
  "https://dipmapper.com/town-geiranger": {
   "file": "town-geiranger.html",
-  "lastmod": "2026-12-23",
-  "sig": "66a02efea5ae0c5977c8"
+  "lastmod": "2026-12-26",
+  "sig": "533b42cba4a51c173b92"
  },
  "https://dipmapper.com/town-genoa": {
   "file": "town-genoa.html",
-  "lastmod": "2026-12-22",
-  "sig": "621dd9069b578739856b"
+  "lastmod": "2026-12-26",
+  "sig": "04f2604e423e7b7fff67"
  },
  "https://dipmapper.com/town-george-town": {
   "file": "town-george-town.html",
-  "lastmod": "2026-12-23",
-  "sig": "4ccb25c163cae20b405e"
+  "lastmod": "2026-12-26",
+  "sig": "f6373a06947cd979a580"
  },
  "https://dipmapper.com/town-gili-trawangan": {
   "file": "town-gili-trawangan.html",
-  "lastmod": "2026-12-23",
-  "sig": "94027d58cfb7b9dc7c9d"
+  "lastmod": "2026-12-26",
+  "sig": "2b6cb4f2e870c953967b"
  },
  "https://dipmapper.com/town-hamburg": {
   "file": "town-hamburg.html",
-  "lastmod": "2026-12-23",
-  "sig": "6951d9e6cbe7633c7d53"
+  "lastmod": "2026-12-26",
+  "sig": "2ac464aea6479a755fcc"
  },
  "https://dipmapper.com/town-heiligendamm": {
   "file": "town-heiligendamm.html",
-  "lastmod": "2026-12-22",
-  "sig": "20ca58213e06e33952d8"
+  "lastmod": "2026-12-26",
+  "sig": "41216825ac64a7ea7f35"
  },
  "https://dipmapper.com/town-helsinki": {
   "file": "town-helsinki.html",
-  "lastmod": "2026-12-23",
-  "sig": "2d496afe205d33009bf6"
+  "lastmod": "2026-12-26",
+  "sig": "04116ae6e30af74bbf68"
  },
  "https://dipmapper.com/town-heringsdorf": {
   "file": "town-heringsdorf.html",
-  "lastmod": "2026-12-23",
-  "sig": "e7eb043c014afff09c30"
+  "lastmod": "2026-12-26",
+  "sig": "00de18dd1dff5ca15014"
  },
  "https://dipmapper.com/town-hoi-an": {
   "file": "town-hoi-an.html",
-  "lastmod": "2026-12-23",
-  "sig": "ea0a6c2366378c8bb4e3"
+  "lastmod": "2026-12-26",
+  "sig": "7c909280b0f37f0c60ce"
  },
  "https://dipmapper.com/town-hong-kong": {
   "file": "town-hong-kong.html",
-  "lastmod": "2026-12-23",
-  "sig": "06027a46d458fbf23de1"
+  "lastmod": "2026-12-26",
+  "sig": "c54b05eba2962a92cf15"
  },
  "https://dipmapper.com/town-hua-hin": {
   "file": "town-hua-hin.html",
-  "lastmod": "2026-12-22",
-  "sig": "4cb36662f4d3bcabfead"
+  "lastmod": "2026-12-26",
+  "sig": "696a557bf5f6d1863e67"
  },
  "https://dipmapper.com/town-hvar": {
   "file": "town-hvar.html",
-  "lastmod": "2026-12-23",
-  "sig": "4daacd0998aa466ca2b8"
+  "lastmod": "2026-12-26",
+  "sig": "1633d6402c9450ad8d09"
  },
  "https://dipmapper.com/town-ibiza": {
   "file": "town-ibiza.html",
-  "lastmod": "2026-12-23",
-  "sig": "a8e3a1f2e0f337b41e08"
+  "lastmod": "2026-12-26",
+  "sig": "923a4d23e1bea42e78a2"
  },
  "https://dipmapper.com/town-ipanema": {
   "file": "town-ipanema.html",
-  "lastmod": "2026-12-22",
-  "sig": "9709da99bf74a8fc67c3"
+  "lastmod": "2026-12-26",
+  "sig": "914adfe0e1376173e297"
  },
  "https://dipmapper.com/town-istanbul": {
   "file": "town-istanbul.html",
-  "lastmod": "2026-12-23",
-  "sig": "ef5a92008d6a249c33ef"
+  "lastmod": "2026-12-26",
+  "sig": "3fe31bb516e98b773777"
  },
  "https://dipmapper.com/town-jesolo": {
   "file": "town-jesolo.html",
-  "lastmod": "2026-12-23",
-  "sig": "2d914409e4813b82359e"
+  "lastmod": "2026-12-26",
+  "sig": "07494b4dd9fff7713179"
  },
  "https://dipmapper.com/town-jomtien": {
   "file": "town-jomtien.html",
-  "lastmod": "2026-12-22",
-  "sig": "d57d5fd70dab4a28242c"
+  "lastmod": "2026-12-26",
+  "sig": "1a222127f5c08f554cce"
  },
  "https://dipmapper.com/town-juneau": {
   "file": "town-juneau.html",
-  "lastmod": "2026-12-23",
-  "sig": "3219502479f4f6f346c4"
+  "lastmod": "2026-12-26",
+  "sig": "0ab882973852303fd4a7"
  },
  "https://dipmapper.com/town-kata": {
   "file": "town-kata.html",
-  "lastmod": "2026-12-22",
-  "sig": "33027943666e127d87da"
+  "lastmod": "2026-12-26",
+  "sig": "c688bd18eac52bf5b5ca"
  },
  "https://dipmapper.com/town-ketchikan": {
   "file": "town-ketchikan.html",
-  "lastmod": "2026-12-21",
-  "sig": "0d8f13bf79a9d46f352b"
+  "lastmod": "2026-12-26",
+  "sig": "aecc93077c0b41360ea3"
  },
  "https://dipmapper.com/town-key-west": {
   "file": "town-key-west.html",
-  "lastmod": "2026-12-23",
-  "sig": "0ee10e0ff7b86efccfe2"
+  "lastmod": "2026-12-26",
+  "sig": "544fa222e1f15d9e8abe"
  },
  "https://dipmapper.com/town-kiel": {
   "file": "town-kiel.html",
-  "lastmod": "2026-12-23",
-  "sig": "5ebe122f063f0e9e2e3e"
+  "lastmod": "2026-12-26",
+  "sig": "224118b59fc92841faa1"
  },
  "https://dipmapper.com/town-knokke": {
   "file": "town-knokke.html",
-  "lastmod": "2026-12-22",
-  "sig": "b42c6abcde471fe4a6e7"
+  "lastmod": "2026-12-26",
+  "sig": "d65059ee2082371a5edb"
  },
  "https://dipmapper.com/town-ko-phangan": {
   "file": "town-ko-phangan.html",
-  "lastmod": "2026-12-23",
-  "sig": "3b15a95328957547e424"
+  "lastmod": "2026-12-26",
+  "sig": "9b6270b2bc4fb55a4c06"
  },
  "https://dipmapper.com/town-ko-tao": {
   "file": "town-ko-tao.html",
-  "lastmod": "2026-12-23",
-  "sig": "2248f0db0235b9fbc644"
+  "lastmod": "2026-12-26",
+  "sig": "85920d1409e7198b0e89"
  },
  "https://dipmapper.com/town-koh-lanta": {
   "file": "town-koh-lanta.html",
-  "lastmod": "2026-12-23",
-  "sig": "25c6f01ae77380430217"
+  "lastmod": "2026-12-26",
+  "sig": "6f6488eb7bd92ea075ff"
  },
  "https://dipmapper.com/town-kotor": {
   "file": "town-kotor.html",
-  "lastmod": "2026-12-23",
-  "sig": "55528a7debab66b30ae4"
+  "lastmod": "2026-12-26",
+  "sig": "c030159fce9a024bd68b"
  },
  "https://dipmapper.com/town-kuehlungsborn": {
   "file": "town-kuehlungsborn.html",
-  "lastmod": "2026-12-22",
-  "sig": "583f2ac7e92c1ba3094e"
+  "lastmod": "2026-12-26",
+  "sig": "25278b40c478846eb044"
  },
  "https://dipmapper.com/town-kusadasi": {
   "file": "town-kusadasi.html",
-  "lastmod": "2026-12-22",
-  "sig": "aa3932619115bc6d6b21"
+  "lastmod": "2026-12-26",
+  "sig": "07bb9a6679331d0a6888"
  },
  "https://dipmapper.com/town-kuta-bali": {
   "file": "town-kuta-bali.html",
-  "lastmod": "2026-12-23",
-  "sig": "d1fa9bd5954853fcc829"
+  "lastmod": "2026-12-26",
+  "sig": "6eb13badeb90ce7d284c"
  },
  "https://dipmapper.com/town-lagos": {
   "file": "town-lagos.html",
-  "lastmod": "2026-12-23",
-  "sig": "149e4ee804f229b9a426"
+  "lastmod": "2026-12-26",
+  "sig": "94c9ac3a4dffe06e6f14"
  },
  "https://dipmapper.com/town-laguna-beach": {
   "file": "town-laguna-beach.html",
-  "lastmod": "2026-12-23",
-  "sig": "ae12bbba573665cce945"
+  "lastmod": "2026-12-26",
+  "sig": "2f38cd8bbc63e960faae"
  },
  "https://dipmapper.com/town-lisbon": {
   "file": "town-lisbon.html",
-  "lastmod": "2026-12-23",
-  "sig": "ff5f7fc81b14a7f1671c"
+  "lastmod": "2026-12-26",
+  "sig": "11428a6722cf03469c24"
  },
  "https://dipmapper.com/town-livorno": {
   "file": "town-livorno.html",
-  "lastmod": "2026-12-23",
-  "sig": "783c3e8bb6b568656f4d"
+  "lastmod": "2026-12-26",
+  "sig": "709ef9f229cba4ea8d55"
  },
  "https://dipmapper.com/town-lloret": {
   "file": "town-lloret.html",
-  "lastmod": "2026-12-23",
-  "sig": "1247a29f235bb4709e3b"
+  "lastmod": "2026-12-26",
+  "sig": "a079763868960c6dfa9a"
  },
  "https://dipmapper.com/town-maafushi": {
   "file": "town-maafushi.html",
-  "lastmod": "2026-12-23",
-  "sig": "3dd7effdc2d3e87ccbcf"
+  "lastmod": "2026-12-26",
+  "sig": "a9e74ab45f4395ab688f"
  },
  "https://dipmapper.com/town-makarska": {
   "file": "town-makarska.html",
-  "lastmod": "2026-12-23",
-  "sig": "181dad2f266134ffcaf7"
+  "lastmod": "2026-12-26",
+  "sig": "133d6ee88b4be488449b"
  },
  "https://dipmapper.com/town-malaga": {
   "file": "town-malaga.html",
-  "lastmod": "2026-12-22",
-  "sig": "e5be9df3ba6747d9781a"
+  "lastmod": "2026-12-26",
+  "sig": "b5b95ab267d390c53316"
  },
  "https://dipmapper.com/town-malibu": {
   "file": "town-malibu.html",
-  "lastmod": "2026-12-21",
-  "sig": "40a334ac34095a7719c3"
+  "lastmod": "2026-12-26",
+  "sig": "452e80c5095a18466d3b"
  },
  "https://dipmapper.com/town-manly": {
   "file": "town-manly.html",
-  "lastmod": "2026-12-23",
-  "sig": "9b190db6be6ff2960fb2"
+  "lastmod": "2026-12-26",
+  "sig": "197a2db906e148ef8614"
  },
  "https://dipmapper.com/town-marbella": {
   "file": "town-marbella.html",
-  "lastmod": "2026-12-22",
-  "sig": "c1a14a508a020ef52d09"
+  "lastmod": "2026-12-26",
+  "sig": "1f6de4572b45fbdbc139"
  },
  "https://dipmapper.com/town-marseille": {
   "file": "town-marseille.html",
-  "lastmod": "2026-12-22",
-  "sig": "21e517a3eaaf2f97d219"
+  "lastmod": "2026-12-26",
+  "sig": "dce1650c8c1272f31e5f"
  },
  "https://dipmapper.com/town-miami": {
   "file": "town-miami.html",
-  "lastmod": "2026-12-23",
-  "sig": "d32fe2942c407cede4cb"
+  "lastmod": "2026-12-26",
+  "sig": "73e646c31f20b372e637"
  },
  "https://dipmapper.com/town-mirissa": {
   "file": "town-mirissa.html",
-  "lastmod": "2026-12-23",
-  "sig": "c4c48836d391a6c557b5"
+  "lastmod": "2026-12-26",
+  "sig": "4221b799d0c1844e81b5"
  },
  "https://dipmapper.com/town-molinar": {
   "file": "town-molinar.html",
-  "lastmod": "2026-12-22",
-  "sig": "ba3fb663065303bb421f"
+  "lastmod": "2026-12-26",
+  "sig": "866cafbf3a751d12a748"
  },
  "https://dipmapper.com/town-monaco": {
   "file": "town-monaco.html",
-  "lastmod": "2026-12-22",
-  "sig": "ed5f751854f0aa0bb1b4"
+  "lastmod": "2026-12-26",
+  "sig": "275ececd2b7b7c80499d"
  },
  "https://dipmapper.com/town-monterosso": {
   "file": "town-monterosso.html",
-  "lastmod": "2026-12-23",
-  "sig": "2f6586a28c310de2498e"
+  "lastmod": "2026-12-26",
+  "sig": "f56a55c50256da768005"
  },
  "https://dipmapper.com/town-mount-maunganui": {
   "file": "town-mount-maunganui.html",
-  "lastmod": "2026-12-23",
-  "sig": "36aafcd3d9674f0dc782"
+  "lastmod": "2026-12-26",
+  "sig": "def4e594935c7ab3e91d"
  },
  "https://dipmapper.com/town-muizenberg": {
   "file": "town-muizenberg.html",
-  "lastmod": "2026-12-23",
-  "sig": "44f0fe906c94a3e47a98"
+  "lastmod": "2026-12-26",
+  "sig": "df9fc495e6b55e1a5933"
  },
  "https://dipmapper.com/town-mykonos": {
   "file": "town-mykonos.html",
-  "lastmod": "2026-12-23",
-  "sig": "60c627ede54c025b9507"
+  "lastmod": "2026-12-26",
+  "sig": "3cc0be6f20aa504faabf"
  },
  "https://dipmapper.com/town-myrtle-beach": {
   "file": "town-myrtle-beach.html",
-  "lastmod": "2026-12-23",
-  "sig": "027116830aecdafe9505"
+  "lastmod": "2026-12-26",
+  "sig": "c2b5c00ff9438082f0e4"
  },
  "https://dipmapper.com/town-nags-head": {
   "file": "town-nags-head.html",
-  "lastmod": "2026-12-22",
-  "sig": "cc44bc03d19590d3f44c"
+  "lastmod": "2026-12-26",
+  "sig": "d91ae9695141f016b1b8"
  },
  "https://dipmapper.com/town-naples": {
   "file": "town-naples.html",
-  "lastmod": "2026-12-23",
-  "sig": "c310dad8b86ef14a91b4"
+  "lastmod": "2026-12-26",
+  "sig": "6c7af07b16f89a4e26f2"
  },
  "https://dipmapper.com/town-nassau": {
   "file": "town-nassau.html",
-  "lastmod": "2026-12-22",
-  "sig": "bd680dee862018f933f6"
+  "lastmod": "2026-12-26",
+  "sig": "5b378437cab8c54e4d8e"
  },
  "https://dipmapper.com/town-naxos": {
   "file": "town-naxos.html",
-  "lastmod": "2026-12-23",
-  "sig": "609970f388918aa686e3"
+  "lastmod": "2026-12-26",
+  "sig": "58cf172f435fe713e545"
  },
  "https://dipmapper.com/town-nazare": {
   "file": "town-nazare.html",
-  "lastmod": "2026-12-23",
-  "sig": "2d983e269e56cdc43d76"
+  "lastmod": "2026-12-26",
+  "sig": "2a528d15ef6db7180f7c"
  },
  "https://dipmapper.com/town-nerja": {
   "file": "town-nerja.html",
-  "lastmod": "2026-12-22",
-  "sig": "630c826d41c0e71d9d5c"
+  "lastmod": "2026-12-26",
+  "sig": "708f4ec9bd0f83da1492"
  },
  "https://dipmapper.com/town-new-york": {
   "file": "town-new-york.html",
-  "lastmod": "2026-12-23",
-  "sig": "672dd2add116ab0743d9"
+  "lastmod": "2026-12-26",
+  "sig": "a8f566c20b342a8d2d56"
  },
  "https://dipmapper.com/town-newquay": {
   "file": "town-newquay.html",
-  "lastmod": "2026-12-23",
-  "sig": "da2788ebda6201c25b21"
+  "lastmod": "2026-12-26",
+  "sig": "d0b0d79687c6e30352df"
  },
  "https://dipmapper.com/town-nha-trang": {
   "file": "town-nha-trang.html",
-  "lastmod": "2026-12-21",
-  "sig": "c174ad0ce509bdaadf81"
+  "lastmod": "2026-12-26",
+  "sig": "318b8060e0904b285640"
  },
  "https://dipmapper.com/town-nice": {
   "file": "town-nice.html",
-  "lastmod": "2026-12-22",
-  "sig": "a1196210dc452effbcca"
+  "lastmod": "2026-12-26",
+  "sig": "24ccba2c136549c719cb"
  },
  "https://dipmapper.com/town-noosa": {
   "file": "town-noosa.html",
-  "lastmod": "2026-12-22",
-  "sig": "009fd2a5c2076226d00a"
+  "lastmod": "2026-12-26",
+  "sig": "0f25f5fc625087abb1ae"
  },
  "https://dipmapper.com/town-norderney": {
   "file": "town-norderney.html",
-  "lastmod": "2026-12-23",
-  "sig": "d9865f0209a0363c85c6"
+  "lastmod": "2026-12-26",
+  "sig": "90d878e6102878c735d1"
  },
  "https://dipmapper.com/town-ocho-rios": {
   "file": "town-ocho-rios.html",
-  "lastmod": "2026-12-23",
-  "sig": "4f11f010ab8ece9d1a7c"
+  "lastmod": "2026-12-26",
+  "sig": "270476eb1ed041fa3de6"
  },
  "https://dipmapper.com/town-oranjestad": {
   "file": "town-oranjestad.html",
-  "lastmod": "2026-12-23",
-  "sig": "f39dd2f3a79ed7ddc515"
+  "lastmod": "2026-12-26",
+  "sig": "ac00c95c561e10bf17ed"
  },
  "https://dipmapper.com/town-ostend": {
   "file": "town-ostend.html",
-  "lastmod": "2026-12-22",
-  "sig": "30ca024296e5022d18ad"
+  "lastmod": "2026-12-26",
+  "sig": "9deaf5ec1fd6e807fd6f"
  },
  "https://dipmapper.com/town-palma": {
   "file": "town-palma.html",
-  "lastmod": "2026-12-22",
-  "sig": "2d40493f34729636d71c"
+  "lastmod": "2026-12-26",
+  "sig": "3625b1922c0301bd2448"
  },
  "https://dipmapper.com/town-patong": {
   "file": "town-patong.html",
-  "lastmod": "2026-12-22",
-  "sig": "969ef58370b5c56b0213"
+  "lastmod": "2026-12-26",
+  "sig": "fdb9df4f9b338c3ffa2b"
  },
  "https://dipmapper.com/town-pattaya": {
   "file": "town-pattaya.html",
-  "lastmod": "2026-12-22",
-  "sig": "0d4c8901cd8954dff3e8"
+  "lastmod": "2026-12-26",
+  "sig": "b3995bad8ff3d3a00d74"
  },
  "https://dipmapper.com/town-penang": {
   "file": "town-penang.html",
-  "lastmod": "2026-12-23",
-  "sig": "d821a6d8212931012ebe"
+  "lastmod": "2026-12-26",
+  "sig": "d13ebeac790dbce1a847"
  },
  "https://dipmapper.com/town-perranporth": {
   "file": "town-perranporth.html",
-  "lastmod": "2026-12-23",
-  "sig": "a19482f51b751202b78a"
+  "lastmod": "2026-12-26",
+  "sig": "c17ac7395a202cf67c41"
  },
  "https://dipmapper.com/town-piraeus": {
   "file": "town-piraeus.html",
-  "lastmod": "2026-12-23",
-  "sig": "f8b0a1de9314812f8554"
+  "lastmod": "2026-12-26",
+  "sig": "f30ceacec68747db8641"
  },
  "https://dipmapper.com/town-playa-del-carmen": {
   "file": "town-playa-del-carmen.html",
-  "lastmod": "2026-12-23",
-  "sig": "74b55bbfc7460e791cda"
+  "lastmod": "2026-12-26",
+  "sig": "3e939003a803fc1a1adb"
  },
  "https://dipmapper.com/town-port-canaveral": {
   "file": "town-port-canaveral.html",
-  "lastmod": "2026-12-23",
-  "sig": "73132725ff9c430694e9"
+  "lastmod": "2026-12-26",
+  "sig": "809119382c1517bb3270"
  },
  "https://dipmapper.com/town-positano": {
   "file": "town-positano.html",
-  "lastmod": "2026-12-23",
-  "sig": "9d40becbb9f5f4fa7302"
+  "lastmod": "2026-12-26",
+  "sig": "847f386b987a892f46ef"
  },
  "https://dipmapper.com/town-prerow": {
   "file": "town-prerow.html",
-  "lastmod": "2026-12-23",
-  "sig": "5759ad15fc68895f7b17"
+  "lastmod": "2026-12-26",
+  "sig": "1ae2ce6cb8fffbf26713"
  },
  "https://dipmapper.com/town-puerto-escondido": {
   "file": "town-puerto-escondido.html",
-  "lastmod": "2026-12-21",
-  "sig": "ca333f3351a5bc2fed2f"
+  "lastmod": "2026-12-26",
+  "sig": "e9907894b5f7a912d55b"
  },
  "https://dipmapper.com/town-puerto-vallarta": {
   "file": "town-puerto-vallarta.html",
-  "lastmod": "2026-12-23",
-  "sig": "27d33aae051056bb777f"
+  "lastmod": "2026-12-26",
+  "sig": "87afe783b5ae281053be"
  },
  "https://dipmapper.com/town-railay": {
   "file": "town-railay.html",
-  "lastmod": "2026-12-23",
-  "sig": "82ceb3171b587513ea8c"
+  "lastmod": "2026-12-26",
+  "sig": "8915e12001a562d4f62b"
  },
  "https://dipmapper.com/town-reykjavik": {
   "file": "town-reykjavik.html",
-  "lastmod": "2026-12-23",
-  "sig": "aacee1d68f4b1a83abec"
+  "lastmod": "2026-12-26",
+  "sig": "a3f57ae85f79c0aa91d4"
  },
  "https://dipmapper.com/town-rimini": {
   "file": "town-rimini.html",
-  "lastmod": "2026-12-23",
-  "sig": "6cc9090469ea1b9f66a5"
+  "lastmod": "2026-12-26",
+  "sig": "cd674fa2cc0ff329b1fc"
  },
  "https://dipmapper.com/town-riva": {
   "file": "town-riva.html",
-  "lastmod": "2026-12-22",
-  "sig": "09b895ad465a8625fd7f"
+  "lastmod": "2026-12-26",
+  "sig": "eacd62c5eecd4592b9f9"
  },
  "https://dipmapper.com/town-roatan": {
   "file": "town-roatan.html",
-  "lastmod": "2026-12-21",
-  "sig": "9e066eafbaad98c63b9e"
+  "lastmod": "2026-12-26",
+  "sig": "dd51bccab9950ffb745f"
  },
  "https://dipmapper.com/town-rovinj": {
   "file": "town-rovinj.html",
-  "lastmod": "2026-12-23",
-  "sig": "1312e712a0081384d125"
+  "lastmod": "2026-12-26",
+  "sig": "81b36cc897115c47e5e7"
  },
  "https://dipmapper.com/town-saint-malo": {
   "file": "town-saint-malo.html",
-  "lastmod": "2026-12-22",
-  "sig": "6a2015bc48f047fadfa1"
+  "lastmod": "2026-12-26",
+  "sig": "014fed2accd89240add4"
  },
  "https://dipmapper.com/town-saint-tropez": {
   "file": "town-saint-tropez.html",
-  "lastmod": "2026-12-22",
-  "sig": "5fabe982b5d42142cf86"
+  "lastmod": "2026-12-26",
+  "sig": "4c66e18e9349318c169e"
  },
  "https://dipmapper.com/town-san-diego": {
   "file": "town-san-diego.html",
-  "lastmod": "2026-12-23",
-  "sig": "01a60ae7dc2304a81a93"
+  "lastmod": "2026-12-26",
+  "sig": "26ed14fa3e0cfc10ab29"
  },
  "https://dipmapper.com/town-san-juan": {
   "file": "town-san-juan.html",
-  "lastmod": "2026-12-23",
-  "sig": "8eb43b3910a1b3cd021d"
+  "lastmod": "2026-12-26",
+  "sig": "c893d59b41bd7848f2e2"
  },
  "https://dipmapper.com/town-san-sebastian": {
   "file": "town-san-sebastian.html",
-  "lastmod": "2026-12-22",
-  "sig": "6a1ecff6955ffc5e9d07"
+  "lastmod": "2026-12-26",
+  "sig": "389bcb97f3914d20e437"
  },
  "https://dipmapper.com/town-santa-monica": {
   "file": "town-santa-monica.html",
-  "lastmod": "2026-12-23",
-  "sig": "a4a46ac4d19a6c5100a0"
+  "lastmod": "2026-12-26",
+  "sig": "cca99d27538db51247a5"
  },
  "https://dipmapper.com/town-santorini": {
   "file": "town-santorini.html",
-  "lastmod": "2026-12-23",
-  "sig": "eb919a8f6561b74f7434"
+  "lastmod": "2026-12-26",
+  "sig": "0dec80e49ca76e849638"
  },
  "https://dipmapper.com/town-sanur": {
   "file": "town-sanur.html",
-  "lastmod": "2026-12-23",
-  "sig": "7dc22ff1d9afef41e54c"
+  "lastmod": "2026-12-26",
+  "sig": "e6557860f85853ad6ec9"
  },
  "https://dipmapper.com/town-sayulita": {
   "file": "town-sayulita.html",
-  "lastmod": "2026-12-23",
-  "sig": "6558e284753f13c5d21a"
+  "lastmod": "2026-12-26",
+  "sig": "a601dce6a5d39de157b5"
  },
  "https://dipmapper.com/town-scheveningen": {
   "file": "town-scheveningen.html",
-  "lastmod": "2026-12-23",
-  "sig": "f9fbd6ebe4b0558cb6ac"
+  "lastmod": "2026-12-26",
+  "sig": "b7abb619a6aab296892b"
  },
  "https://dipmapper.com/town-seattle": {
   "file": "town-seattle.html",
-  "lastmod": "2026-12-22",
-  "sig": "29c3f5518be7fb0f183c"
+  "lastmod": "2026-12-26",
+  "sig": "426fa3c29c0ada05ac72"
  },
  "https://dipmapper.com/town-sellin": {
   "file": "town-sellin.html",
-  "lastmod": "2026-12-23",
-  "sig": "60b578513728ef1b5467"
+  "lastmod": "2026-12-26",
+  "sig": "1369ece4cadfae98b290"
  },
  "https://dipmapper.com/town-seminyak": {
   "file": "town-seminyak.html",
-  "lastmod": "2026-12-23",
-  "sig": "8ebf30f7d30f64806291"
+  "lastmod": "2026-12-26",
+  "sig": "3a4ef89aceeb932e6b19"
  },
  "https://dipmapper.com/town-sharm": {
   "file": "town-sharm.html",
-  "lastmod": "2026-12-23",
-  "sig": "e797a429c9eaf6485391"
+  "lastmod": "2026-12-26",
+  "sig": "117a2bf562d34430f068"
  },
  "https://dipmapper.com/town-singapore": {
   "file": "town-singapore.html",
-  "lastmod": "2026-12-23",
-  "sig": "2a51f6f940f8c64fe4ef"
+  "lastmod": "2026-12-26",
+  "sig": "bdbb6d2b155be39d278d"
  },
  "https://dipmapper.com/town-sitges": {
   "file": "town-sitges.html",
-  "lastmod": "2026-12-23",
-  "sig": "c00942f23ef999621281"
+  "lastmod": "2026-12-26",
+  "sig": "5e315cfea48727032591"
  },
  "https://dipmapper.com/town-skagen": {
   "file": "town-skagen.html",
-  "lastmod": "2026-12-23",
-  "sig": "6da9bfdd165596812376"
+  "lastmod": "2026-12-26",
+  "sig": "78500272ec4c59b60761"
  },
  "https://dipmapper.com/town-skagway": {
   "file": "town-skagway.html",
-  "lastmod": "2026-12-21",
-  "sig": "9742556313ce9dcfc20d"
+  "lastmod": "2026-12-26",
+  "sig": "970b5815977b889287c1"
  },
  "https://dipmapper.com/town-sorrento": {
   "file": "town-sorrento.html",
-  "lastmod": "2026-12-23",
-  "sig": "468d2f98e898d2796c4f"
+  "lastmod": "2026-12-26",
+  "sig": "9d04864aea0c32a52477"
  },
  "https://dipmapper.com/town-southampton": {
   "file": "town-southampton.html",
-  "lastmod": "2026-12-23",
-  "sig": "53ad2f86c0e6fa40eb18"
+  "lastmod": "2026-12-26",
+  "sig": "875aa859c19bb4a78548"
  },
  "https://dipmapper.com/town-split": {
   "file": "town-split.html",
-  "lastmod": "2026-12-23",
-  "sig": "539ef72de866884266a7"
+  "lastmod": "2026-12-26",
+  "sig": "e72ac8899baeae64abff"
  },
  "https://dipmapper.com/town-st-ives": {
   "file": "town-st-ives.html",
-  "lastmod": "2026-12-23",
-  "sig": "e0bf1d6a6255184bc3f6"
+  "lastmod": "2026-12-26",
+  "sig": "f95babbda2aceff0e7e3"
  },
  "https://dipmapper.com/town-st-maarten": {
   "file": "town-st-maarten.html",
-  "lastmod": "2026-12-23",
-  "sig": "a48acf3f814d00d92dc6"
+  "lastmod": "2026-12-26",
+  "sig": "d12175c0bdea660ff301"
  },
  "https://dipmapper.com/town-st-peter-ording": {
   "file": "town-st-peter-ording.html",
-  "lastmod": "2026-12-23",
-  "sig": "c4c5e7aa10b072e73f5e"
+  "lastmod": "2026-12-26",
+  "sig": "4838c4bbc40296197340"
  },
  "https://dipmapper.com/town-st-thomas": {
   "file": "town-st-thomas.html",
-  "lastmod": "2026-12-23",
-  "sig": "01bc14d9a327b1a244c7"
+  "lastmod": "2026-12-26",
+  "sig": "7d578ba1478cf9828205"
  },
  "https://dipmapper.com/town-stockholm": {
   "file": "town-stockholm.html",
-  "lastmod": "2026-12-23",
-  "sig": "9b42f80de93d878894e8"
+  "lastmod": "2026-12-26",
+  "sig": "188f5819592485852f7b"
  },
  "https://dipmapper.com/town-surfers-paradise": {
   "file": "town-surfers-paradise.html",
-  "lastmod": "2026-12-22",
-  "sig": "36e098bb69925a2c79b8"
+  "lastmod": "2026-12-26",
+  "sig": "7ed62e67944be5997ddd"
  },
  "https://dipmapper.com/town-sydney": {
   "file": "town-sydney.html",
-  "lastmod": "2026-12-23",
-  "sig": "06d4b43723817ad39c41"
+  "lastmod": "2026-12-26",
+  "sig": "99f20cb8a44aa7153c5d"
  },
  "https://dipmapper.com/town-tallinn": {
   "file": "town-tallinn.html",
-  "lastmod": "2026-12-23",
-  "sig": "147d6f5c6c4b99363882"
+  "lastmod": "2026-12-26",
+  "sig": "98d0a2731dedcbc71b13"
  },
  "https://dipmapper.com/town-taormina": {
   "file": "town-taormina.html",
-  "lastmod": "2026-12-23",
-  "sig": "21d53fb711108916de50"
+  "lastmod": "2026-12-26",
+  "sig": "0c6b73240c09e927cd2c"
  },
  "https://dipmapper.com/town-tarifa": {
   "file": "town-tarifa.html",
-  "lastmod": "2026-12-22",
-  "sig": "066928be0f2770fb9f6e"
+  "lastmod": "2026-12-26",
+  "sig": "986b1782f18af2237cd0"
  },
  "https://dipmapper.com/town-tenerife": {
   "file": "town-tenerife.html",
-  "lastmod": "2026-12-22",
-  "sig": "a073348e7c07b79d9eae"
+  "lastmod": "2026-12-26",
+  "sig": "7072d0e8be6e5e50e5f8"
  },
  "https://dipmapper.com/town-timmendorfer-strand": {
   "file": "town-timmendorfer-strand.html",
-  "lastmod": "2026-12-23",
-  "sig": "671c87ad39f41127ef46"
+  "lastmod": "2026-12-26",
+  "sig": "d4f4cd76c7bebc1c8982"
  },
  "https://dipmapper.com/town-travemuende": {
   "file": "town-travemuende.html",
-  "lastmod": "2026-12-23",
-  "sig": "27135157e5059f40153f"
+  "lastmod": "2026-12-26",
+  "sig": "fc6be55f8429bae3a123"
  },
  "https://dipmapper.com/town-tropea": {
   "file": "town-tropea.html",
-  "lastmod": "2026-12-23",
-  "sig": "c93dfff8002ab9262876"
+  "lastmod": "2026-12-26",
+  "sig": "1fc09bf965ca4b23f16e"
  },
  "https://dipmapper.com/town-tulum": {
   "file": "town-tulum.html",
-  "lastmod": "2026-12-23",
-  "sig": "4b2d2777646095f172cb"
+  "lastmod": "2026-12-26",
+  "sig": "f85523086b011766b47e"
  },
  "https://dipmapper.com/town-uluwatu": {
   "file": "town-uluwatu.html",
-  "lastmod": "2026-12-23",
-  "sig": "a3fca5e3938a11a6b9ec"
+  "lastmod": "2026-12-26",
+  "sig": "8f5ab4e57efa9281c87e"
  },
  "https://dipmapper.com/town-umhlanga": {
   "file": "town-umhlanga.html",
-  "lastmod": "2026-12-22",
-  "sig": "bd66f1976d21b4698105"
+  "lastmod": "2026-12-26",
+  "sig": "28beae764f0da855db4f"
  },
  "https://dipmapper.com/town-unawatuna": {
   "file": "town-unawatuna.html",
-  "lastmod": "2026-12-23",
-  "sig": "aad4891db4d084069220"
+  "lastmod": "2026-12-26",
+  "sig": "a144e0f327e2a8849f0f"
  },
  "https://dipmapper.com/town-valletta": {
   "file": "town-valletta.html",
-  "lastmod": "2026-12-23",
-  "sig": "d49e1bac3931ca6553f9"
+  "lastmod": "2026-12-26",
+  "sig": "187d58c2a92cb23dcae5"
  },
  "https://dipmapper.com/town-vancouver": {
   "file": "town-vancouver.html",
-  "lastmod": "2026-12-22",
-  "sig": "72afc0ec4eea5dc63a2a"
+  "lastmod": "2026-12-26",
+  "sig": "e72ce1914a72b9331878"
  },
  "https://dipmapper.com/town-venice": {
   "file": "town-venice.html",
-  "lastmod": "2026-12-23",
-  "sig": "cdd40f4cbec5a3e5e6a7"
+  "lastmod": "2026-12-26",
+  "sig": "37f3d2486c3b9f867f06"
  },
  "https://dipmapper.com/town-villefranche": {
   "file": "town-villefranche.html",
-  "lastmod": "2026-12-22",
-  "sig": "33f1943eb2c4d3f0d08e"
+  "lastmod": "2026-12-26",
+  "sig": "90a58785b848bc515342"
  },
  "https://dipmapper.com/town-waikiki": {
   "file": "town-waikiki.html",
-  "lastmod": "2026-12-23",
-  "sig": "8ab00321c5a6aceeaf38"
+  "lastmod": "2026-12-26",
+  "sig": "e7bb2717c08a05937b98"
  },
  "https://dipmapper.com/town-warnemuende": {
   "file": "town-warnemuende.html",
-  "lastmod": "2026-12-22",
-  "sig": "990ae2d9a2b304305651"
+  "lastmod": "2026-12-26",
+  "sig": "cb40c1c4c6807c4a026b"
  },
  "https://dipmapper.com/town-westerland": {
   "file": "town-westerland.html",
-  "lastmod": "2026-12-22",
-  "sig": "fd6ed825970e6f162bc9"
+  "lastmod": "2026-12-26",
+  "sig": "e5d56067f317b06b8879"
  },
  "https://dipmapper.com/town-willemstad": {
   "file": "town-willemstad.html",
-  "lastmod": "2026-12-23",
-  "sig": "50494a6938bc514acd3c"
+  "lastmod": "2026-12-26",
+  "sig": "5de018fd68edc62ff6d9"
  },
  "https://dipmapper.com/town-yokohama": {
   "file": "town-yokohama.html",
-  "lastmod": "2026-12-23",
-  "sig": "665b2e8f29a952cc180f"
+  "lastmod": "2026-12-26",
+  "sig": "516fb19263f5b726e5f4"
  },
  "https://dipmapper.com/town-zandvoort": {
   "file": "town-zandvoort.html",
-  "lastmod": "2026-12-23",
-  "sig": "f3a838bcb71d6e38f066"
+  "lastmod": "2026-12-26",
+  "sig": "cad98026ff55fd934905"
  },
  "https://dipmapper.com/town-zingst": {
   "file": "town-zingst.html",
-  "lastmod": "2026-12-23",
-  "sig": "0cee163a52e407e6e283"
+  "lastmod": "2026-12-26",
+  "sig": "e9ee66262a34b6a0f584"
  },
  "https://dipmapper.com/trips": {
   "file": "trips.html",
@@ -14924,6 +14929,11 @@
   "lastmod": "2026-12-22",
   "sig": "0cd4dd96f01e10542f2b"
  },
+ "https://dipmapper.com/wildlife-encounters": {
+  "file": "wildlife-encounters.html",
+  "lastmod": "2026-12-26",
+  "sig": "ef09789213b964f88fa1"
+ },
  "https://dipmapper.com/wildlife-guide": {
   "file": "wildlife-guide.html",
   "lastmod": "2026-12-22",
@@ -14951,8 +14961,8 @@
  },
  "https://dipmapper.com/wildlife-species-atlantic-puffin": {
   "file": "wildlife-species-atlantic-puffin.html",
-  "lastmod": "2026-12-21",
-  "sig": "bcfd5600ee5deefcc0ef"
+  "lastmod": "2026-12-26",
+  "sig": "1809bbdb83751a893667"
  },
  "https://dipmapper.com/wildlife-species-atlantic-salmon": {
   "file": "wildlife-species-atlantic-salmon.html",
@@ -14961,8 +14971,8 @@
  },
  "https://dipmapper.com/wildlife-species-australian-sea-lion": {
   "file": "wildlife-species-australian-sea-lion.html",
-  "lastmod": "2026-12-22",
-  "sig": "0c624b1cefca39e1116a"
+  "lastmod": "2026-12-26",
+  "sig": "7387aeecdf42eb3a4130"
  },
  "https://dipmapper.com/wildlife-species-beluga-whale": {
   "file": "wildlife-species-beluga-whale.html",
@@ -14971,8 +14981,8 @@
  },
  "https://dipmapper.com/wildlife-species-blue-whale": {
   "file": "wildlife-species-blue-whale.html",
-  "lastmod": "2026-12-22",
-  "sig": "91632d2cee009f2ca9e1"
+  "lastmod": "2026-12-26",
+  "sig": "9cb0b5e2aeeb266fc697"
  },
  "https://dipmapper.com/wildlife-species-brydes-whale": {
   "file": "wildlife-species-brydes-whale.html",
@@ -14986,13 +14996,13 @@
  },
  "https://dipmapper.com/wildlife-species-california-sea-lion": {
   "file": "wildlife-species-california-sea-lion.html",
-  "lastmod": "2026-12-22",
-  "sig": "7feb5fce311753082471"
+  "lastmod": "2026-12-26",
+  "sig": "64adf2025d4d6acb6d79"
  },
  "https://dipmapper.com/wildlife-species-cape-fur-seal": {
   "file": "wildlife-species-cape-fur-seal.html",
-  "lastmod": "2026-12-21",
-  "sig": "28a0466d63999c5535b7"
+  "lastmod": "2026-12-26",
+  "sig": "2c8ee574c02bebff23d1"
  },
  "https://dipmapper.com/wildlife-species-coho-salmon": {
   "file": "wildlife-species-coho-salmon.html",
@@ -15006,13 +15016,13 @@
  },
  "https://dipmapper.com/wildlife-species-common-bottlenose-dolphin": {
   "file": "wildlife-species-common-bottlenose-dolphin.html",
-  "lastmod": "2026-12-22",
-  "sig": "b00de29784807176568e"
+  "lastmod": "2026-12-26",
+  "sig": "8a97f917ecde40bf7e19"
  },
  "https://dipmapper.com/wildlife-species-common-dolphin": {
   "file": "wildlife-species-common-dolphin.html",
-  "lastmod": "2026-12-22",
-  "sig": "a909cc61ae5cec173be5"
+  "lastmod": "2026-12-26",
+  "sig": "4f7d5e36daf4abb8f20b"
  },
  "https://dipmapper.com/wildlife-species-common-guillemot": {
   "file": "wildlife-species-common-guillemot.html",
@@ -15026,13 +15036,13 @@
  },
  "https://dipmapper.com/wildlife-species-dugong": {
   "file": "wildlife-species-dugong.html",
-  "lastmod": "2026-12-22",
-  "sig": "d09f4f988ae418e7c0dc"
+  "lastmod": "2026-12-26",
+  "sig": "f533357a7b4c3d5f48e3"
  },
  "https://dipmapper.com/wildlife-species-dusky-dolphin": {
   "file": "wildlife-species-dusky-dolphin.html",
-  "lastmod": "2026-12-22",
-  "sig": "c45948ff9db00ba4d10e"
+  "lastmod": "2026-12-26",
+  "sig": "9c519445b8a726e45139"
  },
  "https://dipmapper.com/wildlife-species-fin-whale": {
   "file": "wildlife-species-fin-whale.html",
@@ -15041,8 +15051,8 @@
  },
  "https://dipmapper.com/wildlife-species-florida-manatee": {
   "file": "wildlife-species-florida-manatee.html",
-  "lastmod": "2026-12-21",
-  "sig": "367518036603f0a12f1c"
+  "lastmod": "2026-12-26",
+  "sig": "b9e7c77e447a0824a655"
  },
  "https://dipmapper.com/wildlife-species-franciscana": {
   "file": "wildlife-species-franciscana.html",
@@ -15056,18 +15066,18 @@
  },
  "https://dipmapper.com/wildlife-species-giant-manta-ray": {
   "file": "wildlife-species-giant-manta-ray.html",
-  "lastmod": "2026-12-22",
-  "sig": "4811121537caadfea31a"
+  "lastmod": "2026-12-26",
+  "sig": "29f45b90ec4da12fe1fa"
  },
  "https://dipmapper.com/wildlife-species-gray-seal": {
   "file": "wildlife-species-gray-seal.html",
-  "lastmod": "2026-12-22",
-  "sig": "2ad0df2188c2d1b943e0"
+  "lastmod": "2026-12-26",
+  "sig": "e57b28c4b37d1bf18cf2"
  },
  "https://dipmapper.com/wildlife-species-gray-whale": {
   "file": "wildlife-species-gray-whale.html",
-  "lastmod": "2026-12-22",
-  "sig": "b17c43d0d57dc714ddc8"
+  "lastmod": "2026-12-26",
+  "sig": "0c1329e0469e58691c55"
  },
  "https://dipmapper.com/wildlife-species-greater-flamingo": {
   "file": "wildlife-species-greater-flamingo.html",
@@ -15076,8 +15086,8 @@
  },
  "https://dipmapper.com/wildlife-species-green-turtle": {
   "file": "wildlife-species-green-turtle.html",
-  "lastmod": "2026-12-22",
-  "sig": "38c14b671f5cc3d117f3"
+  "lastmod": "2026-12-26",
+  "sig": "0b5b65cba4b11213e1c0"
  },
  "https://dipmapper.com/wildlife-species-guiana-dolphin": {
   "file": "wildlife-species-guiana-dolphin.html",
@@ -15101,13 +15111,13 @@
  },
  "https://dipmapper.com/wildlife-species-hawksbill-turtle": {
   "file": "wildlife-species-hawksbill-turtle.html",
-  "lastmod": "2026-12-22",
-  "sig": "bcd2c41c408e9978bf60"
+  "lastmod": "2026-12-26",
+  "sig": "a2fe7161bde28e5df89a"
  },
  "https://dipmapper.com/wildlife-species-hectors-dolphin": {
   "file": "wildlife-species-hectors-dolphin.html",
-  "lastmod": "2026-12-22",
-  "sig": "f03f8bd05640948eebe4"
+  "lastmod": "2026-12-26",
+  "sig": "f16e6ef337d8fe423fc4"
  },
  "https://dipmapper.com/wildlife-species-horned-puffin": {
   "file": "wildlife-species-horned-puffin.html",
@@ -15116,13 +15126,13 @@
  },
  "https://dipmapper.com/wildlife-species-humpback-whale": {
   "file": "wildlife-species-humpback-whale.html",
-  "lastmod": "2026-12-22",
-  "sig": "d25a836806ca4254b9cc"
+  "lastmod": "2026-12-26",
+  "sig": "adf0d292240a7a289697"
  },
  "https://dipmapper.com/wildlife-species-killer-whale": {
   "file": "wildlife-species-killer-whale.html",
-  "lastmod": "2026-12-22",
-  "sig": "33e3c6e3501a055a26c8"
+  "lastmod": "2026-12-26",
+  "sig": "59f9126f001504f63d1d"
  },
  "https://dipmapper.com/wildlife-species-leatherback-turtle": {
   "file": "wildlife-species-leatherback-turtle.html",
@@ -15136,13 +15146,13 @@
  },
  "https://dipmapper.com/wildlife-species-loggerhead-turtle": {
   "file": "wildlife-species-loggerhead-turtle.html",
-  "lastmod": "2026-12-22",
-  "sig": "d4a35671deeb77cf8eb2"
+  "lastmod": "2026-12-26",
+  "sig": "a335b4f387e33c4794bb"
  },
  "https://dipmapper.com/wildlife-species-minke-whale": {
   "file": "wildlife-species-minke-whale.html",
-  "lastmod": "2026-12-22",
-  "sig": "1ae1f152925d5b644553"
+  "lastmod": "2026-12-26",
+  "sig": "378df9a8298675eabe82"
  },
  "https://dipmapper.com/wildlife-species-northern-elephant-seal": {
   "file": "wildlife-species-northern-elephant-seal.html",
@@ -15156,8 +15166,8 @@
  },
  "https://dipmapper.com/wildlife-species-nz-fur-seal": {
   "file": "wildlife-species-nz-fur-seal.html",
-  "lastmod": "2026-12-22",
-  "sig": "c78a3e5b78b4102319f8"
+  "lastmod": "2026-12-26",
+  "sig": "ea98b41e2e11f4a32c43"
  },
  "https://dipmapper.com/wildlife-species-nz-sea-lion": {
   "file": "wildlife-species-nz-sea-lion.html",
@@ -15196,8 +15206,8 @@
  },
  "https://dipmapper.com/wildlife-species-reef-manta-ray": {
   "file": "wildlife-species-reef-manta-ray.html",
-  "lastmod": "2026-12-22",
-  "sig": "73888d05b6f44ea4e66e"
+  "lastmod": "2026-12-26",
+  "sig": "09632c223539425cca0a"
  },
  "https://dipmapper.com/wildlife-species-sea-otter": {
   "file": "wildlife-species-sea-otter.html",
@@ -15231,13 +15241,13 @@
  },
  "https://dipmapper.com/wildlife-species-sperm-whale": {
   "file": "wildlife-species-sperm-whale.html",
-  "lastmod": "2026-12-22",
-  "sig": "70c52d2bf21d9e0ad739"
+  "lastmod": "2026-12-26",
+  "sig": "35ba6a2c2130a36f196a"
  },
  "https://dipmapper.com/wildlife-species-spinner-dolphin": {
   "file": "wildlife-species-spinner-dolphin.html",
-  "lastmod": "2026-12-22",
-  "sig": "ffb62a59cf3b1259b789"
+  "lastmod": "2026-12-26",
+  "sig": "a3a747a5e275f71d6f5d"
  },
  "https://dipmapper.com/wildlife-species-steller-sea-lion": {
   "file": "wildlife-species-steller-sea-lion.html",
@@ -15256,8 +15266,8 @@
  },
  "https://dipmapper.com/wildlife-species-whale-shark": {
   "file": "wildlife-species-whale-shark.html",
-  "lastmod": "2026-12-22",
-  "sig": "0af9546cca3d29da85d8"
+  "lastmod": "2026-12-26",
+  "sig": "76f9c8f075be774c596b"
  },
  "https://dipmapper.com/wildlife-species-yellow-eyed-penguin": {
   "file": "wildlife-species-yellow-eyed-penguin.html",
