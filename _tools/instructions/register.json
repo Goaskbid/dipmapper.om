@@ -4168,6 +4168,71 @@
     ]
    ],
    "note": "The zip deploy collided with the workflow commit; I re-ran it – 24.9.63 is live (commit 2ddb467). The catch-up then failed because GitHub runners reach the download server over IPv6 without a route; fixed to use IPv4 with retries, and I start it myself after this upload."
+  },
+  {
+   "spec": "26 Dec 2026 09:36 – finish all open items",
+   "ref": "09:36",
+   "requirement": "Curated build now, not tonight",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/curate_osm.py",
+     "quantity AND quality"
+    ]
+   ],
+   "note": "Started the full refresh on GitHub myself at 09:39 (run 51922893810); it builds the 99,658 places and pictures and publishes them."
+  },
+  {
+   "spec": "26 Dec 2026 09:36 – finish all open items",
+   "ref": "09:36",
+   "requirement": "Catch-up of the missing countries running",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/catchup.py",
+     "IPv4"
+    ]
+   ],
+   "note": "Started at 09:37 (run 51922730524): the plan passed and 12 parallel jobs are reading the regions never read so far (incl. Spain, USA, China, India, Japan, Australia)."
+  },
+  {
+   "spec": "26 Dec 2026 09:36 – finish all open items",
+   "ref": "09:36",
+   "requirement": "Ontology navigation on every page",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "the ontology on every page"
+    ]
+   ],
+   "note": "Every page ends with “Explore by what you want to do”: Swim, Paddle, Dive, Sail, Boat trips, Warm water, Swim with wildlife, Night sky, In season now, Destinations, Countries, Your trips."
+  },
+  {
+   "spec": "26 Dec 2026 09:36 – finish all open items",
+   "ref": "09:36",
+   "requirement": "A long read for every destination",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/town_story.py",
+     "the long read for every destination"
+    ]
+   ],
+   "note": "Written nightly from the place’s own data: water places within 25 km, EU bathing-water classes, marinas, diving, sights, wildlife seasons, the night sky. Grows with the catch-up data; destinations with a hand-written chapter get it as “in numbers”."
+  },
+  {
+   "spec": "26 Dec 2026 09:36 – finish all open items",
+   "ref": "09:36",
+   "requirement": "Phones: tabs no longer take a third of the screen",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     ".dmTabs,.dmTabRow{position:static!important"
+    ]
+   ],
+   "note": "The tab bar scrolls away on phones instead of sticking."
   }
  ]
 }

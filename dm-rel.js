@@ -402,3 +402,15 @@ function start(){
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+/* 24.9.64: the ontology on every page – explore by what you want to do, by animal, by sky, by place and by season */
+(function(){var D=document;if(D.getElementById('hForm'))return;
+function go(){var m=D.querySelector('main');if(!m||D.querySelector('.dmOnt'))return;
+function ic(i){return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+i+'"/></svg>'}
+var A=[['swim','Swim','/spots?act=swim','#0891b2'],['kayak','Paddle','/spots?act=paddle','#ea580c'],['mask','Dive & snorkel','/spots?act=dive','#4338ca'],['boat','Sail','/sailing-explorer','#1e40af'],['ship','Boat trips','/spots?act=boat','#0f766e'],['spa','Warm water','/spots?act=special','#a35a14'],
+ ['binoculars','Swim with wildlife','/wildlife-encounters','#6741d9'],['moon','Night sky','/night-sky','#1c2a5e'],['calendar','In season now','/explore','#2b8a3e'],['city','Destinations','/waterfront-towns','#0b6e7f'],['map','Countries','/curated/','#475569'],['suitcase','Your trips','/trips','#c2410c']];
+var here=location.pathname.replace(/\.html$/,'');
+var s=D.createElement('nav');s.className='dmOnt';s.setAttribute('aria-label','Explore DipMapper');
+s.innerHTML='<p class="dmOntQ">Explore by what you want to do</p><div class="dmOntG">'+A.filter(function(a){return a[2].split('?')[0]!==here}).map(function(a){return '<a href="'+a[2]+'" style="--c:'+a[3]+'"><i>'+ic(a[0])+'</i><b>'+a[1]+'</b></a>'}).join('')+'</div>';
+m.appendChild(s)}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})();

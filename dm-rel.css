@@ -3102,3 +3102,11 @@ html:not(.dmSettled) body:has(#mapPanel){background:linear-gradient(180deg,#f7f4
 .dmPgG li b{font-size:13.5px;color:#06343c}.dmPgG li small{font-size:12px;color:#4b6268}
 .dmPgGx{position:absolute;top:10px;right:12px;background:none;border:0;color:#4b6268;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px}
 @media (max-width:760px){.dmPgG ol{grid-template-columns:1fr}.dmPgG{padding-right:56px}}
+.dmOnt{max-width:1200px;margin:28px auto 18px;padding:16px;border-radius:18px;background:#f2faf8;border:1px solid #d9ebe7;box-sizing:border-box}
+.dmOntQ{margin:0 0 10px;font:800 16px/1.3 var(--t-sans,Manrope,system-ui,sans-serif);color:#06343c}
+.dmOntG{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.dmOntG a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #e1efec;text-decoration:none;color:#06343c;min-width:0}
+.dmOntG i{flex:0 0 30px;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--c);font-style:normal}.dmOntG i .ic{width:16px;height:16px;color:#fff}
+.dmOntG b{font-size:13px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){.dmOntG{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:480px){.dmOntG{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.dmTabs,.dmTabRow{position:static!important;box-shadow:none}}
