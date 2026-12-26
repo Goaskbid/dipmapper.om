@@ -424,6 +424,21 @@ def run():
                 for o in grid.get((k[0] + dx, k[1] + dy), []):
                     if o is not r and km(r['la'], r['lo'], o['la'], o['lo']) <= 2: n += 1
         return n
+    # 24.9.73: value per place – every place names what is right next to it (other kinds within 3 km), so a list entry
+    # answers "what else can I do there" instead of only repeating its own name and town
+    SING = {'dive-centre': 'dive centre', 'dive-site': 'dive site', 'boat-rental': 'boat rental', 'sailing': 'sailing club', 'paddle-row': 'paddling', 'surf': 'surf spot', 'kite-wind': 'kite spot', 'wake': 'wakeboard park', 'shop': 'water-sports shop', 'marina': 'marina', 'swim': 'bathing place', 'pool': 'pool', 'waterpark': 'water park', 'thermal': 'thermal bath', 'ice': 'ice rink', 'fish-food': 'seafood restaurant', 'water-bar': 'bar by the water', 'ferry': 'ferry pier', 'slipway': 'slipway', 'wreck': 'wreck', 'water-eat': 'waterfront restaurant', 'wildlife': 'wildlife watching', 'water-stay': 'stay by the water', 'lighthouse': 'lighthouse', 'waterfall': 'waterfall', 'island': 'island', 'aquarium': 'aquarium', 'bay': 'bay', 'cape': 'cape', 'spring': 'spring', 'cave': 'cave', 'viewpoint': 'viewpoint', 'pier': 'pier', 'castle': 'castle', 'fishing': 'fishing spot', 'sauna': 'sauna', 'putin': 'canoe put-in'}
+    def near_line(r):
+        k = (round(r['la'] * 50), round(r['lo'] * 50)); best = {}
+        for dx in (-2, -1, 0, 1, 2):
+            for dy in (-2, -1, 0, 1, 2):
+                for o in grid.get((k[0] + dx, k[1] + dy), []):
+                    if o is r or o['c'] == r['c'] or o['n'] == r['n']: continue
+                    d = km(r['la'], r['lo'], o['la'], o['lo'])
+                    if d <= 3 and (o['c'] not in best or d < best[o['c']][0]): best[o['c']] = (d, o)
+        L = sorted(best.values(), key=lambda z: z[0])[:3]
+        if not L: return ''
+        f = lambda d: ('%d m' % (round(d * 10) * 100 or 100)) if d < 1 else '%.1f km' % d
+        return 'Close by: ' + '; '.join('%s (%s, %s)' % (o['n'], SING.get(o['c'], CAT[o['c']][0].lower()), f(d)) for d, o in L) + '.'
     pages = []; hub = []
     for cc, L in sorted(byc.items(), key=lambda z: -len(z[1])):
         if len(L) < 3: continue
@@ -438,7 +453,7 @@ def run():
                 for r in part: r['u'] = '/curated/%s#o-%s' % (ps, r['id'])
                 cards = []
                 for r in part:
-                    d, ctx = describe(r, towns, ram, bw, near_count(r)); cards.append(card(r, d, ctx))
+                    d, ctx = describe(r, towns, ram, bw, near_count(r)); nl = near_line(r); d = (d + ' ' + nl).strip() if nl else d; cards.append(card(r, d, ctx))
                 regions = collections.Counter(r['adm'] for r in sub if r['adm']).most_common(3)
                 web_n = sum(1 for r in sub if web(r['t'])); oh_n = sum(1 for r in sub if r['t'].get('opening_hours'))
                 title = '%s in %s%s' % (CAT[c][0], cn, '' if pi == 0 else ' (part %d)' % (pi + 1))
@@ -451,7 +466,7 @@ def run():
                        '<section class="khS"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book"/></svg> How this list is made</h2><p>Every place here is named in OpenStreetMap and carries enough facts there to help you decide – a website, phone, opening hours, operator, fee or access. DipMapper adds the context: the nearest town guide, the nearest official bathing water and its European Environment Agency rating, protected wetlands and other places close by. Facts can change; the operator\'s own page and local signs always win. Data: OpenStreetMap contributors, ODbL 1.0 – reuse it under that licence.</p></section>'
                 desc = ('%d %s in %s%s with opening hours, contacts, access and nearby context on a map – from OpenStreetMap.' % (len(part), CAT[c][0].lower(), cn, '' if pi == 0 else ', part %d' % (pi + 1)))[:168]
                 ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': len(part), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': r['n'], 'url': 'https://dipmapper.com' + r['u']} for i, r in enumerate(part[:50])]}
-                words = sorted(len(describe(r, towns, ram, bw, 0)[0].split()) for r in part)
+                words = sorted(len((describe(r, towns, ram, bw, 0)[0] + ' ' + near_line(r)).split()) for r in part)
                 thin = words[len(words) // 2] < 30  # median description under 30 words: kept for visitors, not offered to search engines
                 page(path, title[:68], desc, body, ld, noindex=thin); pages.append(path)
             tiles.append((c, nrec, '/curated/%s-%s' % (c, cs)))
@@ -463,7 +478,7 @@ def run():
                '<div class="cuK">' + ''.join('<p><b>%s</b><span>%s</span></p>' % (a, b) for a, b in [(len(L), 'places'), (len(tiles), 'kinds of place'), (len(set(r['adm'] for r in L)), 'regions')]) + '</div>' + \
                '<p class="lede">Where to dive, sail, paddle, surf, rent a boat or swim in %s – %d places with the facts you need, most of them in %s.</p>' % (E(cn), len(L), E(', '.join(x for x, _ in regions) or cn)) + tl + \
                '<section class="khS"><h2>%s at a glance</h2><p>%s</p></section>' % (E(cn), E(country_text(cn, L, cats, regions))) + \
-               (('<h2>More places in %s</h2><section>' % E(cn)) + ''.join(card(r, *describe(r, towns, ram, bw, near_count(r))) for r in left) + '</section>' if left else '')
+               (('<h2>More places in %s</h2><section>' % E(cn)) + ''.join(card(r, (describe(r, towns, ram, bw, near_count(r))[0] + ' ' + near_line(r)).strip(), describe(r, towns, ram, bw, near_count(r))[1]) for r in left) + '</section>' if left else '')
         page(cp, ('Water places in %s – dive, sail, paddle, swim' % cn)[:68], ('%d places to dive, sail, paddle, surf, rent a boat or swim in %s, on a map with hours, contacts and nearby context.' % (len(L), cn))[:168], body,
              {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Water places in ' + cn})
         pages.append(cp); hub.append((cs, cn, len(L), tiles))

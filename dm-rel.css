@@ -3431,4 +3431,7 @@ html:root body:has(#hMapLoc) .hHero .hLoc{display:none!important}
 html:root body .hHero .hTourL a{color:#e9fbf8!important;border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.08)!important;border-radius:var(--t-leafS)!important}
 html:root body .mrWaters{margin:22px 0}
 html:root body .mrWaters>.mrList{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+/* a place without a photo does not get a screen-high empty picture */
+html:root body .dmSpHero:not(:has(img)){height:200px!important;min-height:0!important;max-height:200px!important}
+html:root body .dmTA.page.hero,html:root body .thero .dmTA,html:root body .dmSpHd .dmTA{width:auto!important;max-width:max-content!important;display:inline-flex!important;align-self:flex-start!important;flex:0 0 auto!important}
 /*tide:end*/
