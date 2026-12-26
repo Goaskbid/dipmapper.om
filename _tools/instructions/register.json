@@ -4267,15 +4267,15 @@
   {
    "spec": "26 Dec 2026 09:56–09:58",
    "ref": "09:58",
-   "requirement": "Greyed items must not open a box when clicked (clarified 11:09)",
+   "requirement": "Greyed items stay clickable: clicking opens their box (clarified 11:27)",
    "status": "done",
    "evidence": [
     [
      "dm-rel.css",
-     "greyed pins are not clickable"
+     "greyed pins open their card when clicked"
     ]
    ],
-   "note": "Greyed pins no longer react to clicks or taps: no card opens; a click passes through to the map. Tested in ice mode."
+   "note": "A greyed pin opens its card when clicked or tapped; on hover it lights up and comes to the front. Tested in ice mode."
   },
   {
    "spec": "26 Dec 2026 09:56–09:58",
