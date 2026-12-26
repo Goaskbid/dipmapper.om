@@ -111,7 +111,7 @@ function compute(){view=P.filter(function(p){return(g==='all'||p._g===g)&&(!cc||
  S.textContent='Top '+view.length+' '+(g==='all'?(view.length===1?'place':'places'):(GROUPS.filter(function(x){return x[0]===g})[0]||['','',''])[2].toLowerCase())+(cc?' in '+cc:'')+(mode==='near'&&dest?' · nearest to '+dest[2]:mode==='near'&&me?' · nearest first':mode==='season'?' · in season in '+MON[NOWM-1]:' · editorial order');
  document.querySelectorAll('.xseg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mode)});
  document.querySelectorAll('.xchips button').forEach(function(b){b.classList.toggle('on',b.dataset.g===g);var k=b.dataset.g;if(!k||k==='all'||!(mode==='near'&&O())){b.hidden=false;b.removeAttribute('title');return}var n=0;P.forEach(function(p){if(p._g===k&&(!cc||p.c===cc)&&p.la!=null&&km(O()[0],O()[1],p.la,p.lo)<=250)n++});b.hidden=!n&&k!==g;b.title=n+' within 250 km'});
- drawMarks(true)}
+ view.forEach(function(p,i){p._r=i});drawMarks(true)}
 function more(){var n=Math.min(view.length,shown+(shown?24:12));L.insertAdjacentHTML('beforeend',view.slice(shown,n).map(function(p,i){return card(p,shown+i)}).join(''));shown=n;MORE.hidden=shown>=view.length;MORE.textContent='Show more ('+(view.length-shown)+' left)';photos();if(window.dmRiskBadges)dmRiskBadges(L)}
 MORE.onclick=more;
 /* photos (audited: within 40 km, title matches the place, no maps/flags/logos) */
@@ -133,7 +133,14 @@ function locate(ask){var M=$('#xLoc');if(!navigator.geolocation){M.textContent='
 /* map */
 function initMap(){var box=$('#xMap');if(!box||!window.maplibregl)return;try{var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0}catch(e){box.classList.add('off');return}
  map=new maplibregl.Map({container:box,style:'https://tiles.openfreemap.org/styles/liberty',center:me?[me[1],me[0]]:[20,20],zoom:me?7:1.3,attributionControl:{compact:true},cooperativeGestures:true});
- map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');map.on('load',function(){drawMarks(false);if(mode==='near')fitNear()});map.on('error',function(){})}
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');map.on('load',function(){drawMarks(false);if(mode==='near')fitNear()});
+ /* 24.9.66: zoom or drag the map and the places in the map view come first in the list – from the first card, not at the end */
+ map.on('moveend',function(e){if(!e||!e.originalEvent)return;var bb=map.getBounds(),z=map.getZoom();
+  var base=view.slice().sort(function(a,b){return(a._r||0)-(b._r||0)});
+  if(z<2.5){if(view._inMap){view=base;view._inMap=0;shown=0;L.innerHTML='';more();drawMarks(false)}return}
+  var inside=base.filter(function(p){return p.la!=null&&bb.contains([p.lo,p.la])});if(!inside.length)return;
+  view=inside.concat(base.filter(function(p){return inside.indexOf(p)<0}));view._inMap=1;shown=0;L.innerHTML='';more();
+  S.textContent=inside.length+(inside.length===1?' place':' places')+' in the map view first, then the rest ('+view.length+' in all)';drawMarks(false)});map.on('error',function(){})}
 function drawMarks(fit){if(!map)return;marks.forEach(function(m){m.remove()});marks=[];
  view.filter(function(p){return p.x!==2}).slice(0,250).forEach(function(p,i){if(p.la==null)return;var el=document.createElement('button');el.type='button';el.className='xmk'+(i<shown?' on':'');if(window.dmKindCol)el.style.setProperty('--mk',window.dmKindCol(p.a));el.textContent=p.i||'★';el.title=p.n;el.setAttribute('aria-label',p.n);
   el.onclick=function(ev){ev.stopPropagation();focus(p)};marks.push(new maplibregl.Marker({element:el}).setLngLat([p.lo,p.la]).addTo(map))});

@@ -75,9 +75,15 @@ def panel(c, grid):
     sv = ['<svg class="onG" viewBox="-90 0 %d %d" role="img" aria-label="%s and the %d places it connects to">' % (W + 180, H, E(c[2]), k)]
     for x, y, d, n, i in nodes:
         sv.append('<line data-t="%s" x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="%s" stroke-opacity=".38" stroke-width="%.1f"/>' % (n[1], cx, cy, x, y, TY[n[1]][2], max(1.2, 4 - d / 15)))
-    sv.append('<circle cx="%d" cy="%d" r="44" fill="#06343c"/><circle cx="%d" cy="%d" r="52" fill="none" stroke="#06343c" stroke-opacity=".15" stroke-width="8"/>' % (cx, cy, cx, cy))
-    nm = c[2] if len(c[2]) <= 18 else c[2][:17].rstrip() + '…'
-    sv.append('<text x="%d" y="%d" text-anchor="middle" class="onC">%s</text>' % (cx, cy + 4, E(nm)))
+    sv.append('<circle cx="%d" cy="%d" r="60" fill="#06343c"/><circle cx="%d" cy="%d" r="68" fill="none" stroke="#06343c" stroke-opacity=".15" stroke-width="8"/>' % (cx, cy, cx, cy))
+    # 24.9.66: the centre name wraps on up to three lines inside its circle instead of being cut off
+    words, lines = c[2].split(), ['']
+    for w in words:
+        if len(lines[-1]) + len(w) + 1 > 13 and lines[-1]: lines.append(w)
+        else: lines[-1] = (lines[-1] + ' ' + w).strip()
+    if len(lines) > 3: lines = lines[:3]; lines[2] = lines[2][:11].rstrip() + '…'
+    y0 = cy + 5 - (len(lines) - 1) * 8
+    sv.append('<text x="%d" y="%d" text-anchor="middle" class="onC">%s</text>' % (cx, y0, ''.join('<tspan x="%d" dy="%d">%s</tspan>' % (cx, 0 if k == 0 else 16, E(l)) for k, l in enumerate(lines))))
     for x, y, d, n, i in nodes:
         lab = n[2] if len(n[2]) <= 26 else n[2][:25].rstrip() + '…'
         right = x >= cx

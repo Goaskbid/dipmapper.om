@@ -10,6 +10,20 @@
     var s = D.getElementById('dmTourJs'); if (!s) { s = D.createElement('script'); s.id = 'dmTourJs'; s.src = '/dm-tour.js?v=' + (W.DM_TOUR_V || '0'); D.head.appendChild(s); }
     s.addEventListener('load', go);
   }
+  /* 24.9.66: every connection tells what the place is – the first real paragraph of its own entry (or its page description) */
+  var DC = {};
+  function desc(u) {
+    if (!u || u.charAt(0) !== '/') return Promise.resolve('');
+    var base = u.split('#')[0], h = u.split('#')[1];
+    if (!DC[base]) DC[base] = fetch(base).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); }).catch(function () { return null; });
+    return DC[base].then(function (doc) {
+      if (!doc) return '';
+      var el = h && doc.getElementById(h), ps = [].slice.call((el || doc.querySelector('main') || doc).querySelectorAll('p'));
+      var p = ps.filter(function (x) { var t = x.textContent.trim(); return t.length > 70 && !/cookie|©|licen[cs]e|ODbL|Photo:/i.test(t); })[0];
+      var t = p ? p.textContent.trim() : ((doc.querySelector('meta[name="description"]') || {}).content || '');
+      return t.length > 320 ? t.slice(0, 317).replace(/\s+\S*$/, '') + ' …' : t;
+    });
+  }
   function init(box) {
     if (box.__on) return; box.__on = 1;
     var rs = box.querySelector('.onRs'), svg = box.querySelector('.onG'); if (!rs || !svg) return;
@@ -29,6 +43,9 @@
       pane.querySelector('.onCl').innerHTML = '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + esc(c.dataset.ic) + '"/></svg>' + esc(c.dataset.k);
       pane.querySelector('h3').textContent = c.querySelector('b').textContent;
       pane.querySelector('p').textContent = c.querySelector('small').textContent;
+      var dp = pane.querySelector('.onDs'); if (!dp) { dp = D.createElement('p'); dp.className = 'onDs'; pane.querySelector('p').after(dp); }
+      dp.textContent = ''; var u = c.getAttribute('href'); dp.dataset.u = u;
+      desc(u).then(function (t) { if (dp.dataset.u === u) dp.textContent = t || ''; });
       pane.querySelector('.onGo').href = c.getAttribute('href');
       var v = vis(); pane.querySelector('.onNo').textContent = (v.indexOf(c) + 1) + ' of ' + v.length;
       var ph = pane.querySelector('.onPh'); ph.dataset.q = c.querySelector('b').textContent; ph.style.backgroundImage = ''; ph.classList.remove('ph'); ph.querySelector('.onCr').textContent = '';

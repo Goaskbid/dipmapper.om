@@ -32,6 +32,7 @@ def plan(n):
     due = [(r, i, u) for r, i, u in L if not st['done'].get(i) or not st.get('world', {}).get(i)]
     # never-read regions first, then regions without the world layer; spread continents across chunks
     due.sort(key=lambda x: (bool(st['done'].get(x[1])), x[0], x[1]))
+    n = 1   # 24.9.66: one polite job – Geofabrik refuses parallel downloads (12 jobs were all refused on 26 Dec)
     chunks = [[] for _ in range(n)]
     for k, d in enumerate(due): chunks[k % n].append([d[1], d[2]])
     os.makedirs('out', exist_ok=True)
@@ -41,6 +42,7 @@ def plan(n):
     print('chunks=' + json.dumps(keep))
     print('plan=' + json.dumps(chunks, separators=(',', ':')))
 
+REF = [0]
 def work(k, minutes=320):
     chunks = json.loads(os.environ['DM_PLAN'])
     T0 = time.time(); os.makedirs('out', exist_ok=True)
@@ -48,7 +50,17 @@ def work(k, minutes=320):
         if time.time() - T0 > minutes * 60: print('catch-up: time budget used, %s left for the nightly run' % i); break
         tmp = tempfile.mkdtemp(prefix='dmcu')
         try:
-            size = int(urllib.request.urlopen(urllib.request.Request(u, method='HEAD', headers={'User-Agent': preload.UA}), timeout=30).headers.get('Content-Length') or 0)
+            size = None
+            for t in range(3):   # refused: back off, the server limits how often one address may download
+                try: size = int(urllib.request.urlopen(urllib.request.Request(u, method='HEAD', headers={'User-Agent': preload.UA}), timeout=30).headers.get('Content-Length') or 0); break
+                except Exception as e:
+                    if 'refused' not in str(e) and '429' not in str(e) and '503' not in str(e): raise
+                    print('catch-up: %s refused, waiting %d s' % (i, 120 * (t + 1))); time.sleep(120 * (t + 1))
+            if size is None:
+                REF[0] += 1
+                if REF[0] >= 3: print('catch-up: the server keeps refusing – stopping, the rest waits for the next run'); break
+                continue
+            REF[0] = 0
             if size > preload.MAX_BYTES: print('catch-up: skip', i, size // 10**6, 'MB'); continue
             pbf = os.path.join(tmp, 'x.osm.pbf')
             with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': preload.UA}), timeout=900) as r, open(pbf, 'wb') as w:
@@ -62,7 +74,7 @@ def work(k, minutes=320):
             print('catch-up: %s failed - %s' % (i, str(e)[:120]))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
-        time.sleep(3)  # be gentle with the Geofabrik servers
+        time.sleep(12)  # be gentle with the Geofabrik servers: one download at a time, pauses between
 
 def merge(d):
     st = state(); n = 0

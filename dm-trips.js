@@ -108,6 +108,62 @@
       });
     });
   }
+  /* ---------- 24.9.66: wish list -> a plausible, doable holiday (days, budget per person, from where you live) ---------- */
+  // Rough daily cost per person by country (bed in a shared double room in a mid-range hotel, meals, local transport), EUR.
+  var DAY = {ch: 230, no: 200, is: 210, dk: 180, se: 170, fi: 160, ie: 160, gb: 160, lu: 160, nl: 150, be: 140, fr: 140, de: 130, at: 140, it: 130, mc: 260, us: 190, ca: 160, au: 160, nz: 150, jp: 140, sg: 170, ae: 170, il: 170,
+    es: 110, pt: 100, gr: 105, mt: 110, cy: 105, si: 100, hr: 105, cz: 85, ee: 95, lv: 85, lt: 80, pl: 80, sk: 85, hu: 80, me: 80, al: 65, ba: 65, rs: 65, bg: 65, ro: 70, tr: 75, ma: 70, tn: 60, eg: 65, jo: 95, mx: 95, cr: 110, cu: 85, do: 100, br: 90, ar: 80, cl: 95, pe: 75, co: 75, za: 85, ke: 100, tz: 110, mu: 140, sc: 190, mv: 260, th: 65, vn: 55, id: 60, ph: 60, my: 65, kh: 55, lk: 60, in: 55, cn: 85, kr: 110, tw: 100, fj: 150, pf: 260};
+  function dayCost(cc) { return DAY[String(cc || '').toLowerCase()] || 120; }
+  function travelCost(d) {   // return trip per person, EUR, by distance from home
+    if (d < 150) return {m: 'car or train', e: Math.round(d * 0.4), h: Math.max(1, Math.round(d / 80))};
+    if (d < 900) return {m: 'train or car', e: Math.round(60 + d * 0.22), h: Math.round(d / 95)};
+    if (d < 3500) return {m: 'flight', e: Math.round(180 + d * 0.08), h: Math.round(3 + d / 750)};
+    return {m: 'long-haul flight', e: Math.round(500 + d * 0.065), h: Math.round(4 + d / 800)};
+  }
+  function home() { try { var l = JSON.parse(localStorage.getItem('dm_loc') || 'null'); if (l && isFinite(l.la)) return l; } catch (e) {} return null; }
+  function design(wish, days, budget, month) {
+    var me = home(), pts = wish.filter(function (x) { return x.la != null; });
+    if (!pts.length) return {err: 'Put a few places on your wish list first – tap “Add to trip” or the heart on anything you like.'};
+    // regions: places within 250 km of a seed form one holiday region
+    var regions = [], used = {};
+    pts.forEach(function (p, i) {
+      if (used[i]) return; var R = [p]; used[i] = 1;
+      pts.forEach(function (q, j) { if (!used[j] && km(p.la, p.lo, q.la, q.lo) <= 250) { R.push(q); used[j] = 1; } });
+      regions.push(R);
+    });
+    var best = null;
+    regions.forEach(function (R) {
+      var cla = R.reduce(function (a, x) { return a + x.la; }, 0) / R.length, clo = R.reduce(function (a, x) { return a + x.lo; }, 0) / R.length;
+      var d = me ? km(me.la, me.lo, cla, clo) : 800, t = travelCost(d), travelDays = t.h > 6 ? 2 : t.h > 3 ? 1 : 0;
+      var cc = (R.filter(function (x) { return x.cc; })[0] || {}).cc, per = dayCost(cc);
+      var inS = month ? R.filter(function (x) { return !x.m || (x.m >> (month - 1) & 1); }) : R;
+      var stay = Math.max(1, days - travelDays), fit = Math.min(inS.length, stay * 2);
+      var cost = t.e + per * days + fit * 35;   // 35 EUR per activity on average (tickets, hire, boat)
+      var nights = days, afford = budget ? Math.min(days, Math.floor((budget - t.e) / (per + 15))) : days;
+      var score = fit * 10 - Math.max(0, cost - (budget || cost)) / 20 - travelDays * 3 + (inS.length === R.length ? 2 : 0);
+      if (!best || score > best.score) best = {R: inS.length ? inS : R, all: R, d: d, t: t, td: travelDays, per: per, cc: cc, cost: cost, stay: stay, fit: fit, score: score, afford: afford, cla: cla, clo: clo};
+    });
+    var b = best, plan = [], left = order(b.R).items.slice(0, b.stay * 2), dn = 1;
+    if (b.td) { plan.push({d: 1, t: 'Travel day: ' + b.t.m + ', about ' + b.t.h + ' h'}); dn = 2; }
+    var perDay = Math.max(1, Math.ceil(left.length / Math.max(1, b.stay)));
+    for (var i = 0; i < b.stay; i++) { var its = left.splice(0, perDay); plan.push({d: dn + i, its: its, t: its.length ? '' : 'Free day – swim, rest or explore the town'}); }
+    if (b.td > 1) plan.push({d: days, t: 'Travel home'});
+    var over = budget && b.cost > budget;
+    return {b: b, plan: plan, over: over, me: me};
+  }
+  function designerHTML(res, days, budget, ppl) {
+    if (res.err) return '<p class="dzMsg">' + esc(res.err) + '</p>';
+    var b = res.b, cn = b.cc ? '<img class="fl" src="/flags/' + esc(b.cc.toLowerCase()) + '.png" width="20" height="15" alt=""> ' : '';
+    var h = '<div class="dzRes"><h3>' + ic('sparkle') + ' Your holiday: ' + cn + esc(b.R[0].sub || b.R[0].w || b.R[0].n) + ' – ' + days + ' days</h3>';
+    h += '<p class="dzWhy">' + (res.me ? 'From ' + esc(res.me.name || 'your location') + ' it is about ' + fk(b.d) + ' – ' + esc(b.t.m) + ', roughly ' + b.t.h + ' h door to door each way. ' : 'Share your location for travel times and costs from home. ') +
+      'This region holds ' + b.all.length + ' of your wishes' + (b.R.length < b.all.length ? ' (' + b.R.length + ' in season in your month)' : '') + ', the most you can do in ' + days + ' days.</p>';
+    h += '<ol class="dzPlan">' + res.plan.map(function (p) { return '<li><b>Day ' + p.d + '</b>' + (p.its && p.its.length ? p.its.map(function (x) { return '<span>' + (x.u ? '<a href="' + esc(x.u) + '">' + esc(x.n) + '</a>' : esc(x.n)) + '</span>'; }).join('') : '<span class="dzT">' + esc(p.t) + '</span>'); }).join('') + '</ol>';
+    var tot = b.cost;
+    h += '<table class="dzCost"><tr><th>Travel there and back</th><td>€' + b.t.e.toLocaleString('en') + '</td></tr><tr><th>' + days + ' days on the ground (about €' + b.per + ' a day)</th><td>€' + (b.per * days).toLocaleString('en') + '</td></tr><tr><th>Activities (' + b.fit + ', about €35 each)</th><td>€' + (b.fit * 35).toLocaleString('en') + '</td></tr><tr class="t"><th>Per person</th><td>€' + tot.toLocaleString('en') + '</td></tr>' + (ppl > 1 ? '<tr><th>For ' + ppl + ' people</th><td>€' + (tot * ppl).toLocaleString('en') + '</td></tr>' : '') + '</table>';
+    h += res.over ? '<p class="dzWarn">' + ic('alert') + ' About €' + (tot - budget).toLocaleString('en') + ' over your budget of €' + budget.toLocaleString('en') + ' per person – with ' + Math.max(1, b.afford) + ' days it fits, or pick a cheaper month.</p>' : (budget ? '<p class="dzOk">' + ic('check') + ' Fits your budget of €' + budget.toLocaleString('en') + ' per person, with about €' + (budget - tot).toLocaleString('en') + ' to spare.</p>' : '');
+    h += '<p class="dzNote">Rough estimates per person for planning – a shared double room in a mid-range hotel, meals and local transport, typical prices for the country; flights and seasons vary a lot.</p>';
+    h += '<p class="tpShare"><button type="button" class="dzSave">' + ic('plus') + ' Make it my trip</button><button type="button" class="dzWa">' + ic('whatsapp') + ' Send the plan</button></p></div>';
+    return h;
+  }
   /* ---------- the trips page ---------- */
   function b64e(o) { var s = unescape(encodeURIComponent(JSON.stringify(o))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64d(s) { try { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
@@ -117,7 +173,7 @@
   function index() {
     if (IDX) return IDX;
     IDX = fetch('/home-index.json').then(function (r) { return r.ok ? r.json() : {p: []}; }).catch(function () { return {p: []}; }).then(function (j) {
-      var byU = {}, byN = {}; (j.p || []).forEach(function (p) { if (p.u) byU[p.u] = p; byN[String(p.n).toLowerCase()] = p; }); return {u: byU, n: byN};
+      var byU = {}, byN = {}; (j.p || []).forEach(function (p) { if (p.u) byU[p.u] = p; byN[String(p.n).toLowerCase()] = p; }); return {u: byU, n: byN, p: (j.p || []).filter(function (p) { return p.cc && isFinite(p.la); })};
     });
     return IDX;
   }
@@ -125,6 +181,7 @@
     var p = (it.u && ix.u[it.u.split('#')[0]]) || ix.n[it.n.toLowerCase()];
     var o = {}; for (var k in it) o[k] = it[k];
     if (p) { if (o.la == null) { o.la = p.la; o.lo = p.lo; } o.a = o.a || p.a; o.m = p.m; o.sub = p.sub; o.cc = p.cc; o.desc = p.w; if (!o.u) o.u = p.u || ''; }
+    if (!o.cc && o.la != null && ix.p) { var bd = 400, bc = ''; ix.p.forEach(function (q) { if (Math.abs(q.la - o.la) > 4 || Math.abs(q.lo - o.lo) > 5) return; var d = km(o.la, o.lo, q.la, q.lo); if (d < bd) { bd = d; bc = q.cc; } }); if (bc) o.cc = bc; }   // country from the nearest known place
     return o;
   }
   function order(items) {
@@ -197,6 +254,7 @@
           h += '<p class="tpShare"><button type="button" class="tpWa">' + ic('whatsapp') + ' Send via WhatsApp</button><button type="button" class="tpMail">' + ic('mail') + ' Email</button><button type="button" class="tpPic">' + ic('camera') + ' Share with photos</button><button type="button" class="tpCopy">' + ic('link') + ' Copy link</button>' + (shared ? '' : '<button type="button" class="tpDel">' + ic('trash') + ' Delete trip</button>') + '</p>';
         }
         h += '</div></section>';
+        if (!shared) h += '<section class="dzBox" aria-label="Design my holiday"><h2>' + ic('sparkle') + ' Design my holiday from the wish list</h2><p>Everything you have saved or added to any trip is your wish list. Say how long and how much – DipMapper picks the region where most of your wishes fit, plans the days and estimates the cost from where you live.</p><div class="dzF"><label>Days<input type="number" class="dzDays" min="2" max="30" value="' + (+t.days || 7) + '"></label><label>Budget per person (€)<input type="number" class="dzBud" min="200" step="50" value="1500"></label><label>People<input type="number" class="dzPpl" min="1" max="12" value="2"></label><button type="button" class="dzGo">' + ic('sparkle') + ' Design it</button></div><div class="dzOut"></div></section>';
         if (!its.length) h += '<div class="tpEmpty">' + ic('suitcase') + '<h3>This trip is still empty</h3><p>Tap <b>Add to trip</b> on any place, beach, dive site, restaurant, event or highlight. Combine a whale trip with a thermal bath and a harbour dinner – the trip shows them on one map, in a sensible order, with the months that suit all of them.</p><p class="tpGo"><a href="/highlights">' + ic('star') + ' Highlights of the world</a><a href="/top-water-experiences">' + ic('sparkle') + ' Top 200 experiences</a><a href="/events">' + ic('calendar') + ' Water events</a><a href="/night-sky">' + ic('moon') + ' Night sky</a></p></div>';
         if (!shared && saved.length) h += '<p class="tpSaved">' + ic('heart') + ' You also have ' + saved.length + ' saved ' + (saved.length === 1 ? 'place' : 'places') + '. <button type="button" class="tpImp">Add them to this trip</button> <a href="/saved">See saved places</a></p>';
         if (its.length) {
@@ -212,6 +270,19 @@
           }).join('') + '</div>';
         }
         root.innerHTML = h;
+        var dz = root.querySelector('.dzGo'); if (dz) dz.onclick = function () {
+          var s3 = load(), wish = [], seen = {};
+          s3.t.forEach(function (tr) { tr.items.forEach(function (x) { var k = x.n.toLowerCase(); if (!seen[k]) { seen[k] = 1; wish.push(x); } }); });
+          saved.forEach(function (x) { var k = String(x.t || '').toLowerCase(); if (k && !seen[k]) { seen[k] = 1; wish.push({n: x.t, u: x.u}); } });
+          var days = Math.max(2, Math.min(30, +root.querySelector('.dzDays').value || 7)), bud = +root.querySelector('.dzBud').value || 0, ppl = Math.max(1, +root.querySelector('.dzPpl').value || 1);
+          var out = root.querySelector('.dzOut'); out.innerHTML = '<p class="dzMsg">Designing …</p>';
+          index().then(function (ix2) {
+            var W2 = wish.map(function (x) { return enrich(x, ix2); }), res = design(W2, days, bud, +t.month || 0);
+            out.innerHTML = designerHTML(res, days, bud, ppl);
+            var sv = out.querySelector('.dzSave'); if (sv) sv.onclick = function () { var s4 = load(), id = 't' + Date.now().toString(36); var items = []; res.plan.forEach(function (p) { (p.its || []).forEach(function (x) { var c = clean(x); if (c) { c.d = p.d; items.push(c); } }); }); s4.t.push({id: id, name: 'Holiday: ' + (res.b.R[0].sub || res.b.R[0].n).slice(0, 40), items: items, days: days, month: +t.month || 0, from: ''}); s4.cur = id; save(s4); sync(); toast(ic('check') + ' Saved as a trip – set the first day and share it'); };
+            var wa2 = out.querySelector('.dzWa'); if (wa2) wa2.onclick = function () { var L = ['🌊 Holiday idea – ' + days + ' days', '']; res.plan.forEach(function (p) { L.push('Day ' + p.d + ': ' + ((p.its && p.its.length) ? p.its.map(function (x) { return x.n; }).join(', ') : p.t)); }); L.push('', 'About €' + res.b.cost.toLocaleString('en') + ' per person (estimate)', 'Planned with https://dipmapper.com/trips'); W.open('https://wa.me/?text=' + encodeURIComponent(L.join('\n')), '_blank', 'noopener'); };
+          });
+        };
         var mapBox = root.querySelector('.tpMap');
         if (mapBox) { mapBox._j = {cats: [['t', 'Trip stop', '#0b6e7f', 'suitcase']], ic: 'suitcase', col: '#0b6e7f', pts: o.items.filter(function (x) { return x.la != null; }).map(function (x, i) { return [(i + 1) + '. ' + x.n, x.la, x.lo, x.u || '#', 't', 'Trip stop', []]; })}; if (W.dmTabMapNow) W.dmTabMapNow(mapBox); }
         if (W.dmPhotosInit) W.dmPhotosInit();

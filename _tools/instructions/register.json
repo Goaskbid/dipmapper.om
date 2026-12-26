@@ -4233,6 +4233,165 @@
     ]
    ],
    "note": "The tab bar scrolls away on phones instead of sticking."
+  },
+  {
+   "spec": "26 Dec 2026 09:56–09:58",
+   "ref": "10:04",
+   "requirement": "Start page: when the map zooms in, the places show from the beginning, not only at the end",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "start page – every water place"
+    ],
+    [
+     "dm-home.js",
+     "places show while the map zooms in"
+    ]
+   ],
+   "note": "The start map now draws every water place DipMapper knows (beaches, lidos, marinas, boat hire, dive centres, waterfalls, cafés by the water …) from zoom 6 on, while it zooms – not only bars at zoom 10 at the end. The slow fly-in you asked for earlier stays; the places now appear during it and the list under the map updates while it flies. Tested: places around Meilen visible from zoom 6 during the fly-in; tapping one opens its card."
+  },
+  {
+   "spec": "26 Dec 2026 09:56–09:58",
+   "ref": "09:56",
+   "requirement": "To do: places in the map view come first when you zoom",
+   "status": "done",
+   "evidence": [
+    [
+     "explore.html",
+     "in the map view first"
+    ]
+   ],
+   "note": "Zoom or drag the To do map: the places in the map view move to the top of the list and onto the map; zoom back out and the editorial order returns. Tested: three zoom-ins over the Red Sea put Sharm el-Sheikh diving first (12 places in view, then the rest)."
+  },
+  {
+   "spec": "26 Dec 2026 09:56–09:58",
+   "ref": "09:58",
+   "requirement": "Greyed items remain clickable",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     ".eaPin.dim:hover"
+    ]
+   ],
+   "note": "Tested: a greyed pin in ice mode opens its card. On hover a greyed pin lights up and comes to the front, so you can see it is clickable."
+  },
+  {
+   "spec": "26 Dec 2026 09:56–09:58",
+   "ref": "09:56",
+   "requirement": "Explain what was done",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "09:56"
+    ]
+   ],
+   "note": "This report: every instruction with its status and the test behind it."
+  },
+  {
+   "spec": "26 Dec 2026 10:08–10:11",
+   "ref": "10:08",
+   "requirement": "Month by month: tap events, stars (Milky Way) or season and see the story with a picture",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "Month by month"
+    ]
+   ],
+   "note": "Tap a cell: the panel under the table tells the events of that month (what happens, where, dates, official site), the Milky Way month or why it is in season, with an audited photo. Tested on Lošinj: Festa del Redentore, June season, April Milky Way."
+  },
+  {
+   "spec": "26 Dec 2026 10:08–10:11",
+   "ref": "10:08",
+   "requirement": "Ontology: nicer, places with descriptions and pictures",
+   "status": "partial",
+   "evidence": [
+    [
+     "dm-onto.js",
+     "every connection tells what the place is"
+    ],
+    [
+     "_tools/onto_panel.py",
+     "centre name wraps"
+    ]
+   ],
+   "note": "Each connection now shows what the place is (the first real paragraph of its own entry) and a larger audited photo; the centre name wraps inside its circle instead of being cut off. A full visual redesign of the graph is still to come."
+  },
+  {
+   "spec": "26 Dec 2026 10:08–10:11",
+   "ref": "10:08",
+   "requirement": "All sites at least 4× the text",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/town_story.py",
+     "Facts and figures"
+    ],
+    [
+     "_tools/chapters/pick-dolphin-losinj.html",
+     "Blue World"
+    ]
+   ],
+   "note": "Hand-written chapters so far: Sharm/Naama Bay, Palma, Costa Maya, humpback whale, aquariums, the 2027 eclipse, Lošinj dolphins. Every destination also has its facts-and-figures section from the data. 4× text on every one of the 3,300 pages needs hand-written chapters page by page – continuing in waves, biggest pages first."
+  },
+  {
+   "spec": "26 Dec 2026 10:08–10:11",
+   "ref": "10:09",
+   "requirement": "Not a Baedeker, not well written",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/town_story.py",
+     "Facts and figures"
+    ]
+   ],
+   "note": "Agreed for the generated text: it is now labelled “Facts and figures” and no longer called a long read. The Baedeker standard is the hand-written chapters (7 so far, e.g. Lošinj dolphins today)."
+  },
+  {
+   "spec": "26 Dec 2026 10:08–10:11",
+   "ref": "10:09",
+   "requirement": "Wish list → the machine designs a doable holiday for time and budget per person, from my location",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-trips.js",
+     "wish list -> a plausible, doable holiday"
+    ]
+   ],
+   "note": "Trips page: days, budget per person, people → picks the region where most wishes fit, plans day by day (travel days included), estimates travel from your location, days on the ground by country price level and activities; says if it fits the budget; “Make it my trip” and “Send the plan”. Tested from Meilen: Red Sea, 7 days, €987 per person."
+  },
+  {
+   "spec": "26 Dec 2026 10:08–10:11",
+   "ref": "10:10",
+   "requirement": "WhatsApp and export anything with rich multimedia and a teaser",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "share anything"
+    ]
+   ],
+   "note": "Every card and every page has Share: a picture card (photo, title, teaser, dipmapper.com) goes straight to WhatsApp or any app on phones; on PC WhatsApp Web, e-mail, copy link or download the picture."
+  },
+  {
+   "spec": "26 Dec 2026 10:08–10:11",
+   "ref": "10:11",
+   "requirement": "Maps zoom out again after 5 s of inactivity",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "zoom out again after 5 s"
+    ],
+    [
+     "dm-disco.js",
+     "__idle"
+    ]
+   ],
+   "note": "Tested: marinas map 0.1 → 12 on hover → back to 0.1 after 5 s; atlas map 0.7 → 8 → 0.7. Dragging or zooming the map yourself keeps your view."
   }
  ]
 }

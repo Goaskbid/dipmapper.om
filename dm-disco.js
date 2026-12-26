@@ -138,7 +138,7 @@
       var r = e.target.closest('.dxR'); if (!r) return; var p = P[+r.dataset.i]; if (p) pick(p, true);
     });
     var hvR = null, hvT = 0;   /* 24.9.63: PC – resting on a row for half a second zooms the map to it */
-    if (W.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) { list.addEventListener('mouseover', function (e) { var r = e.target.closest('.dxR'); if (r === hvR) return; clearTimeout(hvT); hvR = r; if (!r) return; hvT = setTimeout(function () { var p = P[+r.dataset.i]; if (p) pick(p, true); }, 500); }); list.addEventListener('mouseleave', function () { clearTimeout(hvT); hvR = null; }); }
+    if (W.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) { list.addEventListener('mouseover', function (e) { var r = e.target.closest('.dxR'); if (r === hvR) return; clearTimeout(hvT); hvR = r; if (!r) return; hvT = setTimeout(function () { var p = P[+r.dataset.i]; var m = box._map; if (m && !m.__dmHome) m.__dmHome = {c: m.getCenter(), z: m.getZoom()}; if (p) pick(p, true); clearTimeout(box.__idle); box.__idle = setTimeout(function () { var m2 = box._map; if (m2 && m2.__dmHome) { try { m2.flyTo({center: m2.__dmHome.c, zoom: m2.__dmHome.z, duration: 900, essential: true}); } catch (e) {} m2.__dmHome = null; } }, 5000); }, 500); }); list.addEventListener('mouseleave', function () { clearTimeout(hvT); hvR = null; }); }
     list.addEventListener('dblclick', function (e) { var r = e.target.closest('.dxR'); if (!r) return; var p = P[+r.dataset.i]; if (p && p[3]) location.href = p[3]; });
     tools.querySelector('input').addEventListener('input', function () { q = this.value.trim().toLowerCase(); shown = 30; draw(); });
     tools.querySelector('.dxSort').addEventListener('click', function (e) {

@@ -115,7 +115,7 @@ def run():
             if sk.get('aurora') and sk['aurora'] != 'none': p.append('Northern lights: %s at this latitude.' % sk['aurora'])
             if p: S.append(('After dark', ' '.join(p)))
         if len(S) < 3: continue
-        title = ('The water around %s in numbers' % short) if key in hand else ('%s for water lovers: the long read' % short)
+        title = 'Facts and figures: the water around %s' % short
         body = ''.join('<h3>%s</h3><p>%s</p>' % (E(h), x) for h, x in S)
         blk = ('<!--dm-story--><section class="tbox w dmChapter dmStory" id="long-read" data-dm-section="Overview"><div class="chA"><h2>%s</h2>%s'
                '<p class="chSrc">Built from DipMapper\'s data for this place: OpenStreetMap contributors (ODbL), EU bathing-water reporting (EEA), DipMapper\'s marina, wildlife and night-sky registers. Updated every night.</p></div></section><!--/dm-story-->') % (E(title), body)
