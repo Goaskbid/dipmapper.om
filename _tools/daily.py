@@ -103,9 +103,9 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import count_sync; add('rankings.html', 'counts.json', *count_sync.run(), *count_sync.facts())
     import onto_panel; add(*onto_panel.run())
     import photo_audit; add('water/photo-audit.json', *photo_audit.run())  # 24.9.63: every picture audited against the picture standard
-    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'chapters.py', 'marinas_build.py', 'town_story.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
+    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'chapters.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'compact_facts.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
         _sp9.run([sys.executable, '_tools/' + _x, '.'], check=False)
-    add('water', 'sx', 'night-sky.html', 'wildlife-encounters.html', 'marinas.html', *(_g.glob('town-*.html') + _g.glob('wildlife-species-*.html') + _g.glob('palma.html')))
+    add('water', 'sx', 'p', 'curated', 'dm-rel.css', *_g.glob('*.js'), *_g.glob('js/*.js'), 'sailing-explorer.html', 'night-sky.html', 'wildlife-encounters.html', 'marinas.html', *_g.glob('pick-*.html'), *(_g.glob('town-*.html') + _g.glob('wildlife-species-*.html') + _g.glob('palma.html')))
     import dive_cond; add(*dive_cond.run())  # 24.9.49: dive conditions on every dive, snorkel and wreck page  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages
     import map_clean; add('sx', '_tools/map-check.json', *map_clean.run())
     try:

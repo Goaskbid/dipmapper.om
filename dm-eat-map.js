@@ -152,12 +152,12 @@
   function draw() {
     var v = view(); if (!v || !layer) return;
     var h = '', n = 0, cell = {}, G = v.z >= 15 ? 0 : 26;
-    function rank(x) { return (actOk(x.k) ? 0 : 6) + (x.k === 'fish' || x.k === 'bars' || x.k === 'beachbar' ? 0 : 2) + (x.near >= 0 && x.near <= 300 || x.wt ? 0 : 1); }
+    function rank(x) { return (actOk(x.k) ? 0 : 6) + (curAct() && GRP[x.k] !== 'water' ? 3 : 0) + (x.k === 'fish' || x.k === 'bars' || x.k === 'beachbar' ? 0 : 2) + (x.near >= 0 && x.near <= 300 || x.wt ? 0 : 1); }
     Object.keys(items).sort(function (a, b) { return rank(items[a]) - rank(items[b]); }).forEach(function (id) {
-      var x = items[id]; if (GOFF[GRP[x.k] || 'eat']) return; if (dupe(x.n) || (BATH.test(x.n) && (GRP[x.k] === 'water' || x.k === 'beachbar'))) return; var dim = !actOk(x.k); if (x.la < v.s || x.la > v.n || x.lo < v.wst || x.lo > v.e) return;
+      var x = items[id]; if (GOFF[GRP[x.k] || 'eat']) return; if (dupe(x.n) || (BATH.test(x.n) && (GRP[x.k] === 'water' || x.k === 'beachbar'))) return; var dim = !actOk(x.k), sec = !dim && !!curAct() && GRP[x.k] !== 'water';   /* 24.9.70: with an activity chosen, food, stays, sights and practical places stay small and underneath – the activity ranks highest */ if (x.la < v.s || x.la > v.n || x.lo < v.wst || x.lo > v.e) return;
       var p = P(x.la, x.lo, v.z), l = p[0] - v.x0, t = p[1] - v.y0; n++;
       if (G) { var c = Math.floor(l / G) + '_' + Math.floor(t / G); if (cell[c]) return; cell[c] = 1; }   /* one pin per small square until zoomed in: no pile-ups */
-      h += '<button type="button" class="eaPin k-' + x.k + (dim ? ' dim' : '') + '" data-id="' + E(id) + '" style="' + (GCOL[GRP[x.k]] && !/^(fish|bars|water)$/.test(x.k) ? 'background:' + GCOL[GRP[x.k]] + ';' : '') + 'left:' + l.toFixed(1) + 'px;top:' + t.toFixed(1) + 'px" aria-label="' + E(x.n) + '">' + ic((KIND[x.k] || KIND.food)[0]) + '</button>';
+      h += '<button type="button" class="eaPin k-' + x.k + (dim ? ' dim' : '') + (sec ? ' sec' : '') + '" data-id="' + E(id) + '" style="' + (GCOL[GRP[x.k]] && !/^(fish|bars|water)$/.test(x.k) ? 'background:' + GCOL[GRP[x.k]] + ';' : '') + 'left:' + l.toFixed(1) + 'px;top:' + t.toFixed(1) + 'px" aria-label="' + E(x.n) + '">' + ic((KIND[x.k] || KIND.food)[0]) + '</button>';
     });
     layer.innerHTML = h;
     return n;

@@ -4729,6 +4729,178 @@
     ]
    ],
    "note": "Kept: one report at 19:30."
+  },
+  {
+   "spec": "26 Dec 2026 20:09–21:05",
+   "ref": "20:56",
+   "requirement": "Focus first: the chosen activity always ranks highest on the live map",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-eat-map.js",
+     "the activity ranks highest"
+    ]
+   ],
+   "note": "With an activity chosen, food, stays, sights and practical places (hospital, police, pharmacy) are drawn small and underneath; the activity’s own places stay large on top."
+  },
+  {
+   "spec": "26 Dec 2026 20:09–21:05",
+   "ref": "20:57",
+   "requirement": "Start page map felt useless – anonymous dots",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "the dots say what they are"
+    ]
+   ],
+   "note": "Every dot now has a name card on hover and its name on the map from zoom 10; “This month” picks moved up right under the map."
+  },
+  {
+   "spec": "26 Dec 2026 20:09–21:05",
+   "ref": "20:59",
+   "requirement": "Thin pages (Top 200 under /p/) waste space",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/compact_facts.py",
+     "thin pages take less room"
+    ],
+    [
+     "_tools/chapters.py",
+     "the Top 200 pages live under /p/"
+    ],
+    [
+     "dm-rel.js",
+     "a live section that found nothing does not keep its space"
+    ]
+   ],
+   "note": "180 pages: short one-line sections become one compact fact grid; the generic “check with the operator” line is gone; boxes that found nothing fold away; the Top 200 pages are now first in the hourly chapter queue."
+  },
+  {
+   "spec": "26 Dec 2026 20:09–21:05",
+   "ref": "20:59",
+   "requirement": "Places: the switch showed at the window edge first",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "the place-type switch sits right beside the map"
+    ]
+   ],
+   "note": "The switch waits for the map and appears beside it."
+  },
+  {
+   "spec": "26 Dec 2026 20:09–21:05",
+   "ref": "21:01",
+   "requirement": "Nearest and In season can combine",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-disco.js",
+     "'In season' is a filter that combines with Best or Nearest"
+    ]
+   ],
+   "note": "“In season” is now a switch on top of Best or Nearest."
+  },
+  {
+   "spec": "26 Dec 2026 20:09–21:05",
+   "ref": "21:03",
+   "requirement": "Live map: a far-away card dragged the map to Italy",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "a card far away from what this map shows does not drag the map there"
+    ]
+   ],
+   "note": "Hovering a card more than 1,500 km from what the map shows no longer moves it; a map moved by a search never jumps back to an old view."
+  },
+  {
+   "spec": "26 Dec 2026 20:09–21:05",
+   "ref": "21:05",
+   "requirement": "Lists below the maps may stay – data and picture rich",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/marinas_build.py",
+     "mrAll\" open"
+    ]
+   ],
+   "note": "The marina cards (photo, berths, facilities, operator, region) are open again under the map."
+  },
+  {
+   "spec": "26 Dec 2026 20:09–21:05",
+   "ref": "21:05",
+   "requirement": "Visitors always see the latest version",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/bust.py",
+     "visitors always get the newest files"
+    ]
+   ],
+   "note": "Every stylesheet and script reference now carries its current content hash (3,291 files), renewed in every release and every night."
+  },
+  {
+   "spec": "26 Dec 2026 21:03–21:15",
+   "ref": "21:04",
+   "requirement": "Assume marinas imply good sailing and boating waters",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/marinas_build.py",
+     "where marinas gather, the water is good for sailing and boating"
+    ]
+   ],
+   "note": "256 sailing and boating waters found where four or more marinas lie within one area about 60 km across (Berlin lakes, Lake Constance, Lake Geneva, Côte d’Azur, Lake Garda, San Francisco Bay …): a layer switched on on the Sail and Marinas maps and 60 cards with marinas, berths and the largest harbour."
+  },
+  {
+   "spec": "26 Dec 2026 21:03–21:15",
+   "ref": "21:04",
+   "requirement": "We have too few places",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/rgload.py",
+     "the offline GeoNames lookup"
+    ],
+    [
+     "_tools/catchup.py",
+     "the cut-off regions first"
+    ]
+   ],
+   "note": "Tonight the directory grows from 10,504 to about 99,700 places in about 180 countries; the catch-up re-reads the 21 cut-off regions first and then the 443 regions not read yet."
+  },
+  {
+   "spec": "26 Dec 2026 21:03–21:15",
+   "ref": "21:03",
+   "requirement": "Live map: a diving place opened in kayak mode; towns “closest to you” instead of the place",
+   "status": "done",
+   "evidence": [
+    [
+     "js/act-dir.js",
+     "a link to a named place picks the activity from that place"
+    ],
+    [
+     "dm-ui.js",
+     "the towns are the ones closest to that place"
+    ]
+   ],
+   "note": "A link to a named place now picks the activity from the place (diving for North Male Atoll), and the beach towns below are the ones closest to that place. Tested: left-over kayak choice → dive."
+  },
+  {
+   "spec": "26 Dec 2026 21:03–21:15",
+   "ref": "21:08",
+   "requirement": "Baedeker in mind everywhere",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/chapters.py",
+     "the Top 200 pages live under /p/"
+    ]
+   ],
+   "note": "Hourly chapter runs, every fact checked by web search; Top 200 pages first."
   }
  ]
 }

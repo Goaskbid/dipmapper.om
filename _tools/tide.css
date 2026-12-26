@@ -156,3 +156,24 @@ html:root body article.wild-card .cardfoot button,html:root body article.wild-ca
 /* the weather strip in the live-map head: one tidy line, no stray rule */
 html:root body .mapHead{gap:14px!important;align-items:center!important}
 html:root body .mapHead>*{border-left:0!important;border-right:0!important}
+/* focus first: the chosen activity's places rank highest on the live map; everything else is small and underneath */
+html:root body #map .eaPin.sec{transform:rotate(-45deg) scale(.56)!important;opacity:.72;z-index:0!important;box-shadow:none!important}
+html:root body #map .eaPin.sec:hover,html:root body #map .eaPin.sec:focus{transform:rotate(-45deg) scale(.9)!important;opacity:1;z-index:6!important}
+html:root body #map .eaLayer{z-index:1}
+html:root body #map .maplibregl-marker{z-index:3}
+html:root body #map .maplibregl-marker:hover{z-index:7}
+html:root body .dmTip .maplibregl-popup-content{padding:7px 11px!important;border-radius:10px 4px 10px 4px!important;font:600 13px Manrope,system-ui,sans-serif;color:#06343c;pointer-events:none}
+html:root body .dmTip .maplibregl-popup-content small{display:block;font-weight:500;color:#557079;font-size:11.5px}
+html:root body .dmTip .maplibregl-popup-tip{display:none}
+/* the switch never shows at the window edge first: it waits for the map and appears beside it */
+@media (min-width:1280px){html:root body:has(.dmTabMap) .dmPlSw:not(.dxGridSw>.dmPlSw){visibility:hidden!important}}
+/* compact fact grid for short facts (thin pages scroll less) */
+html:root body dl.dmFactsG{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 18px}
+html:root body dl.dmFactsG>div{background:var(--t-glass);border:1px solid rgba(255,255,255,.85);outline:1px solid var(--t-hair);outline-offset:-1px;border-radius:16px 5px 16px 5px;padding:10px 14px}
+html:root body dl.dmFactsG dt{font:800 11.5px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--t-lag2);margin:0 0 4px}
+html:root body dl.dmFactsG dd{margin:0;font-size:15px;line-height:1.45;color:var(--t-ink)}
+/* start page hero: one "Use my location" (on the map), readable secondary links */
+html:root body:has(#hMapLoc) .hHero .hLoc{display:none!important}
+html:root body .hHero .hTourL a{color:#e9fbf8!important;border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.08)!important;border-radius:var(--t-leafS)!important}
+html:root body .mrWaters{margin:22px 0}
+html:root body .mrWaters>.mrList{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}

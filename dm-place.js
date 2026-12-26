@@ -4,7 +4,7 @@ window.dmTabData = window.dmTabData || function (box) {
   if (box._jp) return box._jp;
   box._jp = fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     if (!box.dataset.src2) return j;
-    return fetch(box.dataset.src2).then(function (r) { return r.json(); }).then(function (k) { (k.cats || []).forEach(function (c) { c = c.slice(); c[4] = 'off'; (j.cats = j.cats || []).push(c); box._on = box._on || {}; box._on[c[0]] = false; }); j.pts = (j.pts || []).concat(k.pts || []); return j; }).catch(function () { return j; });
+    return fetch(box.dataset.src2).then(function (r) { return r.json(); }).then(function (k) { (k.cats || []).forEach(function (c) { c = c.slice(); c[4] = c[4] === 'on' ? 'on' : 'off'; (j.cats = j.cats || []).push(c); box._on = box._on || {}; if (c[4] === 'off') box._on[c[0]] = false; }); j.pts = (j.pts || []).concat(k.pts || []); return j; }).catch(function () { return j; });
   });
   return box._jp;
 };

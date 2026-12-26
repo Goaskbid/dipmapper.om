@@ -72,7 +72,44 @@ def run():
         return t[:1].upper() + t[1:]
     pts = [[m['n'], m['la'], m['lo'], '#' + m['id'] if (m['cap'] or m['wiki'] or len(m['f']) >= 2) else '#', m['k'], dict((c[0], c[1]) for c in cats)[m['k']], [], (m.get('cc') or '').lower(),
             ' · '.join(x for x in dict.fromkeys((m['city'], m['r'], CN.get(m.get('cc', ''), ''))) if x), None, ptxt(m)] for m in rows]
+    # 24.9.73: where marinas gather, the water is good for sailing and boating – every cluster of 4+ harbours within ~20 km
+    # becomes a 'sailing and boating water' on the map (switched on by default on the Sail page) and a card on both pages
+    import collections as _c
+    G = _c.defaultdict(list)
+    for m in rows: G[(round(m['la'] / .18), round(m['lo'] / .25))].append(m)
+    waters, used = [], set()
+    for k in sorted(G, key=lambda k: -len(G[k])):
+        if k in used: continue
+        grp = [m for dk in (-1, 0, 1) for dl in (-1, 0, 1) if (k[0] + dk, k[1] + dl) not in used for m in G.get((k[0] + dk, k[1] + dl), [])]
+        if len(grp) < 4: continue
+        for dk in (-1, 0, 1):
+            for dl in (-1, 0, 1): used.add((k[0] + dk, k[1] + dl))
+        la = sum(m['la'] for m in grp) / len(grp); lo = sum(m['lo'] for m in grp) / len(grp)
+        towns = _c.Counter(m['city'] for m in grp if m.get('city'))
+        big = max(grp, key=lambda m: m['cap'])
+        berths = sum(m['cap'] for m in grp)
+        name = (towns.most_common(1)[0][0] if towns else big['n'])
+        waters.append({'n': name, 'la': round(la, 4), 'lo': round(lo, 4), 'k': len(grp), 'b': berths, 'big': big, 'r': big.get('r', ''), 'cc': big.get('cc', ''),
+                       'towns': [t for t, _ in towns.most_common(4)]})
+    waters.sort(key=lambda w: (-w['k'], -w['b']))
+    for i, w in enumerate(waters): w['id'] = 'sw%d' % i
+    def wtxt(w):
+        t = '%d marinas and boat harbours in an area about 60 km across' % w['k']
+        if w['b']: t += ', at least %s berths' % format(w['b'], ',')
+        if w['big']['cap']: t += '; the largest is %s (%s berths)' % (w['big']['n'], format(w['big']['cap'], ','))
+        return t + '. Harbours this close together mean sheltered, well-served water for sailing and boating.'
+    cats.append(['sw', 'Sailing and boating water (4+ marinas)', '#0e7490', 'ship', 'on'])
+    pts += [['Sailing and boating around ' + w['n'], w['la'], w['lo'], '#' + w['id'], 'sw', 'Sailing and boating water', [], (w['cc'] or '').lower(),
+             ' · '.join(x for x in dict.fromkeys((', '.join(w['towns'][:3]), w['r'], CN.get(w['cc'], ''))) if x), None, wtxt(w)] for w in waters]
     json.dump({'cats': cats, 'ic': 'ship', 'col': '#1e40af', 'pts': pts}, open(P('sx', 'm-marinas.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    def wcard(w):
+        return ('<article class="hlC mrC mrW" id="%s" data-la="%s" data-lo="%s"><h3>Sailing and boating around %s</h3><small class="kind">Sailing water%s</small>'
+                '<ul class="mrF"><li>%s<b>%d</b> marinas and harbours</li>%s<li>%sLargest: %s</li></ul><p class="mrL"><a href="/spots?lat=%s&amp;lon=%s&amp;act=boat">%s Live wind and the boating map</a></p></article>') % (
+            w['id'], w['la'], w['lo'], E(w['n']), (' · ' + E(' · '.join(x for x in (w['r'], CN.get(w['cc'], '')) if x))) if (w['r'] or w['cc']) else '', ic('ship'), w['k'],
+            ('<li>%s<b>%s</b> berths recorded</li>' % (ic('check'), format(w['b'], ','))) if w['b'] else '', ic('shield'), E(w['big']['n']), w['la'], w['lo'], ic('map'))
+    swblk = ('<section class="mrWaters" id="sailing-waters"><h2>%s Sailing and boating waters: %d areas where the harbours are</h2>'
+             '<p>Where four or more marinas sit within one area about 60 km across, the water is sheltered, served and sailed. These are the %d busiest harbour areas we know, each with its marinas, berths and the largest harbour.</p>'
+             '<div class="enList mrList">%s</div></section>') % (ic('ship'), len(waters), min(len(waters), 60), ''.join(wcard(w) for w in waters[:60])) if waters else ''
     charts = ''
     if cc: charts += dmchart.box('Marinas by country', dmchart.ranked([(CN.get(k, k), v) for k, v in cc.most_common(12)], 'Marinas by country', n=12), 'Marinas and boat harbours on the map, by country.')
     bigr = [(m['n'], m['cap']) for m in rows if m['cap']][:12]
@@ -119,7 +156,7 @@ def run():
             ''
             ''
             '<p class="enLead">%s marinas and boat harbours – %s large ones with 300 berths or more, %s with their facilities mapped. Tap any marina on the map or in the list for its card: berths, guest berths, shore power, fuel, showers and who runs them. On the live map, choose <b>Sail</b> to see marinas, sailing schools and slipways around you.</p>'
-            '<details class="mrAll"><summary>%s All %s marina cards – berths, facilities, operators</summary><div class="enList mrList">%s</div></details>%s%s</div></main>') % (ic('map'), format(len(rows), ','), format(nb, ','), format(nf, ','), ic('ship'), len(known), ''.join(card(m) for m in known), charts, guide)
+            '%s<details class="mrAll" open><summary>%s All %s marina cards – berths, facilities, operators</summary><div class="enList mrList">%s</div></details>%s%s</div></main>') % (ic('map'), format(len(rows), ','), format(nb, ','), format(nf, ','), swblk, ic('ship'), len(known), ''.join(card(m) for m in known), charts, guide)
     open(P('marinas.html'), 'w', encoding='utf8').write(head + main + foot)
     # the Sail tab (sailing-explorer) gets every marina on its own map, the biggest ones, and the way into the marina guide
     sx = P('sailing-explorer.html')
@@ -128,8 +165,8 @@ def run():
         big = [m for m in rows if m['cap']][:8]
         blk = ('<!--dm-mar--><section class="tbox w dmMar" id="marinas"><h2>%s Marinas and harbours: %s on the map</h2>'
                '<p>Every marina and boat harbour we know, with berths, guest berths, shore power, fuel and showers where they are recorded – and the rules for arriving by boat. Switch on <b>marinas</b> in the map above – one map for sailing spots and harbours.</p>'
-               '<details class="mrAll"><summary>%s The %d largest marinas as cards</summary><div class="mrList">%s</div></details>%s<p class="mrMore"><a class="dmMiniB" href="/marinas">%s All marinas, facilities and harbour rules</a></p></section><!--/dm-mar-->') % (
-            ic('ship'), format(len(rows), ','), ic('ship'), len(big), ''.join(card(m) for m in big), charts, ic('arrow'))
+               '%s<details class="mrAll" open><summary>%s The %d largest marinas as cards</summary><div class="mrList">%s</div></details>%s<p class="mrMore"><a class="dmMiniB" href="/marinas">%s All marinas, facilities and harbour rules</a></p></section><!--/dm-mar-->') % (
+            ic('ship'), format(len(rows), ','), swblk, ic('ship'), len(big), ''.join(card(m) for m in big), charts, ic('arrow'))
         t = re.sub(r'<section class="dmTabMap" data-src="/sx/m-marinas.json".*?</section>', '', t, flags=re.S)   # the old second map
         t = re.sub(r'(<section class="dmTabMap" data-src="[^"]+")(?: data-src2="[^"]*")?', r'\1 data-src2="/sx/m-marinas.json"', t, count=1)
         i = t.find('id="where"'); m2 = re.search(r'<section class="dmTabMap.*?</section>', t, re.S)

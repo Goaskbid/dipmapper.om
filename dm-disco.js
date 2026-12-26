@@ -4,7 +4,7 @@ window.dmTabData = window.dmTabData || function (box) {
   if (box._jp) return box._jp;
   box._jp = fetch(box.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     if (!box.dataset.src2) return j;
-    return fetch(box.dataset.src2).then(function (r) { return r.json(); }).then(function (k) { (k.cats || []).forEach(function (c) { c = c.slice(); c[4] = 'off'; (j.cats = j.cats || []).push(c); box._on = box._on || {}; box._on[c[0]] = false; }); j.pts = (j.pts || []).concat(k.pts || []); return j; }).catch(function () { return j; });
+    return fetch(box.dataset.src2).then(function (r) { return r.json(); }).then(function (k) { (k.cats || []).forEach(function (c) { c = c.slice(); c[4] = c[4] === 'on' ? 'on' : 'off'; (j.cats = j.cats || []).push(c); box._on = box._on || {}; if (c[4] === 'off') box._on[c[0]] = false; }); j.pts = (j.pts || []).concat(k.pts || []); return j; }).catch(function () { return j; });
   });
   return box._jp;
 };
@@ -72,7 +72,7 @@ window.dmTabData = window.dmTabData || function (box) {
     var hd = box.querySelector('.tmHd') || head;
     if (hd && hd.parentNode === box) hd.insertAdjacentElement('afterend', tools); else box.insertBefore(tools, grid);
     if (bar) tools.insertAdjacentElement('afterend', bar);
-    var P = [], sel = null, sort = 'best', q = '', here = me(), fon = {};
+    var P = [], sel = null, sort = 'best', ins = false, q = '', here = me(), fon = {};   /* 24.9.70: 'In season' is a filter that combines with Best or Nearest */
     function dedupe(t) { var seen = {}; return t.split(' · ').filter(function (x) { x = x.trim().toLowerCase(); if (!x || seen[x]) return false; seen[x] = 1; return true; }).join(' · '); }
     function ohBadge(p) {
       var f = p[11]; if (!f) return '';
@@ -109,7 +109,7 @@ window.dmTabData = window.dmTabData || function (box) {
     var shown = 30;
     function view() {
       var v = P.filter(function (p) { return (!q || (p[0] + ' ' + (p[5] || '') + ' ' + (p._cn || '') + ' ' + (p[8] || '') + ' ' + ((p._c && p._c.sub) || '')).toLowerCase().indexOf(q) >= 0) && (!box._on || !p[4] || box._on[p[4]] !== false) && facet(p); });
-      if (sort === 'season') v = v.filter(function (p) { return p[6] && p[6].indexOf(NOW) >= 0; });
+      if (ins) v = v.filter(function (p) { return p[6] && p[6].indexOf(NOW) >= 0; });
       if (sort === 'near' && here) { v.forEach(function (p) { p._d = km(here[0], here[1], p[1], p[2]); }); v.sort(function (a, b) { return a._d - b._d; }); }
       else { v.forEach(function (p) { p._d = null; }); v.sort(function (a, b) { return a._o - b._o; }); }
       return v;
@@ -117,9 +117,9 @@ window.dmTabData = window.dmTabData || function (box) {
     function draw() {
       var v = view();
       list.innerHTML = v.slice(0, shown).map(row).join('') + (v.length > shown ? '<button type="button" class="dxMore">Show ' + Math.min(30, v.length - shown) + ' more of ' + (v.length - shown) + '</button>' : '') + (v.length ? '' : '<p class="dxNone">Nothing matches – clear the search or switch a kind back on.</p>');
-      tools.querySelector('.dxN').textContent = v.length.toLocaleString('en') + (v.length === 1 ? ' place' : ' places') + (sort === 'season' ? ' in season in ' + MN[NOW - 1] : '');
+      tools.querySelector('.dxN').textContent = v.length.toLocaleString('en') + (v.length === 1 ? ' place' : ' places') + (ins ? ' in season in ' + MN[NOW - 1] : '');
       thumbs();
-      if (box._map && box._map.getSource && box._map.getSource('tm') && (q || sort === 'season' || anyF())) {
+      if (box._map && box._map.getSource && box._map.getSource('tm') && (q || ins || anyF())) {
         var ids = {}; v.forEach(function (p) { ids[p[3] + '|' + p[0]] = 1; });
         try { box._map.setFilter('tm', ['in', ['concat', ['get', 'u'], '|', ['get', 'n']], ['literal', Object.keys(ids)]]); } catch (e) {}
       } else if (box._map && box._map.getLayer && box._map.getLayer('tm')) { try { box._map.setFilter('tm', null); } catch (e) {} }
@@ -151,13 +151,15 @@ window.dmTabData = window.dmTabData || function (box) {
     list.addEventListener('dblclick', function (e) { var r = e.target.closest('.dxR'); if (!r) return; var p = P[+r.dataset.i]; if (p && p[3]) location.href = p[3]; });
     tools.querySelector('input').addEventListener('input', function () { q = this.value.trim().toLowerCase(); shown = 30; draw(); });
     tools.querySelector('.dxSort').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return; sort = b.dataset.s;
-      [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.s === 'season') { ins = !ins; b.classList.toggle('on', ins); b.setAttribute('aria-pressed', String(ins)); shown = 30; draw(); return; }
+      sort = b.dataset.s;
+      [].forEach.call(this.querySelectorAll('button'), function (x) { if (x.dataset.s !== 'season') x.classList.toggle('on', x === b); });
       if (sort === 'near' && !here) {
         b.disabled = true; b.textContent = 'Locating …';
         if (!navigator.geolocation) { b.disabled = false; b.textContent = 'Nearest'; return; }
         navigator.geolocation.getCurrentPosition(function (pos) { here = [pos.coords.latitude, pos.coords.longitude]; try { localStorage.setItem('dm_loc', JSON.stringify({la: here[0], lo: here[1], t: Date.now()})); } catch (e2) {} b.disabled = false; b.textContent = 'Nearest'; shown = 30; draw(); var v = view(); if (v[0]) pick(v[0], true); },
-          function () { b.disabled = false; b.textContent = 'Nearest'; sort = 'best'; [].forEach.call(tools.querySelectorAll('.dxSort button'), function (x) { x.classList.toggle('on', x.dataset.s === 'best'); }); draw(); }, {timeout: 9000, maximumAge: 6e5});
+          function () { b.disabled = false; b.textContent = 'Nearest'; sort = 'best'; [].forEach.call(tools.querySelectorAll('.dxSort button'), function (x) { if (x.dataset.s !== 'season') x.classList.toggle('on', x.dataset.s === 'best'); }); draw(); }, {timeout: 9000, maximumAge: 6e5});
         return;
       }
       shown = 30; draw();
@@ -167,7 +169,7 @@ window.dmTabData = window.dmTabData || function (box) {
       var m = box._map; if (!m || m.__dx) return; m.__dx = 1;
       setTimeout(function () { try { m.resize(); } catch (e) {} }, 50);
       m.on('click', 'tm', function (e) { var f = e.features && e.features[0]; if (!f) return; var p = P.filter(function (x) { return x[0] === f.properties.n && (x[3] || '') === (f.properties.u || ''); })[0]; if (p) { var v = view(), i = v.indexOf(p); if (i >= shown) { shown = i + 10; draw(); } pick(p, false); } });
-      if (q || sort === 'season') draw();
+      if (q || ins) draw();
     }
     box.addEventListener('dm:tm-ready', link);
     (window.dmTabData ? window.dmTabData(box) : fetch(box.dataset.src).then(function (r) { return r.json(); })).then(function (j) {

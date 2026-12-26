@@ -9,12 +9,13 @@ def run():
     ch = []
     for f in sorted(glob.glob(os.path.join(R, '_tools', 'chapters', '*.html'))):
         page = os.path.join(R, os.path.basename(f))
+        if not os.path.exists(page): page = os.path.join(R, 'p', os.path.basename(f))   # 24.9.70: the Top 200 pages live under /p/
         if not os.path.exists(page): continue
         body = open(f, encoding='utf8').read().strip()
         blk = '<!--dm-chapter--><section class="tbox w dmChapter" id="guide" data-dm-section="Overview"><div class="chA">%s</div></section><!--/dm-chapter-->' % body
         s = open(page, encoding='utf8').read()
         s2 = re.sub(r'<!--dm-chapter-->.*?<!--/dm-chapter-->', '', s, flags=re.S)
-        m = re.search(r'<section class="tbox[^"]*"[^>]*>(?:(?!</section>).)*?(?:At a glance|Beaches and water)', s2, re.S) or re.search(r'<section class="tbox', s2) or re.search(r'</main>', s2)
+        m = re.search(r'<section class="tbox[^"]*"[^>]*>(?:(?!</section>).)*?(?:At a glance|Beaches and water)', s2, re.S) or re.search(r'<section class="tbox', s2) or re.search(r'<section class="dCondBox', s2) or re.search(r'</main>', s2)
         if not m: continue
         k = m.start()
         for mk in re.finditer(r'<!--(dm-[a-z]+)-->', s2[:k]):   # never inside another generator's block
@@ -26,6 +27,6 @@ def run():
             if e2 < 0: break
             k = e2 + len('<!--/%s-->' % mm.group(1))
         s2 = s2[:k] + blk + s2[k:]
-        if s2 != s: open(page, 'w', encoding='utf8').write(s2); ch.append(os.path.basename(page))
+        if s2 != s: open(page, 'w', encoding='utf8').write(s2); ch.append(os.path.relpath(page, R))
     print('chapters: %d pages' % len(ch)); return ch
 if __name__ == '__main__': run()
