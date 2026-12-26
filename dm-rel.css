@@ -2973,3 +2973,23 @@ html body #resultsPanel.dmHoldList{overscroll-behavior:contain;scrollbar-width:t
 /* 24.9.58 one back-to-top button only; place-card buttons wrap instead of running past the card */
 html body:has(#dmBackTop,.dmBackTop) #dmToTop,html body:has(#dmBackTop,.dmBackTop) .dmToTop{display:none!important}
 html body .dmAcard .dmAacts{flex-wrap:wrap!important;min-width:0}html body .dmAcard .dmAacts>*{min-width:0}
+/* 24.9.62 live map: an open card always sits above every pin, label and layer; bigger tap areas; water-activity pins told apart by colour and shape */
+html body #map .eaSheet,html body .dmStarPop,html body .dmPoiPop{z-index:900!important}
+html body #map .eaPin::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+html body #map .dmWQd::after{content:"";position:absolute;inset:-11px;border-radius:50%}
+html body #map .dmWQd{position:absolute}
+html body #map .eaPin.k-divecentre,html body #map .eaPin.k-divesite{background:linear-gradient(135deg,#d62828 0 36%,#fff 36% 64%,#d62828 64%)!important;border-radius:3px!important;border-color:#fff!important}
+html body #map .eaPin.k-divecentre .ic,html body #map .eaPin.k-divesite .ic{color:#5a0b0b;filter:drop-shadow(0 0 1px #fff)}
+html body #map .eaPin.k-ferry{background:#1d3557!important;border-radius:50% 50% 50% 4px}
+html body #map .eaPin.k-marina{background:#3a6ea5!important}
+html body #map .eaPin.k-boathire{background:#0096c7!important}
+html body #map .eaPin.k-sailing{background:#4361ee!important}
+html body #map .eaPin.k-paddlehire,html body #map .eaPin.k-watersports{background:#2a9d8f!important}
+html body #map .eaPin.k-paddleclub{background:#52796f!important}
+html body #map .eaPin.k-surfschool{background:#f4a261!important}
+html body #map .eaPin.k-kite{background:#e76f51!important}
+html body #map .eaPin.k-cablepark{background:#9b5de5!important}
+html body #map .eaPin.k-waterpark{background:#00b4d8!important}
+html body #map .eaPin.k-slipway{background:#6c757d!important}
+html body #map .eaPin.k-putin{background:#588157!important}
+html body #map .dmWQPop .wqL{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}

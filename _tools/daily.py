@@ -243,3 +243,12 @@ try:
     STATUS['finished'] = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()); STATUS['minutes'] = round((time.time() - T0) / 60, 1)
     json.dump(STATUS, open('water/nightly-status.json', 'w'), indent=1); add('water/nightly-status.json')
 except Exception as e: print('status file not written -', e)
+# 24.9.62: since 24 Dec the Publish step could not push ("cannot pull with rebase: You have unstaged changes") – files touched by a stage
+# but not meant for publishing blocked the pull. They are listed here and set aside, so the staged refresh always gets published.
+if os.environ.get('GITHUB_ACTIONS'):
+    try:
+        left_over = subprocess.run(['git', 'diff', '--name-only'], capture_output=True, text=True).stdout.split()
+        if left_over:
+            print('not published (changed but not staged): %d files, e.g. %s' % (len(left_over), ', '.join(left_over[:20])))
+            subprocess.run(['git', 'stash', 'push', '--keep-index', '-q', '-m', 'unpublished'], check=False)
+    except Exception as e: print('could not set aside unstaged files -', e)

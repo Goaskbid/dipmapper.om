@@ -277,3 +277,20 @@ addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(mob)},{passiv
 addEventListener('resize',function(e){if(e.isTrusted){pc();mob()}});addEventListener('load',pc);[1600,4000,7000].forEach(function(t){setTimeout(pc,t)});
 window.__dmFocusLine=function(){if(pinned){var b=m.getBoundingClientRect().bottom;return b+(innerHeight-b)/2}if(wide()&&rp.classList.contains('dmHoldList')){var r=rp.getBoundingClientRect();return (r.top+r.bottom)/2}return innerHeight*0.5}
 })();
+
+/* 24.9.62 live map: one card at a time – opening any card closes the others; Escape or a tap on empty map closes them all; bathing-water lights open a card too */
+(function(){var D=document;if(!D.getElementById('map'))return;var CARDS='.eaSheet,.dmStarPop,.dmPoiPop';
+function vis(e){return e&&!e.hidden&&e.offsetParent!==null&&getComputedStyle(e).display!=='none'}
+function close(e){if(e.classList.contains('eaSheet')){e.hidden=true;return}var x=e.querySelector('.x,.eaX');if(x)x.click();else e.hidden=true}
+function others(keep){D.querySelectorAll(CARDS).forEach(function(e){if(e!==keep&&vis(e))close(e)})}
+var seen=new Set();new MutationObserver(function(){D.querySelectorAll(CARDS).forEach(function(e){var v=vis(e);if(v&&!seen.has(e)){seen.add(e);others(e)}else if(!v)seen.delete(e)})}).observe(D.getElementById('mapPanel')||D.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class']});
+D.addEventListener('keydown',function(e){if(e.key==='Escape')D.querySelectorAll(CARDS).forEach(function(c){if(vis(c))close(c)})});
+D.addEventListener('click',function(e){var m=D.getElementById('map');if(!m||!m.contains(e.target))return;if(e.target.closest('button,a,input,select,'+CARDS))return;D.querySelectorAll(CARDS).forEach(function(c){if(vis(c))close(c)})},true);
+var MEAN={g:['#2b9348','Excellent or good water quality','Over the last four bathing seasons the official samples (E. coli and intestinal enterococci) met the strictest EU standard or the good one. It describes the water\'s record, not today\'s conditions – check flags, weather and local notices on the day.'],a:['#ffb703','Sufficient water quality','The samples met the EU minimum, with occasional higher bacteria readings – often after heavy rain. Swimming is allowed; prefer a dry spell and follow any local notice.'],r:['#d62828','Poor water quality','The official samples failed the EU minimum. Authorities usually advise against bathing or close the site; look for the sign on the beach before going in.']};
+D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#map .dmWQd');if(!b)return;e.preventDefault();e.stopPropagation();
+var m=D.getElementById('map'),c=m.querySelector('.dmWQPop');if(!c){c=D.createElement('div');c.className='eaSheet dmWQPop';m.appendChild(c)}
+var t=(b.getAttribute('title')||'').replace(/^Bathing water:\s*/,''),p=t.split(' – '),name=p[0]||'Bathing water',cls=p[1]||'',k=MEAN[b.getAttribute('data-l')]||MEAN.g;
+var E=function(s){return String(s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})};
+c.innerHTML='<button type="button" class="eaX" aria-label="Close">×</button><p class="eaK"><span class="wqL" style="background:'+k[0]+'"></span>Official bathing water</p><h3>'+E(name===name.toUpperCase()?name.toLowerCase().split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' '):name)+'</h3><p><b>'+E(cls?cls+' – latest official classification':k[1])+'</b></p><p>'+E(k[2])+'</p><p class="eaC">Source: EU Bathing Water Directive, classification reported to the European Environment Agency</p>';
+c.hidden=false;c.querySelector('.eaX').onclick=function(){c.hidden=true}},true);
+})();

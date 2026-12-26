@@ -1,5 +1,5 @@
 {
- "version": "24.9.61",
+ "version": "24.9.62",
  "generated": "2026-12-07",
  "note": "Every count on dipmapper.com is computed from these definitions at build time. Different numbers measure different things – they are not interchangeable.",
  "counts": {
@@ -110,7 +110,7 @@
    "key": "top_ranking"
   },
   {
-   "rx": "(?:experiences|picks|places|trips|fishing) in (\\d+) countries",
+   "rx": "(?:experiences|picks|places|trips) in (\\d+) countries",
    "key": "experience_countries"
   },
   {
@@ -228,6 +228,11 @@
   {
    "rx": "(\\d+) season windows with a source",
    "key": "sealife_seasons"
+  },
+  {
+   "rx": "fishing (?:waters )?in (\\d+) countries",
+   "key": "water_countries",
+   "note": "24.9.62: fishing sentences count fishing-water countries, never experience countries"
   }
  ]
 }

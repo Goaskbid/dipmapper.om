@@ -3633,6 +3633,49 @@
     ]
    ],
    "note": "Daily job capped to finish inside 80 of its 90 minutes after the 23 Dec timeout; private repository only after Cloudflare serving and an Actions-minutes budget under the 2,000 shared private minutes."
+  },
+  {
+   "spec": "24–26 December 2026: live-map cards and flags, publishing, counters",
+   "ref": "12:41 (24 Dec)",
+   "requirement": "Live map: elements above popups, dive and ship flags hard to tell apart, hard to tap, all must open a card",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "one card at a time"
+    ],
+    [
+     "dm-rel.css",
+     "water-activity pins told apart"
+    ]
+   ],
+   "note": "Cards above every layer, one at a time, Escape/empty tap closes; bathing-water lights open a card; larger tap areas; dive pins red-white diver-down flag, ferries navy, each water class its own colour."
+  },
+  {
+   "spec": "24–26 December 2026: live-map cards and flags, publishing, counters",
+   "ref": "12:41 (24 Dec)",
+   "requirement": "Phone +41 79 324 51 66 on the site",
+   "status": "done",
+   "evidence": [
+    [
+     "imprint.html",
+     "tel:+41793245166"
+    ]
+   ],
+   "note": "In the imprint, tappable."
+  },
+  {
+   "spec": "24–26 December 2026: live-map cards and flags, publishing, counters",
+   "ref": "07:19 (26 Dec)",
+   "requirement": "Finish all open items – the daily data must actually go live",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/daily.py",
+     "set aside, so the staged refresh"
+    ]
+   ],
+   "note": "Publish step had silently failed on 24 and 25 Dec; unstaged leftovers are listed and stashed so the refresh is always pushed."
   }
  ]
 }
