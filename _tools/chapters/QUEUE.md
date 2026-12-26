@@ -8,22 +8,227 @@
 - [x] town-sharm
 - [x] wildlife-species-humpback-whale
 
+## Top 200 experiences (p/)
+- [x] pick-beach-whitehaven  (verified)
+- [x] pick-cruise-naeroyfjord  (verified)
+- [ ] pick-dive-galapagos
+- [ ] pick-dive-raja-ampat
+- [ ] pick-dive-tubbataha
+- [ ] pick-kayak-milford
+- [ ] pick-snorkel-astrolabe
+- [ ] pick-snorkel-hanifaru
+- [ ] pick-snorkel-komodo
+- [ ] pick-snorkel-silfra
+- [ ] pick-snorkel-wakatobi
+- [ ] pick-art-hayman
+- [ ] pick-beach-matira
+- [ ] pick-beach-sunset
+- [ ] pick-beach-waimea
+- [ ] pick-biobay-mosquito
+- [ ] pick-boat-aitutaki-vaka
+- [ ] pick-boat-ilulissat
+- [ ] pick-boat-marble-caves
+- [ ] pick-boat-palau-rockislands
+- [ ] pick-kayak-marble-caves
+- [ ] pick-kayak-southgreenland
+- [ ] pick-snorkel-ile-cocos
+- [ ] pick-snorkel-jellyfish-lake
+- [ ] pick-snorkel-lady-elliot
+- [ ] pick-snorkel-moorea
+- [ ] pick-snorkel-ribbon-reefs
+- [ ] pick-snorkel-sainte-anne
+- [ ] pick-snorkel-taveuni
+- [ ] pick-snorkel-vatui
+- [ ] pick-whale-juneau
+- [ ] pick-whale-maui
+- [ ] pick-whale-puerto-piramides
+- [ ] pick-whale-san-ignacio
+- [ ] pick-dive-addu
+- [ ] pick-dive-aliwal
+- [ ] pick-dive-ishigaki
+- [ ] pick-dive-north-male
+- [ ] pick-dive-sharm
+- [ ] pick-dive-sipadan
+- [ ] pick-kayak-kadavu
+- [ ] pick-kayak-yasawa
+- [ ] pick-raft-futaleufu
+- [ ] pick-safari-nosybe
+- [ ] pick-snorkel-bunaken
+- [ ] pick-snorkel-cano-island
+- [ ] pick-snorkel-mafia
+- [ ] pick-snorkel-moalboal
+- [ ] pick-wildlife-sardine-run
+- [ ] pick-beach-camps-bay
+- [ ] pick-beach-clifton-fourth
+- [ ] pick-beach-conchal
+- [ ] pick-beach-temae
+- [ ] pick-canoe-riri
+- [ ] pick-cruise-brienz
+- [ ] pick-cruise-leman-chillon
+- [ ] pick-cruise-thun
+- [ ] pick-dive-pescador
+- [ ] pick-kayak-gothenburg
+- [ ] pick-kayak-grebbestad
+- [ ] pick-kayak-highcoast
+- [ ] pick-kayak-ladigue
+- [ ] pick-kayak-stockholm
+- [ ] pick-snorkel-coindemire
+- [ ] pick-snorkel-daymaniyat
+- [ ] pick-snorkel-dry-tortugas
+- [ ] pick-snorkel-fitzroy
+- [ ] pick-snorkel-heron
+- [ ] pick-snorkel-kisite
+- [ ] pick-snorkel-lady-musgrave
+- [ ] pick-snorkel-perhentian
+- [ ] pick-snorkel-redang
+- [ ] pick-snorkel-tioman
+- [ ] pick-snorkel-watamu
+- [ ] pick-snorkel-wilson-island
+- [ ] pick-swim-santo-blueholes
+- [ ] pick-whale-greenland
+- [ ] pick-whale-niue-shore
+- [ ] pick-whale-tadoussac
+- [ ] pick-wildlife-tobermory
+- [ ] pick-biobay-parguera
+- [ ] pick-biobay-spacecoast
+- [ ] pick-glowworm-teanau
+- [ ] pick-kayak-karapiro
+- [ ] pick-kayak-mclaren
+- [ ] pick-shore-bluespring
+- [ ] pick-shore-manatee-park
+- [ ] pick-shore-teco
+- [ ] pick-turtle-dirkhartog
+- [ ] pick-dive-domwe
+- [ ] pick-dive-kadmat
+- [ ] pick-dive-manadotua
+- [ ] pick-dive-mumbo
+- [ ] pick-kayak-namha
+- [ ] pick-raft-mendoza
+- [ ] pick-raft-ngonye
+- [ ] pick-surf-kalbarri
+- [ ] pick-beach-anglesea
+- [ ] pick-beach-apollo-bay
+- [ ] pick-beach-lorne
+- [ ] pick-beach-point-roadknight
+- [ ] pick-beach-port-campbell
+- [ ] pick-beach-tamarindo
+- [ ] pick-boat-aitutaki-glass
+- [ ] pick-boat-fathom-five
+- [ ] pick-boat-tortuga
+- [ ] pick-reef-kavaratti
+- [ ] pick-sauna-arctic
+- [ ] pick-sauna-kaukajarvi
+- [ ] pick-sauna-kinn
+- [ ] pick-sauna-lidasanden
+- [ ] pick-sauna-ukonlinna
+- [ ] pick-snorkel-beqa
+- [ ] pick-snorkel-coralbay-mantas
+- [ ] pick-snorkel-holchan
+- [ ] pick-snorkel-mombasa
+- [ ] pick-snorkel-palolo
+- [ ] pick-snorkel-shaheed
+- [ ] pick-snorkel-sharm-boat
+- [ ] pick-thermal-aquadome
+- [ ] pick-thermal-forest-lagoon
+- [ ] pick-thermal-laugaras
+- [ ] pick-thermal-myvatn
+- [ ] pick-thermal-secret-lagoon
+- [ ] pick-whale-okinawa
+- [ ] pick-whale-samana
+- [ ] pick-whale-santa-catarina
+- [ ] pick-whale-tahiti
+- [ ] pick-whale-taiwan
+- [ ] pick-wildlife-abrolhos
+- [ ] pick-wildlife-jurien-sealion
+- [ ] pick-wildlife-qatar-whaleshark
+- [ ] pick-wildlife-sharkbay-dugong
+- [ ] pick-wildlife-sharkray
+- [ ] pick-wind-geraldton
+- [ ] pick-park-rulantica
+- [ ] pick-park-siam
+- [ ] pick-aquarium-abu-dhabi-national
+- [ ] pick-aquarium-alaska-sealife
+- [ ] pick-aquarium-aquamarine-fukushima
+- [ ] pick-aquarium-aquario-rio
+- [ ] pick-aquarium-aqwa
+- [ ] pick-aquarium-audubon
+- [ ] pick-aquarium-brighton
+- [ ] pick-aquarium-busan
+- [ ] pick-aquarium-coex
+- [ ] pick-aquarium-emaar-istanbul
+- [ ] pick-aquarium-explora-medellin
+- [ ] pick-aquarium-georgia
+- [ ] pick-aquarium-gujarat-science
+- [ ] pick-aquarium-hanoi-lotte
+- [ ] pick-aquarium-inbursa
+- [ ] pick-aquarium-istanbul-florya
+- [ ] pick-aquarium-jakarta
+- [ ] pick-aquarium-jeju
+- [ ] pick-aquarium-kuwait
+- [ ] pick-aquarium-kyoto
+- [ ] pick-aquarium-lisbon
+- [ ] pick-aquarium-london
+- [ ] pick-aquarium-lotte-seoul
+- [ ] pick-aquarium-melbourne
+- [ ] pick-aquarium-monterey
+- [ ] pick-aquarium-nagoya
+- [ ] pick-aquarium-new-england
+- [ ] pick-aquarium-oceanic-brazil
+- [ ] pick-aquarium-odysseo
+- [ ] pick-aquarium-oregon-coast
+- [ ] pick-aquarium-osaka
+- [ ] pick-aquarium-plymouth
+- [ ] pick-aquarium-reunion-aquarium
+- [ ] pick-aquarium-sao-paulo
+- [ ] pick-aquarium-sealife-minnesota
+- [ ] pick-aquarium-shanghai
+- [ ] pick-aquarium-shedd
+- [ ] pick-aquarium-shinagawa
+- [ ] pick-aquarium-singapore
+- [ ] pick-aquarium-south-carolina
+- [ ] pick-aquarium-steinhart
+- [ ] pick-aquarium-sumida
+- [ ] pick-aquarium-sunshine
+- [ ] pick-aquarium-tennessee
+- [ ] pick-aquarium-texas-state
+- [ ] pick-aquarium-toba
+- [ ] pick-aquarium-toronto-ripleys
+- [ ] pick-aquarium-two-oceans
+- [ ] pick-aquarium-ushaka
+- [ ] pick-aquarium-vancouver
+- [ ] pick-aquarium-waikiki
+- [ ] pick-canoe-lower-zambezi
+- [ ] pick-canoe-upper-zambezi
+- [ ] pick-dive-malpelo
+- [ ] pick-dive-yanbu
+- [ ] pick-kayak-huaypo
+- [ ] pick-kayak-purple-island
+- [ ] pick-paddle-dugi-otok
+- [ ] pick-paddle-kolpa
+- [ ] pick-park-wildwildwet
+- [ ] pick-raft-alumine
+- [ ] pick-raft-boquete
+- [ ] pick-rental-matevulu
+- [ ] pick-rental-soomaa
+- [ ] pick-tube-vangvieng
+- [ ] pick-wind-nin
+
 ## Destinations
 - [x] town-palma  (Palma de Mallorca, ES)  (verified)
-- [x] town-can-pastilla  (Can Pastilla, ES)  (sources check pending)
-- [x] town-arenal  (S Arenal / El Arenal, ES)  (sources check pending)
-- [x] town-cala-major  (Cala Major, ES)  (sources check pending)
-- [x] town-molinar  (Portixol and Es Molinar, ES)  (sources check pending)
+- [x] town-can-pastilla  (Can Pastilla, ES)  (verified)
+- [x] town-arenal  (S Arenal / El Arenal, ES)  (verified)
+- [x] town-cala-major  (Cala Major, ES)  (verified)
+- [x] town-molinar  (Portixol and Es Molinar, ES)  (verified)
 - [x] town-westerland  (Westerland, Sylt, DE)  (verified)
 - [x] town-heiligendamm  (Heiligendamm, DE)  (verified)
 - [x] town-warnemuende  (Warnemuende, DE)  (verified)
 - [x] town-patong  (Patong, TH)  (verified)
 - [x] town-kata  (Kata, TH)  (verified)
 - [x] town-hua-hin  (Hua Hin, TH)  (verified)
-- [x] town-pattaya  (Pattaya, TH)  (sources check pending)
-- [x] town-jomtien  (Jomtien, TH)  (sources check pending)
-- [x] town-ao-nang  (Ao Nang, TH)  (sources check pending)
-- [x] town-sanur  (Sanur, ID)  (sources check pending)
+- [x] town-pattaya  (Pattaya, TH)  (verified)
+- [x] town-jomtien  (Jomtien, TH)  (verified)
+- [x] town-ao-nang  (Ao Nang, TH)  (verified)
+- [x] town-sanur  (Sanur, ID)  (verified)
 - [x] town-benoa  (Tanjung Benoa, ID)  (sources check pending)
 - [x] town-da-nang  (Da Nang / My Khe, VN)
 - [x] town-nha-trang  (Nha Trang, VN)
