@@ -103,7 +103,7 @@
       if (!me) me = L.filter(function (p) { return p.n === o.n && Math.abs(p.la - o.la) < 0.05 && Math.abs(p.lo - o.lo) < 0.05; })[0];
       var a = (me && me.a) || o.a || (card && card.kind.split('·')[0].trim()) || '', c = cat(a), la = +o.la, lo = +o.lo;
       var ms = me && me.m ? months(me.m) : (card && card.ms.length ? card.ms : (o.m || []));
-      var why = (me && me.w) || (card && card.desc) || o.s || '';
+      var why = (me && me.w) || o.w || (card && card.desc) || o.s || '';
       var cut = /…$/.test(why); var sn = why.replace(/…$/, '').split(/(?<=[.!?])\s/); if (cut && sn.length > 1) sn.pop(); why = sn.slice(0, 2).join(' ') + (cut && sn.length === 1 && !/[.!?]$/.test(sn[0]) ? ' …' : '');
       var where = (me && me.sub) || (card && card.kind.split('·').slice(1).join('·').trim()) || '';
       var hz = H.filter(function (h) { return h[2].some(function (b) { return la >= b[0] && la <= b[2] && lo >= b[1] && lo <= b[3]; }) && (h[3].length === 12 || h[3].indexOf(mo) >= 0); });

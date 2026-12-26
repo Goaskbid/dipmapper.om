@@ -255,6 +255,13 @@
       return best;
     });
   }
+  /* 24.9.67: resort photos from the audited photo search (title must match, free licence, no maps or logos) */
+  function tourPh(q, la, lo) {
+    return new Promise(function (res) {
+      var go = function () { if (!W.dmTourPhoto) return res(null); W.dmTourPhoto(q, 800, la != null ? (+la).toFixed(4) + '|' + (+lo).toFixed(4) : '').then(res, function () { res(null); }); };
+      if (W.dmTourPhoto) return go(); var sc = D.getElementById('dmTourJs'); if (!sc) { sc = D.createElement('script'); sc.id = 'dmTourJs'; sc.src = '/dm-tour.js?v=' + (W.DM_TOUR_V || '0'); D.head.appendChild(sc); } sc.addEventListener('load', go); setTimeout(function () { if (!W.dmTourPhoto) res(null); }, 8000);
+    });
+  }
   function hotels() {
     var secs = D.querySelectorAll('section.hrR[data-r]'); if (!secs.length) return;
     each('ul.hrL > li', function (li) {
@@ -283,12 +290,14 @@
             /* exact property only: the OSM name must equal the listed name or one must start with the other – no partial-word guesses */
             var cand = els.filter(function (e) { var n = nn(e.n); return n && (n === full || (n.indexOf(full) === 0 && full.length > 8) || (full.indexOf(n) === 0 && n.length > 10)) && /hotel|resort|guest_house|apartment/.test(e.t) && isFinite(e.la) && isFinite(e.lo); });
             cand.sort(function (a, b) { var sa = (/hotel|resort/.test(a.t) ? 2 : 0) + (a.s ? 2 : 0) + (a.i ? 1 : 0), sb = (/hotel|resort/.test(b.t) ? 2 : 0) + (b.s ? 2 : 0) + (b.i ? 1 : 0); return sb - sa; });
-            var e = cand[0], x = li.querySelector('.hrX'), p = li.querySelector('.hrPic'); if (!e || !x) return; nf++;
+            var e = cand[0], x = li.querySelector('.hrX'), p = li.querySelector('.hrPic');
+            if (!e && p && !p.classList.contains('on')) lazy(li, function () { tourPh(names[i]).then(function (v) { if (v && v.src) { var im = new Image(); im.alt = ''; im.onload = function () { p.innerHTML = ''; p.appendChild(im); p.classList.add('on'); p.title = 'Photo: ' + (v.by || '') + ' · Wikimedia Commons'; }; im.src = v.src; } }).catch(function () {}); }, '200px');
+            if (!e || !x) return; nf++;
             x.innerHTML = (e.s ? stars(e.s) : '') + '<a class="hrMap" href="/spots?lat=' + (+e.la).toFixed(5) + '&lon=' + (+e.lo).toFixed(5) + '&name=' + encodeURIComponent(names[i]) + '">Map</a>' + '<a class="hrMap" href="https://www.openstreetmap.org/' + e.id + '" target="_blank" rel="noopener" title="Position and details from OpenStreetMap">OSM</a>';
             li.dataset.la = e.la; li.dataset.lo = e.lo;
             var put = function (src, cap) { if (!src || !p) return; var keep = p.innerHTML, im = new Image(); im.alt = ''; im.decoding = 'async'; im.onload = function () { p.innerHTML = ''; p.appendChild(im); p.title = cap || ''; p.classList.add('on'); }; im.onerror = function () { p.innerHTML = keep; }; im.src = src; };
             if (e.i) put(e.i, 'Photo: Wikimedia Commons (linked in OpenStreetMap)');
-            else lazy(li, function () { commonsNear(+e.la, +e.lo).then(function (b) { if (b) put(b.src, 'Photo taken near the resort: ' + b.by + ' · ' + b.lic + ' · Wikimedia Commons'); }).catch(function () {}); }, '200px');
+            else lazy(li, function () { tourPh(names[i], e.la, e.lo).then(function (v) { if (v && v.src) return put(v.src, 'Photo: ' + (v.by || '') + (v.lic ? ' · ' + v.lic : '') + ' · Wikimedia Commons'); return commonsNear(+e.la, +e.lo).then(function (b) { if (b) put(b.src, 'Photo taken near the resort: ' + b.by + ' · ' + b.lic + ' · Wikimedia Commons'); }); }).catch(function () {}); }, '200px');
           });
           var st = sec.querySelector('.hrStat'); if (!st) { st = D.createElement('p'); st.className = 'hrStat'; var ul = sec.querySelector('ul.hrL'); ul.parentNode.insertBefore(st, ul); }
           st.textContent = nf + ' of ' + lis.length + ' found on OpenStreetMap: position, and the official star category where it is mapped.';

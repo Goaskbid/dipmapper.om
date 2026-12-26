@@ -66,7 +66,7 @@
       b.addEventListener('click', function () {
         var t = b.dataset.t; off[t] = !off[t]; b.setAttribute('aria-pressed', off[t] ? 'false' : 'true'); b.classList.toggle('off', !!off[t]);
         [].forEach.call(svg.querySelectorAll('a[data-t="' + t + '"]'), function (a) { a.classList.toggle('dim', !!off[t]); });
-        [].forEach.call(svg.querySelectorAll('line[data-t="' + t + '"]'), function (l) { l.classList.toggle('dim', !!off[t]); });
+        [].forEach.call(svg.querySelectorAll('line[data-t="' + t + '"],path[data-t="' + t + '"]'), function (l) { l.classList.toggle('dim', !!off[t]); });
         if (off[cards[cur].dataset.t]) step(1);
       });
     });

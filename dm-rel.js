@@ -173,7 +173,7 @@ new MutationObserver(function(){if(!t)t=setTimeout(fit,300);}).observe(D.documen
 var k=D.querySelector('.dmMenuIn a[href="/water-know-how"]');if(k&&!D.querySelector('.dmMenuIn a[href="/danger-zones"]')){k.insertAdjacentHTML('afterend','<a href="/danger-zones"><span><b>Danger zones</b><small>Storms, tsunamis, sharks, algae – when and where</small></span></a><a href="/night-sky"><span><b>Night sky</b><small>Dark-sky places, Milky Way months, new moons</small></span></a>');}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',m);else m();new MutationObserver(function(){if(D.querySelector('.dmMenuIn')&&!D.querySelector('.dmMenuIn a[href="/trips"]'))m();}).observe(D.documentElement,{childList:true,subtree:true});})(document);
 /* 24.9.44 – map preview card (loaded on the first marker tap) */
-(function(W,D){var q=null;W.dmPreviewOpen=function(o){if(W.dmPreview)return W.dmPreview.open(o);if(q){q.o=o;return;}q={o:o};var s=D.createElement('script');s.src='/dm-preview.js?v=9dc4d0edfabc';s.onload=function(){if(W.dmPreview&&q)W.dmPreview.open(q.o);q=null;};s.onerror=function(){q=null;};(D.head||D.documentElement).appendChild(s);};})(window,document);
+(function(W,D){var q=null;W.dmPreviewOpen=function(o){if(W.dmPreview)return W.dmPreview.open(o);if(q){q.o=o;return;}q={o:o};var s=D.createElement('script');s.src='/dm-preview.js?v=29eee54d8ca5';s.onload=function(){if(W.dmPreview&&q)W.dmPreview.open(q.o);q=null;};s.onerror=function(){q=null;};(D.head||D.documentElement).appendChild(s);};})(window,document);
 /* 24.9.45 – section switchers stay in view while scrolling (just under the site header); on phones only when they fit in two rows */
 (function(W,D){function fit(){var h=D.querySelector('header.bar,header.site,header.top,.dmHead,body>header');var hh=h?Math.round(h.getBoundingClientRect().height):60;if(h&&getComputedStyle(h).position!=='sticky'&&getComputedStyle(h).position!=='fixed')hh=0;D.documentElement.style.setProperty('--dmHeadH',hh+'px');var st=null;[].forEach.call(D.querySelectorAll('.dmPlSw'),function(n){n.classList.remove('dmStick','dmStickM');if(!st&&(W.innerWidth<700||n.getBoundingClientRect().height<=150)){n.classList.add('dmStick');if(W.innerWidth<700)n.classList.add('dmStickM');st=n}});var sh=st?st.getBoundingClientRect().height:0;[].forEach.call(D.querySelectorAll('.dmTabs,.dmTabRow'),function(t){t.style.top=st?(hh+sh)+'px':''})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',fit);else fit();W.addEventListener('resize',function(){clearTimeout(W._dmSt);W._dmSt=setTimeout(fit,200)})})(window,document);
@@ -497,4 +497,18 @@ function scan(){var base=location.origin+location.pathname;
  [].forEach.call(D.querySelectorAll('article.hlC,article.enC,article.mrC,article.cuS,article.evC,article.atC,.xc'),function(el){var id=el.id||(el.querySelector('[id]')||{}).id;var a=el.querySelector('h3 a,h2 a');add(el,a&&a.getAttribute('href')&&a.getAttribute('href').charAt(0)==='/'?location.origin+a.getAttribute('href'):base+(id?'#'+id:''))});
  var h=D.querySelector('.thero .wrap,main h1');if(h&&!D.querySelector('.dmShPage')){var host=h.closest('.wrap')||h.parentNode;var b=D.createElement('button');b.type='button';b.className='dmShB dmShPage';b.innerHTML=ic('share')+'<span>Share this page</span>';b.onclick=function(){share(D.querySelector('main')||D.body,base)};host.appendChild(b)}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',scan);else scan();setTimeout(scan,2500);W.dmShareEl=share;
+})();
+
+/* 24.9.67: any place card on any page opens as a map card (photo, map, details, route, save, share) – tap the card itself */
+(function(){var W=window,D=document;
+var SEL='ul.hrL>li,article.hlC,article.mrC,article.enC,article.cuS,article.evC,article.atC,article.tpC,li.enMini,.dmChR p';
+D.addEventListener('click',function(e){var t=e.target;if(!t.closest||t.closest('a,button,input,select,textarea,label,summary,.dmShM,.maplibregl-map'))return;
+ var c=t.closest(SEL);if(!c||!W.dmPreviewOpen)return;
+ var g=c.matches('[data-la]')?c:c.querySelector('[data-la][data-lo]');var la=g?+g.dataset.la:NaN,lo=g?+g.dataset.lo:NaN;if(!isFinite(la)||!isFinite(lo))return;
+ var n=((c.querySelector('h2,h3,b')||{}).textContent||'').replace(/\s+/g,' ').trim();if(!n)return;
+ var k=((c.querySelector('small.kind,.kind,.hlK,.enFlag')||{}).textContent||'').replace(/\s+/g,' ').trim();
+ var a=c.querySelector('h2 a[href^="/"],h3 a[href^="/"]'),u=a?a.getAttribute('href'):(c.id?location.pathname+'#'+c.id:'');
+ var w=[].slice.call(c.querySelectorAll('p,li')).map(function(x){return x.textContent.replace(/\s+/g,' ').trim()}).filter(function(x){return x.length>50&&!/Photo:|©|ODbL/.test(x)})[0]||'';
+ e.preventDefault();W.dmPreviewOpen({n:n,a:k,la:la,lo:lo,u:u,w:w,d:w})},false);
+var st=D.createElement('style');st.textContent=SEL.split(',').map(function(s){return s+'[data-la],'+s+':has([data-la])'}).join(',')+'{cursor:pointer}';D.head.appendChild(st);
 })();

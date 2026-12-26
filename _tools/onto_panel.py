@@ -72,24 +72,35 @@ def panel(c, grid):
     for i, (d, n) in enumerate(pick):
         a = -math.pi / 2 + 2 * math.pi * i / k
         nodes.append((cx + rx * math.cos(a), cy + ry * math.sin(a), d, n, i + 1))
-    sv = ['<svg class="onG" viewBox="-90 0 %d %d" role="img" aria-label="%s and the %d places it connects to">' % (W + 180, H, E(c[2]), k)]
+    # 24.9.66: ontology redesign – distance rings, curved links in the class colour, icon nodes, labels on pills, a glowing centre
+    sv = ['<svg class="onG" viewBox="-90 0 %d %d" role="img" aria-label="%s and the %d places it connects to">' % (W + 180, H, E(c[2]), k),
+          '<defs><radialGradient id="onBg" cx="50%%" cy="50%%" r="50%%"><stop offset="0" stop-color="#e6f6f3"/><stop offset="1" stop-color="#e6f6f3" stop-opacity="0"/></radialGradient>'
+          '<radialGradient id="onCt" cx="35%%" cy="30%%" r="75%%"><stop offset="0" stop-color="#0f8f86"/><stop offset="1" stop-color="#053b46"/></radialGradient>'
+          '<filter id="onSh" x="-30%%" y="-30%%" width="160%%" height="160%%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#06343c" flood-opacity=".22"/></filter></defs>',
+          '<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="url(#onBg)"/>' % (cx, cy, rx + 70, ry + 55)]
+    for f in (.45, .75, 1.0):
+        sv.append('<ellipse cx="%d" cy="%d" rx="%.0f" ry="%.0f" fill="none" stroke="#0a8a84" stroke-opacity=".14" stroke-dasharray="3 6"/>' % (cx, cy, rx * f, ry * f))
     for x, y, d, n, i in nodes:
-        sv.append('<line data-t="%s" x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="%s" stroke-opacity=".38" stroke-width="%.1f"/>' % (n[1], cx, cy, x, y, TY[n[1]][2], max(1.2, 4 - d / 15)))
-    sv.append('<circle cx="%d" cy="%d" r="60" fill="#06343c"/><circle cx="%d" cy="%d" r="68" fill="none" stroke="#06343c" stroke-opacity=".15" stroke-width="8"/>' % (cx, cy, cx, cy))
-    # 24.9.66: the centre name wraps on up to three lines inside its circle instead of being cut off
+        mx, my = (cx + x) / 2, (cy + y) / 2; dx, dy = x - cx, y - cy; L = math.hypot(dx, dy) or 1
+        qx, qy = mx - dy / L * 18, my + dx / L * 18
+        sv.append('<path data-t="%s" d="M%d %d Q%.1f %.1f %.1f %.1f" fill="none" stroke="%s" stroke-opacity=".55" stroke-width="%.1f" stroke-linecap="round"/>' % (n[1], cx, cy, qx, qy, x, y, TY[n[1]][2], max(1.6, 4.2 - d / 15)))
+    sv.append('<circle cx="%d" cy="%d" r="72" fill="#0a8a84" fill-opacity=".10"/><circle cx="%d" cy="%d" r="62" fill="url(#onCt)" filter="url(#onSh)"/>' % (cx, cy, cx, cy))
     words, lines = c[2].split(), ['']
     for w in words:
         if len(lines[-1]) + len(w) + 1 > 13 and lines[-1]: lines.append(w)
         else: lines[-1] = (lines[-1] + ' ' + w).strip()
     if len(lines) > 3: lines = lines[:3]; lines[2] = lines[2][:11].rstrip() + '…'
     y0 = cy + 5 - (len(lines) - 1) * 8
-    sv.append('<text x="%d" y="%d" text-anchor="middle" class="onC">%s</text>' % (cx, y0, ''.join('<tspan x="%d" dy="%d">%s</tspan>' % (cx, 0 if k == 0 else 16, E(l)) for k, l in enumerate(lines))))
+    sv.append('<text x="%d" y="%d" text-anchor="middle" class="onC">%s</text>' % (cx, y0, ''.join('<tspan x="%d" dy="%d">%s</tspan>' % (cx, 0 if q == 0 else 16, E(l)) for q, l in enumerate(lines))))
     for x, y, d, n, i in nodes:
-        lab = n[2] if len(n[2]) <= 26 else n[2][:25].rstrip() + '…'
-        right = x >= cx
-        sv.append('<a href="%s" data-i="%d" data-t="%s"><g class="onN"><circle cx="%.1f" cy="%.1f" r="15" fill="#fff" stroke="%s" stroke-width="3"/><text x="%.1f" y="%.1f" text-anchor="middle" class="onI" fill="%s">%d</text>'
-                  '<text x="%.1f" y="%.1f" text-anchor="%s" class="onL">%s</text></g></a>' % (
-                      E(url(n)), i, n[1], x, y, TY[n[1]][2], x, y + 4, TY[n[1]][2], i, x + (22 if right else -22), y + 4, 'start' if right else 'end', E(lab)))
+        lab = n[2] if len(n[2]) <= 24 else n[2][:23].rstrip() + '…'
+        right = x >= cx; tw = 7.2 * len(lab) + 18; lx = x + 28 if right else x - 28 - tw
+        col = TY[n[1]][2]
+        sv.append('<a href="%s" data-i="%d" data-t="%s"><g class="onN" filter="url(#onSh)"><rect class="onP" x="%.1f" y="%.1f" width="%.1f" height="26" rx="13" fill="#fff" stroke="%s" stroke-opacity=".25"/>'
+                  '<text x="%.1f" y="%.1f" text-anchor="start" class="onL">%s</text>'
+                  '<circle class="onB" cx="%.1f" cy="%.1f" r="20" style="fill:%s"/><use href="/icons.svg#i-%s" x="%.1f" y="%.1f" width="18" height="18" class="onU" style="color:#fff"/>'
+                  '<circle class="onBd" cx="%.1f" cy="%.1f" r="8" style="fill:#fff" stroke="%s" stroke-width="1.5"/><text x="%.1f" y="%.1f" text-anchor="middle" class="onI" fill="%s">%d</text></g></a>' % (
+                      E(url(n)), i, n[1], lx, y - 13, tw, col, lx + 9, y + 4.5, E(lab), x, y, col, TY[n[1]][3], x - 9, y - 9, x + 15, y - 15, col, x + 15, y - 11.5, col, i))
     sv.append('</svg>')
     leg = ''.join('<button type="button" class="onK" data-t="%s" style="--c:%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg><b>%d</b> %s</button>' % (
         t, TY[t][2], TY[t][3], cnt[t], TY[t][0] if cnt[t] == 1 else TY[t][1]) for t in ORDER if cnt[t])

@@ -3110,7 +3110,7 @@ html:not(.dmSettled) body:has(#mapPanel){background:linear-gradient(180deg,#f7f4
 .dmOntG b{font-size:13px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:900px){.dmOntG{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:480px){.dmOntG{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.dmTabs,.dmTabRow{position:static!important;box-shadow:none}}
-.eaPin.dim:hover,.eaPin.dim:focus-visible{filter:none;opacity:.95;z-index:6;transform:rotate(-45deg) scale(.9)}
+.eaPin.dim{pointer-events:none!important;cursor:default}   /* 24.9.67: greyed pins are not clickable – no card opens */
 .onD .onDs{margin:.4em 0 0;font-size:14px;line-height:1.55;color:#1d3a40;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .onD .onPh{min-height:200px;background-size:cover;background-position:center}
 .dsr-year td.y,.dsr-year td.mw,.dsr-year td.ev{cursor:pointer;transition:filter .15s}.dsr-year td.y:hover,.dsr-year td.mw:hover,.dsr-year td.ev:hover{filter:brightness(1.15)}
@@ -3135,3 +3135,60 @@ html:not(.dmSettled) body:has(#mapPanel){background:linear-gradient(180deg,#f7f4
 .dzCost{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.dzCost th{text-align:left;font-weight:600;padding:5px 0;color:#1d3a40}.dzCost td{text-align:right;font-weight:800}.dzCost tr.t th,.dzCost tr.t td{border-top:2px solid #0a8a84;padding-top:7px}
 .dzWarn{color:#b45309;font-weight:700}.dzOk{color:#2b8a3e;font-weight:700}.dzNote,.dzWhy{font-size:13px;color:#4b6268}
 @media (max-width:700px){.dzF{grid-template-columns:1fr 1fr}}
+/* 24.9.66 ontology redesign */
+.dmOnto .onG .onU{pointer-events:none}.dmOnto .onG a{cursor:pointer}.dmOnto .onG a:hover .onB{filter:brightness(1.12)}
+.dmOnto .onG a.on .onP{stroke-opacity:1;stroke-width:2}.dmOnto .onG a.on .onB{stroke:#fff;stroke-width:3}
+.dmOnto .onG .onC{font:800 13.5px var(--t-sans,Manrope,system-ui,sans-serif);fill:#fff}
+.dmOnto .onG .onL{font:700 12.5px var(--t-sans,Manrope,system-ui,sans-serif);fill:#06343c}
+.dmOnto .onG .onI{font:800 10px var(--t-sans,Manrope,system-ui,sans-serif)}
+.dmOnto .onG a.dim{opacity:.25}.dmOnto .onG path.dim{opacity:.15}
+@media (max-width:620px){.dmOnto .onG .onP{display:none}}
+/* ===== 24.9.67: glass – a lighter, glassy, Apple-like finish across the site ===== */
+:root{--g-bg:rgba(255,255,255,.66);--g-bd:rgba(255,255,255,.78);--g-sh:0 1px 0 rgba(255,255,255,.9) inset,0 12px 32px -14px rgba(6,52,60,.28),0 2px 6px -2px rgba(6,52,60,.08);--g-r:22px}
+body{--ds-bg:#f3f7fa;background:radial-gradient(1200px 760px at 6% -8%,rgba(56,189,248,.30),transparent 62%),radial-gradient(1000px 700px at 104% 6%,rgba(45,212,191,.28),transparent 60%),radial-gradient(1100px 900px at 60% 112%,rgba(167,139,250,.22),transparent 62%),radial-gradient(800px 600px at -10% 70%,rgba(251,191,36,.12),transparent 60%),#f3f7fa!important;background-attachment:fixed!important}
+main .tbox,main .dsrB,main .dmOnto,main .dmChBox,main .dzBox,main .dmPgG,main .dmOnt,main .enIntro,main .dmMar,
+main article.hlC,main article.tpC,main article.mrC,main article.enC,main article.cuS,main article.evC,main article.atC,main .xc,main .dxR,main .tmMap,main .dmTabMap{
+ background:var(--g-bg)!important;border:1px solid var(--g-bd)!important;border-radius:var(--g-r)!important;box-shadow:var(--g-sh)!important}
+@media (min-width:900px) and (prefers-reduced-transparency:no-preference){
+ main .tbox,main .dsrB,main .dmOnto,main .dmChBox,main .dzBox,main .dmOnt,main article.hlC,main article.mrC,main article.enC,main .xc{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}}
+main article.hlC,main article.mrC,main article.enC,main .xc,main .dmStartT,main .dmOntG a{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+main article.hlC:hover,main article.mrC:hover,main article.enC:hover,main .xc:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 44px -18px rgba(6,52,60,.38)!important}
+.dmStartT,.dmOntG a,.dmShB,.chip2,.hChip,.hQkB{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.7))!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 1px 0 #fff inset,0 6px 16px -10px rgba(6,52,60,.35)!important}
+.dmStartT .dmSI,.dmOntG i{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c))!important;box-shadow:0 6px 14px -6px var(--c)}
+.dzGo,.tpWa,.dmTrip,.dsrTrip,.onGo{background:linear-gradient(180deg,#14a39a,#08746f)!important;color:#fff!important;border:0!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 20px -10px rgba(8,116,111,.7)!important;border-radius:999px!important}
+main h1,main h2{letter-spacing:-.015em}
+.dmChapter .chA{background:none}.dmChapter .chLead{font-size:1.12em;line-height:1.65}
+.thero{background:linear-gradient(135deg,#053b46 0%,#0b6e7f 55%,#1aa39a 100%)!important}
+@media (prefers-reduced-motion:reduce){main article.hlC,main .xc{transition:none}}
+html{background:#f6f8fb}body,.shell,main.shell{background-color:transparent}
+.dmTabs,.dmTabRow{background:#f3f7fa!important}
+/* 24.9.67: live map start – no white box over the map; a slim glowing progress line under the header while it settles */
+html:not(.dmSettled) body:has(#mapPanel)::after{content:''!important;top:var(--dmHdrH,64px)!important;left:0!important;right:0!important;width:auto!important;height:3px!important;padding:0!important;border:0!important;border-radius:0!important;transform:none!important;box-shadow:0 0 12px rgba(20,163,154,.6)!important;background:linear-gradient(90deg,transparent,#14a39a,#7fe0d3,#14a39a,transparent)!important;background-size:40% 100%!important;background-repeat:no-repeat!important;animation:dmBar 1.1s linear infinite!important;font-size:0!important}
+html:not(.dmSettled) body:has(#mapPanel)::before{display:none!important}
+@keyframes dmBar{from{background-position:-40% 0}to{background-position:140% 0}}
+/* 24.9.67: the ad-consent question as a small glass card in the corner, never a white box over the map */
+#dmConsent{left:16px!important;right:auto!important;bottom:16px!important;top:auto!important;transform:none!important;width:min(340px,calc(100vw - 32px))!important;max-width:340px!important;padding:12px 14px!important;border-radius:18px!important;background:rgba(6,52,60,.82)!important;color:#e6f4f1!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)!important;font-size:13px!important;line-height:1.45!important}
+#dmConsent p{margin:0 0 8px!important;font-size:13px!important;color:#e6f4f1!important}#dmConsent a{color:#7fe0d3!important}
+#dmConsent button{padding:7px 14px!important;border-radius:999px!important;font-size:13px!important;border:1px solid rgba(255,255,255,.3)!important;background:transparent!important;color:#fff!important}
+#dmConsent button:last-child{background:#14a39a!important;border-color:#14a39a!important}
+@media (max-width:760px){#dmConsent{bottom:calc(72px + env(safe-area-inset-bottom))!important}}
+/* 24.9.67: resort and place lists as photo cards – picture on top, glass card, no icon tiles */
+html body ul.hrL{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:16px!important;list-style:none;padding:0}
+html body ul.hrL>li{display:flex!important;flex-direction:column;padding:0 0 14px!important;overflow:hidden;background:var(--g-bg)!important;border:1px solid var(--g-bd)!important;border-radius:var(--g-r)!important;box-shadow:var(--g-sh)!important;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+html body ul.hrL>li:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 44px -18px rgba(6,52,60,.38)!important}
+html body ul.hrL>li>.hrPic{order:-1;display:grid!important;place-items:center;width:100%!important;height:auto!important;aspect-ratio:16/10;margin:0 0 10px!important;border-radius:0!important;background:linear-gradient(135deg,#0b6e7f,#14a39a 60%,#7fe0d3)!important;overflow:hidden}
+html body ul.hrL>li>.hrPic .ic{width:34px;height:34px;color:rgba(255,255,255,.85)}
+html body ul.hrL>li>.hrPic img{width:100%;height:100%;object-fit:cover;display:block}
+html body ul.hrL>li>*:not(.hrPic){margin-left:14px!important;margin-right:14px!important}
+html body ul.hrL>li b{font-size:17px;line-height:1.25}
+html body ul.hrL .hrMap{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.75));border:1px solid rgba(6,52,60,.12);font-weight:700;font-size:13px;text-decoration:none;color:#06343c;margin:6px 6px 0 0}
+html body ul.hrL>li *{font-size:14px;line-height:1.5}html body ul.hrL>li>b,html body ul.hrL>li b:first-of-type{font-size:17px!important;line-height:1.25}
+html body ul.hrL>li>.hrPic:not(.on){aspect-ratio:16/5}
+/* 24.9.67: the places ribbon – a glass column LEFT of the map on wide screens; never sticky over the content on tablets and PCs */
+@media (min-width:700px){html body .dmPlSw.dmStick{position:static!important;top:auto!important;box-shadow:none!important}}
+@media (min-width:1280px){
+ html body .dmPlSw{position:fixed!important;left:12px;top:calc(var(--dmHeadH,64px) + 14px);z-index:40;width:122px;display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;padding:8px!important;max-height:calc(100vh - var(--dmHeadH,64px) - 28px);overflow-y:auto;scrollbar-width:none;border-radius:22px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 0 #fff inset,0 18px 40px -20px rgba(6,52,60,.4)}
+ html body .dmPlSw::-webkit-scrollbar{display:none}
+ html body .dmPlSw a{min-height:54px!important;width:auto!important}
+ html body:has(.dmPlSw) main{padding-left:150px!important;box-sizing:border-box}
+ html body:has(.dmPlSw) .dmTabs,html body:has(.dmPlSw) .dmTabRow{top:var(--dmHeadH,64px)!important}}

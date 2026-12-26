@@ -4267,15 +4267,15 @@
   {
    "spec": "26 Dec 2026 09:56–09:58",
    "ref": "09:58",
-   "requirement": "Greyed items remain clickable",
+   "requirement": "Greyed items must not open a box when clicked (clarified 11:09)",
    "status": "done",
    "evidence": [
     [
      "dm-rel.css",
-     ".eaPin.dim:hover"
+     "greyed pins are not clickable"
     ]
    ],
-   "note": "Tested: a greyed pin in ice mode opens its card. On hover a greyed pin lights up and comes to the front, so you can see it is clickable."
+   "note": "Greyed pins no longer react to clicks or taps: no card opens; a click passes through to the map. Tested in ice mode."
   },
   {
    "spec": "26 Dec 2026 09:56–09:58",
@@ -4307,7 +4307,7 @@
    "spec": "26 Dec 2026 10:08–10:11",
    "ref": "10:08",
    "requirement": "Ontology: nicer, places with descriptions and pictures",
-   "status": "partial",
+   "status": "done",
    "evidence": [
     [
      "dm-onto.js",
@@ -4315,10 +4315,14 @@
     ],
     [
      "_tools/onto_panel.py",
-     "centre name wraps"
+     "ontology redesign"
+    ],
+    [
+     "dm-rel.css",
+     "24.9.66 ontology redesign"
     ]
    ],
-   "note": "Each connection now shows what the place is (the first real paragraph of its own entry) and a larger audited photo; the centre name wraps inside its circle instead of being cut off. A full visual redesign of the graph is still to come."
+   "note": "Redesigned graph on 538 pages: distance rings, curved links in the class colour, icon nodes with numbered badges, names on white pills, a glowing centre with the full name; each connection card tells what the place is (its own first paragraph) with a larger audited photo."
   },
   {
    "spec": "26 Dec 2026 10:08–10:11",
@@ -4392,6 +4396,96 @@
     ]
    ],
    "note": "Tested: marinas map 0.1 → 12 on hover → back to 0.1 after 5 s; atlas map 0.7 → 8 → 0.7. Dragging or zooming the map yourself keeps your view."
+  },
+  {
+   "spec": "26 Dec 2026 10:21–10:22",
+   "ref": "10:22",
+   "requirement": "Redo the entire site – 4× the text, written to the Baedeker standard; allowed to publish directly",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/chapters/STANDARD.md",
+     "Baedeker of water"
+    ],
+    [
+     "_tools/chapters/QUEUE.md",
+     "Chapter queue"
+    ]
+   ],
+   "note": "The standard (900–1,400 words per page, every fact checked by web search, sources named, no clichés) and the queue of 590 pages are in the repository. A scheduled task writes 15 chapters every 2 hours and publishes them directly after the checks; the queue file shows progress page by page."
+  },
+  {
+   "spec": "26 Dec 2026 10:23–11:12",
+   "ref": "10:23",
+   "requirement": "Beauty up massively – glassy, Apple style",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "glass – a lighter, glassy, Apple-like finish"
+    ]
+   ],
+   "note": "Site-wide glass finish: soft colour field behind every page, frosted translucent cards and panels with fine white edges and soft depth, cards lift on hover, gradient pill buttons, glossy icon tiles, a deeper hero gradient."
+  },
+  {
+   "spec": "26 Dec 2026 10:23–11:12",
+   "ref": "11:10",
+   "requirement": "Live map start: no ugly white popup above the map",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "no white box over the map"
+    ],
+    [
+     "dm-rel.css",
+     "small glass card in the corner"
+    ]
+   ],
+   "note": "The white “Finding water near you” box is gone – a slim glowing progress line runs under the header while the map settles. The ad-consent question is now a small dark glass card in the corner, not a white box over the map."
+  },
+  {
+   "spec": "26 Dec 2026 10:23–11:12",
+   "ref": "11:12",
+   "requirement": "Lists like the reef hotels must not look like a link list",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "resort and place lists as photo cards"
+    ],
+    [
+     "dm-place.js",
+     "resort photos from the audited photo search"
+    ]
+   ],
+   "note": "Resort lists are photo cards now: a large picture on top (OpenStreetMap photo or the audited photo search by name), glass card, readable text, Map and OSM as buttons; cards without a picture get a slim colour band instead of a big icon tile."
+  },
+  {
+   "spec": "26 Dec 2026 10:23–11:12",
+   "ref": "11:13",
+   "requirement": "Place cards open as map cards across the site",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "any place card on any page opens as a map card"
+    ]
+   ],
+   "note": "Tap any place card (resorts, marinas, encounters, highlights, curated places, events, atlas, trip stops) and its map card opens: photo, what it is, save, share, directions, the guide. Tested on marinas and wildlife encounters."
+  },
+  {
+   "spec": "26 Dec 2026 10:23–11:12",
+   "ref": "11:15",
+   "requirement": "Nothing hidden under the ribbon; the ribbon left of the map",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "a glass column LEFT of the map"
+    ]
+   ],
+   "note": "On PCs the places ribbon is a glass column on the left, next to the map, and never covers text; on tablets it sits in the page; on phones it stays locked to the map as agreed."
   }
  ]
 }
