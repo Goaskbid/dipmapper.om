@@ -128,15 +128,36 @@
     var s = D.createElement('script'); s.src = '/dm-osm-near.js?v=' + (W.DM_OSM_V || '0'); s.defer = true; s.onload = cb; s.onerror = cb; D.head.appendChild(s);
   }
   function status(t, spin) { if (!note) return; note.hidden = !t; note.innerHTML = t ? (spin ? '<i class="eaSpin"></i>' : '') + t : ''; }
+  /* 24.9.63: what does not fit the chosen activity is greyed out and drawn underneath (e.g. dive shops in ice mode) */
+  var ACTW = {swim: ['waterpark'], paddle: ['paddlehire', 'watersports', 'paddleclub', 'putin', 'slipway', 'boathire'], kayak: ['paddlehire', 'watersports', 'paddleclub', 'putin', 'slipway', 'boathire'],
+    dive: ['divecentre', 'divesite', 'watersports'], sport: ['surfschool', 'kite', 'cablepark', 'watersports', 'paddlehire', 'sailing'], water: ['surfschool', 'kite', 'cablepark', 'watersports', 'paddlehire', 'sailing'],
+    sail: ['marina', 'sailing', 'slipway', 'watersports', 'kite', 'surfschool', 'boathire'],
+    boat: ['boathire', 'marina', 'ferry', 'sailing', 'slipway'], raft: ['putin', 'paddleclub', 'paddlehire'], ice: []};
+  function curAct() { var b = D.querySelector('#dmActBar [aria-checked="true"],#dmActBar [aria-pressed="true"]'); var a = b ? b.getAttribute('data-a') : ''; if (!a) { try { a = sessionStorage.getItem('dm_act_pick') || ''; } catch (e) {} } return a || ''; }
+  function actOk(k) {
+    if (GRP[k] !== 'water') return true;
+    var a = curAct(); if (!a) return true;
+    for (var key in ACTW) if (a.indexOf(key) === 0) return ACTW[key].indexOf(k) >= 0;
+    return true;
+  }
+  D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#dmActBar button')) setTimeout(function () { try { draw(); } catch (er) {} }, 60); }, true);
+  /* 24.9.63: a place the map already shows (swim spot, pick, town) is not drawn a second time by this layer */
+  function nrm(n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(badeanlage|strandbad|seebad|freibad|flussbad|bad|lido|plage|playa|spiaggia|beach|bathing area|bathing place|baths?)\b/g, '').replace(/[^a-z0-9]+/g, ''); }
+  var DUP = null, DUPT = 0, BATH = /(^|[^a-z])(strandbad|seebad|freibad|flussbad|naturbad|badi|badeanlage|badeplatz|schwimmbad|hallenbad)/i;
+  function dupe(n) {
+    if (!DUP || Date.now() - DUPT > 1500) { DUP = {}; DUPT = Date.now();
+      [].forEach.call(D.querySelectorAll('#map .marker,#map .dmStar,#map [data-mid],.resultName'), function (e) { var t = nrm(String(e.getAttribute('aria-label') || e.getAttribute('title') || e.textContent).replace(/^DipMapper pick:\s*/, '').split(' · ')[0]); if (t.length > 3) DUP[t] = 1; }); }
+    var k = nrm(n); return k.length > 3 && !!DUP[k];
+  }
   function draw() {
     var v = view(); if (!v || !layer) return;
     var h = '', n = 0, cell = {}, G = v.z >= 15 ? 0 : 26;
-    function rank(x) { return (x.k === 'fish' || x.k === 'bars' || x.k === 'beachbar' ? 0 : 2) + (x.near >= 0 && x.near <= 300 || x.wt ? 0 : 1); }
+    function rank(x) { return (actOk(x.k) ? 0 : 6) + (x.k === 'fish' || x.k === 'bars' || x.k === 'beachbar' ? 0 : 2) + (x.near >= 0 && x.near <= 300 || x.wt ? 0 : 1); }
     Object.keys(items).sort(function (a, b) { return rank(items[a]) - rank(items[b]); }).forEach(function (id) {
-      var x = items[id]; if (GOFF[GRP[x.k] || 'eat']) return; if (x.la < v.s || x.la > v.n || x.lo < v.wst || x.lo > v.e) return;
+      var x = items[id]; if (GOFF[GRP[x.k] || 'eat']) return; if (dupe(x.n) || (BATH.test(x.n) && (GRP[x.k] === 'water' || x.k === 'beachbar'))) return; var dim = !actOk(x.k); if (x.la < v.s || x.la > v.n || x.lo < v.wst || x.lo > v.e) return;
       var p = P(x.la, x.lo, v.z), l = p[0] - v.x0, t = p[1] - v.y0; n++;
       if (G) { var c = Math.floor(l / G) + '_' + Math.floor(t / G); if (cell[c]) return; cell[c] = 1; }   /* one pin per small square until zoomed in: no pile-ups */
-      h += '<button type="button" class="eaPin k-' + x.k + '" data-id="' + E(id) + '" style="' + (GCOL[GRP[x.k]] && !/^(fish|bars|water)$/.test(x.k) ? 'background:' + GCOL[GRP[x.k]] + ';' : '') + 'left:' + l.toFixed(1) + 'px;top:' + t.toFixed(1) + 'px" aria-label="' + E(x.n) + '">' + ic((KIND[x.k] || KIND.food)[0]) + '</button>';
+      h += '<button type="button" class="eaPin k-' + x.k + (dim ? ' dim' : '') + '" data-id="' + E(id) + '" style="' + (GCOL[GRP[x.k]] && !/^(fish|bars|water)$/.test(x.k) ? 'background:' + GCOL[GRP[x.k]] + ';' : '') + 'left:' + l.toFixed(1) + 'px;top:' + t.toFixed(1) + 'px" aria-label="' + E(x.n) + '">' + ic((KIND[x.k] || KIND.food)[0]) + '</button>';
     });
     layer.innerHTML = h;
     return n;
@@ -156,7 +177,7 @@
     var x = items[id]; if (!x) return;
     var k = KIND[x.k] || KIND.food, op = x.o ? openNow(x.o) : null;
     var dir = 'https://www.openstreetmap.org/directions?to=' + x.la.toFixed(5) + '%2C' + x.lo.toFixed(5);
-    var lead = (x.src === 'w' ? k[1] + (x.town ? ' in ' + x.town : '') + (x.wt ? ', ' + x.wt.charAt(0).toLowerCase() + x.wt.slice(1) : '') + '.' + (x.ou ? ' Tables outside.' : '') + (x.wc ? ' Step-free access mapped.' : '') : ''); if (x.src === 'w' && W.DMWaterText) { var wtx = W.DMWaterText(x); if (wtx) lead = wtx; }
+    var lead = (x.src === 'w' ? k[1] + (x.town ? ' in ' + x.town : '') + (x.wt ? ', ' + x.wt.charAt(0).toLowerCase() + x.wt.slice(1) : '') + '.' + (x.ou ? ' Tables outside.' : '') + (x.wc ? ' Step-free access mapped.' : '') : ''); if (x.src === 'w' && W.DMWaterText) { var wtx = W.DMWaterText(x); if (wtx) lead = wtx; } if (x.k === 'marina' && W.dmMarinaInfo) lead = (lead ? lead + ' ' : '') + W.dmMarinaInfo({type: 'marina', la: x.la, lo: x.lo, osm: x.t || null}, !!(W.dmIsCH && W.dmIsCH(x.la, x.lo)));
     sheet.innerHTML = '<button type="button" class="eaX" aria-label="Close">×</button>' + (x.im ? '<img class="eaPh" src="' + E(x.im) + '" alt="' + E(x.n) + '" loading="lazy" decoding="async" width="480" height="270" onerror="this.remove()">' : '') + '<p class="eaK k-' + x.k + '">' + ic(k[0]) + k[1] + (x.cu && k[1].toLowerCase().indexOf(x.cu.toLowerCase()) < 0 ? ' · ' + E(x.cu) : '') + '</p><h3>' + E(x.n) + '</h3>' + (lead ? '<p class="eaD">' + E(lead) + '</p>' : '') +
       '<ul class="eaF">' + (x.o ? '<li>' + ic('calendar') + (op === true ? '<b class="eaOpen">Open now</b> · ' : op === false ? '<b class="eaShut">Closed now</b> · ' : '') + E(x.o) + '</li>' : '<li>' + ic('calendar') + 'Opening hours not mapped – check before you go</li>') +
       (x.wt && x.src !== 'w' ? '<li>' + ic('wave') + 'By the ' + E(x.wt) + '</li>' : '') + (x.ou ? '<li>' + ic('sunrise') + 'Outdoor seating</li>' : '') + (x.pk ? '<li><span class="eaP">P</span>Parking ' + E(x.pk) + '</li>' : '') + '</ul>' +

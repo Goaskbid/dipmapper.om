@@ -27,7 +27,14 @@ def expressions():
             for alt in re.sub(r'[\^\$()]', '', v).split('|'): ex.add('nwr/%s=%s' % (k, alt))
     ex.update('n/place=%s' % p for p in ('city', 'town', 'village'))
     return sorted(ex)
+BATH_RX = re.compile(r'(^|\W)(strandbad|seebad|freibad|flussbad|naturbad|badi|badeanlage|badeplatz|bad\s|lido|piscina|schwimmbad|hallenbad)', re.I)
+def is_bathing(t):
+    """24.9.63: lidos, bathing places and pools belong to the swim layer with their full card – never drawn a second time
+    as a dive club, water park or beach bar because of a secondary tag."""
+    return (t.get('leisure') in ('bathing_place', 'swimming_area', 'beach_resort', 'swimming_pool') or t.get('amenity') == 'public_bath'
+            or 'swimming' in t.get('sport', '') or bool(BATH_RX.search(t.get('name', ''))))
 def classify(t):
+    if is_bathing(t): return None, None
     for cid, grp, rules, near in CL:
         if all(k in t and r.search(t[k]) for k, r in rules.items()): return cid, near
     return None, None
@@ -176,10 +183,28 @@ def seed(R='.'):
             t = e[4]; cid, need = classify(t); oid = e[0][0] + str(e[1])
             if not cid or oid in seen or not t.get('name'): continue
             seen.add(oid); put(cid, t, e[2], e[3], oid)
-    ch = merge(W, 'seed'); print('world seed: %d places in %d tiles (%d files changed)' % (sum(map(len, W.values())), len(W), ch)); return ch
+    ch = merge(W, 'seed'); print('world seed: %d places in %d tiles (%d files changed)' % (sum(map(len, W.values())), len(W), ch)); purge(R); return ch
 
 if __name__ == '__main__':
     import sys; os.chdir(sys.argv[1] if len(sys.argv) > 1 else '.'); seed('.')
+
+def purge(R='.'):
+    """24.9.63: removes lidos and bathing places that older passes filed as a water-activity class or beach bar –
+    they belong to the swim layer, with their full card."""
+    import glob
+    WG = {c[0] for c in ONTO['classes'] if c[1] == 'water'} | {'beachbar'}
+    n = 0
+    for f in glob.glob(os.path.join(R, OUT, '*', '*.json')):
+        if f.endswith('index.json'): continue
+        try: d = json.load(open(f, encoding='utf8'))
+        except Exception: continue
+        e = d.get('e', [])
+        k = [r for r in e if not (r[0] in WG and BATH_RX.search(str(r[1])))]
+        if len(k) != len(e):
+            n += len(e) - len(k); d['e'] = k
+            json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    print('world purge: %d bathing places handed back to the swim layer' % n)
+    return n
 
 def pagelinks(R='.'):
     """A band on the food pages that opens the live map with every place to eat and drink (idempotent, between markers)."""

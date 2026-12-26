@@ -30,9 +30,19 @@ CAT = {  # id: (label plural, label singular, icon, colour, min facts)
     'wildlife': ('Wildlife watching', 'wildlife watching place', 'binoculars', '#6741d9', 0),
     # 24.9.53: from the world layer (water/world)
     'water-stay': ('Hotels and campsites by the water', 'place to stay by the water', 'suitcase', '#7048e8', 1), 'lighthouse': ('Lighthouses', 'lighthouse', 'flag', '#1864ab', 0),
-    'waterfall': ('Waterfalls', 'waterfall', 'drop', '#1864ab', 0), 'island': ('Islands and islets', 'island', 'palm', '#2b8a3e', 0), 'aquarium': ('Aquariums and maritime museums', 'aquarium or maritime museum', 'fish', '#1864ab', 0)}
-WMAP = {'fish': 'fish-food', 'beachbar': 'water-bar', 'birdhide': 'wildlife', 'boattour': 'wildlife', 'lighthouse': 'lighthouse', 'waterfall': 'waterfall', 'island': 'island', 'aquarium': 'aquarium', 'maritime': 'aquarium',
+    'waterfall': ('Waterfalls', 'waterfall', 'drop', '#1864ab', 0), 'island': ('Islands and islets', 'island', 'palm', '#2b8a3e', 0), 'aquarium': ('Aquariums and maritime museums', 'aquarium or maritime museum', 'fish', '#1864ab', 0),
+    # 24.9.63: the rest of the world layer – nature, sights and access by the water
+    'bay': ('Bays and coves', 'bay or cove', 'wave', '#1864ab', 0), 'cape': ('Capes and headlands', 'cape or headland', 'flag', '#1864ab', 0), 'spring': ('Springs', 'spring', 'drop', '#1864ab', 0),
+    'cave': ('Sea and lake caves', 'sea or lake cave', 'eye', '#1864ab', 0), 'viewpoint': ('Viewpoints over the water', 'viewpoint over the water', 'eye', '#1864ab', 0), 'pier': ('Piers and jetties', 'pier or jetty', 'ship', '#ea580c', 0),
+    'castle': ('Castles and forts by the water', 'castle or fort by the water', 'flag', '#1864ab', 0), 'fishing': ('Fishing spots', 'fishing spot', 'fish', '#0e7490', 0), 'sauna': ('Saunas by the water', 'sauna by the water', 'spa', '#a35a14', 0),
+    'putin': ('Canoe put-ins and take-outs', 'canoe put-in', 'kayak', '#ea580c', 0)}
+WMAP = {'bay': 'bay', 'cape': 'cape', 'spring': 'spring', 'cave': 'cave', 'viewpoint': 'viewpoint', 'pier': 'pier', 'city': 'castle', 'fishing': 'fishing', 'sauna': 'sauna', 'putin': 'putin',
+        'divecentre': 'dive-centre', 'divesite': 'dive-site', 'surfschool': 'surf', 'kite': 'kite-wind', 'paddlehire': 'paddle-row', 'paddleclub': 'paddle-row', 'watersports': 'shop', 'boathire': 'boat-rental',
+        'sailing': 'sailing', 'cablepark': 'wake', 'waterpark': 'waterpark', 'marina': 'marina', 'slipway': 'slipway', 'ferry': 'ferry', 'fish': 'fish-food', 'beachbar': 'water-bar', 'birdhide': 'wildlife', 'boattour': 'wildlife', 'lighthouse': 'lighthouse', 'waterfall': 'waterfall', 'island': 'island', 'aquarium': 'aquarium', 'maritime': 'aquarium',
         'hotel': 'water-stay', 'guesthouse': 'water-stay', 'hostel': 'water-stay', 'camp': 'water-stay', 'restaurant': 'water-eat', 'cafe': 'water-eat', 'snack': 'water-eat', 'icecream': 'water-eat', 'bar': 'water-bar', 'pub': 'water-bar', 'beergarden': 'water-bar'}
+# 24.9.63: quantity AND quality – every named water place is listed; only food, drink and stays still need a fact
+#          (and, from the world layer, must be within 150 m of the water). Order and card depth follow the facts.
+def MINF(c): return 1 if c in ('water-eat', 'water-bar', 'water-stay', 'shop', 'fish-food') else 0
 def cat_of(t):
     a, l, sp, sh = t.get('amenity'), t.get('leisure'), t.get('sport', ''), t.get('shop')
     if t.get('historic') == 'wreck' or t.get('seamark:type') == 'wreck': return 'wreck'
@@ -113,7 +123,7 @@ def build():
             c = cat_of(t)
             if not c: continue
             facts = sum(1 for i in INFO if t.get(i))
-            if facts < CAT[c][4]: continue
+            if facts < MINF(c): continue
             rid = e[0][0] + str(e[1])
             rows[rid] = {'id': rid, 'c': c, 'n': n[:90], 'la': round(e[2], 5), 'lo': round(e[3], 5), 't': {k: v for k, v in t.items() if k in INFO or k in ('sport', 'amenity', 'leisure', 'shop', 'natural', 'shower', 'toilets', 'drinking_water', 'nudism', 'club', 'cuisine', 'outdoor_seating', 'historic', 'seamark:type', 'tourism', 'wreck:type', 'wreck:date_sunk', 'seamark:wreck:category', 'wreck:visible_at_low_tide', 'wreck:visible_at_high_tide', 'reservation')}, 'facts': facts}
     # 24.9.39: fish restaurants and waterfront bars from the town venue files (water/osm – every venue there is within sight of water)
@@ -160,7 +170,7 @@ def build():
             n = (t.get('name') or '').strip(); c = cat_of(t)
             if not n or len(n) < 3 or not c: continue
             facts = sum(1 for i in INFO if t.get(i))
-            if facts < CAT[c][4]: continue
+            if facts < MINF(c): continue
             rows[rid] = {'id': rid, 'c': c, 'n': n[:90], 'la': la, 'lo': lo, 't': t, 'facts': facts}
     # countries: offline GeoNames lookup (reverse_geocoder, CC BY) cached per place so the nightly job needs no extra package
     todo = [r for r in rows.values() if r['id'] not in G]
@@ -203,6 +213,17 @@ QUAL = {'E': 'excellent', 'G': 'good', 'S': 'sufficient', 'P': 'poor'}
 ACT = {'scuba_diving': 'scuba diving', 'free_diving': 'freediving', 'canoe': 'canoeing', 'kayak': 'kayaking', 'rowing': 'rowing', 'sailing': 'sailing', 'surfing': 'surfing', 'kitesurfing': 'kitesurfing',
        'windsurfing': 'windsurfing', 'wingfoil': 'wing foiling', 'water_ski': 'water-skiing', 'wakeboarding': 'wakeboarding', 'swimming': 'swimming', 'stand_up_paddleboarding': 'stand-up paddling', 'paddle': 'paddling', 'raft': 'rafting', 'rafting': 'rafting', 'hydrospeed': 'hydrospeed'}
 KTIP = {
+    # 24.9.63: tips for the world-layer kinds
+    'bay': ['Bays are calmest when the wind blows off the land; with an onshore wind, waves and floating weed collect on the beach.', 'In a bay with boats moored, swim close to shore and away from the mooring field.', 'Small coves are often reached on foot only – check the path before carrying gear down.', 'Water in an enclosed bay warms faster in summer than the open sea.'],
+    'cape': ['Headlands catch the wind and the current: the water just off a cape is rarely the place to swim.', 'Capes are some of the best places to watch for dolphins, whales and seabirds passing along the coast.', 'Cliff edges on headlands crumble – keep back from the edge, especially after rain.', 'Sunrise or sunset from a cape is often the best light of the day on that coast.'],
+    'spring': ['Spring water is not automatically safe to drink – only where it is signed as drinking water.', 'Springs keep the same temperature all year, which is why they feel cold in summer and warm in winter.', 'Many springs are protected sources: no washing, soap or swimming in the basin.', 'Karst springs swell quickly after heavy rain and can turn brown for a day or two.'],
+    'cave': ['Sea caves are entered at calm sea and falling tide only; swell can fill them in seconds.', 'Never enter a water cave without a light and someone outside who knows you are in.', 'Bats roost in many caves – keep noise and light low, and stay out in their breeding season where signed.', 'Many caves are on private land or in reserves: check access first.'],
+    'viewpoint': ['The best light over water is in the hour after sunrise and before sunset.', 'Viewpoints are good places to read the water before you go in: wind lines, currents and boat traffic show from above.', 'Mornings are usually clearer than afternoons on hot days, before haze builds.', 'Bring binoculars: from a high point you often spot birds, seals or dolphins that you miss at the shore.'],
+    'pier': ['Jumping from piers is banned in many towns – look for the signs, and never jump where boats come in.', 'Piers are a classic place to fish without a boat; local rules on licences still apply.', 'At low tide check the depth under a pier before you jump or dive.', 'Swell breaking under a pier makes the water near the pillars dangerous.'],
+    'castle': ['Castles by the water often have a small harbour or bathing place below the walls.', 'Many water castles close in winter or open only at weekends – check the season before you travel.', 'Moats and castle harbours are not for swimming unless signed.', 'The view back to a water castle is often best from the water – a boat trip or a paddle along the walls.'],
+    'fishing': ['Almost everywhere a fishing licence or day ticket is required, sold locally or online; on the sea, rules vary by country.', 'Closed seasons and minimum sizes protect spawning fish – check them for the species you target.', 'Take all line and hooks home: lost line kills birds and other animals.', 'Fishing near bathing places and harbour entrances is often banned in summer.'],
+    'sauna': ['Cool off slowly: get in the water feet first, and keep it short after a hot round.', 'In winter, ice holes at sauna places are kept open – stay at the ladder and never swim under the ice.', 'Drink water between rounds; alcohol and saunas do not mix.', 'Many lake saunas are booked by the hour – reserve ahead for weekends.'],
+    'putin': ['Check the water level and the next weir or rapid before you launch – the put-in is the last easy place to change your mind.', 'Plan the take-out first and leave a car or bike there, or use a shuttle.', 'Wear a buoyancy aid on rivers; cold water is the main risk, even in summer.', 'Respect closed zones for birds in spring – many rivers have seasonal paddling bans.'],
  'fish-food': ['Ask what came in today – the best fish by the water is usually whatever is not on the printed menu.', 'Tables by the water go first at sunset; book or come early on summer evenings.', 'Whole fish is often priced by weight – ask before ordering so the bill holds no surprise.', 'Kitchens in small harbour places can close between lunch and dinner; check the hours before a long walk.'],
  'water-bar': ['Sunset is the busy hour; come a little earlier for a table at the front.', 'Many bars by the water are seasonal and close in winter or in bad weather.', 'Swimwear is fine at some beach bars and not at others – a shirt solves it either way.', 'Ask about music nights and events; waterfront bars often host them in season.'],  # 24.9.39: what to expect at each kind of place – general and true, one or two per card, varied by place
  'dive-centre': ['Most centres ask for your certification card and logbook, and a refresher dive if your last one was a while ago.', 'Book the boat dives a day ahead in season; shore dives and courses are often easier to fit in at short notice.', 'Ask which sites suit the day’s wind and visibility – the crew knows where the water is clearest right now.', 'Rental kit is usually available, but a mask that fits your own face makes every dive better.'],
@@ -261,7 +282,17 @@ def describe(r, towns, ram, bw, near_same):
         'lighthouse': pick(r['id'], ['%s is a lighthouse near %s.', 'The light of %s marks the coast near %s.', '%s stands on the shore near %s.']),
         'waterfall': pick(r['id'], ['%s is a waterfall near %s.', 'Water drops over %s near %s.', '%s, near %s, is a mapped waterfall.']),
         'island': pick(r['id'], ['%s is an island off %s.', 'Off %s lies %s.', '%s is an island near %s.']),
-        'aquarium': pick(r['id'], ['%s shows life under water in %s.', 'For the sea indoors in %s, visit %s.', '%s, in %s, is about the sea and its ships.'])}[c]
+        'aquarium': pick(r['id'], ['%s shows life under water in %s.', 'For the sea indoors in %s, visit %s.', '%s, in %s, is about the sea and its ships.']),
+        'bay': pick(r['id'], ['%s is a bay on the shore near %s.', '%s opens to the water near %s.', '%s, near %s, is a sheltered bay or cove.']),
+        'cape': pick(r['id'], ['%s is a headland near %s.', '%s pushes out into the water near %s.', '%s, near %s, is a cape with open views.']),
+        'spring': pick(r['id'], ['%s is a spring near %s.', 'Water rises from the ground at %s near %s.', '%s, near %s, is a mapped spring.']),
+        'cave': pick(r['id'], ['%s is a cave at the water near %s.', '%s opens into the rock near %s.', '%s, near %s, is a sea or lake cave.']),
+        'viewpoint': pick(r['id'], ['%s is a viewpoint over the water near %s.', 'The view from %s takes in the water near %s.', '%s, near %s, is a lookout above the water.']),
+        'pier': pick(r['id'], ['%s is a pier or jetty in %s.', '%s reaches out over the water in %s.', '%s, in %s, is a pier you can walk out on.']),
+        'castle': pick(r['id'], ['%s is a castle or fort by the water near %s.', '%s guards the shore near %s.', '%s, near %s, is a fortification on the water.']),
+        'fishing': pick(r['id'], ['%s is a fishing spot near %s.', 'Anglers cast from %s near %s.', '%s, near %s, is a mapped fishing place.']),
+        'sauna': pick(r['id'], ['%s is a sauna by the water in %s.', 'Sweat, then jump in: %s in %s.', '%s, in %s, is a sauna close to the water.']),
+        'putin': pick(r['id'], ['%s is a put-in for canoes and kayaks near %s.', 'Paddlers launch at %s near %s.', '%s, near %s, is a canoe put-in or take-out.'])}[c]
     sw = lead.startswith('Divers heading') or lead.startswith('For the day') or lead.startswith('For a meal') or lead.startswith('For a bed') or lead.startswith('Off ') or lead.startswith('For the sea')
     s = [lead.replace('%s', '{A}', 1).replace('%s', '{B}', 1).format(A=where if sw else n, B=n if sw else where)]
     if t.get('dm:near'): s.append('It sits %s.' % t['dm:near'])
@@ -326,10 +357,10 @@ def card(r, desc, ctx):
     q = str(t.get('wikidata', '')).split(';')[0].strip(); ph = PHOTOS.get(q)
     fig = ('<figure class="cuF"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=640" alt="%s" loading="lazy" decoding="async" width="640" height="400"></figure>' % (E(ph), E(r['n']))) if ph else ''
     return ('<article class="spot cuS" id="o-%s" data-la="%.5f" data-lo="%.5f">' + fig.replace('%', '%%') + '<h2>%s</h2><div class="kind">%s · %s</div><p>%s</p><dl>%s</dl>%s<div class="links">%s</div>'
-            '<p class="src">Facts: <a href="https://www.openstreetmap.org/%s/%s" rel="noopener nofollow" target="_blank">OpenStreetMap contributors</a> (ODbL) · context: DipMapper · checked %s</p></article>') % (
+            '<p class="src">Facts: <a href="https://www.openstreetmap.org/%s/%s" rel="noopener nofollow" target="_blank">OpenStreetMap contributors</a> (ODbL) · context: DipMapper · refreshed nightly</p></article>') % (
         r['id'], r['la'], r['lo'], E(r['n']), E(c[1]), E(r['town']), E(desc),
         ''.join('<dt>%s</dt><dd>%s</dd>' % (k, v if k in ('Phone', 'Operator') else E(v)) for k, v in dl), ('<div class="cuXs">%s</div>' % cx) if cx else '',
-        ''.join(links), {'n': 'node', 'w': 'way', 'r': 'relation'}[r['id'][0]], r['id'][1:], TODAY)
+        ''.join(links), {'n': 'node', 'w': 'way', 'r': 'relation'}[r['id'][0]], r['id'][1:])
 def shell():
     h = open(os.path.join(R, 'kitesurfing-switzerland.html'), encoding='utf8').read()
     i = h.find('<main'); j = h.find('</main>') + 7
@@ -421,7 +452,7 @@ def run():
                 intro = INTROS.get(c, '')
                 body = nav + '<h1>%s</h1>' % E(title) + mapblock(ps, title, part) + '<p class="lede">%s</p>' % E(lede) + ('<section class="khS cuI"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg> Before you go</h2><p>%s</p></section>' % (CAT[c][2], E(intro)) if intro and pi == 0 else '') + ('<p>%s</p>' % pn if pn else '') + '<section>' + ''.join(cards) + '</section>' + \
                        '<section class="khS"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book"/></svg> How this list is made</h2><p>Every place here is named in OpenStreetMap and carries enough facts there to help you decide – a website, phone, opening hours, operator, fee or access. DipMapper adds the context: the nearest town guide, the nearest official bathing water and its European Environment Agency rating, protected wetlands and other places close by. Facts can change; the operator\'s own page and local signs always win. Data: OpenStreetMap contributors, ODbL 1.0 – reuse it under that licence.</p></section>'
-                desc = ('%d %s in %s%s with opening hours, contacts, access and nearby context on a map – from OpenStreetMap, checked %s.' % (len(part), CAT[c][0].lower(), cn, '' if pi == 0 else ', part %d' % (pi + 1), TODAY))[:168]
+                desc = ('%d %s in %s%s with opening hours, contacts, access and nearby context on a map – from OpenStreetMap.' % (len(part), CAT[c][0].lower(), cn, '' if pi == 0 else ', part %d' % (pi + 1)))[:168]
                 ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': len(part), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': r['n'], 'url': 'https://dipmapper.com' + r['u']} for i, r in enumerate(part[:50])]}
                 words = sorted(len(describe(r, towns, ram, bw, 0)[0].split()) for r in part)
                 thin = words[len(words) // 2] < 30  # median description under 30 words: kept for visitors, not offered to search engines

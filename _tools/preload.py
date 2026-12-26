@@ -27,7 +27,10 @@ KEEP = {'name', 'name:en', 'natural', 'leisure', 'amenity', 'sport', 'canoe', 'r
         'drinking_water', 'dog', 'nudism', 'operator', 'brand', 'description', 'wikidata', 'wikipedia', 'wikimedia_commons', 'image',
         'surface', 'depth', 'swimming_pool', 'indoor', 'covered', 'heated', 'water_temperature', 'season', 'addr:city', 'addr:street',
         'addr:housenumber', 'addr:postcode', 'capacity', 'pool', 'beach', 'lit', 'sauna', 'diving', 'tourism', 'reservation',
-        'payment:cash', 'start_date', 'outdoor_seating', 'cuisine', 'wreck:type', 'wreck:date_sunk', 'seamark:wreck:category', 'wreck:visible_at_low_tide', 'wreck:visible_at_high_tide', 'reservation', 'diet:vegetarian'}
+        'payment:cash', 'start_date', 'outdoor_seating', 'cuisine', 'wreck:type', 'wreck:date_sunk', 'seamark:wreck:category', 'wreck:visible_at_low_tide', 'wreck:visible_at_high_tide', 'reservation', 'diet:vegetarian',
+        # 24.9.63: marinas, known well
+        'maxdepth', 'vhf', 'communication:vhf', 'seamark:harbour:category', 'seamark:radio_station:channel', 'capacity:visitors', 'mooring',
+        'electricity', 'power_supply', 'fuel', 'fuel:diesel', 'fuel:octane_95', 'sanitary_dump_station', 'waste_disposal', 'crane', 'boat_repair', 'internet_access'}
 LIFECYCLE = re.compile(r'^(disused|abandoned|demolished|razed|removed|was|closed|destroyed|construction|proposed):')
 
 def match_filter(tags, f):

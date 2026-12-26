@@ -15,12 +15,14 @@
     if (!x || typeof x !== 'object') return null;
     var n = String(x.n || '').replace(/\s+/g, ' ').trim().slice(0, 140); if (!n) return null;
     var la = +x.la, lo = +x.lo, u = okU(x.u) ? x.u : '';
-    return {n: n, u: u.slice(0, 300), la: isFinite(la) && Math.abs(la) <= 90 && x.la !== '' && x.la != null ? Math.round(la * 1e4) / 1e4 : null, lo: isFinite(lo) && Math.abs(lo) <= 180 && x.lo !== '' && x.lo != null ? Math.round(lo * 1e4) / 1e4 : null, a: String(x.a || '').slice(0, 60), w: String(x.w || '').slice(0, 80), note: String(x.note || '').slice(0, 400)};
+    return {n: n, u: u.slice(0, 300), la: isFinite(la) && Math.abs(la) <= 90 && x.la !== '' && x.la != null ? Math.round(la * 1e4) / 1e4 : null, lo: isFinite(lo) && Math.abs(lo) <= 180 && x.lo !== '' && x.lo != null ? Math.round(lo * 1e4) / 1e4 : null, a: String(x.a || '').slice(0, 60), w: String(x.w || '').slice(0, 80), note: String(x.note || '').slice(0, 400), d: Math.max(0, Math.min(30, +x.d || 0))};
   }
   function load() {
     var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (!s || !Array.isArray(s.t) || !s.t.length) s = {v: 1, cur: 't1', t: [{id: 't1', name: 'My next trip', items: []}]};
     s.t = s.t.filter(function (t) { return t && t.id && Array.isArray(t.items); }).slice(0, 20);
+    var mig = false; s.t.forEach(function (t) { if (/^t\d{1,2}$/.test(t.id)) { var nid = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); if (s.cur === t.id) s.cur = nid; t.id = nid; mig = true; } t.from = /^\d{4}-\d\d-\d\d$/.test(t.from || '') ? t.from : ''; t.days = Math.max(0, Math.min(30, +t.days || 0)); });
+    if (mig) save(s);
     s.t.forEach(function (t) { t.month = (+t.month >= 1 && +t.month <= 12) ? +t.month : 0; t.name = String(t.name || 'Trip').slice(0, 60); t.items = t.items.map(clean).filter(Boolean).slice(0, MAX); });
     if (!s.t.length) s.t = [{id: 't1', name: 'My next trip', items: []}];
     if (!s.t.some(function (t) { return t.id === s.cur; })) s.cur = s.t[0].id;
@@ -109,7 +111,8 @@
   /* ---------- the trips page ---------- */
   function b64e(o) { var s = unescape(encodeURIComponent(JSON.stringify(o))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64d(s) { try { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
-  function shareLink(t) { return 'https://dipmapper.com/trips#s=' + b64e({n: t.name, i: t.items.map(function (x) { return [x.n, x.u, x.la, x.lo, x.a]; })}); }
+  function shareLink(t) { return 'https://dipmapper.com/trips#s=' + b64e({n: t.name, id: t.id || '', f: t.from || '', k: +t.days || 0, m: +t.month || 0, i: t.items.map(function (x) { return [x.n, x.u, x.la, x.lo, x.a, x.d || 0, (x.note || '').slice(0, 160)]; })}); }
+  function dayLabel(t, d) { if (!d) return 'Any day'; var s = 'Day ' + d; if (t.from) { var dt = new Date(t.from + 'T12:00:00'); if (!isNaN(dt)) { dt.setDate(dt.getDate() + d - 1); s += ' · ' + dt.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); } } return s; }
   var IDX = null;
   function index() {
     if (IDX) return IDX;
@@ -137,7 +140,10 @@
   }
   function waText(t, its, mo, tot) {
     var L = ['🌊 ' + t.name + ' – ' + its.length + ' water ' + (its.length === 1 ? 'experience' : 'experiences') + ' I want to do', ''];
-    its.slice(0, 12).forEach(function (x, i) { L.push((i + 1) + '. ' + x.n + (x.a ? ' – ' + x.a : '') + (x.sub ? ', ' + x.sub : '')); });
+    if (t.from) L.splice(1, 0, '🗓️ ' + dayLabel(t, 1).replace('Day 1 · ', 'From ') + (t.days ? ' · ' + t.days + ' days' : ''));
+    var byD = its.some(function (x) { return x.d; });
+    if (byD) { var lastD = -1; its.slice().sort(function (a, b) { return (a.d || 99) - (b.d || 99); }).slice(0, 14).forEach(function (x) { if ((x.d || 0) !== lastD) { lastD = x.d || 0; L.push('', '— ' + dayLabel(t, x.d) + ' —'); } L.push('• ' + x.n + (x.a ? ' – ' + x.a : '') + (x.note ? ' (' + x.note.slice(0, 80) + ')' : '')); }); }
+    else its.slice(0, 12).forEach(function (x, i) { L.push((i + 1) + '. ' + x.n + (x.a ? ' – ' + x.a : '') + (x.sub ? ', ' + x.sub : '')); });
     if (its.length > 12) L.push('… and ' + (its.length - 12) + ' more');
     if (mo && mo.best.length) L.push('', '📅 Best time for all of it: ' + mo.best.map(function (i) { return MN[i]; }).join(', '));
     if (tot > 0) L.push('🧭 Route: about ' + fk(tot) + ' from first to last stop');
@@ -168,14 +174,15 @@
   function page() {
     var root = D.getElementById('dmTrips'); if (!root) return;
     var shared = null, m = /#s=([A-Za-z0-9_-]+)/.exec(location.hash);
-    if (m) { var o = b64d(m[1]); if (o && Array.isArray(o.i)) shared = {name: String(o.n || 'Shared trip').slice(0, 60), items: o.i.map(function (a) { return clean({n: a[0], u: a[1], la: a[2], lo: a[3], a: a[4]}); }).filter(Boolean).slice(0, MAX)}; }
+    if (m) { var o = b64d(m[1]); if (o && Array.isArray(o.i)) shared = {name: String(o.n || 'Shared trip').slice(0, 60), id: String(o.id || '').slice(0, 20), from: /^\d{4}-\d\d-\d\d$/.test(o.f || '') ? o.f : '', days: Math.max(0, Math.min(30, +o.k || 0)), month: Math.max(0, Math.min(12, +o.m || 0)), items: o.i.map(function (a) { return clean({n: a[0], u: a[1], la: a[2], lo: a[3], a: a[4], d: a[5], note: a[6]}); }).filter(Boolean).slice(0, MAX)}; }
     function render() {
       var s = load(), t = shared || cur(s);
       index().then(function (ix) {
         var its = t.items.map(function (x) { return enrich(x, ix); }), o = order(its), mo = months(its), saved = [];
         try { saved = JSON.parse(localStorage.getItem('dm_saved') || '[]'); } catch (e) {}
         var h = '';
-        if (shared) h += '<div class="tpShared">' + ic('share') + '<p><b>Someone shared a trip with you.</b> Look through it, then keep it as one of your own trips.</p><button type="button" class="tpKeep">' + ic('plus') + ' Save this trip</button></div>';
+        var mine = shared && shared.id ? s.t.filter(function (x) { return x.id === shared.id; })[0] : null, fresh = mine ? shared.items.filter(function (y) { return !mine.items.some(function (z) { return same(z, y); }); }) : [];
+        if (shared) h += '<div class="tpShared">' + ic('share') + (mine ? '<p><b>This is your trip “' + esc(mine.name) + '”, sent back by a friend.</b> ' + (fresh.length ? fresh.length + ' new ' + (fresh.length === 1 ? 'place was' : 'places were') + ' added: ' + esc(fresh.slice(0, 4).map(function (y) { return y.n; }).join(', ')) + (fresh.length > 4 ? ' …' : '') + '.' : 'Nothing new was added.') + '</p>' + (fresh.length ? '<button type="button" class="tpMerge">' + ic('plus') + ' Add their places to my trip</button>' : '') : '<p><b>Someone shared a trip with you.</b> Save it, add your own places, then send it back – the person who planned it can add your ideas to their trip with one tap.</p><button type="button" class="tpKeep">' + ic('plus') + ' Save this trip</button>') + '</div>';
         else h += '<div class="tpTabs" role="tablist">' + s.t.map(function (x) { return '<button type="button" role="tab" class="tpTab" aria-selected="' + (x.id === s.cur) + '" data-id="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><small>' + x.items.length + (x.items.length === 1 ? ' place' : ' places') + '</small></button>'; }).join('') + '<button type="button" class="tpTab tpNew">' + ic('plus') + '<b>New trip</b><small>for another holiday</small></button></div>';
         h += '<section class="tpHead"><div><h2>' + (shared ? esc(t.name) : '<input class="tpName" value="' + esc(t.name) + '" aria-label="Name of this trip" maxlength="60">') + '</h2>';
         if (its.length) {
@@ -183,6 +190,8 @@
           h += '<p class="tpK"><span><b>' + its.length + '</b> ' + (its.length === 1 ? 'place' : 'places') + '</span>' + (Object.keys(ccs).length ? '<span><b>' + Object.keys(ccs).length + '</b> ' + (Object.keys(ccs).length === 1 ? 'country' : 'countries') + ' ' + Object.keys(ccs).slice(0, 8).map(function (c) { return '<img class="fl" src="/flags/' + esc(c.toLowerCase()) + '.png" width="20" height="15" alt="' + esc(c) + '" loading="lazy">'; }).join('') + '</span>' : '') + (o.km ? '<span><b>' + fk(o.km) + '</b> route, nearest-first</span>' : '') + '</p>';
           var tm = +(t.month || 0);
           h += '<label class="tpPick">' + ic('calendar') + '<span>Travel month</span><select class="tpMonth"><option value="0">Not decided</option>' + MN.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (tm === i + 1 ? ' selected' : '') + '>' + ['January','February','March','April','May','June','July','August','September','October','November','December'][i] + '</option>'; }).join('') + '</select></label>';
+          if (!shared) h += '<label class="tpPick">' + ic('calendar') + '<span>First day</span><input type="date" class="tpFrom" value="' + esc(t.from || '') + '"></label><label class="tpPick">' + ic('clock') + '<span>Days</span><select class="tpDays"><option value="0">–</option>' + Array.apply(null, Array(21)).map(function (_, k) { return '<option value="' + (k + 1) + '"' + (+t.days === k + 1 ? ' selected' : '') + '>' + (k + 1) + '</option>'; }).join('') + '</select></label>';
+          else if (t.from || t.days) h += '<p class="tpFit">' + ic('calendar') + ' ' + (t.from ? 'Starts ' + dayLabel(t, 1).replace('Day 1 · ', '') : '') + (t.days ? ' · ' + t.days + ' days' : '') + '</p>';
           if (tm && mo) { var inS = its.filter(function (x) { return x.m && (x.m >> (tm - 1) & 1); }).length; h += '<p class="tpFit"><b>' + inS + ' of ' + mo.n + '</b> places with a season are in season in ' + ['January','February','March','April','May','June','July','August','September','October','November','December'][tm - 1] + (inS < mo.n ? ' – the cards say which are not, and when they are best.' : ' – a good month for all of it.') + '</p>'; }
           if (mo) h += '<div class="tpMo"><p>' + (mo.all.length ? 'All ' + mo.n + ' with a season are in season in <b>' + mo.all.map(function (i) { return MN[i]; }).join(', ') + '</b>.' : 'No single month suits all of them; <b>' + mo.best.map(function (i) { return MN[i]; }).join(', ') + '</b> ' + (mo.best.length === 1 ? 'fits' : 'fit') + ' the most (' + Math.max.apply(null, mo.cnt) + ' of ' + mo.n + ').') + '</p><span class="tpBars" aria-hidden="true">' + mo.cnt.map(function (c, i) { return '<i style="--h:' + Math.round(100 * c / mo.n) + '%" class="' + (mo.best.indexOf(i) >= 0 ? 'b' : '') + '"><em>' + MN[i][0] + '</em></i>'; }).join('') + '</span></div>';
           h += '<p class="tpShare"><button type="button" class="tpWa">' + ic('whatsapp') + ' Send via WhatsApp</button><button type="button" class="tpMail">' + ic('mail') + ' Email</button><button type="button" class="tpPic">' + ic('camera') + ' Share with photos</button><button type="button" class="tpCopy">' + ic('link') + ' Copy link</button>' + (shared ? '' : '<button type="button" class="tpDel">' + ic('trash') + ' Delete trip</button>') + '</p>';
@@ -198,7 +207,7 @@
             var tm2 = +(t.month || 0), st = '';
             if (tm2 && x.m) { var on = x.m >> (tm2 - 1) & 1, edge = (x.m >> (tm2 % 12) & 1) || (x.m >> ((tm2 + 10) % 12) & 1); st = '<p class="tpSt tpSt-' + (on ? 'on' : edge ? 'near' : 'off') + '">' + (on ? 'In season in your month' : edge ? 'Edge of the season in your month' : 'Out of season in your month') + '</p>'; }
             return '<article class="tpC" style="--c:' + col + '" data-i="' + i + '"><div class="dmRot" hidden data-name="' + esc(x.n) + '"' + (x.la != null ? ' data-la="' + x.la + '" data-lo="' + x.lo + '"' : '') + '></div><div class="tpB"><span class="tpN">' + (i + 1) + '</span><div><h3>' + (x.u ? '<a href="' + esc(x.u) + '">' + esc(x.n) + '</a>' : esc(x.n)) + '</h3><small>' + esc([x.a, x.sub || x.w].filter(Boolean).join(' · ')) + '</small></div></div>' + ms + st + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') +
-              (shared ? '' : '<label class="tpNote"><span>Your note</span><textarea maxlength="400" rows="2" placeholder="Dates, who comes, what to book …">' + esc(x.note || '') + '</textarea></label><p class="tpAct"><button type="button" class="tpUp" aria-label="Move up">↑</button><button type="button" class="tpDn" aria-label="Move down">↓</button><button type="button" class="tpRm">' + ic('x') + ' Remove</button>' + (x.la != null ? '<a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + x.la + ',' + x.lo + '" target="_blank" rel="noopener">' + ic('compass') + ' Route</a>' : '') + '</p>') +
+              (shared ? (x.d ? '<p class="tpDay">' + ic('calendar') + ' ' + esc(dayLabel(t, x.d)) + '</p>' : '') + (x.note ? '<p class="tpNoteR">“' + esc(x.note) + '”</p>' : '') : (+t.days ? '<label class="tpDayS">' + ic('calendar') + '<select aria-label="Day of the trip"><option value="0">Any day</option>' + Array.apply(null, Array(+t.days)).map(function (_, k) { return '<option value="' + (k + 1) + '"' + (x.d === k + 1 ? ' selected' : '') + '>' + esc(dayLabel(t, k + 1)) + '</option>'; }).join('') + '</select></label>' : '') + '<label class="tpNote"><span>Your note</span><textarea maxlength="400" rows="2" placeholder="Dates, who comes, what to book …">' + esc(x.note || '') + '</textarea></label><p class="tpAct"><button type="button" class="tpUp" aria-label="Move up">↑</button><button type="button" class="tpDn" aria-label="Move down">↓</button><button type="button" class="tpRm">' + ic('x') + ' Remove</button>' + (x.la != null ? '<a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + x.la + ',' + x.lo + '" target="_blank" rel="noopener">' + ic('compass') + ' Route</a>' : '') + '</p>') +
               (leg != null ? '<p class="tpLeg">' + ic('route') + ' ' + fk(leg) + ' to the next stop</p>' : '') + '</article>';
           }).join('') + '</div>';
         }
@@ -213,7 +222,10 @@
         var nm = root.querySelector('.tpName'); if (nm) nm.onchange = function () { var v = nm.value.trim().slice(0, 60) || 'My trip'; upd(function (t2) { t2.name = v; }); };
         var dl = root.querySelector('.tpDel'); if (dl) dl.onclick = function () { if (dl.dataset.sure !== '1') { dl.dataset.sure = '1'; dl.innerHTML = ic('trash') + ' Tap again to delete'; return; } var s2 = load(); s2.t = s2.t.filter(function (x) { return x.id !== s2.cur; }); if (!s2.t.length) s2.t = [{id: 't1', name: 'My next trip', items: []}]; s2.cur = s2.t[0].id; save(s2); sync(); };
         var imp = root.querySelector('.tpImp'); if (imp) imp.onclick = function () { add(saved.map(function (x) { return {n: x.t, u: x.u}; })); };
-        var kp = root.querySelector('.tpKeep'); if (kp) kp.onclick = function () { var s2 = load(), id = 't' + Date.now().toString(36); s2.t.push({id: id, name: shared.name, items: shared.items}); s2.cur = id; save(s2); shared = null; history.replaceState(null, '', '/trips'); sync(); toast(ic('check') + ' Saved as one of your trips'); };
+        var fr = root.querySelector('.tpFrom'); if (fr) fr.onchange = function () { var v = /^\d{4}-\d\d-\d\d$/.test(fr.value) ? fr.value : ''; upd(function (t2) { t2.from = v; if (v && !t2.month) t2.month = +v.slice(5, 7); if (v && !t2.days) t2.days = 7; }); };
+        var dy = root.querySelector('.tpDays'); if (dy) dy.onchange = function () { var v = +dy.value; upd(function (t2) { t2.days = v; t2.items.forEach(function (y) { if (y.d > v) y.d = 0; }); }); };
+        var mg = root.querySelector('.tpMerge'); if (mg) mg.onclick = function () { var s2 = load(), t2 = s2.t.filter(function (x) { return x.id === shared.id; })[0]; if (!t2) return; shared.items.forEach(function (y) { var k = -1; t2.items.forEach(function (z, j) { if (same(z, y)) k = j; }); if (k < 0) { if (t2.items.length < MAX) t2.items.push(y); } else if (y.note && t2.items[k].note.indexOf(y.note) < 0) t2.items[k].note = (t2.items[k].note ? t2.items[k].note + ' / ' : '') + y.note; }); s2.cur = t2.id; save(s2); shared = null; history.replaceState(null, '', '/trips'); sync(); toast(ic('check') + ' Their places are in your trip'); };
+        var kp = root.querySelector('.tpKeep'); if (kp) kp.onclick = function () { var s2 = load(), id = shared.id && !s2.t.some(function (x) { return x.id === shared.id; }) ? shared.id : 't' + Date.now().toString(36); s2.t.push({id: id, name: shared.name, items: shared.items, from: shared.from, days: shared.days, month: shared.month}); s2.cur = id; save(s2); shared = null; history.replaceState(null, '', '/trips'); sync(); toast(ic('check') + ' Saved as one of your trips'); };
         root.querySelectorAll('.tpC').forEach(function (c) {
           var x = o.items[+c.getAttribute('data-i')];
           function idx(t2) { for (var k = 0; k < t2.items.length; k++) if (same(t2.items[k], x)) return k; return -1; }
@@ -221,6 +233,7 @@
           var up = c.querySelector('.tpUp'), dn = c.querySelector('.tpDn');
           if (up) up.onclick = function () { upd(function (t2) { var k = idx(t2); if (k > 0) { var y = t2.items.splice(k, 1)[0]; t2.items.splice(k - 1, 0, y); } }); };
           if (dn) dn.onclick = function () { upd(function (t2) { var k = idx(t2); if (k >= 0 && k < t2.items.length - 1) { var y = t2.items.splice(k, 1)[0]; t2.items.splice(k + 1, 0, y); } }); };
+          var ds = c.querySelector('.tpDayS select'); if (ds) ds.onchange = function () { var v = +ds.value; upd(function (t2) { var k = idx(t2); if (k >= 0) t2.items[k].d = v; }); };
           var ta = c.querySelector('textarea'); if (ta) ta.onchange = function () { var v = ta.value.slice(0, 400); var s2 = load(), t2 = cur(s2), k = idx(t2); if (k >= 0) { t2.items[k].note = v; save(s2); } };
         });
         var tt = shared || t;

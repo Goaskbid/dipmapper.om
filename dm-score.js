@@ -65,7 +65,7 @@
     if ('IntersectionObserver' in W) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); Q.push(it); pump(); } }); }, {rootMargin: '300px'}); io.observe(el); }
     else { Q.push(it); pump(); }
   }
-  function scan() { [].forEach.call(D.querySelectorAll('article.hlC[data-la], article.cuS[data-la], li.card[data-la], article.tpC, article.evC[data-la]'), function (el) { if (el.classList.contains('dzC')) return; card(el); }); }
+  function scan() { [].forEach.call(D.querySelectorAll('article.hlC[data-la], article.cuS[data-la], li.card[data-la], article.tpC, article.evC[data-la]'), function (el) { if (el.classList.contains('dzC') || el.classList.contains('mrC') || el.classList.contains('enC')) return;  /* 24.9.63: no 'possible today' guess on marinas or wildlife encounters – their cards carry their own seasons */ card(el); }); }
   W.dmScore = {forPlace: function (o) { return Promise.all([hz(), wx(o.la, o.lo)]).then(function (r) { return score(o, r[0], r[1]); }); }, html: badge};
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', scan); else scan();
   if (W.MutationObserver) { var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 500); }).observe(D.documentElement, {childList: true, subtree: true}); }

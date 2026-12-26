@@ -137,6 +137,8 @@
       if (e.target.closest('.dxGo')) return;
       var r = e.target.closest('.dxR'); if (!r) return; var p = P[+r.dataset.i]; if (p) pick(p, true);
     });
+    var hvR = null, hvT = 0;   /* 24.9.63: PC – resting on a row for half a second zooms the map to it */
+    if (W.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) { list.addEventListener('mouseover', function (e) { var r = e.target.closest('.dxR'); if (r === hvR) return; clearTimeout(hvT); hvR = r; if (!r) return; hvT = setTimeout(function () { var p = P[+r.dataset.i]; if (p) pick(p, true); }, 500); }); list.addEventListener('mouseleave', function () { clearTimeout(hvT); hvR = null; }); }
     list.addEventListener('dblclick', function (e) { var r = e.target.closest('.dxR'); if (!r) return; var p = P[+r.dataset.i]; if (p && p[3]) location.href = p[3]; });
     tools.querySelector('input').addEventListener('input', function () { q = this.value.trim().toLowerCase(); shown = 30; draw(); });
     tools.querySelector('.dxSort').addEventListener('click', function (e) {

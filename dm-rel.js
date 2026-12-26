@@ -242,7 +242,7 @@ if(!mv.length)return;var box=D.createElement('div');box.className='heroMore';mv.
 (function(){var D=document;if(!D.getElementById('mapPanel')){D.documentElement.classList.add('dmSettled');return}var t0=performance.now(),last=t0,done=false;
 function go(){if(done)return;done=true;D.documentElement.classList.add('dmSettled')}
 try{new PerformanceObserver(function(l){l.getEntries().forEach(function(){last=performance.now()})}).observe({type:'layout-shift',buffered:true})}catch(e){}
-(function tick(){if(done)return;var n=performance.now();if((n-t0>800&&n-last>500&&(D.getElementById('dmMapBar')||n-t0>2000))||n-t0>2600)return go();setTimeout(tick,100)})()})();
+(function tick(){if(done)return;var n=performance.now();if((n-t0>600&&n-last>400&&(D.getElementById('dmMapBar')||n-t0>1400))||n-t0>1800)return go();setTimeout(tick,100)})()})();
 
 /* 24.9.58: while the list scrolls, the place in focus flares up on the map (and on PC the one under the mouse) */
 (function(){var D=document;if(!D.getElementById('map'))return;var cur=null,curC=null,q=0,used=false;
@@ -294,3 +294,74 @@ var E=function(s){return String(s).replace(/[&<>"]/g,function(ch){return{'&':'&a
 c.innerHTML='<button type="button" class="eaX" aria-label="Close">×</button><p class="eaK"><span class="wqL" style="background:'+k[0]+'"></span>Official bathing water</p><h3>'+E(name===name.toUpperCase()?name.toLowerCase().split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' '):name)+'</h3><p><b>'+E(cls?cls+' – latest official classification':k[1])+'</b></p><p>'+E(k[2])+'</p><p class="eaC">Source: EU Bathing Water Directive, classification reported to the European Environment Agency</p>';
 c.hidden=false;c.querySelector('.eaX').onclick=function(){c.hidden=true}},true);
 })();
+
+/* 24.9.63: rules for public water places (no operator), told on the card instead of "check the rules on site".
+   Switzerland: Binnenschifffahrtsverordnung (BSV) as summarised by the cantonal lake police and the vks fact sheet no. 6 (2022). */
+window.dmIsCH=function(la,lo){if(!(la>45.8&&la<47.82&&lo>5.95&&lo<10.5))return false;if(la<46.18&&lo<7)return false;if(la<46&&lo>9.04)return false;if(la>47.5&&lo>9.0)return false;if(la>47.6&&lo<7.6)return false;return true};
+window.dmIsBodensee=function(la,lo){return la>47.45&&la<47.85&&lo>8.9&&lo<9.8};
+window.dmPlaceRules=function(e,t){
+  var la=+(e.la!=null?e.la:e.lat),lo=+(e.lo!=null?e.lo:e.lon),ty=String(e.type||'')+' '+(Array.isArray(e.acts)?e.acts:Object.keys(e.acts||{})).join(' '),txt=(ty+' '+(e.name||'')).toLowerCase();
+  var ad=String((e.addr||'')+' '+(e.cc||'')+' '+(e.city||'')),ch=/(zürichsee|bodensee|genfersee|léman|leman|vierwaldstätter|thunersee|brienzersee|neuenburgersee|lac de neuchâtel|maggiore|lugano|walensee|zugersee|bielersee|murtensee|hallwilersee|sempachersee|greifensee|pfäffikersee|sihlsee|ägerisee|lauerzersee|sarnersee|baldeggersee|obersee)/i.test(String(t&&t.water||''))||window.dmIsCH(la,lo)||/(^|\W)(CH|Switzerland|Schweiz|Suisse|Svizzera|Zürich|Zurich|Bern|Luzern|Lucerne|Zug|Genève|Geneva|Lausanne|Basel|Lugano|Thun|Biel|Meilen|Männedorf|Rapperswil)(\W|$)/.test(ad);
+  var paddle=/sup|paddle|kayak|canoe|kanu|row|boat|put|slip|launch|raft/.test(txt), dive=/dive|tauch|snorkel/.test(txt);
+  if(String(e.type)==='marina')return window.dmMarinaInfo(e,ch);
+  var L=['Public place – no operator and nothing to book.'];
+  if(ch){
+    if(paddle)L.push('On Swiss lakes a SUP, kayak or canoe counts as a rowing boat: beyond 300 m from shore (and on rivers) a buoyancy aid of at least 50 N must be on board; the owner\'s name and address must be written on the board or boat; at dusk or at night a white all-round light is required.','Keep 25 m from reeds and water lilies, do not paddle in front of bathing beaches, cross the 150 m inner shore zone by the shortest way, and give way to passenger ships, cargo ships, professional fishers and sailing boats – in that order. When the storm-warning lights flash, leave the water at once.');
+    if(dive)L.push('Divers fly the diver flag (alpha flag); boats keep at least 50 m away from it. Diving in harbour entrances and shipping lanes is not allowed.');
+    if(!paddle&&!dive)L.push('Swimming in Swiss lakes and rivers is free almost everywhere. Keep out of harbours and their entrances, away from ship landing stages and the courses of passenger ships; where a bathing area is buoyed, stay inside it. Far from shore, tow a bright swim buoy – boats may cross the 150 m inner shore zone only by the shortest way to land, so beyond it they do not expect swimmers. In rivers, know your exit points before you get in. When the storm-warning lights flash, leave the water.');
+    L.push('Source: Swiss inland navigation ordinance (BSV) as summarised by the cantonal lake police.');
+  }else{
+    if(paddle)L.push('Wear a buoyancy aid, keep clear of buoyed swimming zones and harbour mouths, launch and land at right angles to the shore, and give way to ferries and larger vessels – the usual rule on public waters. Local by-laws can add licences or closed zones.');
+    if(dive)L.push('Fly a diver-down flag and dive with a buddy; boats must keep their distance from the flag.');
+    if(!paddle&&!dive)L.push('Swim inside marked bathing zones where they exist, keep out of harbour entrances and boat lanes, and follow local flags.');
+  }
+  return L.join(' ');
+};
+
+/* 24.9.63: on PC, rest the mouse on a place for half a second and the map zooms to it – on every map (as in Things to do) */
+(function(){var W=window,D=document;
+function wrap(g){if(!g||!g.Map||g.Map.__dm)return g;var O=g.Map,N=function(o){var m=new O(o);(W.__dmGL=W.__dmGL||[]).push(m);return m};N.prototype=O.prototype;for(var k in O)try{N[k]=O[k]}catch(e){}N.__dm=1;g.Map=N;return g}
+if(W.maplibregl)wrap(W.maplibregl);else try{var _g;Object.defineProperty(W,'maplibregl',{configurable:true,get:function(){return _g},set:function(v){_g=wrap(v)}})}catch(e){}
+if(!W.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+var tm=0,hv=null,mk=[];
+function vis(el){var r=el.getBoundingClientRect();return r.width>40&&r.height>40&&r.bottom>30&&r.top<innerHeight-30}
+function where(el){
+ if(el.closest('.dxR,.marker,.maplibregl-map,.tmMap,#map,.dmMini,.dmTabMap,input,select,textarea'))return null;
+ var c=el.closest('article.result[data-card-id]');
+ if(c&&typeof state!=='undefined'&&state.results){var id=c.getAttribute('data-card-id'),r=state.results.find(function(x){return String(x.id)===id});if(r&&isFinite(+r.lat))return{la:+r.lat,lo:+r.lon,el:c,main:1}}
+ var a=el.closest('[data-la][data-lo]');
+ if(!a){var k=el.closest('article,.tpC,.hlC,.enC,li.dmPl');if(k)a=k.querySelector('[data-la][data-lo]');if(a)a={dataset:a.dataset,el:k}}
+ if(!a)return null;var la=+a.dataset.la,lo=+a.dataset.lo;if(!isFinite(la)||!isFinite(lo)||(!la&&!lo))return null;
+ return{la:la,lo:lo,el:a.el||a}}
+function go(p){
+ mk.forEach(function(m){try{m.remove()}catch(e){}});mk=[];
+ if(p.main&&typeof drawMap==='function'&&D.getElementById('map')&&vis(D.getElementById('map'))){state.mapCenter=[p.la,p.lo];state.zoom=Math.min(16,Math.max(state.zoom||3,13));try{drawMap()}catch(e){}}
+ var L=(W.__dmGL||[]).filter(function(m){try{var c=m.getContainer();return D.body.contains(c)&&vis(c)}catch(e){return false}});
+ [].forEach.call(D.querySelectorAll('.dmTabMap'),function(b){if(b._map&&L.indexOf(b._map)<0&&vis(b._map.getContainer()))L.push(b._map)});
+ var sec=p.el.closest&&p.el.closest('section,[role=tabpanel],main');
+ L.sort(function(a,b){return(sec&&sec.contains(b.getContainer())?1:0)-(sec&&sec.contains(a.getContainer())?1:0)});
+ L.slice(0,2).forEach(function(m){try{m.flyTo({center:[p.lo,p.la],zoom:Math.min(15,Math.max(m.getZoom(),12)),duration:800,essential:true});var e=D.createElement('div');e.className='dmHovRing';mk.push(new maplibregl.Marker({element:e}).setLngLat([p.lo,p.la]).addTo(m))}catch(e){}})}
+W.dmHoverZoom={where:where,go:go};
+D.addEventListener('mouseover',function(e){var p=where(e.target);var el=p&&p.el;if(el===hv)return;clearTimeout(tm);hv=el;if(!p)return;tm=setTimeout(function(){go(p)},500)},{passive:true});
+})();
+
+/* 24.9.63: marinas, known well – what the OSM record says (berths, guest berths, depth, fuel, power, water, VHF, harbour master)
+   plus the rules that apply to the boats using it. */
+window.dmMarinaInfo=function(e,ch){
+  var o=e.osm||{},L=[],F=[],y=function(k){var v=o[k];return v&&v!=='no'?v:''};
+  var cap=y('capacity')||y('seamark:harbour:berths')||y('berths'),gst=y('capacity:visitors')||y('mooring:visitor')||y('seamark:harbour:berths:visitor');
+  if(cap)L.push('About '+cap+' berths'+(gst&&/^\d+$/.test(gst)?', '+gst+' of them for visiting boats':'')+'.');
+  else if(gst)L.push('Guest berths for visiting boats.');
+  var dp=y('maxdepth')||y('depth')||y('seamark:harbour:depth');if(dp)L.push('Depth in the harbour about '+String(dp).replace(/\s*m$/,'')+' m.');
+  var vhf=y('vhf')||y('communication:vhf')||y('seamark:radio_station:channel');if(vhf)L.push('Harbour master on VHF channel '+vhf+'.');
+  if(y('fuel')||y('fuel:diesel')||y('fuel:octane_95')||y('seamark:small_craft_facility:category')&&/fuel/.test(o['seamark:small_craft_facility:category']))F.push('fuel');
+  [['electricity','shore power'],['power_supply','shore power'],['drinking_water','fresh water'],['water','fresh water'],['toilets','toilets'],['shower','showers'],['showers','showers'],['sanitary_dump_station','pump-out'],['waste_disposal','waste disposal'],['slipway','slipway'],['crane','crane'],['boat_repair','repairs'],['wifi','Wi-Fi'],['internet_access','Wi-Fi'],['laundry','laundry'],['restaurant','restaurant']].forEach(function(p){if(y(p[0])&&F.indexOf(p[1])<0)F.push(p[1])});
+  if(F.length)L.push('On site: '+F.join(', ')+'.');
+  if(y('operator'))L.push('Run by '+o.operator+'.');
+  if(y('seamark:harbour:category'))L.push('Harbour type: '+String(o['seamark:harbour:category']).replace(/_/g,' ')+'.');
+  if(!L.length)L.push('A marina or boat harbour: permanent berths are usually let by the year (often with waiting lists), visiting boats ask the harbour master for a free guest berth on arrival.');
+  if(window.dmIsBodensee(+(e.la!=null?e.la:e.lat),+(e.lo!=null?e.lo:e.lon)))L.push('Lake Constance has its own navigation rules (Bodensee-Schifffahrtsordnung): a Lake Constance boat licence is needed for motor boats over 4.4 kW and for sailing boats with more than 12 m² of sail. Do not swim in harbours or their entrances; watch the storm-warning lights – 40 flashes a minute is a caution, 90 is a storm.');
+  else if(ch)L.push('On Swiss lakes a licence is required for sailing boats with more than 15 m² of sail (category D) and for motor boats over 6 kW (category A). Inside harbours keep to walking pace and do not swim in the harbour or its entrance; outside, the 150 m inner shore zone is for the shortest way out only. Storm-warning lights: 40 flashes a minute is a caution, 90 is a storm – head for harbour.');
+  else L.push('Contact the harbour master before arriving, keep to the harbour speed limit, and do not swim in the harbour or its entrance.');
+  return L.join(' ');
+};

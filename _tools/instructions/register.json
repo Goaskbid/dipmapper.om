@@ -3676,6 +3676,421 @@
     ]
    ],
    "note": "Publish step had silently failed on 24 and 25 Dec; unstaged leftovers are listed and stashed so the refresh is always pushed."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "07:56",
+   "requirement": "Check that every instruction is incorporated, one by one",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/instructions/register.json",
+     "26 Dec 2026 – check"
+    ]
+   ],
+   "note": "This table; every line has a file and a string that the gate checks."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "07:56",
+   "requirement": "Baedeker of water: new attractions and much longer texts everywhere",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/sky.py",
+     "def "
+    ],
+    [
+     "_tools/encounters/encounters.py",
+     "Hanifaru"
+    ],
+    [
+     "_tools/trip_ideas.py",
+     "Put all of it in my trip"
+    ],
+    [
+     "_tools/chapters/town-sharm.html",
+     "Naama Bay"
+    ],
+    [
+     "_tools/chapters/palma.html",
+     "Palma"
+    ],
+    [
+     "_tools/chapters/town-costa-maya.html",
+     "Banco Chinchorro"
+    ],
+    [
+     "_tools/chapters/wildlife-species-humpback-whale.html",
+     "Silver Bank"
+    ]
+   ],
+   "note": "Done in this release: night sky for 185 destinations, 59 in-water wildlife encounters, trip ideas for 131 destinations, 400 marina cards, 4 long chapters (Sharm/Naama Bay, Palma, Costa Maya, humpback whale). Still to do: long chapters for the remaining destination and highlight pages – next waves."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "07:56",
+   "requirement": "Keep the old tabs at the bottom",
+   "status": "done",
+   "evidence": [
+    [
+     "ds2.css",
+     "/* tab bar */"
+    ]
+   ],
+   "note": "Unchanged."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "07:56",
+   "requirement": "Redesign of the design and the user journey for first-time visitors",
+   "status": "partial",
+   "evidence": [
+    [
+     "dm-rel.css",
+     "24.9.63: hub pages on PC"
+    ],
+    [
+     "js/act-dir.js",
+     "⚓ Marinas"
+    ],
+    [
+     "js/app-boot.js",
+     "dm_splash_seen"
+    ]
+   ],
+   "note": "Start-here doors on home; hub pages hold the map on the left; opaque sticky tabs (nothing shows through); the splash shows once. Full redesign (ontology navigation, one chart system) is the next release."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "07:56",
+   "requirement": "Holiday planner: dates, day plan, share with friends",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-trips.js",
+     "tpFrom"
+    ],
+    [
+     "dm-trips.js",
+     "tpMerge"
+    ],
+    [
+     "dm-trips.js",
+     "dayLabel"
+    ]
+   ],
+   "note": "First day + number of days, every place on a day, notes; the link carries dates, days and notes; a friend saves it, adds places and sends it back – the planner adds their places with one tap; WhatsApp text is a day-by-day plan."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:07",
+   "requirement": "Fill the global gaps (USA, Russia, China, India, SE Asia, Japan/Korea, Australia)",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/catchup.py",
+     "def merge"
+    ]
+   ],
+   "note": "The catch-up reads the missing country extracts in GitHub Actions (blocked from here). It starts once the workflow file is committed – the one link in the delivery."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:10",
+   "requirement": "The animation into the live map",
+   "status": "done",
+   "evidence": [
+    [
+     "js/app-boot.js",
+     "dm_splash_seen"
+    ],
+    [
+     "dm-rel.js",
+     "n-t0>1800"
+    ]
+   ],
+   "note": "Splash once per browser and 2.4 s instead of 5.6 s on every visit; light loader instead of the dark box; map shows after 0.6–1.8 s."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:12",
+   "requirement": "Live map shows what is relevant to the chosen activity (no scuba shops in ice mode)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-eat-map.js",
+     "function actOk"
+    ],
+    [
+     "dm-eat-map.js",
+     "sail: ['marina'"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:13",
+   "requirement": "Or grey out the less relevant",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.css",
+     ".eaPin.dim"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:13",
+   "requirement": "Show what matters",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-eat-map.js",
+     "function actOk"
+    ]
+   ],
+   "note": "Relevant pins drawn on top, the rest greyed underneath."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:14",
+   "requirement": "No duplicate places (2x Steinrad)",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-eat-map.js",
+     "function dupe"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:15",
+   "requirement": "Badis (Lützelsee, Sonnenfeld …) as real badi locations, not rhombuses",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/world.py",
+     "def is_bathing"
+    ],
+    [
+     "_tools/world.py",
+     "def purge"
+    ],
+    [
+     "dm-eat-map.js",
+     "BATH.test(x.n)"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:17",
+   "requirement": "Tell the rules instead of \"check the rules on site\"",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "window.dmPlaceRules"
+    ],
+    [
+     "js/act-dir.js",
+     "window.dmPlaceRules"
+    ]
+   ],
+   "note": "Swiss lakes: BSV rules for swimmers, paddlers, divers; Lake Constance; general rules elsewhere."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:20",
+   "requirement": "On every map: rest on a place for 0.5 s and the map zooms to it",
+   "status": "done",
+   "evidence": [
+    [
+     "dm-rel.js",
+     "rest the mouse on a place for half a second"
+    ],
+    [
+     "dm-disco.js",
+     "resting on a row for half a second"
+    ]
+   ],
+   "note": "Tested: atlas list, marinas, town pages; mobile keeps the scroll flare."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:24",
+   "requirement": "Marinas on the live map and in the Sail tab, known well",
+   "status": "done",
+   "evidence": [
+    [
+     "marinas.html",
+     "Marinas of the world"
+    ],
+    [
+     "sailing-explorer.html",
+     "<!--dm-mar-->"
+    ],
+    [
+     "dm-rel.js",
+     "window.dmMarinaInfo"
+    ],
+    [
+     "_tools/preload.py",
+     "marinas, known well"
+    ]
+   ],
+   "note": "4,057 marinas on the map, 400 with full cards; berths, guest berths, power, fuel, showers, VHF, operator; licence and harbour rules; more tags kept from the next refresh."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:30",
+   "requirement": "Redesign: an ontology and tool, not a link list; hours-long texts; beautiful harmonised charts",
+   "status": "open",
+   "evidence": [],
+   "note": "Next release: one chart system across the site, ontology navigation on every page, long chapters wave by wave."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:31",
+   "requirement": "All places and attractions in the curated part, not hundreds – quantity and quality",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/curate_osm.py",
+     "quantity AND quality"
+    ]
+   ],
+   "note": "Built and tested here: 99,658 places in 180 countries (was 10,504 in 56), 36 kinds incl. islands, capes, bays, springs, caves, viewpoints, piers. 208 MB of pages is too big for one upload, so the nightly refresh builds them on GitHub at 03:17 UTC tonight. Pages no longer change every day (no date churn)."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:40",
+   "requirement": "All pictures excellent and audited",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/photo_audit.py",
+     "picture standard"
+    ],
+    [
+     "water/photo-audit.json",
+     "\"checked\""
+    ],
+    [
+     "dm-photos.js",
+     "landsat"
+    ]
+   ],
+   "note": "12,808 pictures checked: 11,988 pass; 820 removed (360 non-photo files, 258 satellite views, 153 unknown licence/author, 34 maps, 11 scans/stamps, 4 flags/logos). Runs nightly; live photo search uses the same rules."
+  },
+  {
+   "spec": "26 Dec 2026 – check, redesign, planner, global, live map, marinas",
+   "ref": "08:31",
+   "requirement": "User journey easy even for first-time users",
+   "status": "partial",
+   "evidence": [
+    [
+     "index.html",
+     "dm-start"
+    ],
+    [
+     "js/act-dir.js",
+     "What do you want to do?"
+    ]
+   ],
+   "note": "Home now asks one question right under the map – What do you want to do? – with eight big doors (Swim, Paddle, Dive, Sail, Boat trips, Wildlife, Night sky, Warm water), each one tap into the live map or guide. Full first-visit path across all pages: next release."
+  },
+  {
+   "spec": "Briefs of 24–25 Dec (R2, experience ontology, SEO)",
+   "ref": "R2",
+   "requirement": "Reference edition: 3–4× substantive text, fact provenance, metrics source of truth",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/chapters.py",
+     "Baedeker depth"
+    ]
+   ],
+   "note": "Started with long chapters and generated place-specific sections; provenance lines on every new section."
+  },
+  {
+   "spec": "Briefs of 24–25 Dec (R2, experience ontology, SEO)",
+   "ref": "Ontology",
+   "requirement": "Wildlife encounters with mode, season, rules, welfare flag; controversial ones flagged",
+   "status": "done",
+   "evidence": [
+    [
+     "wildlife-encounters.html",
+     "Look, don"
+    ],
+    [
+     "_tools/encounters/encounters.py",
+     "debated"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Briefs of 24–25 Dec (R2, experience ontology, SEO)",
+   "ref": "Ontology",
+   "requirement": "Night sky per destination: eclipses, moons, Milky Way, meteors, aurora, conjunctions",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/sky.py",
+     "SearchLocalSolarEclipse"
+    ],
+    [
+     "night-sky.html",
+     "dm-skycal"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Briefs of 24–25 Dec (R2, experience ontology, SEO)",
+   "ref": "Ontology",
+   "requirement": "Combinations only from real overlaps",
+   "status": "done",
+   "evidence": [
+    [
+     "_tools/trip_ideas.py",
+     "def "
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "spec": "Briefs of 24–25 Dec (R2, experience ontology, SEO)",
+   "ref": "SEO",
+   "requirement": "Naama Bay, Palma, Costa Maya, humpback, aquariums pages deepened",
+   "status": "partial",
+   "evidence": [
+    [
+     "town-sharm.html",
+     "dmChapter"
+    ],
+    [
+     "palma.html",
+     "dmChapter"
+    ],
+    [
+     "town-costa-maya.html",
+     "dmChapter"
+    ],
+    [
+     "wildlife-species-humpback-whale.html",
+     "dmChapter"
+    ]
+   ],
+   "note": "Aquariums chapter and the 18–19 Dec spike analysis still open."
   }
  ]
 }

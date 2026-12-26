@@ -3,7 +3,7 @@
 (function(W,D){
 'use strict';
 var API='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=1280&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl|Attribution|ImageDescription';
-var TTL=1800000, BAD=/(map|karte|logo|flag|diagram|plan\b|stamp|coat of arms|chart|sign\b|poster|svg|drawing|illustration|museum specimen|skeleton|scan|text|document|grave|tomb|portrait|selfie|wedding|nude|naked|bikini|crowd|protest|accident|people)/i;
+var TTL=1800000, BAD=/(ISS0\d\d|landsat|modis|sentinel|satellite|astronaut|locator|map|karte|logo|flag|diagram|plan\b|stamp|coat of arms|chart|sign\b|poster|svg|drawing|illustration|museum specimen|skeleton|scan|text|document|grave|tomb|portrait|selfie|wedding|nude|naked|bikini|crowd|protest|accident|people)/i;
 function plain(v){var t=D.createElement('template');t.innerHTML=typeof v==='string'?v:'';return (t.content.textContent||'').replace(/\s+/g,' ').trim();}
 function url(v,host){try{var u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&host.test(u.hostname)?u.href:null}catch(e){return null}}
 function licence(label,link){

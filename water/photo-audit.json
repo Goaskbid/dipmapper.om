@@ -1,0 +1,2382 @@
+{
+"standard": "real photograph (JPEG), free licence, known author; no maps, flags, logos, diagrams, scans or satellite views",
+"stats": {
+"checked": 12808,
+"passed": 11988,
+"not a photograph (file type)": 360,
+"satellite or space view": 258,
+"licence or author unknown": 153,
+"map or locator": 34,
+"scan, drawing or old print": 11,
+"flag, arms, logo or diagram": 4
+},
+"removed": {
+"00-325 MALO I.png": [
+"atlas/island-vanuatu.html"
+],
+"05-017 Trobriand Is.png": [
+"atlas/island-papua-new-guinea.html"
+],
+"1,000 ft. Falls.png": [
+"atlas/waterfall-belize.html"
+],
+"10-103b Alor subdistricts relief colour.tif": [
+"atlas/island-indonesia.html"
+],
+"11171 - Siracusa - Oasi di Vendicari - Ex saline - Foto Giovanni Dall'Orto - 17-Oct-2008.jpg": [
+"atlas/lagoon-italy.html"
+],
+"19 Map of Banaba, Kiribati.jpg": [
+"atlas/island-kiribati.html"
+],
+"19-04-28-Seurasaari 0582.jpg": [
+"atlas/island-finland.html"
+],
+"2015 satellite picture- Fires in south central Turkey.jpg": [
+"atlas/bay-turkiye.html"
+],
+"20180920 Poel-78.tif": [
+"atlas/lighthouse-germany.html"
+],
+"2020-10-26-00 00 2020-10-26-23 59 Sentinel-2 L2A True color.jpg": [
+"atlas/reservoir-ethiopia.html"
+],
+"2022-04-20-00 00 2022-04-20-23 59 Sentinel-2 L2A True color.jpg": [
+"atlas/island-france.html"
+],
+"25 10 03 Binz DJI 0104.jpg": [
+"atlas/bay-germany.html"
+],
+"9 Map of Kuria, Kiribati.jpg": [
+"atlas/island-kiribati.html"
+],
+"90mile beach 147.41000E 38.24102S.jpg": [
+"atlas/beach-australia.html"
+],
+"90mile beach nz landsatimage.jpg": [
+"atlas/beach-new-zealand.html"
+],
+"A view along the shore with penguins in the foreground, South Georgia (4793353964).jpg": [
+"atlas/bay-united-kingdom.html"
+],
+"A175, Cape Byron, New South Wales, Australia, 2007.JPG": [
+"atlas/beach-australia.html"
+],
+"A371, Oxley Wild Rivers National Park, Australia, Wollomombi Falls, 2007.JPG": [
+"atlas/waterfall-australia.html"
+],
+"AKMap-doton-Wrangell.PNG": [
+"atlas/island-united-states.html"
+],
+"Aarembepe (1).gif": [
+"atlas/beach-brazil.html"
+],
+"AbuQirBay.png": [
+"atlas/bay-egypt.html"
+],
+"Acklins Island (iss071e365062).jpg": [
+"atlas/island-bahamas.html"
+],
+"Acklins and Crooked 15ft 4p572 shaded.png": [
+"atlas/island-bahamas.html"
+],
+"AdamsBridge02-NASA.jpg": [
+"atlas/bay-sri-lanka.html"
+],
+"Aerial view of Lake Ouachita, AR.png": [
+"atlas/reservoir-united-states.html"
+],
+"Agattu Island.png": [
+"atlas/island-united-states.html"
+],
+"Aguijan ISS017-E-20419 (cropped).JPG": [
+"atlas/island-united-states.html"
+],
+"Air Force Island 2021-08-28 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-canada.html"
+],
+"Air terjun Lata Iskandar.jpg": [
+"atlas/waterfall-malaysia.html"
+],
+"Aka falls - Ghana - West Africa.png": [
+"atlas/waterfall-ghana.html"
+],
+"Akimiski Island NASA.jpg": [
+"atlas/island-canada.html"
+],
+"Akpatok MODIS.jpg": [
+"atlas/island-canada.html"
+],
+"Aksi (Maa-amet kaldaerofoto 20200329 ID2918571).jpg": [
+"atlas/island-estonia.html"
+],
+"Alderney by Sentinel-2.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Alegranza 3D version 1.gif": [
+"atlas/island-spain.html"
+],
+"Alejandro Selkirk 80.79323W 33.76529S.png": [
+"atlas/island-chile.html"
+],
+"Aleksandrbay Bay NASA.jpg": [
+"atlas/bay-kazakhstan.html"
+],
+"Alexanderisland.png": [
+"atlas/island-canada.html"
+],
+"Alexandra Land 2019-07-04 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Alifushi Atoll (Landsat).JPG": [
+"atlas/island-maldives.html"
+],
+"Amager by Sentinel-2, 2020-06-15.jpg": [
+"atlas/island-denmark.html"
+],
+"Ambon and Lease Islands (Uliasers) de.png": [
+"atlas/island-indonesia.html"
+],
+"Amrum satellite view.jpeg": [
+"atlas/island-germany.html"
+],
+"Anda Lighthouse in Øksnes.tif": [
+"atlas/lighthouse-norway.html"
+],
+"Ant Atoll NASA 157.96133E 6.77666N.png": [
+"atlas/island-micronesia.html"
+],
+"Antsiferova - Landsat 7.jpg": [
+"atlas/island-russia.html"
+],
+"Aparan2.jpg": [
+"atlas/reservoir-armenia.html"
+],
+"Aquidneck Island map.png": [
+"atlas/island-united-states.html"
+],
+"Arakamchechen1w.png": [
+"atlas/island-russia.html"
+],
+"Argentina - Buenos Aires - Ensenada.svg": [
+"atlas/bay-argentina.html"
+],
+"Arija20060515aereo1.jpg": [
+"atlas/reservoir-spain.html"
+],
+"Around and about South America (1895) (14590201760).jpg": [
+"atlas/bay-brazil.html"
+],
+"Astoria Marina (Clatsop County, Oregon scenic images) (clatDA0029a).jpg": [
+"atlas/marina-united-states.html"
+],
+"Astrolabe Bay NASA.jpg": [
+"atlas/bay-papua-new-guinea.html"
+],
+"Atol das Rocas ISS007.jpg": [
+"atlas/island-brazil.html"
+],
+"Australia.A2002231.0145.250m NASA Nullarbor.jpg": [
+"atlas/bay-australia.html"
+],
+"Australia.A2010283.0435.250m.jpg": [
+"atlas/bay-australia.html"
+],
+"Aves Island ISS013.jpg": [
+"atlas/island-venezuela.html"
+],
+"Awaji-island 1.png": [
+"atlas/island-japan.html"
+],
+"Awashima Island Niigata Aerial photograph.1977.jpg": [
+"atlas/island-japan.html"
+],
+"Ayon Island - Landsat TM 102.jpg": [
+"atlas/island-russia.html"
+],
+"Azuero Peninsula NASA.jpg": [
+"atlas/bay-panama.html"
+],
+"Bab el Mandeb NASA with description.jpg": [
+"atlas/island-yemen.html"
+],
+"BahiaHonda.PNG": [
+"atlas/bay-colombia.html"
+],
+"BahiaHondita.PNG": [
+"atlas/bay-colombia.html"
+],
+"BahiaPortete.PNG": [
+"atlas/bay-colombia.html"
+],
+"Bahrain, astronaut photograph.jpg": [
+"atlas/island-bahrain.html"
+],
+"Bahía de Algeciras - ic Landsat.jpg": [
+"atlas/bay-united-kingdom.html"
+],
+"BahíaSanPedro.jpg": [
+"atlas/bay-chile.html"
+],
+"Banggai Islands Topography.png": [
+"atlas/island-indonesia.html"
+],
+"Barat Daya Islands de.png": [
+"atlas/island-indonesia.html"
+],
+"Barat Daya Islands en.png": [
+"atlas/island-indonesia.html"
+],
+"Baratang I locale.png": [
+"atlas/island-india.html"
+],
+"Barbados Flip (3079693839).jpg": [
+"atlas/bay-barbados.html"
+],
+"Barbuda ISS008-E-7945.jpg": [
+"atlas/island-antigua-and-barbuda.html"
+],
+"Barron falls january2005.JPG": [
+"atlas/waterfall-australia.html"
+],
+"Basco Batanes Lighthouse.png": [
+"atlas/lighthouse-philippines.html"
+],
+"Basilan Topography.jpg": [
+"atlas/island-philippines.html"
+],
+"Bassas da India atoll map-fr.png": [
+"atlas/island-france.html"
+],
+"Batanes Hills.png": [
+"atlas/island-philippines.html"
+],
+"Batanta Island, ID, Sentinel-2.jpg": [
+"atlas/island-indonesia.html"
+],
+"Bay Area by Sentinel-2, 2019-03-11 (small version).jpg": [
+"atlas/bay-united-states.html"
+],
+"Bay of Nordvik - Landsat 7 - Pseudo.jpg": [
+"atlas/bay-russia.html"
+],
+"Bay of Peter the Great.png": [
+"atlas/bay-russia.html"
+],
+"Bay of Uchiura-Wan NASA-SRTM PIA02751 md.jpg": [
+"atlas/bay-japan.html"
+],
+"Bayonaise Rocks mlit.jpg": [
+"atlas/island-japan.html"
+],
+"Beach Raritan Bay, Keansburg, New Jersey LCCN2017711445.tif": [
+"atlas/bay-united-states.html"
+],
+"Beach of Skotina.jpg": [
+"atlas/beach-greece.html"
+],
+"Beau Vallon beach asv2024-10.jpg": [
+"atlas/beach-seychelles.html"
+],
+"Bela-vista-net-Brava-map.jpg": [
+"atlas/lighthouse-cape-verde.html"
+],
+"Bela-vista-net-Maio-map.jpg": [
+"atlas/lighthouse-cape-verde.html"
+],
+"Bela-vista-net-Santiago-map.jpg": [
+"atlas/lighthouse-cape-verde.html"
+],
+"Bela-vista-net-Santo Antao-map.jpg": [
+"atlas/lighthouse-cape-verde.html"
+],
+"Bela-vista-net-Sao Nicolau-map.jpg": [
+"atlas/island-cape-verde.html",
+"atlas/lighthouse-cape-verde.html"
+],
+"Belfast with Lough by Sentinel-2.jpg": [
+"atlas/bay-united-kingdom.html"
+],
+"Bellingshausen NASA.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Bely-NASA 2000.png": [
+"atlas/island-russia.html"
+],
+"Bennett Island 2022-08-21 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Bermuda South.jpg": [
+"atlas/beach-united-kingdom.html"
+],
+"Beuthefall.jpg": [
+"atlas/waterfall-germany.html"
+],
+"BigLagoonKayaks.png": [
+"atlas/lagoon-united-states.html"
+],
+"Biyo Kulule.png": [
+"atlas/spring-somalia.html"
+],
+"Blanche Marie Vallen, 2012 - 5.png": [
+"atlas/waterfall-suriname.html"
+],
+"Blanco Bay.png": [
+"atlas/bay-falkland-islands.html"
+],
+"Bluff Cove-Bahía Agradable.PNG": [
+"atlas/bay-united-kingdom.html"
+],
+"Bogatha Water Falls.png": [
+"atlas/waterfall-india.html"
+],
+"Bogen 2023-05-09-23 59 Sentinel-2 L2A True color.jpg": [
+"atlas/reservoir-kazakhstan.html"
+],
+"Bolshevik Island 2020-08-15 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Bolshoy Ussuriysky and Tarabarov RU.svg": [
+"atlas/island-russia.html"
+],
+"Bombay 72.86065E 19.07915N.jpg": [
+"atlas/island-india.html"
+],
+"Bombay Harbour. Prong's Lighthouse - 25 April 1874. (12488175835).jpg": [
+"atlas/lighthouse-india.html"
+],
+"Boracay White Beach.png": [
+"atlas/island-philippines.html"
+],
+"Bornholm Dueodde asv2024-07 img08.jpg": [
+"atlas/beach-denmark.html"
+],
+"Botakara-23 59 Sentinel-2 L2A.jpg": [
+"atlas/reservoir-kazakhstan.html"
+],
+"BougainvilleBukaandNeighbourhood.png": [
+"atlas/island-papua-new-guinea.html"
+],
+"Bremstein lighthouse in Vega.tif": [
+"atlas/lighthouse-norway.html"
+],
+"Bridal Veil Falls below.png": [
+"atlas/waterfall-united-states.html"
+],
+"Brinzio cascata Pesegh.gif": [
+"atlas/waterfall-italy.html"
+],
+"Broutona Landsat.jpg": [
+"atlas/island-russia.html"
+],
+"Brownsea Island OS OpenData map.png": [
+"atlas/island-united-kingdom.html"
+],
+"Bruny island map.png": [
+"atlas/island-australia.html"
+],
+"Bukova - vodna nadrz.jpg": [
+"atlas/reservoir-slovakia.html"
+],
+"Bundesarchiv Bild 183-L0619-026, Castro, Landkarte Kubas überreicht.jpg": [
+"atlas/island-cuba.html"
+],
+"Bunkerstation van de Curaçaosche Petroleum Industrie Maatschappij bij de Bullenbaai, waarschijnlijk gebouwd onder leiding van L.J. Enthoven, KITLV 42541.tiff": [
+"atlas/bay-netherlands.html"
+],
+"Bute satellite.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Butedale, British Columbia.jpg": [
+"atlas/island-canada.html"
+],
+"Buton Topography.png": [
+"atlas/island-indonesia.html"
+],
+"Byammartinisland.png": [
+"atlas/island-canada.html"
+],
+"Bøkfjord lighthouse in Sør Varanger.tif": [
+"atlas/lighthouse-norway.html"
+],
+"CIA-Akrotiri.png": [
+"atlas/bay-cyprus.html"
+],
+"CO 1069-450-63 (cropped).jpg": [
+"atlas/lighthouse-china.html"
+],
+"Cabonga 76.59W 47.36N.jpg": [
+"atlas/reservoir-canada.html"
+],
+"Capel Rosso-Giglio-Italy.png": [
+"atlas/lighthouse-italy.html"
+],
+"CapilanoLake.jpg": [
+"atlas/reservoir-canada.html"
+],
+"Car Nicobar NASA Geocover 2000.jpg": [
+"atlas/island-india.html"
+],
+"Cardinia Reservoir Control Tower, Melbourne, jjron, 7.01.2011.jpg": [
+"atlas/reservoir-australia.html"
+],
+"Carters Beach, West Coast, New Zealand.jpg": [
+"atlas/beach-new-zealand.html"
+],
+"Cascata del serpente masone close up.png": [
+"atlas/waterfall-italy.html"
+],
+"Cataratas Arcoiris Bolivia.png": [
+"atlas/waterfall-bolivia.html"
+],
+"Char à voile le Touquet-Paris-Plage.png": [
+"atlas/beach-france.html"
+],
+"Chatham Islands from space ISS005-E-15265.jpg": [
+"atlas/lagoon-new-zealand.html"
+],
+"Chatham-Harbour-Weddell-Island-18-century-map.png": [
+"atlas/bay-falkland-islands.html"
+],
+"Chatham-Island map topo en.png": [
+"atlas/island-new-zealand.html"
+],
+"Chequamegon Bay map.jpg": [
+"atlas/bay-united-states.html"
+],
+"Chesapeakelandsat.jpeg": [
+"atlas/bay-united-states.html"
+],
+"Cheviot Beach.png": [
+"atlas/beach-australia.html"
+],
+"Chile.Faro.Rapper.1.png": [
+"atlas/lighthouse-chile.html"
+],
+"China Qingdao Urban Area from Sentinel-2 L1C 2018-10-29.jpg": [
+"atlas/bay-china.html"
+],
+"China.A2002249.0255.250m.jpg": [
+"atlas/bay-china.html"
+],
+"Chios NASA satellite image.jpg": [
+"atlas/island-greece.html"
+],
+"Chkalov1w rus.png": [
+"atlas/bay-russia.html"
+],
+"Choiseul Island NASA.jpg": [
+"atlas/island-solomon-islands.html"
+],
+"Chukchi Sea5NKP.png": [
+"atlas/lagoon-russia.html"
+],
+"Coats Island 2019-08-23 Sentinel-2 L2A True color.jpg": [
+"atlas/island-canada.html"
+],
+"Conwy Bay 01 977.PNG": [
+"atlas/bay-united-kingdom.html"
+],
+"Cordova1..PNG": [
+"atlas/island-united-states.html"
+],
+"CornwallisIslandCloseup.png": [
+"atlas/island-canada.html"
+],
+"Corregidor landsat2000.jpeg": [
+"atlas/island-philippines.html"
+],
+"Cresbeach-groyne.jpg": [
+"atlas/beach-canada.html"
+],
+"Crete Nasa.jpg": [
+"atlas/island-greece.html"
+],
+"Croatia - Ist.PNG": [
+"atlas/island-croatia.html"
+],
+"Croatia - Rivanj.PNG": [
+"atlas/island-croatia.html"
+],
+"Croatia location map.svg": [
+"atlas/lighthouse-croatia.html"
+],
+"Crozet Possession ISS006.jpg": [
+"atlas/island-france.html"
+],
+"Cryptfalls.jpg": [
+"atlas/waterfall-canada.html"
+],
+"Curieuse Island asv2024-10 img01.jpg": [
+"atlas/island-seychelles.html"
+],
+"DK - Mors (text).PNG": [
+"atlas/island-denmark.html"
+],
+"Dagestan topographic map-ru.svg": [
+"atlas/bay-russia.html"
+],
+"Danskoya Snow Angels.png": [
+"atlas/island-norway.html"
+],
+"Darsah ISS006.jpg": [
+"atlas/island-yemen.html"
+],
+"Daru-island-whirlwind-cropped.png": [
+"atlas/island-papua-new-guinea.html"
+],
+"Dau Tieng Lake - 50766650163.png": [
+"atlas/reservoir-vietnam.html"
+],
+"Daxihaizi Reservoir 2022-09-27 Sentinel-2 L2A True color.jpg": [
+"atlas/reservoir-china.html"
+],
+"Delong1.PNG": [
+"atlas/island-russia.html"
+],
+"Den Helder 4.77628E 52.95026N.jpg": [
+"atlas/island-netherlands.html"
+],
+"Desventuradas.png": [
+"atlas/island-chile.html"
+],
+"Dickson Fjord Terra MODIS.jpg": [
+"atlas/fjord-greenland.html"
+],
+"Dikson Island 2020-08-22 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Dnieper 32.03650E 46.60888N.jpg": [
+"atlas/bay-ukraine.html"
+],
+"Dozois 77.07W 47.46N.jpg": [
+"atlas/reservoir-canada.html"
+],
+"Drone photograph of Rhaeadr Ewynnol (Swallow Falls), Parc Cenedlaethol Eryri National Park, Wales 95.png": [
+"atlas/waterfall-united-kingdom.html"
+],
+"Dunree Lighthouse.png": [
+"atlas/lighthouse-ireland.html"
+],
+"E-burg asv2019-05 img46 view from VysotSky.jpg": [
+"atlas/reservoir-russia.html"
+],
+"ESC large ISS022 ISS022-E-11387-edit 01.JPG": [
+"atlas/bay-australia.html"
+],
+"ET Bahir Dar asv2018-02 img17 Tis Issat.jpg": [
+"atlas/waterfall-ethiopia.html"
+],
+"ETH-BIB-Neretwa -Neretva--Schlucht, Felsenquelle Komadina-Dia 247-09633.tif": [
+"atlas/spring-bosnia-and-herzegovina.html"
+],
+"ETH-BIB-Ritomsee-LBS H1-025327.tif": [
+"atlas/reservoir-switzerland.html"
+],
+"ETH-BIB-Sedrun, Nalps, Stausee, Blick von Norden-LBS H1-029217.tif": [
+"atlas/reservoir-switzerland.html"
+],
+"East Praia Burgau.png": [
+"atlas/beach-portugal.html"
+],
+"Eboshi island, Fukuoka.jpg": [
+"atlas/lighthouse-japan.html"
+],
+"Edith-Falls-3007.jpg": [
+"atlas/waterfall-australia.html"
+],
+"EinKoby01.jpg": [
+"atlas/spring-israel.html"
+],
+"Ekarma - Landsat 7.jpg": [
+"atlas/island-russia.html"
+],
+"EllefRingnesIandneighbourhood.png": [
+"atlas/island-canada.html"
+],
+"Elobeys.svg": [
+"atlas/island-equatorial-guinea.html"
+],
+"Emae - NASA Image.jpg": [
+"atlas/island-vanuatu.html"
+],
+"Empress Augusta Bay NASA.jpg": [
+"atlas/bay-papua-new-guinea.html"
+],
+"EnIzrael019.jpg": [
+"atlas/spring-israel.html"
+],
+"Enewetak Atoll - 2014-02-10 - Landsat 8 - 15m.png": [
+"atlas/island-marshall-islands.html"
+],
+"Equator Sao Tome.jpg": [
+"atlas/island-sao-tome-and-principe.html"
+],
+"Ertholmene Christiansø Havn asv2024-07 img2.jpg": [
+"atlas/island-denmark.html"
+],
+"Ertholmene Store Tårn on Christiansø asv2024-07 img2.jpg": [
+"atlas/lighthouse-denmark.html"
+],
+"Faddeevsky island, Russia, Landsat-1 satellite image, 1973-06-16.jpg": [
+"atlas/island-russia.html"
+],
+"Faro de La Panela - 02884FMHGE.tif": [
+"atlas/lighthouse-uruguay.html"
+],
+"Faroe stamp 349 vidoy.jpg": [
+"atlas/island-faroe-islands.html"
+],
+"Faroe stamp 352 kunoy.jpg": [
+"atlas/island-faroe-islands.html"
+],
+"Farol de Santana.png": [
+"atlas/lighthouse-brazil.html"
+],
+"FarosSantorini.jpg": [
+"atlas/lighthouse-greece.html"
+],
+"Fatutaka (Landsat).png": [
+"atlas/island-solomon-islands.html"
+],
+"Federal Dependencies in Venezuela (numered).svg": [
+"atlas/island-venezuela.html"
+],
+"Feni Islands NASA.jpg": [
+"atlas/island-papua-new-guinea.html"
+],
+"Fergusson from sea.jpg": [
+"atlas/island-papua-new-guinea.html"
+],
+"Ferulasi 1 (cropped).PNG": [
+"atlas/waterfall-suriname.html"
+],
+"Fetsui Reservoir aerial photography.jpg": [
+"atlas/reservoir-taiwan.html"
+],
+"Fiji map.png": [
+"atlas/island-fiji.html"
+],
+"Fladen Light.PNG": [
+"atlas/lighthouse-sweden.html"
+],
+"Flooding in southern Iran ESA21798304.tiff": [
+"atlas/bay-pakistan.html"
+],
+"Floreana4.jpg": [
+"atlas/island-ecuador.html"
+],
+"Florida bay satellite map.jpg": [
+"atlas/bay-united-states.html"
+],
+"Foa.gif": [
+"atlas/island-tonga.html"
+],
+"Font de l'Esquerda.gif": [
+"atlas/spring-spain.html"
+],
+"Font del Eucaliptus.gif": [
+"atlas/spring-spain.html"
+],
+"Font del Safareig.gif": [
+"atlas/spring-spain.html"
+],
+"Forest on Barro Colorado.png": [
+"atlas/island-panama.html"
+],
+"Fotografi, photography-okänd - Göteborgs stadsmuseum - GMA 12478 18.tif": [
+"atlas/beach-sweden.html"
+],
+"Fruholmen lighthouse and surrounding buildings.tif": [
+"atlas/lighthouse-norway.html"
+],
+"Fuerteventura NWW.png": [
+"atlas/island-spain.html"
+],
+"Fugløykalven lighthouse in Karlsøy.tif": [
+"atlas/lighthouse-norway.html"
+],
+"Fulmer Falls Wide View 3000px.jpg": [
+"atlas/waterfall-united-states.html"
+],
+"Funen, Denmark by Sentinel-2.jpg": [
+"atlas/island-denmark.html"
+],
+"Föhr satellite.jpg": [
+"atlas/island-germany.html"
+],
+"Galveston Bay Landsat.jpg": [
+"atlas/bay-united-states.html"
+],
+"Gates of Haast.jpg": [
+"atlas/waterfall-new-zealand.html"
+],
+"Gau large ISS006-E-38731.jpg": [
+"atlas/island-fiji.html"
+],
+"Gc365day294 (15588462811).png": [
+"atlas/lighthouse-ireland.html"
+],
+"Gdańsk Bay Landsat image.jpg": [
+"atlas/bay-russia.html"
+],
+"Gefyra Polyfytou Servia.png": [
+"atlas/reservoir-greece.html"
+],
+"Geitungen lighthouse in Karmøy.tif": [
+"atlas/lighthouse-norway.html"
+],
+"General View Of Lighthouse From Northwest - Moloka'i Light Station, Lighthouse, Makanalua,Moloka'i Island, Kalaupapa, Kalawao County, HI HABS HI,3-KALA.V,5-A-6 (CT).tif": [
+"atlas/lighthouse-united-states.html"
+],
+"General view, Linn of Muick, Scotland-LCCN2002695015.tif": [
+"atlas/waterfall-united-kingdom.html"
+],
+"Germania Land - crop of Operational Navigation Chart B-9, 1st edition.jpg": [
+"atlas/bay-greenland.html"
+],
+"Geruma Island 20081121-gsi.jpg": [
+"atlas/island-japan.html"
+],
+"Glasebacher Teich 607.jpg": [
+"atlas/reservoir-germany.html"
+],
+"Golfo de San Miguel NASA.jpg": [
+"atlas/bay-panama.html"
+],
+"Golfo manfredonia.JPG": [
+"atlas/bay-italy.html"
+],
+"Gough island top view.png": [
+"atlas/island-united-kingdom.html"
+],
+"Graefingründer Teich, Damm, Forsthaus.jpg": [
+"atlas/reservoir-germany.html"
+],
+"Graham Bell Island 2021-08-11 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"GrahamIslandCloseup.png": [
+"atlas/bay-canada.html"
+],
+"Greely Island 2019-07-20 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Green Bay on March 10, 2022, cropped from R2AWF03102022278038, IRS AWiFS.png": [
+"atlas/bay-united-states.html"
+],
+"Green Island Sentinel-2B MSI 2020-06-04.jpg": [
+"atlas/island-taiwan.html"
+],
+"Greenland.A2003233.1340.250m.jpg": [
+"atlas/bay-greenland.html",
+"atlas/fjord-greenland.html"
+],
+"Guajataca Dam.png": [
+"atlas/reservoir-united-states.html"
+],
+"Guam satellite photo map.jpg": [
+"atlas/island-united-states.html"
+],
+"Gulf of Carpentaria-MODIS 250m.jpg": [
+"atlas/bay-australia.html"
+],
+"Gulf of Guacanayabo NASA.jpg": [
+"atlas/bay-cuba.html"
+],
+"Gunung Merapi 2006-05-14, MODIS.jpg": [
+"atlas/island-indonesia.html"
+],
+"HB 2016-0607 photo18 Ueberseestadt und Hafen.jpg": [
+"atlas/lighthouse-germany.html"
+],
+"Halcyon Hot Springs.png": [
+"atlas/hot-spring-canada.html"
+],
+"Hammond and Thursday, Torres Strait (Landsat).png": [
+"atlas/island-australia.html"
+],
+"Hamresanden.png": [
+"atlas/beach-norway.html"
+],
+"HansIsland.png": [
+"atlas/island-canada.html"
+],
+"Harmil OnEarth WMS.png": [
+"atlas/island-eritrea.html"
+],
+"Hateno-Hama beaches Aerial photograph.jpg": [
+"atlas/beach-japan.html"
+],
+"Haterumajima Island Aerial photograph.2009.jpg": [
+"atlas/island-japan.html"
+],
+"Hatoma jima 1977 cok-77-5 c1 2.jpg": [
+"atlas/island-japan.html"
+],
+"Hawke bay landsat.jpg": [
+"atlas/bay-new-zealand.html"
+],
+"Hazen.png": [
+"atlas/bay-canada.html",
+"atlas/fjord-canada.html"
+],
+"Heiligenberg-Stollen 2303.jpg": [
+"atlas/spring-germany.html"
+],
+"Heligoland 07-2016 photo20.jpg": [
+"atlas/lighthouse-germany.html"
+],
+"Hiddensee asv2022-08 img02 Gellen Leuchtturm.jpg": [
+"atlas/lighthouse-germany.html"
+],
+"Hiddensee asv2022-08 img39 Leuchtturm Dornbusch.jpg": [
+"atlas/lighthouse-germany.html"
+],
+"Historic American Buildings Survey, Arthur W. Stewart, Photographer April 28, 1936 SOUTHWEST ELEVATION (WEST FRONT AND SOUTH SIDE). - Whitehall, Farm Road 539, Sutherland HABS TEX,247-SUSPR.V,1-2.tif": [
+"atlas/spring-united-states.html"
+],
+"Hjelm Light.png": [
+"atlas/lighthouse-denmark.html"
+],
+"Hornøya.jpg": [
+"atlas/island-norway.html"
+],
+"Hoveton Great Broad from the air.png": [
+"atlas/lagoon-united-kingdom.html"
+],
+"Howden Dam.jpg": [
+"atlas/reservoir-united-kingdom.html"
+],
+"Howland island nasa.jpg": [
+"atlas/island-united-states.html"
+],
+"Hundru.jpg": [
+"atlas/waterfall-india.html"
+],
+"Hyggen.png": [
+"atlas/fjord-norway.html"
+],
+"ID - Solor.PNG": [
+"atlas/island-indonesia.html"
+],
+"ID Bacan.PNG": [
+"atlas/island-indonesia.html"
+],
+"ID Yamdena.PNG": [
+"atlas/island-indonesia.html"
+],
+"ISD highres ISS002 ISS002-749-82 3.JPG": [
+"atlas/island-tunisia.html"
+],
+"ISS002-E-6386 - View of the Solomon Islands.jpg": [
+"atlas/island-solomon-islands.html"
+],
+"ISS006-E-35994 - View of Cuba - Bay of Santa Clara, Matanzas Province and Villa Clara Province.jpg": [
+"atlas/bay-cuba.html"
+],
+"ISS006-E-37009 - View of South Africa, Saldanha Bay.jpg": [
+"atlas/bay-south-africa.html"
+],
+"ISS006-E-40027santacruz.PNG": [
+"atlas/island-solomon-islands.html"
+],
+"ISS008-E-6023 Pellegrini Lake, Neuquén River.jpg": [
+"atlas/reservoir-argentina.html"
+],
+"ISS014-E-15193 - View of Iran.jpg": [
+"atlas/bay-iran.html"
+],
+"ISS014-E-17045 - View of Italy.jpg": [
+"atlas/bay-italy.html"
+],
+"ISS016-E-14258 - View of Western Australia.jpg": [
+"atlas/island-australia.html"
+],
+"ISS020-E-12560 - View of Egypt (cropped).jpg": [
+"atlas/lagoon-egypt.html"
+],
+"ISS020-E-14950 - View of Colombia.jpg": [
+"atlas/beach-colombia.html"
+],
+"ISS020-E-47437 - View of Earth.jpg": [
+"atlas/reservoir-russia.html"
+],
+"ISS021-E-17726 - View of Aitutaki, Cook Islands.jpg": [
+"atlas/island-cook-islands.html"
+],
+"ISS021-E-6008 - View of Kazakhstan (cropped).jpg": [
+"atlas/bay-kazakhstan.html"
+],
+"ISS023-E-18089 - View of Croatia.jpg": [
+"atlas/reservoir-croatia.html"
+],
+"ISS030-E-18827 - View of Turkmenistan.jpg": [
+"atlas/bay-turkmenistan.html"
+],
+"ISS034-E-053513 Tarout Bay - Saudi Arabia.jpg": [
+"atlas/island-saudi-arabia.html"
+],
+"ISS034-E-5543 - View of Papua New Guinea.jpg": [
+"atlas/island-papua-new-guinea.html"
+],
+"ISS036-E-10080 - View of the Lesser Antilles (cropped to Ronde area).jpg": [
+"atlas/island-grenada.html"
+],
+"ISS039-E-19797 - View of Japan.jpg": [
+"atlas/bay-japan.html"
+],
+"ISS043-E-141222 - View of the Van Diemen Gulf in Northern Territory, Australia.jpg": [
+"atlas/bay-australia.html"
+],
+"ISS048-E-6846 - View of Kazakhstan.jpg": [
+"atlas/bay-kazakhstan.html"
+],
+"ISS064-E-39223 - View of Chile.jpg": [
+"atlas/bay-chile.html"
+],
+"Ibiza Cala Carbó asv2023-04 img2.jpg": [
+"atlas/cove-spain.html"
+],
+"Ibiza City seaport asv2023-04 img1.jpg": [
+"atlas/lighthouse-spain.html"
+],
+"Ibiza Es Vedrà from east asv2023-04 img1.jpg": [
+"atlas/island-spain.html"
+],
+"Ie Island, Okinawa gsi-20180219.jpg": [
+"atlas/island-japan.html"
+],
+"Ile des pingouins.svg": [
+"atlas/island-france.html"
+],
+"Inhaca - Board with Map.jpg": [
+"atlas/island-mozambique.html"
+],
+"Irakleia Cyclades WW.png": [
+"atlas/island-greece.html"
+],
+"Ireland (MODIS).jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Irkutsk ISS011-E-9913.jpg": [
+"atlas/reservoir-russia.html"
+],
+"Israel Hiking Map עין מחוללים.jpeg": [
+"atlas/spring-israel.html"
+],
+"Israel Hiking Map עין נמר 1.jpeg": [
+"atlas/spring-israel.html"
+],
+"Israel Hiking Map עין פלוטית 1.jpeg": [
+"atlas/spring-israel.html"
+],
+"Istanbul asv2020-02 img53 Maiden's Tower.jpg": [
+"atlas/lighthouse-turkiye.html"
+],
+"IturupSTS112-E-5662.PNG": [
+"atlas/island-russia.html"
+],
+"Jackson Island 2020-07-29 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Jacquinot Bay and Waterfall Bay NASA.jpg": [
+"atlas/bay-papua-new-guinea.html"
+],
+"Jaegersbleeker Teich 633.jpg": [
+"atlas/reservoir-germany.html"
+],
+"Jalabire water fall.png": [
+"atlas/waterfall-nepal.html"
+],
+"Jensmunkisland.png": [
+"atlas/island-canada.html"
+],
+"Jim Jim Falls.jpg": [
+"atlas/waterfall-australia.html"
+],
+"Juminda poolsaar.png": [
+"atlas/bay-estonia.html"
+],
+"K50 Waterfall Kon Chu Rang Nature Reserve Gia Lai Vietnam.png": [
+"atlas/waterfall-vietnam.html"
+],
+"KRABBE(29) Greenland. View over the Tasiusaq-bay (10976060063).jpg": [
+"atlas/bay-greenland.html"
+],
+"KahoolaweLandsat.jpg": [
+"atlas/island-united-states.html"
+],
+"Kakhovka Reservoir Drys Up (MODIS).jpg": [
+"atlas/reservoir-ukraine.html"
+],
+"KamchatkaKaraginskiyGulf.png": [
+"atlas/bay-russia.html"
+],
+"Kanaalkom.png": [
+"atlas/marina-belgium.html"
+],
+"Kaniv Reservoir.GIF": [
+"atlas/reservoir-ukraine.html"
+],
+"Kara sea ZFJSM.PNG": [
+"atlas/island-russia.html"
+],
+"Karl-Alexander Island 2018-07-22 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Karta ID RajaAmpat Isl.PNG": [
+"atlas/island-indonesia.html"
+],
+"Karte Sweta Anastasia.png": [
+"atlas/island-bulgaria.html"
+],
+"Kastelorizo.png": [
+"atlas/island-greece.html"
+],
+"Kastelorizo.svg": [
+"atlas/island-greece.html"
+],
+"Kastraki lake 1.JPG": [
+"atlas/reservoir-greece.html"
+],
+"Kataja-en.svg": [
+"atlas/island-sweden.html"
+],
+"Katashborkovac.png": [
+"atlas/reservoir-serbia.html"
+],
+"Kharimkotan - ISS005.jpg": [
+"atlas/island-russia.html"
+],
+"Khaypudyr Bay.png": [
+"atlas/bay-russia.html"
+],
+"Kiliansteich 228.jpg": [
+"atlas/reservoir-germany.html"
+],
+"Killary Harbour.png": [
+"atlas/bay-ireland.html"
+],
+"King Fahd causeway satellite.png": [
+"atlas/island-bahrain.html"
+],
+"King George VI Falls.jpg": [
+"atlas/waterfall-guyana.html"
+],
+"Kinotita Kastou.png": [
+"atlas/island-greece.html"
+],
+"Kinotita Mathrakiou.png": [
+"atlas/island-greece.html"
+],
+"Kitsiputous.png": [
+"atlas/waterfall-finland.html"
+],
+"Klacky vodopad.jpg": [
+"atlas/waterfall-slovakia.html"
+],
+"Ko Lan74.png": [
+"atlas/bay-thailand.html"
+],
+"Koiluoto-en.svg": [
+"atlas/island-russia.html"
+],
+"Kolyuchin.PNG": [
+"atlas/island-russia.html"
+],
+"Kong Karls Land 2021-08-09 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-norway.html"
+],
+"Kongsøya 2021-08-09 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-norway.html"
+],
+"Konstanz Blick vom Hafen-Riesenrad asv2022-10 img2.jpg": [
+"atlas/marina-germany.html"
+],
+"Kotelnyy Bunge Faddeyevsky MODIS.jpg": [
+"atlas/island-russia.html"
+],
+"Kreta - Potamon-Stausee2.jpg": [
+"atlas/reservoir-greece.html"
+],
+"KristiinaMajakka.jpg": [
+"atlas/lighthouse-finland.html"
+],
+"Ku-map.gif": [
+"atlas/island-kuwait.html"
+],
+"Kumisi Lake (Otogi 2011).jpg": [
+"atlas/reservoir-georgia.html"
+],
+"Kunchikal falls.png": [
+"atlas/waterfall-india.html"
+],
+"Kurima Island Aerial photograph.2019.jpg": [
+"atlas/island-japan.html"
+],
+"Kuroshima ISS039.jpg": [
+"atlas/island-japan.html"
+],
+"Kuwait-Islands.png": [
+"atlas/island-kuwait.html"
+],
+"Kuymazar reservoir NASA.jpg": [
+"atlas/reservoir-uzbekistan.html"
+],
+"Kya lighthouse at Osen.tif": [
+"atlas/lighthouse-norway.html"
+],
+"Kållandsö.png": [
+"atlas/island-sweden.html"
+],
+"L'île de la Réunion vue par le satellite Sentinel-2 (cropped).jpg": [
+"atlas/island-france.html"
+],
+"LA2 Gävlebukten.png": [
+"atlas/bay-sweden.html"
+],
+"LANDSAT semenanjung malaysia - 2 Penang Island.jpg": [
+"atlas/island-malaysia.html"
+],
+"La Orchila.png": [
+"atlas/island-venezuela.html"
+],
+"La Ronciere Island 2018-07-22 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"La2-demis-sodertorn.png": [
+"atlas/island-sweden.html"
+],
+"Lac tisongo, mouanko.png": [
+"atlas/lagoon-cameroon.html"
+],
+"Lacul Morii.png": [
+"atlas/reservoir-romania.html"
+],
+"Ladybower.jpg": [
+"atlas/reservoir-united-kingdom.html"
+],
+"Lago dell'Antenna da SP40.png": [
+"atlas/reservoir-italy.html"
+],
+"Lago di Ortiglieto 2016.png": [
+"atlas/reservoir-italy.html"
+],
+"Lago di Osiglia da SP 16.png": [
+"atlas/reservoir-italy.html"
+],
+"Laguna Madre Summer 2025.png": [
+"atlas/lagoon-mexico.html"
+],
+"Lake Doxa 3.JPG": [
+"atlas/reservoir-greece.html"
+],
+"Lake Homs Satellite.png": [
+"atlas/reservoir-syria.html"
+],
+"Lake Huron NASA 2011.jpg": [
+"atlas/bay-canada.html"
+],
+"Lake Mead in July 2022 by Landsat.jpg": [
+"atlas/reservoir-united-states.html"
+],
+"Lake Powell by Sentinel-2.jpg": [
+"atlas/reservoir-united-states.html"
+],
+"Lake Sagami Aerial photograph.1974.jpg": [
+"atlas/reservoir-japan.html"
+],
+"Lake Sibhayi.PNG": [
+"atlas/lagoon-south-africa.html"
+],
+"Lake lanier satellite map.jpg": [
+"atlas/reservoir-united-states.html"
+],
+"Lake marion moultrie map.jpg": [
+"atlas/reservoir-united-states.html"
+],
+"LanaiLandsat.jpg": [
+"atlas/island-united-states.html"
+],
+"Landsat Dnieper Reservoir.JPG": [
+"atlas/reservoir-ukraine.html"
+],
+"Landsat Dniprodzerzhynsk Reservoir.JPG": [
+"atlas/reservoir-ukraine.html"
+],
+"Landsat GlacierBay 01aug99.jpg": [
+"atlas/bay-united-states.html"
+],
+"Landsat Kiev Water Reservoir1.JPG": [
+"atlas/reservoir-ukraine.html"
+],
+"Landsat Kremenchuk Water Reservoir.jpeg": [
+"atlas/reservoir-ukraine.html"
+],
+"Langhennersdorfer Wasserfall.jpg": [
+"atlas/waterfall-germany.html"
+],
+"Larak from Qeshm.png": [
+"atlas/island-iran.html"
+],
+"Leuchtturm Helgoland Düne.jpg": [
+"atlas/lighthouse-germany.html"
+],
+"Lewis and Harris by Sentinel-2.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Lib island pond.png": [
+"atlas/island-marshall-islands.html"
+],
+"Lifuka.gif": [
+"atlas/island-tonga.html"
+],
+"Lighthouse - Thiersch.png": [
+"atlas/lighthouse-egypt.html"
+],
+"Lighthouse on Elliðaey (Breiðafjörður) Iceland M74A1913.jpg": [
+"atlas/lighthouse-iceland.html"
+],
+"Lindau - Hafen6.jpg": [
+"atlas/lighthouse-germany.html"
+],
+"Linke Kahlquelle.jpg": [
+"atlas/spring-germany.html"
+],
+"Liptovská Mara.svg": [
+"atlas/reservoir-slovakia.html"
+],
+"Liscannor Bay-D.PNG": [
+"atlas/bay-ireland.html"
+],
+"Little Andaman locale.png": [
+"atlas/island-india.html"
+],
+"Liverpool Bay.png": [
+"atlas/bay-united-kingdom.html"
+],
+"Long Island Landsat Mosaic.jpg": [
+"atlas/island-united-states.html"
+],
+"Luanda 13.23266E 8.80761S.jpg": [
+"atlas/bay-angola.html"
+],
+"Lübecker Bucht 10.86422E 54.04183N.jpg": [
+"atlas/bay-germany.html"
+],
+"Madeira OnEarth WMS.png": [
+"atlas/island-portugal.html"
+],
+"MakiraMap.png": [
+"atlas/island-solomon-islands.html"
+],
+"Makkaur lighthouse and the bridge.tif": [
+"atlas/lighthouse-norway.html"
+],
+"Malaita Island NASA.jpg": [
+"atlas/island-solomon-islands.html"
+],
+"Mallorca - Leuchtturm am Kap Formentor15.jpg": [
+"atlas/lighthouse-spain.html"
+],
+"Mallorca Cala Rajada Port asv2023-04 img4.jpg": [
+"atlas/marina-spain.html"
+],
+"Mallorca Gorg Blau asv2023-04 img3.jpg": [
+"atlas/reservoir-spain.html"
+],
+"Mallorca Porto Cristo seaport area asv2023-04 img1.jpg": [
+"atlas/cove-spain.html",
+"atlas/marina-spain.html"
+],
+"Maluku Islands en.png": [
+"atlas/island-indonesia.html"
+],
+"Maly Lyakhovsky Island 2020-09-11 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Maly Taymyr Island 2020-08-15 Sentinel-2 L2A True color.jpg": [
+"atlas/island-russia.html"
+],
+"Manicouagan Panorama.jpg": [
+"atlas/reservoir-canada.html"
+],
+"Manila Bay Landsat 2000.jpg": [
+"atlas/bay-philippines.html"
+],
+"Manus Island (Landsat).jpg": [
+"atlas/island-papua-new-guinea.html"
+],
+"Map Gulf of Finland-en.svg": [
+"atlas/bay-russia.html"
+],
+"Map Madre de Dios (Island).gif": [
+"atlas/island-chile.html"
+],
+"Map of Sumatra in Atlas sekolah Hindia Nederland.jpg": [
+"atlas/island-indonesia.html"
+],
+"Map of the Santa Cruz Islands (Solomon Islands).png": [
+"atlas/island-solomon-islands.html"
+],
+"Mapa da Baia de Todos os Santos numa parede.jpg": [
+"atlas/bay-brazil.html"
+],
+"Mapa isla la tortuga.svg": [
+"atlas/island-venezuela.html"
+],
+"Marion Island, South Africa, EO-1 ALI satellite image, 5 May 2009.jpg": [
+"atlas/island-south-africa.html"
+],
+"Marquesas map-fr.svg": [
+"atlas/island-france.html"
+],
+"Matsukawa-Ura bay lagoon Aerial Photograph.1975.jpg": [
+"atlas/lagoon-japan.html"
+],
+"Mayotte - Petite-Terre, vue par Sentinel 2 (cropped) (cropped).jpg": [
+"atlas/island-france.html"
+],
+"Maéwomap.png": [
+"atlas/island-vanuatu.html"
+],
+"McClintock Island 2019-07-04 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Meighenisland.png": [
+"atlas/island-canada.html"
+],
+"Mentawai Islands Topography.png": [
+"atlas/island-indonesia.html"
+],
+"Mere Lava Landsat.jpg": [
+"atlas/island-vanuatu.html"
+],
+"Mezhdusharsky Island 2018-07-08 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Middendorff2b.PNG": [
+"atlas/bay-russia.html"
+],
+"Milne Land NASA.jpg": [
+"atlas/island-greenland.html"
+],
+"MilneBayLocation.jpg": [
+"atlas/bay-papua-new-guinea.html"
+],
+"Minamata Bay 1974.jpg": [
+"atlas/bay-japan.html"
+],
+"Minami Daito Jima ISS002.jpg": [
+"atlas/island-japan.html"
+],
+"Mindanao Sentinel-2 MSI 2019 cloudless composite.jpg": [
+"atlas/island-philippines.html"
+],
+"Mineros chilenos en piedra parada.png": [
+"atlas/beach-chile.html"
+],
+"Minot light.gif": [
+"atlas/lighthouse-united-states.html"
+],
+"Miquelon & Langlade Islands, FR.jpg": [
+"atlas/lagoon-france.html"
+],
+"Molat satelite.png": [
+"atlas/island-croatia.html"
+],
+"Montagu Island Satellite Photograph.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Montreal Canada from ISS014.jpg": [
+"atlas/island-canada.html"
+],
+"Moorea vue par Sentinel 2 (cropped).jpg": [
+"atlas/island-france.html"
+],
+"Moreton.png": [
+"atlas/island-australia.html"
+],
+"Morotai Topography.png": [
+"atlas/island-indonesia.html"
+],
+"Morzhovets Island (Russia) 2025-07-29-00 00 2025-07-29-23 59 Sentinel-2 L1C True color.jpg": [
+"atlas/island-russia.html"
+],
+"Mota (Vanuatu) Landsat.jpg": [
+"atlas/island-vanuatu.html"
+],
+"Mouths of amazon geocover 1990.png": [
+"atlas/island-brazil.html"
+],
+"Muni beschriftet OSM.png": [
+"atlas/bay-gabon.html"
+],
+"Murijev vrelec Jezersko Slovenija Bad Vellach Avstrija 1.JPG": [
+"atlas/spring-austria.html"
+],
+"NASA Canada Nipawin and Tobin Lake.jpg": [
+"atlas/reservoir-canada.html"
+],
+"NASA Wallis Island STS104-722-73 3 (modified).jpg": [
+"atlas/island-france.html"
+],
+"NASA-MaldenIsland.jpg": [
+"atlas/island-kiribati.html"
+],
+"NASA-MatsuwaIsland.jpg": [
+"atlas/island-russia.html"
+],
+"NASA-Maupiti.jpg": [
+"atlas/island-france.html"
+],
+"NO-Kong Karls Land.png": [
+"atlas/island-norway.html"
+],
+"NOAA Asuncion Island Benthic Map.png": [
+"atlas/island-united-states.html"
+],
+"NWCoast1a.png": [
+"atlas/island-united-states.html"
+],
+"Nagasaki Hashima 01-1.png": [
+"atlas/island-japan.html"
+],
+"Nanumanga.png": [
+"atlas/island-tuvalu.html"
+],
+"Navassa ISS014.jpg": [
+"atlas/island-united-states.html"
+],
+"Negros Island Overview Map.png": [
+"atlas/island-philippines.html"
+],
+"New Hanover NASA.jpg": [
+"atlas/island-papua-new-guinea.html"
+],
+"New Siberia - Landsat.jpg": [
+"atlas/island-russia.html"
+],
+"New-Georgia-group-southwest.png": [
+"atlas/island-solomon-islands.html"
+],
+"NewGeorgiaIslands2022OSM.png": [
+"atlas/island-solomon-islands.html"
+],
+"NewIrelandOMC.png": [
+"atlas/island-papua-new-guinea.html"
+],
+"Nias Indonesien.png": [
+"atlas/island-indonesia.html"
+],
+"NiuatoputapuISS002-E-9889.PNG": [
+"atlas/island-tonga.html"
+],
+"Niulakita.png": [
+"atlas/island-tuvalu.html"
+],
+"Nora (LANDSAT).png": [
+"atlas/island-eritrea.html"
+],
+"Nordaustlandet labelled.png": [
+"atlas/fjord-norway.html"
+],
+"Nordre Ronner Fyr.PNG": [
+"atlas/lighthouse-denmark.html"
+],
+"Nordøyan lighthouse in Vikna.tif": [
+"atlas/lighthouse-norway.html"
+],
+"Normanby Island (Papua New Guinea) Topography.png": [
+"atlas/island-papua-new-guinea.html"
+],
+"North Dakota on Missouri River basin map (cropped).png": [
+"atlas/reservoir-united-states.html"
+],
+"North Keeling ISS022-E-22826.jpg": [
+"atlas/island-australia.html"
+],
+"North Sentinel Island 2022-03-06 Sentinel-2 L2A True color.jpg": [
+"atlas/island-india.html"
+],
+"North-Seymour-pano.jpg": [
+"atlas/island-ecuador.html"
+],
+"Northkentisland.png": [
+"atlas/island-canada.html"
+],
+"Norway - Kvaløya, Finnmark.png": [
+"atlas/island-norway.html"
+],
+"Norway on the globe (Svalbard special) (Europe centered).svg": [
+"atlas/island-norway.html"
+],
+"Novascotiahrm-detail-map.gif": [
+"atlas/bay-canada.html"
+],
+"Novgorodskaya bay, Krabbe peninsula 1.jpg": [
+"atlas/cove-russia.html"
+],
+"Nunivak MODIS.jpg": [
+"atlas/island-united-states.html"
+],
+"Nusakambangan map.png": [
+"atlas/island-indonesia.html"
+],
+"Obi Islands Topography.png": [
+"atlas/island-indonesia.html"
+],
+"Ocean Park 86, Hong Kong, Mar 06.JPG": [
+"atlas/bay-china.html"
+],
+"OctoberRevolutionIsland Terra MODIS.jpg": [
+"atlas/fjord-russia.html",
+"atlas/island-russia.html"
+],
+"Odyan Bay.png": [
+"atlas/bay-russia.html"
+],
+"Oenosatellite.png": [
+"atlas/island-united-kingdom.html"
+],
+"Okhotsk-Japan5GZG.png": [
+"atlas/bay-russia.html"
+],
+"Okhotsk-Japan5ION.png": [
+"atlas/island-russia.html"
+],
+"Okinawa Island-ISS042.jpg": [
+"atlas/island-japan.html"
+],
+"Okinotorishima20070602.jpg": [
+"atlas/island-japan.html"
+],
+"One Fathom Bank Lighthouse (new), Selangor.png": [
+"atlas/lighthouse-malaysia.html"
+],
+"Ontong java.PNG": [
+"atlas/island-solomon-islands.html"
+],
+"Operational Navigation Chart C-13, 3rd edition.jpg": [
+"atlas/bay-greenland.html"
+],
+"Operational Navigation Chart E-9, 4th edition (cropped to Bolshoy Shantar Island).jpg": [
+"atlas/island-russia.html"
+],
+"Our North postcards 28 crop.jpg": [
+"atlas/lighthouse-russia.html"
+],
+"PK Karachi asv2020-02 img13 Clifton Beach.jpg": [
+"atlas/beach-pakistan.html"
+],
+"PMarina022.jpg": [
+"atlas/lighthouse-israel.html"
+],
+"Paamamap.png": [
+"atlas/island-vanuatu.html"
+],
+"Paderborn Börnepader-Quelle asv2024-05.jpg": [
+"atlas/spring-germany.html"
+],
+"Pakin NASA 157.80208E 7.04910N.png": [
+"atlas/island-micronesia.html"
+],
+"Pantai Duta Probolinggo.png": [
+"atlas/beach-indonesia.html"
+],
+"Pantai Indah Modisi.jpg": [
+"atlas/beach-indonesia.html"
+],
+"Papua Locator Topography.png": [
+"atlas/bay-indonesia.html"
+],
+"PapuaNG.png": [
+"atlas/island-papua-new-guinea.html"
+],
+"Paracel Islands-CIA WFB Map.png": [
+"atlas/island-china.html"
+],
+"Paramushir, Atlasov, Shumshu - Landsat 7.jpg": [
+"atlas/island-russia.html"
+],
+"Paxos1.jpg": [
+"atlas/island-greece.html"
+],
+"Pemandangan wisata Pantai Bentar Probolinggo.png": [
+"atlas/beach-indonesia.html"
+],
+"Pengunjung di Pantai Penyabung.jpg": [
+"atlas/beach-malaysia.html"
+],
+"Pentecostmap.png": [
+"atlas/island-vanuatu.html"
+],
+"Pervalka2009060906.jpg": [
+"atlas/lighthouse-lithuania.html"
+],
+"Ph locator sulu jolo island.png": [
+"atlas/island-philippines.html"
+],
+"Phare de Nao-Tchéo (Nǎozhōu) 1905 (carte postale).jpg": [
+"atlas/lighthouse-china.html"
+],
+"Phare de ain sebaa a casablanca.png": [
+"atlas/lighthouse-morocco.html"
+],
+"Picturesque Donegal- its mountains, rivers, and lakes. Being the Great Northern Railway (Ireland) Company's illustrated guide to the sporting and touring grounds of the north of Ireland (1908) (14777237441).jpg": [
+"atlas/waterfall-ireland.html"
+],
+"Pinta Island.tif": [
+"atlas/island-ecuador.html"
+],
+"Pioneer Island 2020-07-17 Sentinel 2.jpg": [
+"atlas/island-russia.html"
+],
+"Pitcairnsatellite.png": [
+"atlas/island-united-kingdom.html"
+],
+"Pitt Island from Space ISS005-E-15265.jpg": [
+"atlas/island-new-zealand.html"
+],
+"Playa La Mulata - 01363FMHGE (cropped).tif": [
+"atlas/beach-uruguay.html"
+],
+"Playa Malvin - 08099FMHGE (cropped).tif": [
+"atlas/beach-uruguay.html"
+],
+"Playa Pocitos.png": [
+"atlas/beach-uruguay.html"
+],
+"Pohang Korea ISS020-E-09011 lrg.jpg": [
+"atlas/bay-south-korea.html"
+],
+"Polillo Island, PH, Sentinel-2.jpg": [
+"atlas/island-philippines.html"
+],
+"Port Ahuriri, Napier (21689644395).jpg": [
+"atlas/lagoon-new-zealand.html"
+],
+"Port Phillip Bay.png": [
+"atlas/bay-australia.html"
+],
+"Port de Deltebre.jpg": [
+"atlas/marina-spain.html"
+],
+"Poulanass Waterfall, Glendalough.png": [
+"atlas/waterfall-ireland.html"
+],
+"Prince Charles Island 2020-07-25 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-canada.html"
+],
+"Prince George Land 2021-08-03 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Prince Patrick Island 2022-08-29 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-canada.html"
+],
+"Prince-of-Wales-Island, Torres Strait (Landsat).jpg": [
+"atlas/island-australia.html"
+],
+"Providence Bay Region 1928.PNG": [
+"atlas/bay-russia.html"
+],
+"Psara-Black-Ridge-01.jpg": [
+"atlas/island-greece.html"
+],
+"Puits des Tines (old postcard).jpg": [
+"atlas/waterfall-france.html"
+],
+"Queen Charlotte Islands Map.png": [
+"atlas/island-canada.html",
+"atlas/lighthouse-canada.html"
+],
+"Queensland State Archives 1315 Rays Falls head of Barron River at Mount Hypipamee near Herberton c 1935.png": [
+"atlas/waterfall-australia.html"
+],
+"RMSDeltaNorth.jpg": [
+"atlas/island-netherlands.html"
+],
+"Raikoke Landsat.jpg": [
+"atlas/island-russia.html"
+],
+"Red Flag Lake in Zhenning Buyei and Miao Autonomous County, Picture1.jpg": [
+"atlas/reservoir-china.html"
+],
+"Red Lake by Sentinel-2.jpg": [
+"atlas/reservoir-united-states.html"
+],
+"Remote view of La Digue asv2024-09.jpg": [
+"atlas/island-seychelles.html"
+],
+"Rendova Island NASA.jpg": [
+"atlas/island-solomon-islands.html"
+],
+"Rennell Islands map en.png": [
+"atlas/island-solomon-islands.html"
+],
+"Resolution Island MODIS.jpg": [
+"atlas/island-canada.html"
+],
+"ResurrectionBay Alaska.jpg": [
+"atlas/bay-united-states.html"
+],
+"Richterswil Sternenweiher PICT0004.TIF": [
+"atlas/reservoir-switzerland.html"
+],
+"Rimatara ISS002.jpg": [
+"atlas/island-france.html"
+],
+"Roanoke NASA World Wind.jpg": [
+"atlas/island-united-states.html"
+],
+"RobeSAaerial.jpg": [
+"atlas/bay-australia.html"
+],
+"Robinson Crusoe island.png": [
+"atlas/island-chile.html"
+],
+"Rohacsky vodopad.jpg": [
+"atlas/waterfall-slovakia.html"
+],
+"Romang Island NASA.jpg": [
+"atlas/island-indonesia.html"
+],
+"Rossel Island (Landsat).JPG": [
+"atlas/island-papua-new-guinea.html"
+],
+"Rote (Island) 123.05527E 10.71620S.png": [
+"atlas/island-indonesia.html"
+],
+"Rote Island de.png": [
+"atlas/island-indonesia.html"
+],
+"Rottumeroog Rottumerplaat 6.53663E 53.54001N.jpg": [
+"atlas/island-netherlands.html"
+],
+"Rudolf Island, Russia, Sentinel-2 satellite imagery, 6-SEP- 2017.jpg": [
+"atlas/island-russia.html"
+],
+"Russia stamp 2006 CPA 1136 Kaninskiy lighthouse.jpg": [
+"atlas/lighthouse-russia.html"
+],
+"Rødby fjord.png": [
+"atlas/fjord-denmark.html"
+],
+"Rønne Havn asv2024-07 img2.jpg": [
+"atlas/marina-denmark.html"
+],
+"Røværsholmen fyrstasjon NFL 1329.tiff": [
+"atlas/lighthouse-norway.html"
+],
+"SATELLITE PICTURE OF CLARION ISLAND.jpg": [
+"atlas/island-mexico.html"
+],
+"SL Badulla asv2020-01 img24 Dunhinda Falls.jpg": [
+"atlas/waterfall-sri-lanka.html"
+],
+"SL Ella asv2020-01 img01 Ravana Falls.jpg": [
+"atlas/waterfall-sri-lanka.html"
+],
+"SL Galle Fort asv2020-01 img24.jpg": [
+"atlas/lighthouse-sri-lanka.html"
+],
+"SL Horton Plains NP asv2020-01 img11.jpg": [
+"atlas/waterfall-sri-lanka.html"
+],
+"SL Kandy asv2020-01 img10 Arthurs Seat view.jpg": [
+"atlas/reservoir-sri-lanka.html"
+],
+"Sadogashima ISS064.jpg": [
+"atlas/island-japan.html"
+],
+"SaintVincentGrenadinenKarte.png": [
+"atlas/island-saint-vincent-and-the-grenadines.html"
+],
+"Sainte Anne Marine Park asv2024-10 img28.jpg": [
+"atlas/island-seychelles.html"
+],
+"Saipan Tinian aerial map.jpg": [
+"atlas/island-united-states.html"
+],
+"Salar de Aguilar.png": [
+"atlas/beach-chile.html"
+],
+"Salar de coipasa.png": [
+"atlas/beach-bolivia.html"
+],
+"Salawati Island, ID. Sentinel-2.jpg": [
+"atlas/island-indonesia.html"
+],
+"Sam Rayburn map.jpg": [
+"atlas/reservoir-united-states.html"
+],
+"Samhah ISS006.jpg": [
+"atlas/island-yemen.html"
+],
+"Samui Archipelago Transportation Map.png": [
+"atlas/bay-thailand.html"
+],
+"San Antonio de Palé Airport SDV-1.jpg": [
+"atlas/island-equatorial-guinea.html"
+],
+"San Clemente Island by Sentinel-2, 2019-03-30.jpg": [
+"atlas/island-united-states.html"
+],
+"SanAntonioBay ISS006-E-26546.JPG": [
+"atlas/bay-united-states.html"
+],
+"Sanafir.png": [
+"atlas/island-saudi-arabia.html"
+],
+"Sandy Hook Lighthouse (New Jersey).jpg": [
+"atlas/lighthouse-united-states.html"
+],
+"Santa Cruz Island by Sentinel-2.jpg": [
+"atlas/island-united-states.html"
+],
+"Santa Monica Bay Map.jpg": [
+"atlas/bay-united-states.html"
+],
+"Santa Rosa Island by Sentinel-2.jpg": [
+"atlas/island-united-states.html"
+],
+"SantaCatarinaIsland Landsat 2000.jpeg": [
+"atlas/island-brazil.html"
+],
+"SantaIsabelmap.png": [
+"atlas/island-solomon-islands.html"
+],
+"Satellite Image of Ruegen.jpg": [
+"atlas/island-germany.html"
+],
+"Satellite image of Cuba in November 2001.jpg": [
+"atlas/island-cuba.html"
+],
+"Satellite image of Great Britain and Northern Ireland in April 2002.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Satellite image of Madagascar in September 2003.jpg": [
+"atlas/island-madagascar.html"
+],
+"Satellite image of Shikoku in April 2018.png": [
+"atlas/island-japan.html"
+],
+"Satellite photo of Chimbote Peru.jpg": [
+"atlas/bay-peru.html"
+],
+"Satellite picture of Bach Long Vi 2021-02-19-00 00 2021-02-19-23 59 Sentinel-2 L2A.jpg": [
+"atlas/island-vietnam.html"
+],
+"Saudafjorden.png": [
+"atlas/fjord-norway.html"
+],
+"Savai'i OnEarth WMS.png": [
+"atlas/island-samoa.html"
+],
+"Savo Island (Landsat).jpg": [
+"atlas/island-solomon-islands.html"
+],
+"Scapa Flow.svg": [
+"atlas/bay-united-kingdom.html"
+],
+"Schmidt Island 2020-07-17 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Schotten Burkhards Sauborn Spring 202406 b.png": [
+"atlas/spring-germany.html"
+],
+"Schouten Islands (IN) Topography.png": [
+"atlas/island-indonesia.html"
+],
+"Schouten Islands (Papua New Guinea) Topography.png": [
+"atlas/island-papua-new-guinea.html"
+],
+"Schrecksee mit Lahnerscharte.png": [
+"atlas/reservoir-germany.html"
+],
+"Schönenberg ZH Teufenbachweiher PICT0009.TIF": [
+"atlas/reservoir-switzerland.html"
+],
+"Scoresby Sund 2003-08-21 Terra MODIS.jpg": [
+"atlas/bay-greenland.html",
+"atlas/fjord-greenland.html"
+],
+"Sea of Azov-NASA.jpg": [
+"atlas/bay-russia.html"
+],
+"Seattle, Washington. Portage Bay and portion of Lake Union - NARA - 298859.tif": [
+"atlas/bay-united-states.html"
+],
+"Segara Anakan 2017-01-12 from Sentinel-2 L1C.jpg": [
+"atlas/lagoon-indonesia.html"
+],
+"Sennen Bay.jpg": [
+"atlas/bay-united-kingdom.html"
+],
+"Sentinel Island Light 06.jpg": [
+"atlas/lighthouse-united-states.html"
+],
+"Seram de.png": [
+"atlas/island-indonesia.html"
+],
+"Sergeyevka Dam 2023-04-13-23 59 Sentinel-2 L2A True color.jpg": [
+"atlas/reservoir-kazakhstan.html"
+],
+"Shark Bay.svg": [
+"atlas/island-australia.html"
+],
+"Shevi 3.jpg": [
+"atlas/waterfall-iran.html"
+],
+"Shiashkotan Island NASA.jpg": [
+"atlas/island-russia.html"
+],
+"ShikotanSTS112-E-5660k.PNG": [
+"atlas/island-russia.html"
+],
+"Shinagawa LIghthouse.jpg": [
+"atlas/lighthouse-japan.html"
+],
+"Shipwrecknosymangabe.jpg": [
+"atlas/island-madagascar.html"
+],
+"Siberia Ebell.png": [
+"atlas/bay-russia.html"
+],
+"Siberia KLB.png": [
+"atlas/bay-russia.html"
+],
+"Siberia kolymabay.png": [
+"atlas/bay-russia.html"
+],
+"Siberia kolymagulf.png": [
+"atlas/bay-russia.html"
+],
+"Siberia yanabay.png": [
+"atlas/bay-russia.html"
+],
+"Sibiryakov Island 2020-08-20 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Silba OnEarth WMS.png": [
+"atlas/island-croatia.html"
+],
+"Silhouette Island remote view asv2024-10.jpg": [
+"atlas/island-seychelles.html"
+],
+"Singapore 1994 CIA map.jpg": [
+"atlas/island-singapore.html"
+],
+"Sir Abu Nu’ayr ESC large ISS006 ISS006-E-32078.JPG": [
+"atlas/island-united-arab-emirates.html"
+],
+"Sjuoyane.svg": [
+"atlas/island-norway.html"
+],
+"Skorpios map.png": [
+"atlas/island-greece.html"
+],
+"Sligo bay from knocknarea.png": [
+"atlas/bay-ireland.html"
+],
+"Slup001 Poland LowerSilesia.png": [
+"atlas/reservoir-poland.html"
+],
+"Smitos versme.jpg": [
+"atlas/spring-lithuania.html"
+],
+"Smoke and Sediment in Russia's Far East (MODIS).jpg": [
+"atlas/bay-russia.html"
+],
+"Solomon Islands - Rennel.PNG": [
+"atlas/island-solomon-islands.html"
+],
+"Sonoma Plant at The Geysers 4778.png": [
+"atlas/spring-united-states.html"
+],
+"South Georgia Island as seen by Sentinel-2.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"SouthernPartofSabah-Scheme-PulauBanggi Pushpin.png": [
+"atlas/island-malaysia.html"
+],
+"Spittelbrunnen 2.png": [
+"atlas/spring-germany.html"
+],
+"Springtime in Iceland (MODIS 2025-05-20) (Faxaflói).jpg": [
+"atlas/bay-iceland.html"
+],
+"Srakane satelite.gif": [
+"atlas/island-croatia.html"
+],
+"StGallen asv2022-10 Mülenenschlucht img4.jpg": [
+"atlas/waterfall-switzerland.html"
+],
+"Stamp 2010 Lighthouse Tendrivskyi.jpg": [
+"atlas/lighthouse-ukraine.html"
+],
+"Stamp of Ukraine s1008.jpg": [
+"atlas/lighthouse-ukraine.html"
+],
+"Stamp of Ukraine s2157.jpg": [
+"atlas/lighthouse-ukraine.html"
+],
+"Stamps of Azerbaijan, 2013-1083.jpg": [
+"atlas/lighthouse-azerbaijan.html"
+],
+"Stamps of Azerbaijan, 2013-1084.jpg": [
+"atlas/lighthouse-azerbaijan.html"
+],
+"Staraya Russa asv2018-07 Resort img04.jpg": [
+"atlas/spring-russia.html"
+],
+"Starokadomsky Island 2020-08-15 Sentinel-2 L2A True color.jpg": [
+"atlas/island-russia.html"
+],
+"Stavseng lighthouse in Kragerø.tif": [
+"atlas/lighthouse-norway.html"
+],
+"StoneLagoon.png": [
+"atlas/lagoon-united-states.html"
+],
+"Stratos.jpg": [
+"atlas/reservoir-greece.html"
+],
+"Strymonian Gulf satellite picture.jpg": [
+"atlas/bay-greece.html"
+],
+"Studena-dam-1.jpg": [
+"atlas/reservoir-bulgaria.html"
+],
+"Su stampu 'e su turrunu.jpg": [
+"atlas/waterfall-italy.html"
+],
+"Sula Islands Topography.png": [
+"atlas/island-indonesia.html"
+],
+"Sulawesi topography plain.png": [
+"atlas/island-indonesia.html"
+],
+"Sumbawa Topography.png": [
+"atlas/island-indonesia.html"
+],
+"Suomenvedenpohja osm 20100602.svg": [
+"atlas/bay-russia.html"
+],
+"Sur1-a.gif": [
+"atlas/island-chile.html"
+],
+"Sutovsky vodopad.jpg": [
+"atlas/waterfall-slovakia.html"
+],
+"Svenskøya 2021-08-09 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-norway.html"
+],
+"Syodoshima landsat.jpg": [
+"atlas/island-japan.html"
+],
+"SälgrundLighthouse 2016.jpg": [
+"atlas/lighthouse-finland.html"
+],
+"Tahiti ISS007 14626.jpg": [
+"atlas/island-france.html"
+],
+"Tahuata Nasa.jpg": [
+"atlas/island-france.html"
+],
+"Taiwan NASA Terra MODIS 23791.jpg": [
+"atlas/island-taiwan.html"
+],
+"Tallinn asv2022-04 img53 Front Lighthouse.jpg": [
+"atlas/lighthouse-estonia.html"
+],
+"Tamana Island.svg": [
+"atlas/island-kiribati.html"
+],
+"Tampa florida map.jpg": [
+"atlas/bay-united-states.html"
+],
+"Tanegashima ISS048.jpg": [
+"atlas/island-japan.html"
+],
+"Tanjong Beach 4, Sentosa, Aug 06.JPG": [
+"atlas/beach-singapore.html"
+],
+"Taymyr Island (Russia) 2025-08-06-00 00 2025-08-06-23 59 Sentinel-2 L1C True color.jpg": [
+"atlas/island-russia.html"
+],
+"Termopili ancient topo 480BC-it.svg": [
+"atlas/bay-greece.html"
+],
+"Teufelsteich 181849.jpg": [
+"atlas/reservoir-germany.html"
+],
+"The Venetian Lagoon ESA25362327 (cropped).tiff": [
+"atlas/bay-italy.html",
+"atlas/lagoon-italy.html"
+],
+"The boom, Mercury Bay, Coromandel Peninsula (21576320372).jpg": [
+"atlas/bay-new-zealand.html"
+],
+"Thitu Island & Reefs, Spratly Islands.png": [
+"atlas/island-philippines.html"
+],
+"Thridrang.jpg": [
+"atlas/lighthouse-iceland.html"
+],
+"Tiefenbachfall, 3.jpg": [
+"atlas/waterfall-germany.html"
+],
+"Tikopia ISS002.PNG": [
+"atlas/island-solomon-islands.html"
+],
+"Tinos by Sentinel-2 Cloudless.jpg": [
+"atlas/island-greece.html"
+],
+"Tiwi Islands.png": [
+"atlas/island-australia.html"
+],
+"Tofua Kao NASA 175.03049W 19.71884S.png": [
+"atlas/island-tonga.html"
+],
+"Tokyobay landsat.jpg": [
+"atlas/bay-japan.html"
+],
+"Topographic map of Buru-en.svg": [
+"atlas/island-indonesia.html"
+],
+"Topographic map of Zanzibar-en.svg": [
+"atlas/island-tanzania.html"
+],
+"TopographicMapOfPatagoniaByAlbertoMariaDeAgostini.jpg": [
+"atlas/fjord-chile.html"
+],
+"Topographical map Cape Peninsula and False Bay2.png": [
+"atlas/bay-south-africa.html"
+],
+"Tortuga Island NASA.jpg": [
+"atlas/island-haiti.html"
+],
+"Tower at the location of prophet's horse's hoop.jpg": [
+"atlas/reservoir-india.html"
+],
+"Tp-map.png": [
+"atlas/island-sao-tome-and-principe.html"
+],
+"Traill Island NASA.jpg": [
+"atlas/island-greenland.html"
+],
+"Triple Island Lightstation on a calm, cloudy day.webp": [
+"atlas/lighthouse-canada.html"
+],
+"Truk Lagoon.png": [
+"atlas/island-micronesia.html"
+],
+"Tsugaru Strait (English).png": [
+"atlas/bay-japan.html"
+],
+"Tsushima Island ISS034.jpg": [
+"atlas/island-japan.html"
+],
+"Tunnel baie tortues.jpg": [
+"atlas/beach-france.html"
+],
+"Tupinambarana.png": [
+"atlas/island-brazil.html"
+],
+"Turks caicos islands sm04.png": [
+"atlas/island-united-kingdom.html"
+],
+"Tustna NASA World Wind gamma 1.7.png": [
+"atlas/island-norway.html"
+],
+"USGS Governors Island.png": [
+"atlas/island-united-states.html"
+],
+"Ulla lighthouse in Haram.tif": [
+"atlas/lighthouse-norway.html"
+],
+"Ushakov Island 2021-08-11 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Uyedineniya Island 2022-07-23 Sentinel-2 L2A True color.jpg": [
+"atlas/island-russia.html"
+],
+"VancouverIsland.A2003154.1930.250m.cropped.jpg": [
+"atlas/island-canada.html"
+],
+"Vangunu Island NASA.jpg": [
+"atlas/island-solomon-islands.html"
+],
+"Vansittartisland.png": [
+"atlas/island-canada.html"
+],
+"Vanua Lava Landsat.jpg": [
+"atlas/island-vanuatu.html"
+],
+"Vanuatu-Hiw-Toponymic.png": [
+"atlas/island-vanuatu.html"
+],
+"Vaygach island sentinel-2.jpg": [
+"atlas/island-russia.html"
+],
+"Vesiloo saar.png": [
+"atlas/island-estonia.html"
+],
+"Victoria Island (Russia) 2020-08-08 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"View of Moudros village and bay from SE.jpg": [
+"atlas/bay-greece.html"
+],
+"Vilkitsky Island (Russia) 2025-08-06-00 00 2025-08-06-23 59 Sentinel-2 L1C True color.jpg": [
+"atlas/island-russia.html"
+],
+"Visokoi Island ISS016.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Vize Island 2019-08-21 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Vodná nádrž Kuchyňa.png": [
+"atlas/reservoir-slovakia.html"
+],
+"Vodní nádrž Klíčava.jpg": [
+"atlas/reservoir-czechia.html"
+],
+"Vodní nádrž Olešná.jpg": [
+"atlas/reservoir-czechia.html"
+],
+"Vostok Bay 132.76744E 42.86554N.png": [
+"atlas/bay-russia.html"
+],
+"Vuurtoren te Semarang, KITLV 104133.tiff": [
+"atlas/lighthouse-indonesia.html"
+],
+"Wales Island (Nunavut) 2020-08-09 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-canada.html"
+],
+"Wate pot.jpg": [
+"atlas/waterfall-sri-lanka.html"
+],
+"Weh Island.png": [
+"atlas/island-indonesia.html"
+],
+"Wfm islay landsat.jpg": [
+"atlas/island-united-kingdom.html"
+],
+"Wfm king william island.png": [
+"atlas/bay-canada.html",
+"atlas/island-canada.html"
+],
+"Wfm lake berryessa landsat.jpg": [
+"atlas/reservoir-united-states.html"
+],
+"Wfm lake isabella landsat.jpg": [
+"atlas/reservoir-united-states.html"
+],
+"White Sea map ru.png": [
+"atlas/bay-russia.html"
+],
+"Wilczek Island 2019-08-24 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Wilczek Land 2018-07-22 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Wilhelmøya 2021-07-11 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-norway.html"
+],
+"Womtelo Map-Banks-Vanuatu 1000.png": [
+"atlas/island-vanuatu.html"
+],
+"Xiaohaizi Reservoir 2017-08-28 Sentinel-2 L2A True color.jpg": [
+"atlas/reservoir-china.html"
+],
+"Xingang Waterfall.png": [
+"atlas/waterfall-taiwan.html"
+],
+"Yazovir dospat 40.jpg": [
+"atlas/reservoir-bulgaria.html"
+],
+"Ymer Island - Landsat TM 230.jpg": [
+"atlas/island-greenland.html"
+],
+"Yonaguni Island Aerial photograph.2012.jpg": [
+"atlas/island-japan.html"
+],
+"Yonaha Bay Aerial photograph.2019.jpg": [
+"atlas/bay-japan.html"
+],
+"Yos Sudarso NASA 138.38068E 7.82292S.png": [
+"atlas/island-indonesia.html"
+],
+"Ystad ferry port asv2024-07 img2.jpg": [
+"atlas/lighthouse-sweden.html"
+],
+"Zamami Island gsi-20081122.jpg": [
+"atlas/island-japan.html"
+],
+"Zaslawskaye Reservoir, Sentinel-2 satellite image, 2019-05-19.jpg": [
+"atlas/reservoir-belarus.html"
+],
+"Zembra OnEarth WMS.png": [
+"atlas/island-tunisia.html"
+],
+"Zhokhov Island 2021-06-21 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Ziegler Island 2020-07-29 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
+"atlas/island-russia.html"
+],
+"Zoni Beach Culebra, Puerto Rico.png": [
+"atlas/island-united-states.html"
+],
+"Älvkarleby Falls, Uppland, Sweden (8715965965).jpg": [
+"atlas/waterfall-sweden.html"
+],
+"Île d'Yeu.png": [
+"atlas/island-france.html"
+],
+"Île-Jésus.png": [
+"atlas/island-canada.html"
+],
+"Żelazny most - składowisko odpadów poflotacyjnych KGHM.jpg": [
+"atlas/reservoir-poland.html"
+],
+"Амбуранский маяк 1915 год.png": [
+"atlas/lighthouse-azerbaijan.html"
+],
+"Берингово море залив Корфа.png": [
+"atlas/island-russia.html"
+],
+"Водопад Птичий.png": [
+"atlas/waterfall-russia.html"
+],
+"Камское водохранилище.PNG": [
+"atlas/reservoir-russia.html"
+],
+"Кобилецький гук.png": [
+"atlas/waterfall-ukraine.html"
+],
+"Обзорная карта Мангыстау.png": [
+"atlas/bay-kazakhstan.html"
+],
+"Русилівські водоспади.JPG": [
+"atlas/waterfall-ukraine.html"
+],
+"Тендрівська затока Landsat8 (cropped).jpg": [
+"atlas/island-ukraine.html"
+],
+"Шувеланский маяк.png": [
+"atlas/lighthouse-azerbaijan.html"
+],
+"太平島交通基礎設施.jpg": [
+"atlas/lighthouse-taiwan.html"
+],
+"田代島.jpg": [
+"atlas/island-japan.html"
+]
+}
+}
