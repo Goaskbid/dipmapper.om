@@ -3434,4 +3434,44 @@ html:root body .mrWaters>.mrList{display:grid!important;grid-template-columns:re
 /* a place without a photo does not get a screen-high empty picture */
 html:root body .dmSpHero:not(:has(img)){height:200px!important;min-height:0!important;max-height:200px!important}
 html:root body .dmTA.page.hero,html:root body .thero .dmTA,html:root body .dmSpHd .dmTA{width:auto!important;max-width:max-content!important;display:inline-flex!important;align-self:flex-start!important;flex:0 0 auto!important}
+/* ==== 24.9.75 calmer pages: one slim tab bar, a compact hero, readable measure ==== */
+html:root body .dmTabRow{position:static!important;background:rgba(244,247,245,.86)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0!important;box-shadow:0 1px 0 var(--t-hair)!important;padding:6px 0!important;margin:10px 0 18px!important;border-radius:0!important}
+html:root body .dmTabRow .dmTabs{display:flex!important;gap:4px!important;overflow:visible!important;background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;flex-wrap:wrap}
+html:root body .dmTabRow .dmTabs [role=tab]{flex:0 0 auto!important;width:auto!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:12px!important;padding:9px 14px!important;font:700 14.5px Manrope,system-ui,sans-serif!important;color:var(--t-ink2)!important;background-image:none!important}
+html:root body .dmTabRow .dmTabs [role=tab]::after,html:root body .dmTabRow .dmTabs [role=tab]::before{display:none!important}
+html:root body .dmTabRow .dmTabs [role=tab]:hover{background:rgba(13,138,132,.08)!important}
+html:root body .dmTabRow .dmTabs [role=tab][aria-selected=true]{background:var(--t-ink)!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(4,35,43,.6)!important}
+html:root body .dmTabRow .dmTabs [role=tab][aria-selected=true] .ic{color:var(--t-gl)!important}
+html:root body .dmTabRow .dmShowAll{font-size:13px!important;margin-left:auto!important;align-self:center}
+html:root body .t63Toc{margin:0 0 14px!important;font-size:14px!important}
+/* compact heroes: the place first, not a tall dark band */
+html:root body .thero{padding-top:28px!important;padding-bottom:30px!important;min-height:0!important}
+html:root body .thero .lede{font-size:clamp(16px,1.4vw,19px)!important;max-width:62ch;margin:6px 0 0!important;opacity:.92}
+html:root body .thero h1{margin:4px 0 6px!important}
+/* reading measure and rhythm */
+html:root body main p{max-width:74ch}
+html:root body main .tbox,html:root body main section.khS,html:root body main .dmChapter{margin-top:22px!important;margin-bottom:22px!important}
+html:root body .dmChapter{background:#fffdf9!important;border:1px solid rgba(160,120,60,.14)!important;border-radius:26px!important;padding:clamp(20px,3vw,40px) clamp(18px,4vw,56px)!important;box-shadow:0 20px 50px -34px rgba(70,50,20,.35)!important}
+html:root body .dmChapter h2,html:root body .dmChapter h3{font-family:Fraunces,Georgia,serif!important;color:#1d2b2f!important}
+html:root body .dmChapter .chSrc{font-size:12.5px!important;color:#6b6257!important;border-top:1px solid rgba(160,120,60,.18);padding-top:10px;margin-top:18px}
+@media (max-width:760px){html:root body .dmTabRow .dmTabs [role=tab]{padding:8px 10px!important;font-size:13.5px!important}}
+html:root body main .dmChapter h2:not(.vh)::after{display:none!important}
+@media (max-width:760px){
+html:root body .thero .tCta{gap:8px!important;margin:12px 0 8px!important}
+html:root body .thero .tCta a{padding:9px 13px!important;font-size:14px!important}
+html:root body .thero .dmActs button span,html:root body .thero .ppB span,html:root body .thero .lgB span,html:root body .thero .dmTA span{display:none!important}
+html:root body .thero .dmActs button,html:root body .thero .ppB,html:root body .thero .lgB,html:root body .thero .dmTA{width:40px!important;height:36px!important;padding:0!important;justify-content:center!important}
+html:root body .thero .ppB,html:root body .thero .lgB{font-size:0!important}
+html:root body .thero .ppB .ic,html:root body .thero .lgB .ic{font-size:16px}
+html:root body .dmPgG ol{display:flex!important;gap:6px!important;overflow:hidden}
+html:root body .dmPgG li small{display:none!important}
+html:root body .dmPgG li{padding:8px!important;flex:1 1 0;min-width:0}
+html:root body .dmPgG li b{font-size:12.5px!important;line-height:1.2}
+}
+@media (max-width:760px){
+html:root body .thero .dmActs,html:root body .thero .ppB,html:root body .thero .lgB{vertical-align:top!important;margin:4px 6px 0 0!important}
+html:root body .thero .dmActs .dmTA{max-width:none!important;min-width:40px!important;align-self:auto!important}
+html:root body .thero .dmActs{gap:6px!important;align-items:center!important}
+}
+html:root body .thero .dmActs .dmTA{margin:0!important;vertical-align:top!important}
 /*tide:end*/

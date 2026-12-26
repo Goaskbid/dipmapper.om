@@ -4927,6 +4927,23 @@
     ]
    ],
    "note": "The 203 Top 200 pages now open with the place itself (lead, key facts, map, what you see, compact fact grid); live conditions and planning sit in Conditions, the surroundings in Nearby. Silfra: 2,549 px instead of about 4,240 px. Other page types not yet rebuilt."
+  },
+  {
+   "spec": "26 Dec 2026 22:50–22:51",
+   "ref": "22:51",
+   "requirement": "A much better UI and design",
+   "status": "partial",
+   "evidence": [
+    [
+     "_tools/tide.css",
+     "calmer pages: one slim tab bar, a compact hero, readable measure"
+    ],
+    [
+     "_tools/chapters.py",
+     "on town pages the guide comes right after the map"
+    ]
+   ],
+   "note": "Town and place pages: one slim tab bar instead of five large boxes, a compact hero, the hand-written guide right after the map set like a book page, a readable line length; on phones the secondary actions are a row of icons and the first-visit guide is one compact line."
   }
  ]
 }

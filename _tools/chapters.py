@@ -15,6 +15,11 @@ def run():
         blk = '<!--dm-chapter--><section class="tbox w dmChapter" id="guide" data-dm-section="Overview"><div class="chA">%s</div></section><!--/dm-chapter-->' % body
         s = open(page, encoding='utf8').read()
         s2 = re.sub(r'<!--dm-chapter-->.*?<!--/dm-chapter-->', '', s, flags=re.S)
+        mm0 = re.search(r'<section class="dmMini"(?:(?!<section).)*?</section>', s2, re.S) if '/town-' in '/' + os.path.basename(page) else None   # 24.9.74: on town pages the guide comes right after the map – the best text first
+        if mm0:
+            s2 = s2[:mm0.end()] + blk + s2[mm0.end():]
+            if s2 != s: open(page, 'w', encoding='utf8').write(s2); ch.append(os.path.relpath(page, R))
+            continue
         m = re.search(r'<section class="tbox[^"]*"[^>]*>(?:(?!</section>).)*?(?:At a glance|Beaches and water)', s2, re.S) or re.search(r'<section class="tbox', s2) or re.search(r'<section class="dCondBox', s2) or re.search(r'</main>', s2)
         if not m: continue
         k = m.start()
