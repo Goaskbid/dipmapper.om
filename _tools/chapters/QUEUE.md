@@ -28,11 +28,11 @@
 - [x] swim__villefranche-sur-mer-nice-monaco  (verified, 25.0)
 - [x] swim__saint-malo  (verified, 25.0)
 - [x] swim__saint-tropez  (verified, 25.0)
-- [ ] swim__toulon
+- [x] swim__toulon  (verified, 25.0)
 - [x] swim__bondi  (verified, 25.0)
 - [x] swim__vienna  (verified, 25.0)
 - [x] swim__berlin  (verified, 25.0)
-- [ ] swim__moscow
+- [x] swim__moscow  (verified, 25.0)
 - [ ] swim__biarritz
 - [ ] swim__marino
 - [ ] swim__mar-del-plata
@@ -266,13 +266,13 @@
 ## Top 200 experiences (p/)
 - [x] pick-beach-whitehaven  (verified, 25.0)
 - [x] pick-cruise-naeroyfjord  (verified, 25.0)
-- [x] pick-dive-galapagos  (verified)
+- [x] pick-dive-galapagos  (verified, 25.0)
 - [x] pick-dive-raja-ampat  (verified, 25.0)
 - [x] pick-dive-tubbataha  (verified, 25.0)
 - [x] pick-kayak-milford  (verified, 25.0)
 - [x] pick-snorkel-astrolabe  (verified, 25.0)
 - [x] pick-snorkel-hanifaru  (verified, 25.0)
-- [x] pick-snorkel-komodo  (verified)
+- [x] pick-snorkel-komodo  (verified, 25.0)
 - [x] pick-snorkel-silfra  (verified, 25.0)
 - [x] pick-snorkel-wakatobi  (verified)
 - [x] pick-art-hayman  (verified, 25.0)
