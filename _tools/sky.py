@@ -14,7 +14,16 @@ Writes water/sky/sky.json (global calendar + one block per town) and renders:
   * the "Sky calendar" chapter on night-sky.html (between <!--dm-skycal--> markers).
 Idempotent. Usage: python3 _tools/sky.py [repo]"""
 import datetime as dt, glob, html, json, math, os, re, sys
-import astronomy as A
+try:
+    import astronomy as A
+except ImportError:  # 24.9.77: the nightly runner has no Astronomy Engine – install it into the fixed pylib folder (see rgload.py)
+    import importlib, subprocess
+    _D = os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'dm-pylib')
+    if _D not in sys.path: sys.path.insert(0, _D)
+    try: import astronomy as A
+    except ImportError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--target', _D, 'astronomy-engine'], timeout=240)
+        importlib.invalidate_caches(); import astronomy as A
 
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 P = lambda *a: os.path.join(R, *a)

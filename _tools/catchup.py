@@ -86,16 +86,18 @@ def work(k, minutes=320):
 
 def merge(d):
     st = state(); n = 0
-    files = sorted(f for f in os.listdir(d) if f.endswith('.json.gz')) if os.path.isdir(d) else []
+    # download-artifact puts every part in its own folder (parts/part-0/...), so look in all of them
+    files = sorted(glob.glob(os.path.join(d, '**', '*.json.gz'), recursive=True)) if os.path.isdir(d) else []
     for f in files:
         try:
-            with gzip.open(os.path.join(d, f), 'rt', encoding='utf8') as g: p = json.load(g)
+            with gzip.open(f, 'rt', encoding='utf8') as g: p = json.load(g)
             preload.merge(p['T'], p['src']); world.merge(p['W'], p['src'])
             st['done'][p['src']] = p['at']; st.setdefault('world', {})[p['src']] = p['at']; n += 1
         except Exception as e:
             print('catch-up: merge of %s failed - %s' % (f, str(e)[:120]))
     json.dump(st, open(STATE, 'w'), separators=(',', ':'), sort_keys=True)
     print('catch-up: %d regions merged' % n)
+    if files and not n: sys.exit('catch-up: parts were found but none could be merged')
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
