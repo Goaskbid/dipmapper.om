@@ -545,7 +545,7 @@
 - [ ] town-puerto-vallarta  (Puerto Vallarta, MX)
 - [ ] town-nassau  (Nassau, BS)
 - [ ] town-st-thomas  (Charlotte Amalie (St Thomas), VI)
-- [ ] town-st-maarten  (Philipsburg (Sint Maarten), SX)
+- [x] town-st-maarten  (verified, 25.0)
 - [ ] town-bridgetown  (Bridgetown, BB)
 - [ ] town-castries  (Castries (Saint Lucia), LC)
 - [ ] town-oranjestad  (Oranjestad (Aruba), AW)
