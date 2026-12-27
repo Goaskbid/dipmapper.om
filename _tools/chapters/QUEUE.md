@@ -2,7 +2,7 @@
 
 - [x] best-public-aquariums
 - [x] night-sky
-- [x] palma
+- [x] palma  (verified, 25.0)
 - [x] pick-dolphin-losinj
 - [x] town-costa-maya
 - [x] town-sharm
@@ -14,7 +14,7 @@
 - [x] explore  (verified)
 - [ ] spots
 - [ ] diving
-- [ ] fishing
+- [x] fishing  (verified, 25.0)
 - [ ] waterfront-towns
 - [ ] wildlife-calendar
 - [ ] fish-restaurants
@@ -22,7 +22,7 @@
 - [ ] marinas
 - [ ] water-atlas
 - [ ] events
-- [x] swim__index  (verified)
+- [x] swim__index  (verified, 25.0)
 - [ ] curated__index
 - [ ] swim__cannes
 - [ ] swim__villefranche-sur-mer-nice-monaco
@@ -30,7 +30,7 @@
 - [ ] swim__saint-tropez
 - [ ] swim__toulon
 - [ ] swim__bondi
-- [ ] swim__vienna
+- [x] swim__vienna  (verified, 25.0)
 - [ ] swim__berlin
 - [ ] swim__moscow
 - [ ] swim__biarritz
