@@ -43,3 +43,14 @@ Chapters are 2,500–4,000 words with 10–14 sections: history, the water, sigh
 the year, food and drinks, getting there and transfers, getting around, safety and risks (with the authority), when to go
 month by month, practical matters, a perfect day. Headlines vary from page to page. Existing chapters under 2,500 words are
 deepened to this standard.
+
+## Written for readers, Google and AI assistants alike (27 Dec 2026)
+Anton: "all of these contents must be written in a way that google and ai and users all love, really love". For every chapter and card text:
+- Answer first. The first two sentences say plainly what the place or thing is, where it is and why it is worth going – the lines a search result or an AI answer quotes.
+- Headlines people would type or ask, phrased naturally and varied ("When the lake is warm enough", "From the airport to the beach", "What locals eat after a swim") – never the same pattern twice in a row, never keyword-stuffed.
+- Exact, checkable detail: full official names (and the local name once), numbers with units, months, distances, dates with "as of <year>" where things change, and the authority behind every rule.
+- Short paragraphs of 2–4 sentences, one idea each; at most a few short lists for things readers scan (what to bring, how to get there).
+- Real substance in every sentence: no filler, no superlatives without a reason, no "we visited" or invented experience, no copying from the sources – say it in your own words.
+- Surprise the reader: in every text at least one detail most guides miss (a story, a person, a local habit, a number) – checked like everything else.
+- Link related DipMapper pages that exist in the repository (town guides, swim/<city>, activity pages) with natural anchor text; never invent a URL.
+- End with the Background line naming the real sources, so readers and search engines can see where the facts come from.
