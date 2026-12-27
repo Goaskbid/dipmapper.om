@@ -1,7 +1,7 @@
 # RUN CONTROL – read this first (27 Dec 2026, 18:10)
 Too many runs were scheduled at once and blocked Anton's account. Until this section is changed:
-- Card-text runs: ONLY "slice 0" works. Every other card-text slice stops at once: no edits, no commit, no message.
-  Slice 0 ignores its modulo filter and takes the first 30 open "- [ ]" lines of ITEMS.md.
+- Card-text runs: ONLY "slice 0" and "slice 4" work (Anton, 18:41: "4 runs"). Every other card-text slice stops at once: no edits, no commit, no message.
+  Both ignore their modulo filter: slice 0 takes the first 30 open "- [ ]" lines with an even index in ITEMS.md, slice 4 the first 30 with an odd index.
 - Chapter runs: ONLY "slice 0" and "slice 1" work. Every other chapter slice stops at once: no edits, no commit, no message.
   Slice 0 takes the open lines with an even index, slice 1 those with an odd index (instead of modulo 8).
 - Quality before speed: the goal is an excellent water Baedeker. Write fewer texts rather than weaker ones.
