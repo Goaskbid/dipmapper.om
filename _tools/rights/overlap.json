@@ -872,9 +872,228 @@
    "shared": 0,
    "examples": [],
    "flag": false
+  },
+  "town-kuehlungsborn.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Kühlungsborn"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-sitges.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Sitges"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-cannes.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Cannes"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-roatan.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Roatán"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-george-town.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Grand_Cayman"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-koh-lanta.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ko_Lanta"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-cabo-san-lucas.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Cabo_San_Lucas"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-miami.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Miami"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-brighton.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Brighton"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-muizenberg.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-mykonos.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Mykonos"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-clearwater-beach.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Clearwater"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-kotor.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Kotor"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-sharm.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-naples.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Naples"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-rimini.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Rimini"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-skagen.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Skagen"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-amsterdam.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Amsterdam"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-geiranger.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Geiranger"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-norderney.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Norderney"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-boracay.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-santorini.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Santorini"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-hamburg.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Hamburg"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-southampton.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Southampton"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-ibiza.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ibiza"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
   }
  },
- "checked_pages": 100,
+ "checked_pages": 125,
  "flagged": [
   "town-scheveningen.html"
  ]

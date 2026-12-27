@@ -1,10 +1,10 @@
 {
- "built": "2026-12-26",
+ "built": "2026-12-27",
  "metrics": [
   {
    "area": "Swim places (OSM preload)",
    "metric": "records",
-   "value": 149998,
+   "value": 155566,
    "denominator": "all preloaded places",
    "calculation": "rows in water/pre/*.json",
    "status": null
@@ -12,8 +12,8 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "named share",
-   "value": 0.416,
-   "denominator": "149998 places",
+   "value": 0.423,
+   "denominator": "155566 places",
    "calculation": "places with a name / all places",
    "status": "weak"
   },
@@ -21,14 +21,14 @@
    "area": "Swim places (OSM preload)",
    "metric": "near-duplicate rate",
    "value": 0.007,
-   "denominator": "149998 places",
+   "denominator": "155566 places",
    "calculation": "same name within 60 m / all places",
    "status": "ok"
   },
   {
    "area": "Swim places (OSM preload)",
    "metric": "days since refresh",
-   "value": 3.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus water/pre/index.json \"at\"",
    "status": "ok"
@@ -36,7 +36,7 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "tiles",
-   "value": 549,
+   "value": 562,
    "denominator": "-",
    "calculation": "tile files present",
    "status": null
@@ -44,7 +44,7 @@
   {
    "area": "Activity points: sail",
    "metric": "records",
-   "value": 8723,
+   "value": 9218,
    "denominator": "-",
    "calculation": "rows in water/xs/sail.json",
    "status": null
@@ -52,15 +52,15 @@
   {
    "area": "Activity points: sail",
    "metric": "near-duplicate rate",
-   "value": 0.0048,
-   "denominator": "8723 points",
+   "value": 0.0046,
+   "denominator": "9218 points",
    "calculation": "same name within 60 m / all points",
    "status": "ok"
   },
   {
    "area": "Activity points: sail",
    "metric": "days since refresh",
-   "value": 3.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -68,7 +68,7 @@
   {
    "area": "Activity points: sail",
    "metric": "geographic cells covered",
-   "value": 163,
+   "value": 168,
    "denominator": "10-degree cells",
    "calculation": "distinct 10°x10° cells with at least one point",
    "status": null
@@ -92,7 +92,7 @@
   {
    "area": "Activity points: kite",
    "metric": "days since refresh",
-   "value": 3.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -108,7 +108,7 @@
   {
    "area": "Activity points: wind",
    "metric": "records",
-   "value": 408,
+   "value": 409,
    "denominator": "-",
    "calculation": "rows in water/xs/wind.json",
    "status": null
@@ -116,15 +116,15 @@
   {
    "area": "Activity points: wind",
    "metric": "near-duplicate rate",
-   "value": 0.0123,
-   "denominator": "408 points",
+   "value": 0.0122,
+   "denominator": "409 points",
    "calculation": "same name within 60 m / all points",
    "status": "ok"
   },
   {
    "area": "Activity points: wind",
    "metric": "days since refresh",
-   "value": 3.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -156,7 +156,7 @@
   {
    "area": "Activity points: surf",
    "metric": "days since refresh",
-   "value": 3.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -292,10 +292,10 @@
   {
    "area": "Curated guide: surf",
    "metric": "with facilities checked",
-   "value": 0.467,
+   "value": 1.0,
    "denominator": "30 entries",
    "calculation": "entries with an OSM facilities lookup / all",
-   "status": "filling nightly"
+   "status": "ok"
   },
   {
    "area": "Curated records",
@@ -332,7 +332,7 @@
   {
    "area": "Photos",
    "metric": "Commons files with stored author + licence",
-   "value": 12677,
+   "value": 12782,
    "denominator": "-",
    "calculation": "entries in water/credits/*.json (filled nightly)",
    "status": null
@@ -340,7 +340,7 @@
   {
    "area": "Photos",
    "metric": "pages with third-party photos",
-   "value": 792,
+   "value": 794,
    "denominator": "-",
    "calculation": "HTML pages with a Commons or Unsplash image in the static page",
    "status": null
@@ -348,7 +348,7 @@
   {
    "area": "Photos",
    "metric": "third-party images / credit elements in static pages",
-   "value": "12007 / 35330",
+   "value": "12007 / 35332",
    "denominator": "12007 images",
    "calculation": "static count only; the browser guard credits each Commons photo from its file record or removes it, and the nightly bake writes credits into the pages",
    "status": "filling nightly"
@@ -356,8 +356,8 @@
   {
    "area": "Curated from OpenStreetMap",
    "metric": "places",
-   "value": 103042,
-   "denominator": "193 countries",
+   "value": 110138,
+   "denominator": "196 countries",
    "calculation": "named places with enough mapped facts (website, phone, hours, operator, fee, access …)",
    "status": "ok"
   },

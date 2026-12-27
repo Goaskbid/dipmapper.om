@@ -1,7 +1,251 @@
 {
+"birds-lunga": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"birds-reykjavik": {
+"la": 64.14478,
+"lo": -21.92494,
+"src": "OSM node 4236613093: Lundinn the puffin, 44, Laugavegur, Austurbær, Miðborg, Reykjavik, Capital Regio"
+},
+"boat-aitutaki-glass": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"boat-aitutaki-vaka": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"boat-albufeira": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"boat-benitiers": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"boat-palau-rockislands": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"boat-staffa": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"canoe-riri": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"cruise-lucerne-brunch": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"cruise-thun": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"dive-gbr-spawning": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"dive-ishigaki": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"dive-pescador": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"dive-saguenay": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"ferry-buergenstock": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"kayak-abudhabi": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"kayak-grandriver": {
+"la": -20.27958,
+"lo": 57.77494,
+"src": "OSM way 87489084: Grand River South East waterfall trail, Grand River South-East, Grand River Sout"
+},
+"kayak-kadavu": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"kayak-klong-root": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"kayak-ladigue": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"paddle-cala-saona": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"paddle-estany": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"paddle-soesokkak": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"paddle-tha-pom": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"pool-akureyri": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"raft-upper-navua": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"reef-agincourt": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"reef-bluebay": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"reef-shiraho": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"rental-albufeira": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"rental-matevulu": {
+"la": -15.31686,
+"lo": 167.17104,
+"src": "OSM node 6031373285: Blue hole, Santo East Coast Road, Turtle Bay Freswin, Matevulu, Sanma, Vanuatu"
+},
+"safari-nosybe": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"sauna-kaukajarvi": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"sauna-niihama": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"semisub-seychelles": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-astrolabe": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-beqa": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
 "snorkel-daymaniyat": {
 "la": 23.853,
 "lo": 58.101,
 "src": "OSM: Ad Dimaniyat Islands nature reserve"
+},
+"snorkel-holchan": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-langtengah": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-moalboal": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-moorea": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-niue": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-punta-uva": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-redang": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-ribbon-reefs": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-sainte-anne": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-tanikely": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-trunk-bay": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"surf-frigates": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"swim-emerald-pool": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"swim-santo-blueholes": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"thermal-forest-lagoon": {
+"la": 65.66992,
+"lo": -18.0418,
+"src": "OSM node 9769774769: Forest Lagoon, Norðurlandsvegur, Veigastaðir, Akureyrarbær, Eyjafjarðarsveit, No"
+},
+"tube-navua": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"whale-niue-shore": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"whale-reykjavik": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"whale-tahiti": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"wildlife-sharkray": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"wildlife-tobermory": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"wreck-biscayne": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
 }
 }

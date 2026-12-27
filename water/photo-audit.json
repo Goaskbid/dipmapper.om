@@ -1,78 +1,84 @@
 {
 "standard": "real photograph (JPEG), free licence, known author; no maps, flags, logos, diagrams, scans or satellite views",
 "stats": {
-"checked": 12029,
+"checked": 12031,
 "passed": 12007,
-"licence or author unknown": 12,
 "not a photograph (file type)": 8,
+"licence or author unknown": 14,
 "map or locator": 2
 },
 "removed": {
 "17-07-06-Fotoflug-Barnim RR75207.jpg": [
-"curated/swim-germany.html"
+"curated/swim/germany.html"
 ],
 "20180710 1930ut-playa aramar-asturias.png": [
-"curated/swim-spain-3.html"
+"curated/swim/spain-3.html"
 ],
 "Beach and beach huts in Barneville-Carteret (France).jpg": [
-"curated/swim-france-3.html"
+"curated/swim/france-3.html"
 ],
 "Germany Spree bad kl1.jpg": [
-"curated/pool-germany.html"
+"curated/pool/germany.html"
 ],
 "Gijon puerto deportivo 12-09-2005.jpg": [
-"curated/marina-spain.html"
+"curated/marina/spain.html"
 ],
 "Gijon-playa san lorenzo y Cimadevilla.JPG": [
-"curated/swim-spain-4.html"
+"curated/swim/spain-4.html"
 ],
 "Gleinkersee.jpg": [
-"curated/dive-site-austria.html"
+"curated/dive-site/austria.html"
 ],
 "Grambker See in Burg-Lesum.tif": [
-"curated/swim-germany-3.html"
+"curated/swim/germany-3.html"
 ],
 "Griega.png": [
-"curated/swim-spain-4.html"
+"curated/swim/spain-4.html"
 ],
 "Lac st anne warly.jpg": [
-"curated/dive-site-france.html"
+"curated/dive-site/france.html"
 ],
 "Patinoire pôle sud, grenoble.JPG": [
-"curated/ice-france.html"
+"curated/ice/france.html"
 ],
 "Pinkafeld Allwetterbad.png": [
-"curated/pool-austria.html"
+"curated/pool/austria.html"
 ],
 "Plan d'eau des Salettes.jpg": [
-"curated/swim-france-5.html"
+"curated/swim/france-5.html"
+],
+"Playa de La Atunara (La Línea de la Concepción).jpg": [
+"curated/swim/spain-7.html"
 ],
 "Playa de poniente.jpg": [
-"curated/swim-spain-4.html"
+"curated/swim/spain-4.html"
 ],
 "PlayaIsla.png": [
-"curated/swim-spain-2.html"
+"curated/swim/spain-2.html"
 ],
 "Prinzenbad B-Kreuzberg 06-2017 img1.jpg": [
-"curated/pool-germany.html"
+"curated/pool/germany.html"
 ],
 "SMS Regensburg as in 1918.svg": [
-"curated/wreck-france.html"
+"curated/wreck/france.html"
+],
+"Saint-Quay-Portrieux - Plage du Châtelet falaises - AD22 - 16FI5790.jpg": [
+"curated/swim/france-9.html"
 ],
 "Storkow (Mark) asv2022-08 img03 Hubertushöhe.jpg": [
-"curated/marina-germany.html"
+"curated/marina/germany.html"
 ],
 "Tauchturm 01.png": [
-"curated/dive-site-germany.html"
+"curated/dive-site/germany.html"
 ],
 "Therme Vals facade, Vals, Graubünden, Switzerland - 20051009.jpg": [
-"curated/thermal-switzerland.html"
+"curated/thermal/switzerland.html"
 ],
 "WYC Stander.png": [
-"curated/marina-germany.html"
+"curated/marina/germany.html"
 ],
 "Witten Freizeitbad Heveney 1.jpg": [
-"curated/waterpark-germany.html"
+"curated/waterpark/germany.html"
 ]
 }
 }
