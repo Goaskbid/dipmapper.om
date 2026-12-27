@@ -1,3 +1,11 @@
+# RUN CONTROL – read this first (27 Dec 2026, 18:10)
+Too many runs were scheduled at once and blocked Anton's account. Until this section is changed:
+- Card-text runs: ONLY "slice 0" works. Every other card-text slice stops at once: no edits, no commit, no message.
+  Slice 0 ignores its modulo filter and takes the first 30 open "- [ ]" lines of ITEMS.md.
+- Chapter runs: ONLY "slice 0" and "slice 1" work. Every other chapter slice stops at once: no edits, no commit, no message.
+  Slice 0 takes the open lines with an even index, slice 1 those with an odd index (instead of modulo 8).
+- Quality before speed: the goal is an excellent water Baedeker. Write fewer texts rather than weaker ones.
+
 # DipMapper chapter standard (the "Baedeker of water")
 
 Every page gets one hand-written chapter in `_tools/chapters/<page-file-name>.html` (same name as the page, e.g. `town-nice.html`; a page in a folder uses `__` for the slash, e.g. `swim__berlin.html` for swim/berlin.html, `fish__wahoo.html`, `curated__spain.html`).
