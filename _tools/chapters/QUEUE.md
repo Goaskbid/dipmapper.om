@@ -395,7 +395,7 @@
 - [x] town-el-nido  (verified)
 - [x] town-bodrum  (verified)
 - [x] town-antalya  (verified)
-- [ ] town-unawatuna  (Unawatuna, LK)
+- [x] town-unawatuna  (verified)
 - [x] town-skagen  (verified)
 
 ## Picks and highlights
