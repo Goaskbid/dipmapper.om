@@ -29,9 +29,9 @@
 - [x] swim__saint-malo  (verified, 25.0)
 - [x] swim__saint-tropez  (verified, 25.0)
 - [ ] swim__toulon
-- [ ] swim__bondi
+- [x] swim__bondi  (verified, 25.0)
 - [x] swim__vienna  (verified, 25.0)
-- [ ] swim__berlin
+- [x] swim__berlin  (verified, 25.0)
 - [ ] swim__moscow
 - [ ] swim__biarritz
 - [ ] swim__marino
@@ -273,9 +273,9 @@
 - [x] pick-snorkel-astrolabe  (verified, 25.0)
 - [x] pick-snorkel-hanifaru  (verified, 25.0)
 - [x] pick-snorkel-komodo  (verified)
-- [x] pick-snorkel-silfra  (verified)
+- [x] pick-snorkel-silfra  (verified, 25.0)
 - [x] pick-snorkel-wakatobi  (verified)
-- [x] pick-art-hayman  (verified)
+- [x] pick-art-hayman  (verified, 25.0)
 - [x] pick-beach-matira  (verified, 25.0)
 - [x] pick-beach-sunset  (verified)
 - [x] pick-beach-waimea  (verified)
