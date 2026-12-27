@@ -997,8 +997,8 @@
 - [ ] wildlife-species-southern-right-whale
 - [ ] wildlife-species-sperm-whale
 - [ ] wildlife-species-spinner-dolphin
-- [ ] wildlife-species-steller-sea-lion
-- [ ] wildlife-species-striped-dolphin
+- [x] wildlife-species-steller-sea-lion  (verified, 25.0)
+- [x] wildlife-species-striped-dolphin  (verified, 25.0)
 - [x] wildlife-species-tufted-puffin  (verified)
 - [x] wildlife-species-whale-shark  (verified)
 - [x] wildlife-species-yellow-eyed-penguin  (verified)
@@ -1061,5 +1061,5 @@
 - [x] water-experiences-turkiye  (verified)
 - [x] water-experiences-united-arab-emirates  (verified)
 - [x] water-experiences-united-kingdom  (verified)
-- [x] water-experiences-united-states  (verified)
-- [x] water-experiences-viet-nam  (verified)
+- [x] water-experiences-united-states  (verified, 25.0)
+- [x] water-experiences-viet-nam  (verified, 25.0)
