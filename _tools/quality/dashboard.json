@@ -4,7 +4,7 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "records",
-   "value": 174786,
+   "value": 317945,
    "denominator": "all preloaded places",
    "calculation": "rows in water/pre/*.json",
    "status": null
@@ -12,16 +12,16 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "named share",
-   "value": 0.436,
-   "denominator": "174786 places",
+   "value": 0.505,
+   "denominator": "317945 places",
    "calculation": "places with a name / all places",
-   "status": "weak"
+   "status": "ok"
   },
   {
    "area": "Swim places (OSM preload)",
    "metric": "near-duplicate rate",
-   "value": 0.0069,
-   "denominator": "174786 places",
+   "value": 0.008,
+   "denominator": "317945 places",
    "calculation": "same name within 60 m / all places",
    "status": "ok"
   },
@@ -36,7 +36,7 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "tiles",
-   "value": 617,
+   "value": 652,
    "denominator": "-",
    "calculation": "tile files present",
    "status": null
@@ -332,7 +332,7 @@
   {
    "area": "Photos",
    "metric": "Commons files with stored author + licence",
-   "value": 12784,
+   "value": 12785,
    "denominator": "-",
    "calculation": "entries in water/credits/*.json (filled nightly)",
    "status": null
@@ -340,7 +340,7 @@
   {
    "area": "Photos",
    "metric": "pages with third-party photos",
-   "value": 800,
+   "value": 844,
    "denominator": "-",
    "calculation": "HTML pages with a Commons or Unsplash image in the static page",
    "status": null
@@ -348,16 +348,16 @@
   {
    "area": "Photos",
    "metric": "third-party images / credit elements in static pages",
-   "value": "12010 / 35332",
-   "denominator": "12010 images",
+   "value": "12024 / 35332",
+   "denominator": "12024 images",
    "calculation": "static count only; the browser guard credits each Commons photo from its file record or removes it, and the nightly bake writes credits into the pages",
    "status": "filling nightly"
   },
   {
    "area": "Curated from OpenStreetMap",
    "metric": "places",
-   "value": 144106,
-   "denominator": "216 countries",
+   "value": 273044,
+   "denominator": "232 countries",
    "calculation": "named places with enough mapped facts (website, phone, hours, operator, fee, access …)",
    "status": "ok"
   },

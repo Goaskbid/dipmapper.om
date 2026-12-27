@@ -1313,9 +1313,230 @@
    "shared": 0,
    "examples": [],
    "flag": false
+  },
+  "town-reykjavik.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Reykjavík"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-arcachon.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Arcachon"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-nassau.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Nassau"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-malaga.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Málaga"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-st-thomas.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/St._Thomas"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-albufeira.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-maafushi.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Maafushi"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-santa-monica.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Santa_Monica"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-dubrovnik.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Dubrovnik"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-nha-trang.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-chaweng.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ko_Samui"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-el-nido.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/El_Nido"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-puerto-escondido.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Puerto_Escondido"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-yokohama.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Yokohama"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-uluwatu.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Uluwatu"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-gili-trawangan.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Gili_Trawangan"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-zandvoort.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Zandvoort"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-travemuende.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Travemünde"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-stockholm.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Stockholm"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-sydney.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Sydney"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-skagway.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Skagway"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-noosa.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Noosa"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-san-juan.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/San_Juan"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-chania.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Chania"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-playa-del-carmen.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Playa_del_Carmen"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
   }
  },
- "checked_pages": 150,
+ "checked_pages": 175,
  "flagged": [
   "town-myrtle-beach.html",
   "town-scheveningen.html"

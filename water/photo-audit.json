@@ -1,39 +1,39 @@
 {
 "standard": "real photograph (JPEG), free licence, known author; no maps, flags, logos, diagrams, scans or satellite views",
 "stats": {
-"checked": 12034,
-"passed": 12010,
-"licence or author unknown": 14,
+"checked": 12048,
+"passed": 12024,
 "not a photograph (file type)": 8,
+"licence or author unknown": 14,
 "map or locator": 2
 },
 "removed": {
 "17-07-06-Fotoflug-Barnim RR75207.jpg": [
-"curated/swim/germany.html"
+"curated/swim/germany-2.html"
 ],
 "20180710 1930ut-playa aramar-asturias.png": [
-"curated/swim/spain-3.html"
+"curated/swim/spain-10.html"
 ],
 "Beach and beach huts in Barneville-Carteret (France).jpg": [
-"curated/swim/france-3.html"
+"curated/swim/france-4.html"
 ],
 "Germany Spree bad kl1.jpg": [
-"curated/pool/germany.html"
+"curated/pool/germany-3.html"
 ],
 "Gijon puerto deportivo 12-09-2005.jpg": [
 "curated/marina/spain.html"
 ],
 "Gijon-playa san lorenzo y Cimadevilla.JPG": [
-"curated/swim/spain-4.html"
+"curated/swim/spain-11.html"
 ],
 "Gleinkersee.jpg": [
 "curated/dive-site/austria.html"
 ],
 "Grambker See in Burg-Lesum.tif": [
-"curated/swim/germany-3.html"
+"curated/swim/germany-9.html"
 ],
 "Griega.png": [
-"curated/swim/spain-4.html"
+"curated/swim/spain-11.html"
 ],
 "Lac st anne warly.jpg": [
 "curated/dive-site/france.html"
@@ -45,16 +45,16 @@
 "curated/pool/austria.html"
 ],
 "Plan d'eau des Salettes.jpg": [
-"curated/swim/france-5.html"
+"curated/swim/france-7.html"
 ],
 "Playa de La Atunara (La Línea de la Concepción).jpg": [
-"curated/swim/spain-7.html"
+"curated/swim/spain-18.html"
 ],
 "Playa de poniente.jpg": [
-"curated/swim/spain-4.html"
+"curated/swim/spain-11.html"
 ],
 "PlayaIsla.png": [
-"curated/swim/spain-2.html"
+"curated/swim/spain-6.html"
 ],
 "Prinzenbad B-Kreuzberg 06-2017 img1.jpg": [
 "curated/pool/germany.html"
@@ -63,7 +63,7 @@
 "curated/wreck/france.html"
 ],
 "Saint-Quay-Portrieux - Plage du Châtelet falaises - AD22 - 16FI5790.jpg": [
-"curated/swim/france-9.html"
+"curated/swim/france-12.html"
 ],
 "Storkow (Mark) asv2022-08 img03 Hubertushöhe.jpg": [
 "curated/marina/germany.html"
@@ -75,7 +75,7 @@
 "curated/thermal/switzerland.html"
 ],
 "WYC Stander.png": [
-"curated/marina/germany.html"
+"curated/marina/germany-2.html"
 ],
 "Witten Freizeitbad Heveney 1.jpg": [
 "curated/waterpark/germany.html"
