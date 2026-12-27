@@ -396,11 +396,11 @@
 - [ ] town-bodrum  (Bodrum, TR)
 - [ ] town-antalya  (Antalya (Konyaaltı), TR)
 - [ ] town-unawatuna  (Unawatuna, LK)
-- [ ] town-skagen  (Skagen, DK)
+- [x] town-skagen  (verified)
 
 ## Picks and highlights
-- [ ] pick-aquarium-antalya
-- [ ] pick-aquarium-aquaria-phuket
+- [x] pick-aquarium-antalya  (verified)
+- [x] pick-aquarium-aquaria-phuket  (verified)
 - [x] pick-aquarium-aquatis  (verified)
 - [x] pick-aquarium-atlantis-lost-world  (verified)
 - [x] pick-aquarium-baltimore  (verified)
@@ -497,7 +497,7 @@
 - [x] pick-beach-goloritze  (verified)
 - [x] pick-beach-grace-bay  (verified)
 - [x] pick-beach-hanauma  (verified)
-- [ ] pick-beach-haukland
+- [x] pick-beach-haukland  (verified)
 - [x] pick-beach-hel  (verified)
 - [x] pick-beach-horseshoe-bay  (verified)
 - [x] pick-beach-hossegor  (verified)
@@ -506,10 +506,10 @@
 - [x] pick-beach-ipanema  (verified)
 - [x] pick-beach-jericoacoara  (verified)
 - [x] pick-beach-kaanapali  (verified)
-- [ ] pick-beach-kelingking
-- [ ] pick-beach-ksamil
-- [ ] pick-beach-kuta
-- [ ] pick-beach-kynance
+- [x] pick-beach-kelingking  (verified)
+- [x] pick-beach-ksamil  (verified)
+- [x] pick-beach-kuta  (verified)
+- [x] pick-beach-kynance  (verified)
 - [ ] pick-beach-la-concha
 - [ ] pick-beach-la-jolla-cove
 - [ ] pick-beach-la-pelosa
