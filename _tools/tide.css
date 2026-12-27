@@ -380,7 +380,8 @@ html body .hPick .hPkH small{display:block;margin-top:2px;font:500 13px/1.4 Manr
 /* 24.9.78 the place a link points to lights up; the page part being swapped fades */
 @keyframes dmHit{0%{box-shadow:0 0 0 0 rgba(232,89,12,.55)}70%{box-shadow:0 0 0 14px rgba(232,89,12,0)}100%{box-shadow:0 0 0 0 rgba(232,89,12,0)}}
 .dmHit{animation:dmHit 1.2s ease-out 2;outline:3px solid #e8590c!important;outline-offset:3px;border-radius:12px}
-main.dmSwapping{opacity:.55;transition:opacity .2s;pointer-events:none}
+main.dmSwapping{pointer-events:none}main.dmSwapping .dmTabMap ~ *,main.dmSwapping .dxList{opacity:.6;transition:opacity .15s}
+@keyframes dmSwp{from{transform:scaleX(0)}to{transform:scaleX(1)}}main.dmSwapping nav.dmPlSw a.on{position:relative}main.dmSwapping nav.dmPlSw a.on::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:2px;background:#0891b2;transform-origin:left;animation:dmSwp .8s ease-out infinite}
 /* 24.9.78 type floor: no running text under 12 px (picture credits excepted – they stay small, inside the picture) */
 html body :is(.dmAstat .dmCh,.dmAstat .st,.dmHelpers .dmSp,.dmHelpers .dmHc,.xp .rkb,.dmRLp small,.swC i,.swQ,.eyebrow){font-size:12px!important}
 html body main span.t{font-size:12px!important}
@@ -409,3 +410,16 @@ html body .dmTools button{border-radius:12px 4px 12px 4px!important}
 html:root body :is(.mstrip,.hlM,.dmRpC) i,html:root body .dmRLs i{font-size:11px!important}
 /* 25.0 first-visit guide on phones: a slim card – one line per step, never squeezed columns */
 @media(max-width:700px){html body .dmPgG{padding:10px 12px!important;margin:8px 0!important}html body .dmPgG .dmPgGt{display:block!important;margin:0 48px 6px 0!important;font-size:14px!important;line-height:1.35!important}html body .dmPgG .dmPgGt b{display:inline!important}html body .dmPgG ol{display:flex!important;flex-direction:column!important;gap:4px!important;margin:0!important;padding:0!important}html body .dmPgG li{display:flex!important;align-items:center!important;gap:8px!important;width:auto!important;min-height:0!important;padding:5px 8px!important;flex-direction:row!important}html body .dmPgG li span{flex:0 0 22px!important;width:22px!important;height:22px!important;margin:0!important}html body .dmPgG li b{font-size:14px!important;white-space:normal!important;word-break:normal!important}html body .dmPgG li small{display:none!important}html body .dmPgG .dmPgGx{position:absolute!important;top:10px!important;right:12px!important}}
+/* 25.0 sea temperature card on the swim-city pages */
+.sstS{margin:14px 0 18px;padding:16px 18px;border:1px solid #d6ebee;border-radius:20px 6px 20px 6px;background:linear-gradient(135deg,#f2fbfc,#fff)}
+.sstT{display:flex;gap:16px;align-items:center}
+.sstN{flex:0 0 auto;font:700 44px/1 var(--dmSerif,Georgia,serif);color:#0e7490}.sstN small{font-size:18px;margin-left:2px}
+.sstS h2{margin:0 0 4px!important;font-size:20px!important}.sstS h2::after{display:none!important}
+.sstS p{margin:0;font-size:15px;line-height:1.5}
+.sstC{display:block;width:100%;max-width:520px;height:auto;margin:12px 0 6px}
+.sstS .sstSrc{font-size:12px;color:#5c6b70}
+@media(max-width:600px){.sstN{font-size:36px}}
+@media(max-width:600px){.sstT{flex-direction:column;align-items:flex-start;gap:6px}}
+.sstY{margin-top:14px;padding-top:14px;border-top:1px dashed #cfe3e6}
+.sstM{display:block;width:100%;max-width:520px;height:auto;margin:10px 0 4px}
+@media(min-width:900px){.sstS{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}.sstS>.sstY{margin-top:0;padding-top:0;border-top:0;border-left:1px dashed #cfe3e6;padding-left:24px;grid-row:1/span 3;grid-column:2}}

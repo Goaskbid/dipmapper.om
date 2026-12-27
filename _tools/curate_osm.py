@@ -323,7 +323,7 @@ def describe(r, towns, ram, bw, near_same):
     if dp and re.match(r'^\d+(\.\d+)?\s*m?$', dp): s.append('Mapped depth: %s m.' % re.sub(r'\s*m$', '', dp))
     if t.get('surface') in ('sand', 'pebblestone', 'gravel', 'grass', 'rock', 'concrete', 'wood'): s.append('The ground is %s.' % {'pebblestone': 'pebbles'}.get(t['surface'], t['surface']))
     d = t.get('description', '')
-    if d and len(d) <= 220 and re.match(r'^[\x20-\x7e’–]+$', d): s.append('Mapper\'s note: “%s”' % d.strip().rstrip('.') + '.')
+    if d and len(d) <= 220 and re.match(r'^[\x20-\x7e’–]+$', d) and not re.search(r'\b(null|undefined|NaN|fixme|todo)\b', d, re.I): s.append('Mapper\'s note: “%s”' % d.strip().rstrip('.') + '.')
     ctx = []
     tn = sorted(((km(r['la'], r['lo'], x[3], x[4]), x) for x in towns), key=lambda z: z[0])[:1]
     if tn and tn[0][0] <= 40: ctx.append(['/' + tn[0][1][0], 'i-city', 'Town guide: ' + tn[0][1][1], '%d km away' % max(1, round(tn[0][0]))])

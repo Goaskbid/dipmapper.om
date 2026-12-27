@@ -33,7 +33,7 @@ def plan(n):
     capped = set()
     for f in glob.glob(os.path.join(os.path.dirname(STATE), '*', '*.json')):
         try:
-            if len(json.load(open(f, encoding='utf8')).get('e', [])) >= 2500: capped.add(os.path.basename(f)[:-5])
+            if len(json.load(open(f, encoding='utf8')).get('e', [])) >= 7990: capped.add(os.path.basename(f)[:-5])   # 25.0: tiles cut at the old 8,000 cap are read once more under the fair 12,000 cap
         except Exception: pass
     srcs = preload.load_index().get('src', {})
     reread = {i for i, ks in srcs.items() if capped & set(ks)}

@@ -24,7 +24,7 @@ OUT = 'water/pre'; STATE = os.path.join(OUT, 'state.json'); INDEX = os.path.join
 UA = 'DipMapper-preload/1.0 (+https://dipmapper.com/about; info@dipmapper.com)'
 GEOFABRIK = 'https://download.geofabrik.de/index-v1-nogeom.json'
 # 24.9.70: TILE_CAP was 2500 - dense 5-degree tiles (Switzerland, Italy, Germany ...) were cut and lost bathing places
-REFRESH_DAYS = 28; TILE_CAP = 8000; MAX_BYTES = 2_600_000_000
+REFRESH_DAYS = 28; TILE_CAP = 12000; MAX_BYTES = 2_600_000_000
 SPEC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preload-spec.json'), encoding='utf8'))
 STMTS = [s for s in SPEC['s'] if s.get('pre')]
 KEEP = {'name', 'name:en', 'natural', 'leisure', 'amenity', 'sport', 'canoe', 'rental', 'shop', 'historic', 'seamark:type', 'club',
@@ -153,6 +153,27 @@ def process_pbf(pbf, src):
 
 def folder_mb():
     return sum(os.path.getsize(os.path.join(dp, f)) for dp, dn, fn in os.walk(OUT) for f in fn) / 1e6
+def fair(es, cap):
+    """25.0: when a dense 5-degree tile is over its cap, the places are cut fairly – best score first, and within the
+    score where the cut falls, 0.1-degree cells (about 10 km) take turns. Before, the cut fell by OSM id, so whole lakes (Greifensee)
+    lost every badi while the next lake kept all of its own."""
+    if len(es) <= cap: return es
+    by = {}
+    for e in es: by.setdefault(score(e), []).append(e)
+    out = []
+    for sc in sorted(by, reverse=True):
+        tier = sorted(by[sc], key=lambda e: (e[0], e[1]))
+        if len(out) + len(tier) <= cap: out += tier; continue
+        cells = {}
+        for e in tier: cells.setdefault((int(e[2] * 10 // 1), int(e[3] * 10 // 1)), []).append(e)
+        qs = [cells[k] for k in sorted(cells)]; i = 0
+        while len(out) < cap and qs:
+            q = qs[i % len(qs)]
+            out.append(q.pop(0))
+            if not q: qs.remove(q)
+            else: i += 1
+        break
+    return out
 def merge(T, src):
     """Replace this extract's previous elements in every tile it touches; other extracts' elements stay."""
     changed = 0
@@ -164,8 +185,7 @@ def merge(T, src):
         new_ids = {(e[0], e[1]) for e in T.get(k, [])}
         keep = [e for e in old if e[5] != src and (e[0], e[1]) not in new_ids]
         es = keep + T.get(k, [])
-        es.sort(key=lambda e: (-score(e), e[0], e[1]))
-        es = es[:cap]
+        es = fair(es, cap)
         es.sort(key=lambda e: (e[0], e[1]))
         body = json.dumps({'licence': 'OpenStreetMap contributors, ODbL', 'e': es}, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
         if os.path.exists(p) and open(p, encoding='utf8').read() == body: continue

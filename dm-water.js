@@ -502,6 +502,7 @@
     var idle = function () { if (W.requestIdleCallback) W.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 800); };
     go();   /* 24.6.2: the hero picture is the first thing people see – photos are found in advance now, so start at once */
   }
+  W.dmHeroPhotos = heroPhotos;  /* 25.0: the Places switch swaps the header photo without a reload */
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', heroPhotos); else heroPhotos();
 
   /* ---------- 23.95 Sun, moon and solunar fishing times – computed in the browser (astronomy after SunCalc, BSD) ---------- */

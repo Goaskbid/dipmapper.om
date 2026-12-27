@@ -190,6 +190,16 @@
    "status": "lead",
    "use": "Research lead – certification taken from Wikidata",
    "limits": "do not copy texts or lists from the website"
+  },
+  {
+   "id": "noaa-crw",
+   "name": "NOAA Coral Reef Watch – CoralTemp sea surface temperature (CoastWatch ERDDAP)",
+   "url": "https://coralreefwatch.noaa.gov/satellite/",
+   "kind": "official",
+   "licence": "US government work (public domain)",
+   "status": "ok",
+   "use": "Sea temperature now and by month on the swim-city pages; sea temperature on the live map",
+   "limits": "Ocean pixels only (5 km); lakes and rivers not covered"
   }
  ]
 }

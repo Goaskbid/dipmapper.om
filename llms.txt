@@ -136,4 +136,4 @@
 
 - [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, coverage category by category against the EEA, Blue Flag, PADI, Surf-Forecast and Windfinder figures, counted every night, with sources.
 
-- [Where to swim](https://dipmapper.com/swim/): 537 cities, each with every lake bath, beach, river swim and pool within 15 km and the official bathing waters with their EU quality class.
+- [Where to swim](https://dipmapper.com/swim/): 745 cities, each with every lake bath, beach, river swim and pool within 15 km and the official bathing waters with their EU quality class.

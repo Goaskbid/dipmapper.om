@@ -156,14 +156,25 @@ window.dmTabData = window.dmTabData || function (box) {
         if (src) src.setData(gj());
         each('.tmSvg circle', function (ci) { var p = pts.filter(function (x) { return x[3] === ci.getAttribute('data-u'); })[0]; ci.style.display = p && p[4] && !on[p[4]] ? 'none' : ''; }, el);
       });
+      var reuse = box._reuse; box._reuse = null;
       loadML(function (err) {
         if (err || !W.maplibregl) return;
         try {
-          var host = D.createElement('div'); host.className = 'tmGl'; el.appendChild(host);
-          map = new maplibregl.Map({ container: host, style: 'https://tiles.openfreemap.org/styles/liberty', center: [10, 25], zoom: 1, attributionControl: { compact: true }, cooperativeGestures: true, renderWorldCopies: false });
-          map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-          map.on('error', function () {});
-          map.on('load', function () {
+          var host;
+          /* 25.0: switching Places views keeps the same live map – only the points change, no new map, no reload */
+          function H(ev, ly, fn) { map.on(ev, ly, fn); (map._dmH = map._dmH || []).push([ev, ly, fn]); }
+          if (reuse) {
+            map = reuse; host = map.getContainer(); el.appendChild(host);
+            (map._dmH || []).forEach(function (h) { try { map.off(h[0], h[1], h[2]); } catch (e5) {} }); map._dmH = [];
+            ['tm', 'tmIns'].forEach(function (l) { if (map.getLayer(l)) map.removeLayer(l); }); if (map.getSource('tm')) map.removeSource('tm');
+            map.resize();
+          } else {
+            host = D.createElement('div'); host.className = 'tmGl'; el.appendChild(host);
+            map = new maplibregl.Map({ container: host, style: 'https://tiles.openfreemap.org/styles/liberty', center: [10, 25], zoom: 1, attributionControl: { compact: true }, cooperativeGestures: true, renderWorldCopies: false });
+            map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+            map.on('error', function () {});
+          }
+          (function (go) { if (reuse) go(); else map.on('load', go); })(function () {
             var expr = ['match', ['get', 'c']]; cats.forEach(function (c) { expr.push(c[0], c[2]); }); expr.push('#087a74');
             map.addSource('tm', { type: 'geojson', data: gj() }); src = map.getSource('tm');
             var defc = j.col || '#087a74', want = cats.length ? cats.map(function (c) { return ['tm-' + c[0], c[2], c[3] || j.ic || 'pin']; }) : [['tm-', defc, j.ic || 'pin']];
@@ -177,11 +188,11 @@ window.dmTabData = window.dmTabData || function (box) {
               } else map.addLayer({ id: 'tm', type: 'circle', source: 'tm', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 4.5, 6, 8], 'circle-color': cats.length ? expr : defc, 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
             });
             var b = new maplibregl.LngLatBounds(); pts.forEach(function (p) { b.extend([p[2], p[1]]); });
-            if (pts.length) map.fitBounds(b, { padding: 36, maxZoom: 6, duration: 0 });
+            if (pts.length) map.fitBounds(b, { padding: 36, maxZoom: 6, duration: reuse ? 700 : 0 });
             box._map = map; box._pts = pts; box._on = on; try { box.dispatchEvent(new CustomEvent('dm:tm-ready', { bubbles: true })); } catch (e4) {}   /* 24.9.48: the discovery shell links list and map */
-            map.on('mouseenter', 'tm', function () { map.getCanvas().style.cursor = 'pointer'; });
-            map.on('mouseleave', 'tm', function () { map.getCanvas().style.cursor = ''; });
-            map.on('click', 'tm', function (e) {
+            H('mouseenter', 'tm', function () { map.getCanvas().style.cursor = 'pointer'; });
+            H('mouseleave', 'tm', function () { map.getCanvas().style.cursor = ''; });
+            H('click', 'tm', function (e) {
               var f = e.features && e.features[0]; if (!f) return; var q = f.properties;
               if (W.dmPreviewOpen) { W.dmPreviewOpen({ n: q.n, u: q.u, a: q.s, la: f.geometry.coordinates[1], lo: f.geometry.coordinates[0] }); return; }
               new maplibregl.Popup({ offset: 10, maxWidth: '260px' }).setLngLat(f.geometry.coordinates).setHTML('<b class="tmPn">' + String(q.n).replace(/</g, '&lt;') + '</b>' + (q.s ? '<small class="tmPs">' + String(q.s).replace(/</g, '&lt;') + '</small>' : '') + (q.ins == 1 ? '<small class="tmPin">In season now</small>' : '') + '<a class="tmPa" href="' + q.u + '">Open the guide →</a>').addTo(map);

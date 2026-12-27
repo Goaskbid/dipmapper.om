@@ -109,11 +109,14 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import count_sync; add('rankings.html', 'counts.json', *count_sync.run(), *count_sync.facts())
     import onto_panel; add(*onto_panel.run())
     import photo_audit; add('water/photo-audit.json', *photo_audit.run())  # 24.9.63: every picture audited against the picture standard
-    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'swim_hubs.py', 'explore_static.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'fish_map.py', 'chapters.py', 'compact_facts.py', 'links_index.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
+    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'swim_hubs.py', 'swim_temps.py', 'explore_static.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'fish_map.py', 'chapters.py', 'compact_facts.py', 'links_index.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
         _sp9.run([sys.executable, '_tools/' + _x, '.'], check=False)
     add('water', 'sx', 'p', 'curated', 'swim', 'llms.txt', 'explore.html', 'dm-rel.css', *_g.glob('*.js'), *_g.glob('js/*.js'), 'sailing-explorer.html', 'night-sky.html', 'wildlife-encounters.html', 'marinas.html', *_g.glob('pick-*.html'), *(_g.glob('town-*.html') + _g.glob('wildlife-species-*.html') + _g.glob('palma.html')))
     import dive_cond; add(*dive_cond.run())  # 24.9.49: dive conditions on every dive, snorkel and wreck page  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages
     import map_clean; add('sx', '_tools/map-check.json', *map_clean.run())
+    try:
+        import sx_prune; sx_prune.run(); add('sx')  # 25.0: unreferenced hashed map files go, so sx/ stays under GitHub's 1,000-entry listing limit
+    except Exception as e: print('sx prune skipped:', str(e)[:120])
     try:
         import type_scale; add(*type_scale.run())  # 24.9.57: every page on the one type scale (sizes written inside pages are moved here, night by night)
     except Exception as e: print('type scale skipped -', e)  # 24.9.48: one place once, area positions marked  # 24.9.48: hub maps bound to their own records; home journey

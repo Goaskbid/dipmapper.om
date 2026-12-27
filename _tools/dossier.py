@@ -1039,6 +1039,8 @@ def eat_hub():
     def one(m):
         body = m.group(0); k = re.search(r'#o-([nwr]\d+)"', body)
         v = D.vid.get(k.group(1)) if k else None
+        if not v and k and D.cur.get(k.group(1)):  # 25.0: venues that only the curated directory knows (no OSM venue file) still get their portrait
+            r = D.cur[k.group(1)]; v = {'k': r[0], 'la': r[3], 'lo': r[4], 't': {'name': r[2]}, 'g': 'fish' if r[1] == 'fish-food' else 'bars'}
         if not v: return body
         town = (re.search(r'</small>', body) and re.search(r'png"[^>]*>\s*([^·<]+)·', body))
         town = html.unescape(town.group(1)).strip() if town else None

@@ -28,7 +28,7 @@ def hist(c):  # latest season first: 'EEEG' -> 'excellent 3 seasons running, goo
     t = '%s %s' % (w.get(c[0], 'not classed'), ('in each of the last %d seasons' % n) if n > 1 else 'last season')
     return t + ((', %s before' % w.get(c[n], '')) if n < len(c) and c[n] in w else '')
 def ic(n): return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg>' % n
-def run(rad=15, cap=700):
+def run(rad=15, cap=960):
     import curate_osm as CO
     try: cu = json.load(open(P('water', 'cur', 'curated.json'), encoding='utf8'))
     except Exception as e: print('swim hubs: no directory –', e); return []
@@ -62,15 +62,16 @@ def run(rad=15, cap=700):
     except Exception as e: print('swim hubs: big cities skipped –', str(e)[:80])
     old = {re.sub(r'\.html$', '', os.path.basename(f)) for f in glob.glob(P('*.html')) if '<title>Where to Swim in' in open(f, encoding='utf8', errors='ignore').read(800 * 1000)}
     head, tail = CO.shell(); seen = {}; pages = []; legacy = []
+    live = {os.path.basename(f)[:-5] for f in glob.glob(P('swim', '*.html'))} - {'index'}
     os.makedirs(P('swim'), exist_ok=True); os.makedirs(P('sx', 'sw'), exist_ok=True)
     for name, cc, la, lo, guide in C:
-        if len(pages) >= cap: break
+        if len(pages) >= cap and slug(name) not in live: continue
         s = slug(name)
         if s in old and s not in seen:  # 25.0: the hand-written city guides (Zurich, Meilen, Palma …) are listed in the index too
             seen[s] = (la, lo); k = len(near(la, lo, G)) + len(near(la, lo, BW))
             cn = CO.CN_FIX.get(CO.country_name(cc), CO.country_name(cc)) if hasattr(CO, 'country_name') else cc
             legacy.append((s, name, cn, k, '/' + s)); continue
-        if not s or s in seen or s in old or any(km(la, lo, a, b) < 12 for a, b in seen.values()): continue
+        if not s or s in seen or s in old or (s not in live and any(km(la, lo, a, b) < 12 for a, b in seen.values())): continue  # 25.0: a published city page never disappears because a neighbour was added
         pl = near(la, lo, G); bw = near(la, lo, BW)
         if len(pl) + len(bw) < 8: continue
         seen[s] = (la, lo)
@@ -167,8 +168,9 @@ def run(rad=15, cap=700):
         t = re.sub(r'<!--dmSwimC-->.*?<!--/dmSwimC-->', '', t, flags=re.S); t = t.replace('</main>', blk + '</main>', 1)
         if t != o: open(q, 'w', encoding='utf8').write(t); ch.append(os.path.relpath(q, R))
     q = P('llms.txt')
-    if os.path.exists(q) and '/swim/' not in open(q, encoding='utf8').read():
-        open(q, 'a', encoding='utf8').write('\n- [Where to swim](https://dipmapper.com/swim/): %d cities, each with every lake bath, beach, river swim and pool within 15 km and the official bathing waters with their EU quality class.\n' % len(pages)); ch.append('llms.txt')
+    if os.path.exists(q):
+        lt = re.sub(r'\n- \[Where to swim\]\(https://dipmapper\.com/swim/\)[^\n]*\n', '\n', open(q, encoding='utf8').read())
+        open(q, 'w', encoding='utf8').write(lt.rstrip('\n') + '\n'); open(q, 'a', encoding='utf8').write('\n- [Where to swim](https://dipmapper.com/swim/): %d cities, each with every lake bath, beach, river swim and pool within 15 km and the official bathing waters with their EU quality class.\n' % (len(pages) + len(legacy))); ch.append('llms.txt')
     print('swim hubs: %d cities' % len(pages))
     return ch
 if __name__ == '__main__': run()
