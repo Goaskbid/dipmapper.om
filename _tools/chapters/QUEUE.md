@@ -627,21 +627,21 @@
 - [ ] town-tropea  (Tropea, IT)
 - [ ] town-cannes  (Cannes, FR)
 - [ ] town-arcachon  (Arcachon, FR)
-- [ ] town-saint-malo  (Saint-Malo, FR)
-- [ ] town-nazare  (Nazaré, PT)
-- [ ] town-ericeira  (Ericeira, PT)
-- [ ] town-chania  (Chania, GR)
-- [ ] town-naxos  (Naxos Town (Chora), GR)
-- [ ] town-rovinj  (Rovinj, HR)
-- [ ] town-hvar  (Hvar Town, HR)
-- [ ] town-st-ives  (St Ives, GB)
+- [x] town-saint-malo  (Saint-Malo, FR)  (verified)
+- [x] town-nazare  (Nazaré, PT)  (verified)
+- [x] town-ericeira  (Ericeira, PT)  (verified)
+- [x] town-chania  (Chania, GR)  (verified)
+- [x] town-naxos  (Naxos Town (Chora), GR)  (verified)
+- [x] town-rovinj  (Rovinj, HR)  (verified)
+- [x] town-hvar  (Hvar Town, HR)  (verified)
+- [x] town-st-ives  (St Ives, GB)  (verified)
 - [ ] town-bournemouth  (Bournemouth, GB)
 - [ ] town-puerto-escondido  (Puerto Escondido, MX)
 - [ ] town-sayulita  (Sayulita, MX)
 - [ ] town-railay  (Railay, TH)
 - [ ] town-koh-lanta  (Koh Lanta, TH)
-- [ ] town-uluwatu  (Uluwatu, ID)
-- [ ] town-gili-trawangan  (Gili Trawangan, ID)
+- [x] town-uluwatu  (Uluwatu, ID)  (verified)
+- [x] town-gili-trawangan  (Gili Trawangan, ID)  (verified)
 - [x] town-ipanema  (verified)
 - [x] town-camps-bay  (verified)
 - [x] town-umhlanga  (verified)
@@ -650,7 +650,7 @@
 - [x] town-el-nido  (verified)
 - [x] town-bodrum  (verified)
 - [x] town-antalya  (verified)
-- [ ] town-unawatuna  (Unawatuna, LK)
+- [x] town-unawatuna  (Unawatuna, LK)  (verified)
 - [x] town-skagen  (verified)
 
 ## Picks and highlights
@@ -765,12 +765,12 @@
 - [x] pick-beach-ksamil  (verified)
 - [x] pick-beach-kuta  (verified)
 - [x] pick-beach-kynance  (verified)
-- [ ] pick-beach-la-concha
-- [ ] pick-beach-la-jolla-cove
-- [ ] pick-beach-la-pelosa
-- [ ] pick-beach-lanikai
-- [ ] pick-beach-le-morne
-- [ ] pick-beach-long-beach-tofino
+- [x] pick-beach-la-concha  (verified)
+- [x] pick-beach-la-jolla-cove  (verified)
+- [x] pick-beach-la-pelosa  (verified)
+- [x] pick-beach-lanikai  (verified)
+- [x] pick-beach-le-morne  (verified)
+- [x] pick-beach-long-beach-tofino  (verified)
 - [ ] pick-beach-lopes-mendes
 - [ ] pick-beach-lord-howe
 - [ ] pick-beach-luskentyre
@@ -983,22 +983,22 @@
 - [ ] wildlife-species-nz-fur-seal
 - [ ] wildlife-species-nz-sea-lion
 - [ ] wildlife-species-olive-ridley-turtle
-- [ ] wildlife-species-peales-dolphin
-- [ ] wildlife-species-platypus
-- [ ] wildlife-species-polar-bear
-- [ ] wildlife-species-razorbill
-- [ ] wildlife-species-red-necked-phalarope
-- [ ] wildlife-species-reef-manta-ray
-- [ ] wildlife-species-sea-otter
-- [ ] wildlife-species-sei-whale
-- [ ] wildlife-species-short-finned-pilot-whale
-- [ ] wildlife-species-smalltooth-sawfish
-- [ ] wildlife-species-sooty-shearwater
-- [ ] wildlife-species-southern-right-whale
-- [ ] wildlife-species-sperm-whale
-- [ ] wildlife-species-spinner-dolphin
-- [ ] wildlife-species-steller-sea-lion
-- [ ] wildlife-species-striped-dolphin
+- [x] wildlife-species-peales-dolphin  (verified)
+- [x] wildlife-species-platypus  (verified)
+- [x] wildlife-species-polar-bear  (verified)
+- [x] wildlife-species-razorbill  (verified)
+- [x] wildlife-species-red-necked-phalarope  (verified)
+- [x] wildlife-species-reef-manta-ray  (verified)
+- [x] wildlife-species-sea-otter  (verified)
+- [x] wildlife-species-sei-whale  (verified)
+- [x] wildlife-species-short-finned-pilot-whale  (verified)
+- [x] wildlife-species-smalltooth-sawfish  (verified)
+- [x] wildlife-species-sooty-shearwater  (verified)
+- [x] wildlife-species-southern-right-whale  (verified)
+- [x] wildlife-species-sperm-whale  (verified)
+- [x] wildlife-species-spinner-dolphin  (verified)
+- [x] wildlife-species-steller-sea-lion  (verified)
+- [x] wildlife-species-striped-dolphin  (verified)
 - [x] wildlife-species-tufted-puffin  (verified)
 - [x] wildlife-species-whale-shark  (verified)
 - [x] wildlife-species-yellow-eyed-penguin  (verified)
