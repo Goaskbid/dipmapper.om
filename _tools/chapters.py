@@ -43,5 +43,8 @@ def run():
             k = e2 + len('<!--/%s-->' % mm.group(1))
         s2 = s2[:k] + blk + s2[k:]
         if s2 != s: open(page, 'w', encoding='utf8').write(s2); ch.append(os.path.relpath(page, R))
+    try:   # 25.0.2: the researched card texts of the curated directory
+        sys.path.insert(0, os.path.join(R, '_tools')); import item_texts; ch += item_texts.run()
+    except Exception as e: print('item texts skipped:', str(e)[:120])
     print('chapters: %d pages' % len(ch)); return ch
 if __name__ == '__main__': run()

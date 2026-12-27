@@ -26,3 +26,20 @@ the opening of a good guidebook section: what the activity is like around the wo
 choose a place, what to know before you go and how the page helps. City swim pages (swim/<city>) get the story of swimming in
 that city: its lake, river or sea, the historic baths, the swimming culture, water quality and the season – checked like every
 other chapter.
+
+## Card texts (25.0.2)
+Every card of the curated directory (each bathing place, island, waterfall, restaurant, dive site, event …) gets its own
+description in `_tools/chapters/items/<osm-id>.html`; `_tools/item_texts.py` (run by chapters.py) puts it into the card.
+- 180–400 words, one `<h3>` headline of its own (never the bare name, never the same pattern twice in a row – vary the angle:
+  a scene, a fact, a season, a person, a sound), then 2–4 `<p>`, then `<p class="chSrc">Background: …</p>`.
+- What a Baedeker would tell: what it is and what makes it worth the trip, its story (founding, the people behind it, famous
+  guests), what you see, do, eat or drink there, the season and the best hour, how to get there, what it costs if the
+  operator publishes it, rules and risks with their authority, and what to pair it with nearby.
+- Checked like every chapter; unverifiable facts are left out. Varied, human, concrete; no AI wording, no clichés, no
+  testimonials, no invented prices or hours.
+
+## Chapters 25.0 (27 Dec 2026)
+Chapters are 2,500–4,000 words with 10–14 sections: history, the water, sights, culture and famous people, events through
+the year, food and drinks, getting there and transfers, getting around, safety and risks (with the authority), when to go
+month by month, practical matters, a perfect day. Headlines vary from page to page. Existing chapters under 2,500 words are
+deepened to this standard.
