@@ -1091,10 +1091,233 @@
    "shared": 0,
    "examples": [],
    "flag": false
+  },
+  "town-manly.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Manly"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-marbella.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Marbella"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-bridgetown.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Barbados"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-naxos.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Naxos"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-ostend.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ostend"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-tulum.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Tulum"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-monterosso.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Monterosso_al_Mare"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-ao-nang.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-cala-major.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-costa-maya.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Costa_Maya"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-bergen.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Bergen"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-lisbon.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Lisbon"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-helsinki.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Helsinki"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-kiel.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Kiel"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-warnemuende.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-copacabana.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Rio_de_Janeiro"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-benoa.html": {
+   "at": "2026-12-27",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-myrtle-beach.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikipedia.org/wiki/Myrtle_Beach_Pavilion",
+    "https://en.wikivoyage.org/wiki/Myrtle_Beach"
+   ],
+   "shared": 142,
+   "examples": [
+    "11 acre amusement park that was located in",
+    "2007 some of the rides and attractions were",
+    "2007 while the park was officially closed and"
+   ],
+   "flag": true
+  },
+  "town-destin.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Destin"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-nerja.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Nerja"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-nice.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Nice"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-timmendorfer-strand.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Timmendorfer_Strand"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-rovinj.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Rovinj"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-civitavecchia.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Civitavecchia"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-cozumel.html": {
+   "at": "2026-12-27",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Cozumel"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
   }
  },
- "checked_pages": 125,
+ "checked_pages": 150,
  "flagged": [
+  "town-myrtle-beach.html",
   "town-scheveningen.html"
  ]
 }

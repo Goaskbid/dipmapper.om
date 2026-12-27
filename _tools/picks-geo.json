@@ -1,4 +1,23 @@
 {
+"aquarium-abu-dhabi-national": {
+"la": 24.40212,
+"lo": 54.49587,
+"src": "OSM node 14495424442: The National Aquarium Abu Dhabi, 372, Al Maqta' Street, Rabdan, Abu Dhabi, Abu D"
+},
+"aquarium-atlantis-lost-world": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"aquarium-pattaya": {
+"la": 12.89668,
+"lo": 100.89613,
+"src": "OSM way 209062271: Underwater World Pattaya, 22/22 Moo 11, Sukhumvit Road, Pattaya City, Huai Yai, "
+},
+"aquarium-sealife-michigan": {
+"la": 42.70361,
+"lo": -83.2965,
+"src": "OSM node 7653305135: Sea Life Aquarium, 4316, Baldwin Road, Lake Angelus, Auburn Hills, Oakland Count"
+},
 "birds-lunga": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
@@ -24,6 +43,14 @@
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
+"boat-biesbosch": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"boat-marble-caves": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
 "boat-palau-rockislands": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
@@ -44,11 +71,19 @@
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
+"dive-domwe": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
 "dive-gbr-spawning": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
 "dive-ishigaki": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"dive-mumbo": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
@@ -77,11 +112,27 @@
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
+"kayak-kivu": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
 "kayak-klong-root": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
 "kayak-ladigue": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"kayak-malawi": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"kayak-marble-caves": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"paddle-biesbosch": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
@@ -108,6 +159,11 @@
 "raft-upper-navua": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
+},
+"raft-xiuguluan": {
+"la": 23.33709,
+"lo": 121.33009,
+"src": "OSM relation 10553610: Xiuguluan River, Hualien County, Taiwan"
 },
 "reef-agincourt": {
 "at": "2026-12-27",
@@ -179,6 +235,10 @@
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
+"snorkel-prata": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
 "snorkel-punta-uva": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
@@ -195,6 +255,14 @@
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
+"snorkel-shaheed": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"snorkel-sucuri": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
 "snorkel-tanikely": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
@@ -203,11 +271,19 @@
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
+"surf-abudhabi": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
 "surf-frigates": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
 "swim-emerald-pool": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"swim-radhanagar": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
@@ -224,6 +300,47 @@
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
+"v5-allas": {
+"la": 60.16698,
+"lo": 24.95747,
+"src": "OSM relation 6614059: Allas Pool, 2a, Katajanokanlaituri, Katajanokka, Southern major district, Helsin"
+},
+"v5-aquaventure-dubai": {
+"la": 25.1346,
+"lo": 55.12207,
+"src": "OSM way 94404600: Atlantis-Aquaventure, Palm Jumeirah Boardwalk, Palm Jumeirah, Dubai, Dubai Emira"
+},
+"v5-flou": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"v5-kuuma": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"v5-luoto-kuopio": {
+"la": 62.89339,
+"lo": 27.70436,
+"src": "OSM node 11442950499: Luoto Kuopio, 5, Makasiininkatu, Port of Kuopio, Kuopio, Kuopio sub-region, Nort"
+},
+"v5-newport": {
+"la": 39.09437,
+"lo": -84.49772,
+"src": "OSM way 121064768: Newport Aquarium, 1, Riverboat Row, Newport, Campbell County, Kentucky, 41071, U"
+},
+"v5-niemi-kapee": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"v5-runeberg-porvoo": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"v5-saana-kuopio": {
+"la": 62.87345,
+"lo": 27.65771,
+"src": "OSM way 725296797: Kuopion Saana, 12, Siikaranta, Rauhalahti, Kuopio, Kuopio sub-region, North Savo"
+},
 "whale-niue-shore": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
@@ -233,6 +350,10 @@
 "skip": "no match within 250 km"
 },
 "whale-tahiti": {
+"at": "2026-12-27",
+"skip": "no match within 250 km"
+},
+"whale-taiwan": {
 "at": "2026-12-27",
 "skip": "no match within 250 km"
 },
