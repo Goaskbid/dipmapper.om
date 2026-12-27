@@ -34,9 +34,9 @@
 - [x] swim__berlin  (verified, 25.0)
 - [x] swim__moscow  (verified, 25.0)
 - [x] swim__biarritz  (verified, 25.0)
-- [ ] swim__marino
+- [x] swim__marino  (verified, 25.0)
 - [x] swim__mar-del-plata  (verified, 25.0)
-- [ ] swim__marseille
+- [x] swim__marseille  (verified, 25.0)
 - [ ] swim__vigo
 - [ ] swim__rijeka
 - [ ] swim__geneva
@@ -274,11 +274,11 @@
 - [x] pick-snorkel-hanifaru  (verified, 25.0)
 - [x] pick-snorkel-komodo  (verified, 25.0)
 - [x] pick-snorkel-silfra  (verified, 25.0)
-- [x] pick-snorkel-wakatobi  (verified)
+- [x] pick-snorkel-wakatobi  (verified, 25.0)
 - [x] pick-art-hayman  (verified, 25.0)
 - [x] pick-beach-matira  (verified, 25.0)
 - [x] pick-beach-sunset  (verified, 25.0)
-- [x] pick-beach-waimea  (verified)
+- [x] pick-beach-waimea  (verified, 25.0)
 - [x] pick-biobay-mosquito  (verified, 25.0)
 - [x] pick-boat-aitutaki-vaka  (verified)
 - [x] pick-boat-ilulissat  (verified)
