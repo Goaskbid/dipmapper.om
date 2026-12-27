@@ -666,3 +666,10 @@ function go(){un();setTimeout(un,1500);setTimeout(un,4000);setTimeout(un,9000)}i
 var z=14,n=Math.pow(2,z),x=(lo+180)/360*n,r=la*Math.PI/180,y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,tx=Math.floor(x),ty=Math.floor(y),fx=(x-tx)*256,fy=(y-ty)*256,im='';for(var dy=-1;dy<=1;dy++)for(var dx=-2;dx<=2;dx++)im+='<img src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/'+z+'/'+((ty+dy+n)%n)+'/'+((tx+dx+n)%n)+'.jpg" alt="" loading="lazy" style="left:'+((dx+2)*256)+'px;top:'+((dy+1)*256)+'px">';
 var w=D.createElement('div');w.className='g3Sat';w.innerHTML='<div class="g3SatT" style="width:1280px;transform:translate(calc(-'+Math.round(512+fx)+'px + 50%),calc(-'+Math.round(256+fy)+'px + 50%))">'+im+'</div><i class="g3SatP"></i><a class="g3SatC" href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX · CC BY 4.0</a>';[].forEach.call(h.children,function(c){c.style.display='none'});h.appendChild(w)}
 W.addEventListener('load',function(){setTimeout(go,5000)})})(window,document);
+
+/* 25.0.3 – chapter contents rail: open beside the text on wide screens, folded on phones; the section in view is marked */
+(function(W,D){function go(){var T=[].slice.call(D.querySelectorAll('details.chToc'));if(!T.length)return;
+ T.forEach(function(t){if(W.innerWidth>=1100)t.open=true;t.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#ch-"]');if(a&&W.innerWidth<1100)setTimeout(function(){t.open=false},50)})});
+ if(!('IntersectionObserver' in W))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;T.forEach(function(t){[].forEach.call(t.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})})})},{rootMargin:'-20% 0px -70% 0px'});
+ [].forEach.call(D.querySelectorAll('.chBody h3[id^="ch-"]'),function(h){io.observe(h)})}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);

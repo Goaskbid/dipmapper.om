@@ -145,7 +145,7 @@ def run():
     import hashlib
     try: JSV = hashlib.md5(open(os.path.join(R, 'dm-onto.js'), 'rb').read()).hexdigest()[:12]
     except Exception: JSV = '0'
-    try: N = json.load(open(os.path.join(R, 'water/kg/graph.json'), encoding='utf8'))['n']
+    try: N = __import__('curjson').load(os.path.join(R, 'water/kg/graph.json'), key='n')['n']
     except Exception: print('onto_panel: no graph'); return []
     grid = collections.defaultdict(list)
     for n in N:

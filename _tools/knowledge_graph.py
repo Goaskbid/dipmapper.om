@@ -40,7 +40,7 @@ def J(p, d=None):
     try: return json.load(open(os.path.join(R, p), encoding='utf8'))
     except Exception: return d
 def run():
-    cur = (J('water/cur/curated.json') or {'p': []})['p']
+    cur = (__import__('curjson').load(os.path.join(R, 'water', 'cur', 'curated.json')) or {'p': []})['p']
     NI = J('near-index.json', {}); towns = NI.get('towns', []); wild = NI.get('wild', [])
     ram = (J('water/ramsar.json') or {'p': []})['p']; picks = J('picks.json', []) or []
     wet = (J('water/xs/wet.json') or {'p': []})['p']
@@ -213,7 +213,7 @@ def render_graph(idx):
     """/graph: link analysis over the whole graph – pick any place, town, wildlife spot, wetland or experience and see what it is tied to."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import curate_osm
     curate_osm.R = R
-    cur = (J('water/cur/curated.json') or {'p': []})['p']; NI = J('near-index.json', {}); picks = J('picks.json', []) or []
+    cur = (__import__('curjson').load(os.path.join(R, 'water', 'cur', 'curated.json')) or {'p': []})['p']; NI = J('near-index.json', {}); picks = J('picks.json', []) or []
     ram = (J('water/ramsar.json') or {'p': []})['p']
     N = []
     for t in NI.get('towns', []): N.append(['t:' + t[0], 'T', t[1], t[3], t[4], '/' + t[0], 'Town guide', t[2].lower()])
@@ -235,13 +235,14 @@ def render_graph(idx):
     for f in glob.glob(os.path.join(R, 'spot', '*.html')):
         h = open(f, encoding='utf8').read(); m = re.search(r'data-la="(-?[\d.]+)" data-lo="(-?[\d.]+)"', h); t = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
         if m and t: N.append(['s:' + os.path.basename(f)[:-5], 'S', re.sub(r'<[^>]+>', '', t.group(1)).strip()[:80], float(m.group(1)), float(m.group(2)), '/spot/' + os.path.basename(f)[:-5], {'kite': 'Kite spot guide', 'wind': 'Windsurf spot guide', 'surf': 'Surf spot guide', 'sail': 'Sailing spot guide'}.get(os.path.basename(f).split('-')[0], 'Spot guide'), ''])
-    json.dump({'built': TODAY, 'licence': 'Places: OpenStreetMap contributors (ODbL); wetlands: Ramsar; towns, experiences, wildlife: DipMapper', 'n': N},
-              open(os.path.join(R, 'water', 'kg', 'graph.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    N.sort(key=lambda n: n[1] == 'P')   # 25.0.3: towns, wildlife, wetlands first; places follow in parts under 12 MB
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import curjson
+    curjson.save(os.path.join(R, 'water', 'kg', 'graph.json'), {'built': TODAY, 'licence': 'Places: OpenStreetMap contributors (ODbL); wetlands: Ramsar; towns, experiences, wildlife: DipMapper', 'n': N}, 'n')
     body = ('<p class="crumb"><a href="/">DipMapper</a> › <a href="/water-ontology">Water ontology</a> › Link explorer</p><h1>Everything is connected</h1>'
             '<section class="gxW"><div class="gxS"><label for="gxQ">Start from any place</label><input id="gxQ" type="search" placeholder="A town, beach, dive centre, wetland, whale trip …" autocomplete="off"><div id="gxL" class="gxL" role="listbox"></div></div>'
             '<div id="gxV" class="gxV" aria-live="polite"><p class="gxH">Type a name – for example Biarritz, Lake Garda or Silvaplana. DipMapper draws the place at the centre and everything its knowledge graph ties to it around it: the activities on offer, places within reach, wildlife and its season, protected wetlands, official water quality and the nearest town guide. Tap any dot to move there.</p></div></section>'
             '<section class="khS"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book"/></svg> How the links are made</h2><p>The explorer reads the same graph as the destination finder: %s things joined by %s links, rebuilt every night. Links are spatial and typed – a place offers an activity, lies in a region, is near a town guide, sits beside a protected wetland, shares a stretch of coast with other places, or is within reach of a wildlife spot in its season. Distances are straight lines; opening hours, prices and rules come from the place itself and can change, so the operator\'s own page always wins.</p></section>'
-            '<script src="/dm-graph.js" defer></script>') % (format(idx['instances'], ','), format(idx['links'], ','))
+            '<script src="/dm-graph.js?v=000000000000" defer></script>') % (format(idx['instances'], ','), format(idx['links'], ','))
     curate_osm.page('graph.html', 'Link explorer – what every water place is connected to', 'Pick any town, beach, dive centre, wetland or wildlife trip and see everything DipMapper links to it: activities, places within reach, wildlife seasons and water quality.', body,
                     {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'DipMapper link explorer', 'applicationCategory': 'TravelApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CHF'}})
 _run0 = run

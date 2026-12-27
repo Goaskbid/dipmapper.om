@@ -5,6 +5,35 @@ content, inside the Overview tab where the page has tabs, between <!--dm-chapter
 Usage: python3 _tools/chapters.py [repo]"""
 import glob, os, re, sys
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
+ICONS = [(r'histor|origin|founded|century|past|story of', 'columns'), (r'swim|bath|lido|beach', 'swim'), (r'div|reef|snorkel|underwater', 'coral'),
+         (r'sail|boat|harbour|marina|ferry', 'boat'), (r'fish|angl', 'fish'), (r'wind|kite|surf', 'wind'), (r'wildlife|whale|dolphin|bird|seal|turtle', 'binoculars'),
+         (r'water|lake|sea|river|coast|current', 'wave'), (r'sight|see|museum|old town|landmark', 'eye'), (r'culture|people|famous|art|writer|music|film', 'star'),
+         (r'event|festival|carnival|regatta|celebrat', 'calendar'), (r'food|eat|dish|kitchen|market|restaurant', 'bowl'), (r'drink|wine|beer|coffee|bar|spirit', 'glass'),
+         (r'getting there|airport|transfer|arriv|train|flight', 'suitcase'), (r'getting around|around town|on foot|bus|tram', 'walk'),
+         (r'safe|risk|danger|warning|jellyfish|storm|rule', 'shield'), (r'when to go|month|season|weather|climate', 'sunrise'),
+         (r'practical|money|tip|cost|price|know', 'coin'), (r'perfect day|a day|itinerary|plan', 'clock')]
+def _slug(t, seen):
+    s = re.sub(r'[^a-z0-9]+', '-', re.sub(r'<[^>]+>', '', t).lower()).strip('-')[:48] or 'part'
+    k, n = s, 2
+    while k in seen: k = '%s-%d' % (s, n); n += 1
+    seen.add(k); return k
+def frame(body):
+    """25.0.3: every chapter gets a contents rail with reading time and an icon per section, so a 3,000-word guide stays easy to use."""
+    hs = list(re.finditer(r'<h3>(.*?)</h3>', body, re.S))
+    words = len(re.sub(r'<[^>]+>', ' ', body).split())
+    if len(hs) < 3: return '<div class="chA">%s</div>' % body
+    seen, items, out, last = set(), [], [], 0
+    for m in hs:
+        t = re.sub(r'<[^>]+>', '', m.group(1)).strip(); k = _slug(t, seen)
+        ic = next((i for rx, i in ICONS if re.search(rx, t, re.I)), 'book')
+        svg = '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg>' % ic
+        out.append(body[last:m.start()]); out.append('<h3 id="ch-%s">%s%s</h3>' % (k, svg, m.group(1))); last = m.end()
+        items.append('<li><a href="#ch-%s">%s<span>%s</span></a></li>' % (k, svg, t))
+    out.append(body[last:])
+    mins = max(1, round(words / 230))
+    toc = ('<details class="chToc"><summary><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book"/></svg>'
+           '<b>In this guide</b><small>%d sections · %d min read</small></summary><ol>%s</ol></details>') % (len(hs), mins, ''.join(items))
+    return '<div class="chA chHasToc">%s<div class="chBody">%s</div></div>' % (toc, ''.join(out))
 def run():
     ch = []
     for f in sorted(glob.glob(os.path.join(R, '_tools', 'chapters', '*.html'))):
@@ -12,7 +41,7 @@ def run():
         if not os.path.exists(page): page = os.path.join(R, 'p', os.path.basename(f))   # 24.9.70: the Top 200 pages live under /p/
         if not os.path.exists(page): continue
         body = open(f, encoding='utf8').read().strip()
-        blk = '<!--dm-chapter--><section class="tbox w dmChapter" id="guide" data-dm-section="Overview"><div class="chA">%s</div></section><!--/dm-chapter-->' % body
+        blk = '<!--dm-chapter--><section class="tbox w dmChapter" id="guide" data-dm-section="Overview">%s</section><!--/dm-chapter-->' % frame(body)
         s = open(page, encoding='utf8').read()
         s2 = re.sub(r'<!--dm-chapter-->.*?<!--/dm-chapter-->', '', s, flags=re.S)
         mm0 = re.search(r'<section class="dmMini"(?:(?!<section).)*?</section>', s2, re.S) if '/town-' in '/' + os.path.basename(page) else None   # 24.9.74: on town pages the guide comes right after the map – the best text first

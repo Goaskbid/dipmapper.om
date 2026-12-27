@@ -137,3 +137,5 @@
 - [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, coverage category by category against the EEA, Blue Flag, PADI, Surf-Forecast and Windfinder figures, counted every night, with sources.
 
 - [Where to swim](https://dipmapper.com/swim/): 865 cities, each with every lake bath, beach, river swim and pool within 15 km and the official bathing waters with their EU quality class.
+
+- [Marine biodiversity hotspots, wrecks and sea encounters](https://dipmapper.com/marine-biodiversity-hotspots): the richest reefs, famous shipwrecks, freediving places, glass-bottom boats, white sharks, whale, dolphin, whale-shark, manta and manatee swims and deep-sea fishing, with months, access and the rules of each authority.

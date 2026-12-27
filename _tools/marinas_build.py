@@ -106,7 +106,7 @@ def run():
     # services (fuel, chandlery, boatyard, showers), and what is ashore (a table by the water, a bed, a slipway, boat hire),
     # with the place itself from space instead of a stock photo
     try:
-        _cu = json.load(open(P('water', 'cur', 'curated.json'), encoding='utf8')); _F = _cu['fields']; CU = [dict(zip(_F, x)) for x in _cu['p']]
+        _cu = __import__('curjson').load(P('water', 'cur', 'curated.json')); _F = _cu['fields']; CU = [dict(zip(_F, x)) for x in _cu['p']]
     except Exception: CU = []
     CG = _c.defaultdict(list)
     for r in CU: CG[(int(r['lat'] // .5), int(r['lon'] // .5))].append(r)

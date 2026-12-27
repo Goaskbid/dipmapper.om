@@ -38,7 +38,7 @@ def measure():
     m['world_eat'] = sum(n for c, n in (wi.get('counts') or {}).items() if grp.get(c) in ('eat', 'drink'))
     for f in glob.glob(os.path.join(R, 'water', 'world', '*', '*.json')):
         for r in (J(os.path.relpath(f, R), {}) or {}).get('e', []): cells['e'].add((int(r[2] // 2), int(r[3] // 2)))
-    cur = J('water/cur/curated.json', {}) or {}
+    cur = __import__('curjson').load(os.path.join(R, 'water', 'cur', 'curated.json'), {}) or {}
     m['directory'] = len(cur.get('p', [])); m['directory_countries'] = len({p[5] for p in cur.get('p', []) if len(p) > 5 and p[5]})
     c = (J('counts.json', {}) or {}).get('counts', {})
     for k in ('experiences', 'experience_countries', 'towns', 'licence_countries', 'islands', 'sealife_seasons'): m[k] = (c.get(k) or {}).get('value', 0)

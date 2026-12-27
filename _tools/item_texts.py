@@ -13,7 +13,7 @@ def run():
     files = sorted(glob.glob(os.path.join(R, '_tools', 'chapters', 'items', '*.html')))
     if not files: print('item texts: 0 cards'); return []
     try:
-        cu = json.load(open(os.path.join(R, 'water', 'cur', 'curated.json'), encoding='utf8'))
+        cu = __import__('curjson').load(os.path.join(R, 'water', 'cur', 'curated.json'))
         url = {r[0]: r[8] for r in cu['p']}
     except Exception as e:
         print('item texts: no directory –', e); return []

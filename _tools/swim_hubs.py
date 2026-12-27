@@ -30,7 +30,7 @@ def hist(c):  # latest season first: 'EEEG' -> 'excellent 3 seasons running, goo
 def ic(n): return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg>' % n
 def run(rad=15, cap=960):
     import curate_osm as CO
-    try: cu = json.load(open(P('water', 'cur', 'curated.json'), encoding='utf8'))
+    try: cu = __import__('curjson').load(P('water', 'cur', 'curated.json'))
     except Exception as e: print('swim hubs: no directory –', e); return []
     F = cu['fields']; L = [dict(zip(F, x)) for x in cu['p'] if x[1] in KIND]
     G = collections.defaultdict(list)

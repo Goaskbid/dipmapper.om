@@ -427,3 +427,16 @@ html:root body :is(.mstrip,.hlM,.dmRpC) i,html:root body .dmRLs i{font-size:11px
 .cuStory{margin:6px 0 10px;padding:12px 14px;border-left:3px solid #0891b2;border-radius:0 14px 14px 0;background:linear-gradient(90deg,#f0f9fb,#fff)}
 .cuStory h3{margin:0 0 6px;font:600 18px/1.3 var(--dmSerif,Georgia,serif);color:#06343c}
 .cuStory p{margin:0 0 8px;font-size:15px;line-height:1.6}.cuStory .chSrc{font-size:12px;color:#5c6b70;margin:0}
+/* 25.0.3 chapter contents rail: icons per section, reading time; sticky beside the text on wide screens, folded on phones */
+.chHasToc{display:block}
+.chToc{margin:0 0 18px;padding:12px 14px;border:1px solid #d6ebee;border-radius:18px 6px 18px 6px;background:linear-gradient(135deg,#f2fbfc,#fff)}
+.chToc summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:#06343c}.chToc summary::-webkit-details-marker{display:none}
+.chToc summary b{font-size:15px}.chToc summary small{margin-left:auto;font-size:12px;color:#5c6b70}
+.chToc ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:2px}
+.chToc a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px 3px 10px 3px;color:#0b4f5c;text-decoration:none;font-size:14px;line-height:1.35}
+.chToc a:hover,.chToc a.on{background:#e3f4f6;color:#06343c}.chToc .ic,.chBody h3 .ic{flex:0 0 auto;width:18px;height:18px;color:#0891b2}
+.chBody h3{display:flex;align-items:center;gap:10px;scroll-margin-top:90px}
+@media(min-width:1100px){.chHasToc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}.chToc{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto;margin:0}}
+@media(max-width:1099px){.chToc:not([open]) ol{display:none}}
+@media(min-width:1100px){html body .chA.chHasToc{max-width:1120px!important;margin-left:auto;margin-right:auto}.chHasToc .chBody{max-width:760px}}
+.chToc summary{flex-wrap:wrap}.chToc summary small{flex-basis:100%;margin-left:26px!important}

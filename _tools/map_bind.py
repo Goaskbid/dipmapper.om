@@ -26,7 +26,7 @@ def same(a, b):
         math.hypot((a['lat'] - b['lat']) * 111, (a['lon'] - b['lon']) * 111 * math.cos(math.radians(a['lat']))) < 0.3
 
 def eat():
-    try: d = json.load(open(os.path.join(R, 'water', 'cur', 'curated.json'), encoding='utf8'))
+    try: d = __import__('curjson').load(os.path.join(R, 'water', 'cur', 'curated.json'))
     except Exception: return 0
     F = d['fields']; rows = [dict(zip(F, p)) for p in d['p'] if p[1] in ('fish-food', 'water-bar')]
     keep = []

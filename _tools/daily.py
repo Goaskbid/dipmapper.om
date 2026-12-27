@@ -83,6 +83,9 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import eat_hub; eat_hub.run(); add('fish-restaurants.html')  # 24.9.39
     import events_build; events_build.run(); add('events.html', 'water/events.json', 'water/events-check.json', 'sx')  # 24.9.39: water events register
     import highlights_build; highlights_build.run(); add('highlights.html')  # 24.9.39
+    try:
+        import hotspots_build; hotspots_build.run(); add('marine-biodiversity-hotspots.html', 'water/hotspots-map.json')  # 25.0.3
+    except Exception as e: print('hotspots skipped:', str(e)[:120])
     import zones_build; zones_build.run(); add('danger-zones.html', 'night-sky.html', 'trips.html', 'sx')  # 24.9.43: danger zones, night sky, trips page
     import hero_unify; hero_unify.run()  # 24.9.39: one hero design everywhere
     import hero_gallery; hero_gallery.run(); add('atlas', 'spot', 'curated')  # 24.9.39: hero photo + 3 rotating photos

@@ -36,7 +36,7 @@ GROUPS = [('swim', ['swim', 'pool', 'waterpark', 'thermal', 'sauna']), ('boat', 
           ('food', ['fish-food', 'water-eat', 'water-bar', 'water-stay'])]
 def run():
     towns = json.load(open(P('water', 'kg', 'towns.json'), encoding='utf8'))
-    cur = json.load(open(P('water', 'cur', 'curated.json'), encoding='utf8'))['p']
+    cur = __import__('curjson').load(P('water', 'cur', 'curated.json'))['p']
     grid = collections.defaultdict(list)
     for r in cur: grid[(int(r[3] // .5), int(r[4] // .5))].append(r)
     mar = json.load(open(P('water', 'marinas.json'), encoding='utf8')) if os.path.exists(P('water', 'marinas.json')) else []

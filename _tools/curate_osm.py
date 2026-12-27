@@ -389,6 +389,17 @@ def country_text(cn, L, cats, regions):
     s.append('Open a kind of place to see every entry on a map with its facts and what lies around it.')
     return ' '.join(s)
 def mapblock(slugname, label, recs):
+    if len(recs) > 60000:   # 25.0.3: the overview map stays small and fast (GitHub file rule <25 MB): fair pick per 0.25° cell
+        cells = collections.defaultdict(list)
+        for r in recs: cells[(round(r['la'] * 4), round(r['lo'] * 4))].append(r)
+        lists = [v for v in cells.values()]; out = []; k = 0
+        while len(out) < 60000 and lists:
+            nxt = []
+            for v in lists:
+                if k < len(v): out.append(v[k]); nxt.append(v)
+                if len(out) >= 60000: break
+            lists = nxt; k += 1
+        recs = out
     cats = sorted({r['c'] for r in recs})
     def fx(t):  # 24.9.51: facts the result list can filter on (open now, outdoor tables, wheelchair, free, website)
         f = {}
@@ -520,10 +531,9 @@ def run():
                   open(os.path.join(TD, str(a5), '%d.json' % o5), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print('curated tiles: %d' % len(tl5))
     os.makedirs(os.path.join(R, 'water', 'cur'), exist_ok=True)  # compact instance list for the knowledge graph (ODbL)
-    json.dump({'licence': 'OpenStreetMap contributors, ODbL 1.0', 'at': TODAY, 'fields': ['id', 'kind', 'name', 'lat', 'lon', 'cc', 'town', 'region', 'url', 'facts', 'sport', 'flags'],
+    import curjson; curjson.save(os.path.join(R, 'water', 'cur', 'curated.json'), {'licence': 'OpenStreetMap contributors, ODbL 1.0', 'at': TODAY, 'fields': ['id', 'kind', 'name', 'lat', 'lon', 'cc', 'town', 'region', 'url', 'facts', 'sport', 'flags'],
                'p': [[r['id'], r['c'], r['n'], r['la'], r['lo'], r['cc'], r['town'], r['adm'], r['u'], r['facts'], r['t'].get('sport', ''),
-                      ''.join(k for k, tg in (('s', 'shower'), ('t', 'toilets'), ('l', 'lifeguard'), ('w', 'wheelchair'), ('f', 'fee')) if r['t'].get(tg) == 'yes' or (tg == 'lifeguard' and r['t'].get('supervised') == 'yes'))] for r in allr]},
-              open(os.path.join(R, 'water', 'cur', 'curated.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+                      ''.join(k for k, tg in (('s', 'shower'), ('t', 'toilets'), ('l', 'lifeguard'), ('w', 'wheelchair'), ('f', 'fee')) if r['t'].get(tg) == 'yes' or (tg == 'lifeguard' and r['t'].get('supervised') == 'yes'))] for r in allr]})
     json.dump({'built': TODAY, 'places': len(allr), 'countries': len(hub), 'kinds': dict(kinds), 'pages': len(pages)}, open(os.path.join(R, '_tools', 'curated', 'summary.json'), 'w'), indent=1)
     print('curated from OSM: %d places, %d countries, %d pages' % (len(allr), len(hub), len(pages)))
     return {'places': len(allr), 'pages': pages}

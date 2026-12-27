@@ -58,9 +58,13 @@
     window.addEventListener('popstate', function (e) { if (e.state && e.state.id) show(e.state.id, false); });
     q.addEventListener('input', function () { if (N) search(q.value); });
     D.getElementById('gxV').insertAdjacentHTML('beforeend', '<p class="gxH" id="gxLoad">Loading the graph …</p>');
-    fetch('/water/kg/graph.json').then(function (r) { return r.json(); }).then(function (j) {
-      N = j.n; N.forEach(function (n) { if (n[1] === 'A' && n.length === 5) { var pg = n[0].slice(2, n[0].indexOf('.')), k = pg.split('-')[0]; n.push('/atlas/' + pg + '#' + n[0].slice(n[0].indexOf('.') + 1), k === 'hot' ? 'Hot spring' : k.charAt(0).toUpperCase() + k.slice(1), ''); } IDX[n[0]] = n; }); var x = D.getElementById('gxLoad'); if (x) x.remove();
-      var id = new URLSearchParams(location.search).get('id'); if (id && IDX[id]) show(id, false); else if (q.value) search(q.value);
+    function add(L) { L.forEach(function (n) { if (n[1] === 'A' && n.length === 5) { var pg = n[0].slice(2, n[0].indexOf('.')), k = pg.split('-')[0]; n.push('/atlas/' + pg + '#' + n[0].slice(n[0].indexOf('.') + 1), k === 'hot' ? 'Hot spring' : k.charAt(0).toUpperCase() + k.slice(1), ''); } IDX[n[0]] = n; }); }
+    fetch('/water/kg/graph.json?d=' + (D.documentElement.getAttribute('data-built') || Date.now().toString(36).slice(0, -5))).then(function (r) { return r.json(); }).then(function (j) {
+      var more = j.more || []; add(j.n); var all = j.n;
+      return Promise.all(more.map(function (m) { return fetch('/water/kg/' + m + '?d=' + (j.built || '')).then(function (r) { return r.json(); }).catch(function () { return []; }); })).then(function (parts) {
+        parts.forEach(function (L) { add(L); all = all.concat(L); }); N = all; var x = D.getElementById('gxLoad'); if (x) x.remove();
+        var id = new URLSearchParams(location.search).get('id'); if (id && IDX[id]) show(id, false); else if (q.value) search(q.value);
+      });
     }).catch(function () { var x = D.getElementById('gxLoad'); if (x) x.textContent = 'The graph could not be loaded – please try again.'; });
   }
   D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', init) : init();

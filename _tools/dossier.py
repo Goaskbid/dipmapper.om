@@ -146,7 +146,7 @@ class Data:
                     if key in s.vid: continue
                     r = {'k': key, 'la': la, 'lo': lo, 't': t, 'g': grp}; s.venues.append(r); s.vid[key] = r
         s.venG = Grid(s.venues, lambda v: (v['la'], v['lo']))
-        cu = J('water/cur/curated.json', {'p': []}) or {'p': []}
+        cu = __import__('curjson').load(os.path.join(R, 'water', 'cur', 'curated.json'), {'p': []}) or {'p': []}
         s.cur = {r[0]: r for r in cu.get('p', [])}
         s.vpage = {}
         for f in glob.glob(P('curated/fish-food/*.html')) + glob.glob(P('curated/water-bar/*.html')):

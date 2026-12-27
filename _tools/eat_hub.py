@@ -5,7 +5,7 @@ import html, json, os, re, sys
 R = sys.argv[1] if len(sys.argv) > 1 else '.'
 E = lambda s: html.escape(str(s), quote=True)
 def run():
-    try: d = json.load(open(os.path.join(R, 'water', 'cur', 'curated.json'), encoding='utf8'))
+    try: d = __import__('curjson').load(os.path.join(R, 'water', 'cur', 'curated.json'))
     except Exception: print('eat hub: no directory yet'); return 0
     F = d['fields']; rows = [dict(zip(F, p)) for p in d['p'] if p[1] in ('fish-food', 'water-bar')]
     if not rows: print('eat hub: no venues yet'); return 0
