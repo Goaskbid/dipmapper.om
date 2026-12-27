@@ -425,7 +425,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w43598847 · Wet 'n' Wild Gold Coast · waterpark · AU · /curated/waterpark/australia#o-w43598847
 - [ ] w4722483 · Freibad Eschersheim · waterpark · DE · /curated/waterpark/germany#o-w4722483
 - [ ] w51428753 · FehMare Erlebnisbad · waterpark · DE · /curated/waterpark/germany#o-w51428753
-- [ ] w519982488 · Termy Maltańskie · waterpark · PL · /curated/waterpark/poland#o-w519982488
+- [x] w519982488 · Termy Maltańskie · waterpark · PL · /curated/waterpark/poland#o-w519982488
 - [ ] w54176617 · Freizeit- und Erlebnisbad · waterpark · DE · /curated/waterpark/germany#o-w54176617
 - [ ] w591552207 · Ondaland · waterpark · IT · /curated/waterpark/italy#o-w591552207
 - [ ] w612241562 · Panorama Freibad · waterpark · DE · /curated/waterpark/germany#o-w612241562
@@ -579,7 +579,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w481052007 · Fortyseven Baden · pool · CH · /curated/pool/switzerland#o-w481052007
 - [ ] w58811665 · Bondenwald · pool · DE · /curated/pool/germany#o-w58811665
 - [ ] n663869519 · Burlington Bay Horse Ferry · wreck · US · /curated/wreck/united-states#o-n663869519
-- [ ] n663869521 · O.J. Walker · wreck · US · /curated/wreck/united-states#o-n663869521
+- [x] n663869521 · O.J. Walker · wreck · US · /curated/wreck/united-states#o-n663869521
 - [ ] w1230630275 · Poseidon Dive Center · dive-centre · TH · /curated/dive-centre/thailand#o-w1230630275
 - [ ] w1247143458 · Aquacité · dive-centre · FR · /curated/dive-centre/france#o-w1247143458
 - [ ] w729981457 · Praia da Fajã · swim · PT · /curated/swim/portugal#o-w729981457
