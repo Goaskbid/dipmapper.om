@@ -6,7 +6,7 @@
 - [x] pick-dolphin-losinj
 - [x] town-costa-maya
 - [x] town-sharm  (verified, 25.0)
-- [x] wildlife-species-humpback-whale
+- [x] wildlife-species-humpback-whale  (verified, 25.0)
 
 
 
@@ -18,7 +18,7 @@
 - [ ] waterfront-towns
 - [ ] wildlife-calendar
 - [x] fish-restaurants  (verified, 25.0)
-- [ ] house-reef-hotels
+- [x] house-reef-hotels  (verified, 25.0)
 - [ ] marinas
 - [x] water-atlas  (verified, 25.0)
 - [ ] events
@@ -26,7 +26,7 @@
 - [ ] curated__index
 - [ ] swim__cannes
 - [x] swim__villefranche-sur-mer-nice-monaco  (verified, 25.0)
-- [ ] swim__saint-malo
+- [x] swim__saint-malo  (verified, 25.0)
 - [ ] swim__saint-tropez
 - [ ] swim__toulon
 - [ ] swim__bondi
@@ -268,7 +268,7 @@
 - [x] pick-cruise-naeroyfjord  (verified)
 - [x] pick-dive-galapagos  (verified)
 - [x] pick-dive-raja-ampat  (verified, 25.0)
-- [x] pick-dive-tubbataha  (verified)
+- [x] pick-dive-tubbataha  (verified, 25.0)
 - [x] pick-kayak-milford  (verified)
 - [x] pick-snorkel-astrolabe  (verified, 25.0)
 - [x] pick-snorkel-hanifaru  (verified)
