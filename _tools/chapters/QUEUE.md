@@ -1,7 +1,7 @@
 # Chapter queue – top-down, 10 per run. [x] = written and live.
 
 - [x] best-public-aquariums  (verified, 25.0)
-- [x] night-sky
+- [x] night-sky  (verified, 25.0)
 - [x] palma  (verified, 25.0)
 - [x] pick-dolphin-losinj  (verified, 25.0)
 - [x] town-costa-maya
@@ -13,7 +13,7 @@
 ## Activity and place hubs (24.9.78 – first: the hubs, then the biggest swim cities, the fish, the countries)
 - [x] explore  (verified)
 - [x] spots  (verified, 25.0)
-- [ ] diving
+- [x] diving  (verified, 25.0)
 - [x] fishing  (verified, 25.0)
 - [x] waterfront-towns  (verified, 25.0)
 - [ ] wildlife-calendar
@@ -21,7 +21,7 @@
 - [x] house-reef-hotels  (verified, 25.0)
 - [ ] marinas
 - [x] water-atlas  (verified, 25.0)
-- [ ] events
+- [x] events  (verified, 25.0)
 - [x] swim__index  (verified, 25.0)
 - [x] curated__index  (verified, 25.0)
 - [ ] swim__cannes
@@ -271,7 +271,7 @@
 - [x] pick-dive-tubbataha  (verified, 25.0)
 - [x] pick-kayak-milford  (verified)
 - [x] pick-snorkel-astrolabe  (verified, 25.0)
-- [x] pick-snorkel-hanifaru  (verified)
+- [x] pick-snorkel-hanifaru  (verified, 25.0)
 - [x] pick-snorkel-komodo  (verified)
 - [x] pick-snorkel-silfra  (verified)
 - [x] pick-snorkel-wakatobi  (verified)
