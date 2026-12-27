@@ -11,7 +11,7 @@
 
 
 ## Activity and place hubs (24.9.78 – first: the hubs, then the biggest swim cities, the fish, the countries)
-- [x] explore  (verified)
+- [x] explore  (verified, 25.0)
 - [x] spots  (verified, 25.0)
 - [x] diving  (verified, 25.0)
 - [x] fishing  (verified, 25.0)
@@ -19,7 +19,7 @@
 - [ ] wildlife-calendar
 - [x] fish-restaurants  (verified, 25.0)
 - [x] house-reef-hotels  (verified, 25.0)
-- [ ] marinas
+- [x] marinas  (verified, 25.0)
 - [x] water-atlas  (verified, 25.0)
 - [x] events  (verified, 25.0)
 - [x] swim__index  (verified, 25.0)
@@ -27,7 +27,7 @@
 - [ ] swim__cannes
 - [x] swim__villefranche-sur-mer-nice-monaco  (verified, 25.0)
 - [x] swim__saint-malo  (verified, 25.0)
-- [ ] swim__saint-tropez
+- [x] swim__saint-tropez  (verified, 25.0)
 - [ ] swim__toulon
 - [ ] swim__bondi
 - [x] swim__vienna  (verified, 25.0)
@@ -269,7 +269,7 @@
 - [x] pick-dive-galapagos  (verified)
 - [x] pick-dive-raja-ampat  (verified, 25.0)
 - [x] pick-dive-tubbataha  (verified, 25.0)
-- [x] pick-kayak-milford  (verified)
+- [x] pick-kayak-milford  (verified, 25.0)
 - [x] pick-snorkel-astrolabe  (verified, 25.0)
 - [x] pick-snorkel-hanifaru  (verified, 25.0)
 - [x] pick-snorkel-komodo  (verified)
