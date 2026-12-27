@@ -173,7 +173,7 @@ new MutationObserver(function(){if(!t)t=setTimeout(fit,300);}).observe(D.documen
 var k=D.querySelector('.dmMenuIn a[href="/water-know-how"]');if(k&&!D.querySelector('.dmMenuIn a[href="/danger-zones"]')){k.insertAdjacentHTML('afterend','<a href="/danger-zones"><span><b>Danger zones</b><small>Storms, tsunamis, sharks, algae – when and where</small></span></a><a href="/night-sky"><span><b>Night sky</b><small>Dark-sky places, Milky Way months, new moons</small></span></a>');}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',m);else m();new MutationObserver(function(){if(D.querySelector('.dmMenuIn')&&!D.querySelector('.dmMenuIn a[href="/trips"]'))m();}).observe(D.documentElement,{childList:true,subtree:true});})(document);
 /* 24.9.44 – map preview card (loaded on the first marker tap) */
-(function(W,D){var q=null;W.dmPreviewOpen=function(o){if(W.dmPreview)return W.dmPreview.open(o);if(q){q.o=o;return;}q={o:o};var s=D.createElement('script');s.src='/dm-preview.js?v=ef8b24aa89f8';s.onload=function(){if(W.dmPreview&&q)W.dmPreview.open(q.o);q=null;};s.onerror=function(){q=null;};(D.head||D.documentElement).appendChild(s);};})(window,document);
+(function(W,D){var q=null;W.dmPreviewOpen=function(o){if(W.dmPreview)return W.dmPreview.open(o);if(q){q.o=o;return;}q={o:o};var s=D.createElement('script');s.src='/dm-preview.js?v=6965d947cab0';s.onload=function(){if(W.dmPreview&&q)W.dmPreview.open(q.o);q=null;};s.onerror=function(){q=null;};(D.head||D.documentElement).appendChild(s);};})(window,document);
 /* 24.9.45 – section switchers stay in view while scrolling (just under the site header); on phones only when they fit in two rows */
 (function(W,D){function fit(){var h=D.querySelector('header.bar,header.site,header.top,.dmHead,body>header');var hh=h?Math.round(h.getBoundingClientRect().height):60;if(h&&getComputedStyle(h).position!=='sticky'&&getComputedStyle(h).position!=='fixed')hh=0;D.documentElement.style.setProperty('--dmHeadH',hh+'px');var st=null;[].forEach.call(D.querySelectorAll('.dmPlSw'),function(n){n.classList.remove('dmStick','dmStickM');if(!st&&(W.innerWidth<700||n.getBoundingClientRect().height<=150)){n.classList.add('dmStick');if(W.innerWidth<700)n.classList.add('dmStickM');st=n}});var sh=st?st.getBoundingClientRect().height:0;[].forEach.call(D.querySelectorAll('.dmTabs,.dmTabRow'),function(t){t.style.top=st?(hh+sh)+'px':''})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',fit);else fit();W.addEventListener('resize',function(){clearTimeout(W._dmSt);W._dmSt=setTimeout(fit,200)})})(window,document);
@@ -193,7 +193,7 @@ window.DM_TOUR_V='dee8bd66c26b';
 /* 24.9.46 – languages like nestlyzer.com: globe in the header */
 (function(W,D){function go(){if(D.getElementById('dmLangJs'))return;var s=D.createElement('script');s.id='dmLangJs';s.defer=true;s.src='/dm-lang.js?v=e889aa50c99d';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
 /* 24.9.48 – discovery shell: map and results as one system on every page with a map of its places */
-(function(W,D){function go(){if(!D.querySelector('section.dmTabMap')||D.getElementById('dmDiscoJs'))return;var s=D.createElement('script');s.id='dmDiscoJs';s.src='/dm-disco.js?v=1227a22806e7';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
+(function(W,D){function go(){if(!D.querySelector('section.dmTabMap')||D.getElementById('dmDiscoJs'))return;var s=D.createElement('script');s.id='dmDiscoJs';s.src='/dm-disco.js?v=d5d89a647b3d';(D.head||D.documentElement).appendChild(s)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
 /* 24.9.48 – long card grids show the first six on phones, the rest one tap away (nothing removed) */
 (function(W,D){function go(){if(W.innerWidth>700)return;[].forEach.call(D.querySelectorAll('.rgDest,.gdHub,.hxG'),function(g){var k=[].slice.call(g.children);if(k.length<=7||g.__cl)return;g.__cl=1;k.slice(6).forEach(function(c){c.classList.add('dmClampH')});var b=D.createElement('button');b.type='button';b.className='dmClampB';b.textContent='Show all '+k.length;b.onclick=function(){k.forEach(function(c){c.classList.remove('dmClampH')});b.remove()};g.insertAdjacentElement('afterend',b)})}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()})(window,document);
 
@@ -380,7 +380,7 @@ var n=+(g(K+'_n')||0);if(n>=3){s(K,'done');return}
 function ic(i){return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+i+'"/></svg>'}
 function start(){
  if(/^\/trips/.test(location.pathname))return;
- var tabs=D.querySelector('.dmTabs,[role=tablist],[data-dm-section],.dmTabP'),hub=D.querySelector('.dmTabMap'),trip=D.querySelector('.dsrTrip,.dmTrip,[data-trip-items]');
+ var hub=D.querySelector('.dmTabMap'),tabs=D.querySelector('.dmTabs,.dmTabP')||(!hub&&D.querySelector('[role=tablist],[data-dm-section]')),trip=D.querySelector('.dsrTrip,.dmTrip,[data-trip-items]');
  var st=tabs?[['tab','Pick a tab','Overview, Things to do, Food, Conditions'],['map','Rest on a place','the map zooms to it (tap on a phone)'],['trip','Add to my trip','plan days and share with friends']]
   :hub?[['filter','Filter or search the list','by kind, season or name'],['map','Rest on a card','the map zooms to it (tap on a phone)'],['trip','Add to my trip','plan days and share with friends']]
   :[['search','Search any place or activity','the magnifier at the top'],['map','Open the live map','see what is around you'],['trip','Add to my trip','plan days and share with friends']];
@@ -411,7 +411,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else st
 (function(){var D=document;if(D.getElementById('hForm'))return;
 function go(){var m=D.querySelector('main');if(!m||D.querySelector('.dmOnt'))return;
 function ic(i){return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-'+i+'"/></svg>'}
-var A=[['swim','Swim','/spots?act=swim','#0891b2'],['kayak','Paddle','/spots?act=paddle','#ea580c'],['mask','Dive & snorkel','/spots?act=dive','#4338ca'],['boat','Sail','/sailing-explorer','#1e40af'],['ship','Boat trips','/spots?act=boat','#0f766e'],['spa','Warm water','/spots?act=special','#a35a14'],
+var A=[['swim','Where to swim','/swim/','#0891b2'],['wave','Swim map','/spots?act=swim','#0e7490'],['kayak','Paddle','/spots?act=paddle','#ea580c'],['mask','Dive & snorkel','/spots?act=dive','#4338ca'],['boat','Sail','/sailing-explorer','#1e40af'],['ship','Boat trips','/spots?act=boat','#0f766e'],['spa','Warm water','/spots?act=special','#a35a14'],
  ['binoculars','Swim with wildlife','/wildlife-encounters','#6741d9'],['moon','Night sky','/night-sky','#1c2a5e'],['calendar','In season now','/explore','#2b8a3e'],['city','Destinations','/waterfront-towns','#0b6e7f'],['map','Countries','/curated/','#475569'],['suitcase','Your trips','/trips','#c2410c']];
 var here=location.pathname.replace(/\.html$/,'');
 var s=D.createElement('nav');s.className='dmOnt';s.setAttribute('aria-label','Explore DipMapper');
@@ -550,7 +550,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go()}
 (function(){var D=document,W=window;function go(){var s=D.querySelector('.dmPlSw'),g=D.querySelector('.dmTabMap .dxGrid');if(!s||!g)return;
  if(W.innerWidth>=1280){if(s.parentNode!==g){s.__home=s.__home||{p:s.parentNode,n:s.nextSibling};g.insertBefore(s,g.firstChild);g.classList.add('dxGridSw')}}
  else if(s.__home&&s.parentNode===g){s.__home.p.insertBefore(s,s.__home.n);g.classList.remove('dxGridSw')}}
- if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();W.addEventListener('load',function(){setTimeout(go,300)});W.addEventListener('resize',go);D.addEventListener('dm:tm-ready',function(){setTimeout(go,0)});var n=0,iv=setInterval(function(){go();if(++n>40||D.querySelector('.dxGridSw'))clearInterval(iv)},300)})();
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();W.addEventListener('load',function(){setTimeout(go,300)});W.addEventListener('resize',go);D.addEventListener('dm:tm-ready',function(){setTimeout(go,0)});function poll(){var n=0,iv=setInterval(function(){go();if(++n>40||D.querySelector('.dxGridSw'))clearInterval(iv)},300)}poll();D.addEventListener('dm:swap',poll)})();
 /* 24.9.70: a live section that found nothing does not keep its space – after 15 s, a box that still only says "Loading …" folds away */
 (function(){var D=document;setTimeout(function(){[].forEach.call(D.querySelectorAll('main section.dmKG,main section.dmBio,main section.dmDip,main section.dmSee,main .btl'),function(s){var t=s.textContent.replace(/\s+/g,' ');if(/Loading[^.]*…|Loading[^.]*\.\.\./.test(t)&&t.length<260)s.style.display='none'})},15000)})();
 
@@ -631,3 +631,38 @@ var m;try{m=new maplibregl.Map({container:el,style:'https://tiles.openfreemap.or
 m.on('load',function(){fetch('https://api.gbif.org/v1/species/match?name='+encodeURIComponent(a.dataset.sci||a.dataset.n)).then(function(r){return r.json()}).then(function(j){var k=j&&(j.usageKey||j.speciesKey);if(!k)return;m.addSource('gbif',{type:'raster',tileSize:512,tiles:['https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@2x.png?taxonKey='+k+'&bin=hex&hexPerTile=60&style=purpleYellow.poly&srs=EPSG:3857'],attribution:'Occurrences: <a href="https://www.gbif.org/species/'+k+'" target="_blank" rel="noopener">GBIF</a> (CC BY 4.0)'});m.addLayer({id:'gbif',type:'raster',source:'gbif',paint:{'raster-opacity':.75}})}).catch(function(){});
 var b=new maplibregl.LngLatBounds();pins.forEach(function(p){var e=D.createElement('a');e.className='fiPin';e.href=p[3];e.title=p[0];new maplibregl.Marker({element:e}).setLngLat([p[2],p[1]]).addTo(m);b.extend([p[2],p[1]])});if(pins.length>1)m.fitBounds(b,{padding:50,maxZoom:4,duration:0});else if(pins.length)m.jumpTo({center:[pins[0][2],pins[0][1]],zoom:2.2})})})},{rootMargin:'300px'});io.observe(el)}
 function scan(){[].forEach.call(D.querySelectorAll('aside.fiMap'),up)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',scan);else scan()})(window,document);
+
+/* 24.9.78 (1) the Places switch (Beach towns · Fish & bars · Reef hotels · Islands) changes the page in place – same map
+   frame, new places – instead of a full reload; back and forward work, and the address stays the real page.
+   (2) a link to one place (#o-…, #id) always lands on that place: its tab opens, a collapsed list shows it, it is
+   scrolled to the middle of the screen and lights up. */
+(function(W,D){
+function land(id){if(!id)return;var el=D.getElementById(decodeURIComponent(id));if(!el)return;
+ var p=el.closest('[role=tabpanel]');if(p&&p.hidden){var b=D.querySelector('[role=tab][aria-controls="'+p.id+'"]');if(b)b.click()}
+ for(var a=el;a&&a!==D.body;a=a.parentElement){if(a.hidden&&!a.matches('[role=tabpanel]'))a.hidden=false;if(a.tagName==='DETAILS')a.open=true}
+ if(el.hidden)el.hidden=false;
+ setTimeout(function(){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('dmHit');setTimeout(function(){el.classList.remove('dmHit')},2600)},350)}
+function fromHash(){var h=location.hash.slice(1);if(h&&h.length<120&&!/^tab-/.test(h)){land(h);setTimeout(function(){land(h)},1800)}}
+if(D.readyState==='complete')fromHash();else W.addEventListener('load',fromHash);W.addEventListener('hashchange',fromHash);
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||e.defaultPrevented)return;var u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.hash){var t=D.getElementById(decodeURIComponent(u.hash.slice(1)));if(t){e.preventDefault();history.pushState(null,'',u.hash);land(u.hash.slice(1))}}});
+var BUSY=0;function swap(url,push){if(BUSY)return;BUSY=1;var main=D.querySelector('main');if(!main){location.href=url;return}main.classList.add('dmSwapping');
+ fetch(url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var doc=new DOMParser().parseFromString(t,'text/html'),nm=doc.querySelector('main');if(!nm)throw 0;
+  var keep=window.scrollY;main.className=nm.className;main.innerHTML=nm.innerHTML;D.title=doc.title;var hero=D.querySelector('section.thero h1'),nh=doc.querySelector('section.thero h1');if(hero&&nh)hero.textContent=nh.textContent;
+  if(push)history.pushState({dmSwap:1},'',url);window.scrollTo(0,keep);
+  try{W.dmPlaceRun&&W.dmPlaceRun()}catch(e){}try{W.dmDiscoRun&&W.dmDiscoRun()}catch(e){}try{D.dispatchEvent(new Event('dm:swap'))}catch(e){}
+  main.classList.remove('dmSwapping');BUSY=0}).catch(function(){BUSY=0;location.href=url})}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('nav.dmPlSw a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();
+ [].forEach.call(a.parentNode.querySelectorAll('a'),function(x){x.classList.toggle('on',x===a);if(x===a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});swap(u.pathname,true)});
+W.addEventListener('popstate',function(e){if(D.querySelector('nav.dmPlSw'))swap(location.pathname,false)});
+})(window,document);
+
+/* 25.0 – no standard pills anywhere: any rounded-end control (badge, chip, button) gets DipMapper's leaf shape, the same
+   one the cards use – asymmetric corners, never a capsule. Round icon buttons stay round. */
+(function(W,D){function un(root){[].forEach.call((root||D).querySelectorAll('main a,main button,main span,main label,main small,main b,main em,main i'),function(e){if(e.__lf)return;var r=e.getBoundingClientRect();if(r.height<14||r.height>56||r.width<r.height*1.5)return;var c=getComputedStyle(e),rd=parseFloat(c.borderTopLeftRadius);if(rd<r.height/2-1||parseFloat(c.borderBottomRightRadius)<r.height/2-1)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.borderTopStyle==='none'&&c.backgroundImage==='none')return;e.__lf=1;var k=Math.min(14,Math.round(r.height*.42));e.style.setProperty('border-radius',k+'px '+Math.max(3,Math.round(k/3.5))+'px','important')})}
+function go(){un();setTimeout(un,1500);setTimeout(un,4000);setTimeout(un,9000)}if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();D.addEventListener('dm:swap',go);D.addEventListener('click',function(){setTimeout(un,600)})})(window,document);
+
+/* 25.0 a place page without a photo shows the place itself from space, not an empty icon box */
+(function(W,D){function go(){var h=D.querySelector('main>.dmSpHero');if(!h||h.__sat)return;var bg=getComputedStyle(h).backgroundImage;if((bg&&bg!=='none'&&/url\(/.test(bg))||h.querySelector('img:not(.fl)'))return;var s=D.querySelector('[data-la][data-lo]');if(!s)return;var la=+s.dataset.la,lo=+s.dataset.lo;if(!isFinite(la)||!isFinite(lo)||(!la&&!lo))return;h.__sat=1;
+var z=14,n=Math.pow(2,z),x=(lo+180)/360*n,r=la*Math.PI/180,y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,tx=Math.floor(x),ty=Math.floor(y),fx=(x-tx)*256,fy=(y-ty)*256,im='';for(var dy=-1;dy<=1;dy++)for(var dx=-2;dx<=2;dx++)im+='<img src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/'+z+'/'+((ty+dy+n)%n)+'/'+((tx+dx+n)%n)+'.jpg" alt="" loading="lazy" style="left:'+((dx+2)*256)+'px;top:'+((dy+1)*256)+'px">';
+var w=D.createElement('div');w.className='g3Sat';w.innerHTML='<div class="g3SatT" style="width:1280px;transform:translate(calc(-'+Math.round(512+fx)+'px + 50%),calc(-'+Math.round(256+fy)+'px + 50%))">'+im+'</div><i class="g3SatP"></i><a class="g3SatC" href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX · CC BY 4.0</a>';[].forEach.call(h.children,function(c){c.style.display='none'});h.appendChild(w)}
+W.addEventListener('load',function(){setTimeout(go,5000)})})(window,document);

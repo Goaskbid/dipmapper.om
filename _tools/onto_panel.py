@@ -20,13 +20,19 @@ def km(a, b, c, d):
     p = math.pi / 180; x = math.sin((c - a) * p / 2); y = math.sin((d - b) * p / 2)
     return 12742 * math.asin(math.sqrt(x * x + math.cos(a * p) * math.cos(c * p) * y * y))
 
+WHY = [(r'bath|bathing|beach|lido|swim', 'a swim stop'), (r'pool', 'for a rainy day'), (r'thermal|spa|sauna', 'warm up after the water'), (r'restaurant|seafood|fish', 'lunch by the water'),
+       (r'bar|cafe|café', 'a drink with a view'), (r'ferry|pier|boat', 'see it from the water'), (r'rental|hire', 'take a boat out'), (r'marina|harbour|sailing', 'boats and sailing'),
+       (r'island', 'a boat trip out'), (r'waterfall|viewpoint|castle|lighthouse', 'a walk with a view'), (r'stay|hotel', 'a bed by the water'), (r'dive|snorkel|wreck', 'under water'), (r'kite|surf|wind', 'wind and waves')]
 def rel(n, d):
     dd = '%d m' % round(d * 1000) if d < 1 else ('%.1f km' % d if d < 10 else '%d km' % round(d))
     t = n[1]
     if t == 'W': return 'wildlife within reach · %s%s' % (dd, (' · best ' + ' '.join(MN[m - 1] for m in n[8][:3])) if len(n) > 8 and n[8] else '')
     if t == 'R': return 'Ramsar wetland · ' + dd
     if t == 'E': return 'event%s · %s' % ((' · ' + n[6]) if n[6] else '', dd)
-    if t == 'P': return '%s · %s' % (n[6] or 'water place', dd)
+    if t == 'P':
+        k = (n[6] or 'water place'); kl = k.lower()
+        why = next((w for rx, w in WHY if re.search(rx, kl)), '')
+        return '%s · %s%s' % (k, dd, (' – ' + why) if why else '')
     if t == 'A':
         k = n[0][2:].split('.')[0]; k = re.sub(r'-[a-z-]+$', '', k) if not k.startswith('hot-spring') else 'hot spring'
         return '%s in the water atlas · %s' % (k.replace('-', ' '), dd)
@@ -55,6 +61,10 @@ def panel(c, grid):
                 if n is c or n[0] == c[0]: continue
                 d = km(la, lo, n[3], n[4])
                 if d <= REACH[n[1]] and url(n) and url(n).split('#')[0] != (c[5] if len(c) > 5 else '').split('#')[0]: cand.append((d, n))
+    # 24.9.78: only what makes a day of it – no schools, offices or clubs' addresses, at most a few plain water places
+    JUNK = re.compile(r'(?i)hochschule|universit|school|schule|college|institut|office|amt\b|verwaltung|hospital|klinik|association|verein|parking|parkplatz|camping office')
+    _me = (c[2] or '').lower()
+    cand = [(d, n) for d, n in cand if not JUNK.search(n[2] or '') and not ((n[2] or '').lower() in _me or _me in (n[2] or '').lower())]
     if len(cand) < 3: return ''
     cand.sort(key=lambda x: x[0])
     cnt = collections.Counter(n[1] for d, n in cand)
@@ -63,7 +73,7 @@ def panel(c, grid):
         for d, n in cand:
             if n[1] != t: continue
             key = n[1] + (str(n[8]) if n[1] == 'P' and len(n) > 8 else n[0][2:].split('-')[0] if n[1] == 'A' else '')
-            if per[key] >= (3 if t == 'P' else 2) or n[2] in seen: continue
+            if per[key] >= (2 if t == 'P' else 3) or n[2] in seen or (t == 'P' and sum(1 for _, z in pick if z[1] == 'P') >= 4): continue
             per[key] += 1; seen.add(n[2]); pick.append((d, n))
     pick = pick[:12]
     if len(pick) < 3: return ''
@@ -125,9 +135,9 @@ def panel(c, grid):
         t, TY[t][2], TY[t][3], cnt[t], TY[t][0] if cnt[t] == 1 else TY[t][1]) for t in ORDER if cnt[t])
     cards = ''.join('<a class="onR" href="%s" data-i="%d" data-t="%s" data-la="%.5f" data-lo="%.5f" data-k="%s" data-ic="%s" style="--c:%s"><i>%d</i><span><b>%s</b><small>%s</small></span></a>' % (
         E(url(n)), i, n[1], n[3], n[4], E(TY[n[1]][0]), TY[n[1]][3], TY[n[1]][2], i, E(n[2]), E(rel(n, d))) for x, y, d, n, i in nodes)
-    return ('<!--dmOnto--><section class="dmOnto" data-dm-section="Overview" aria-labelledby="onH"><span class="onKk">Ontology</span><h2 id="onH">How %s connects</h2>'
-            '<p class="onP">Everything in DipMapper is linked by place and season. Within reach of here: %s.</p><div class="onLeg">%s</div>'
-            '<div class="onW">%s<div class="onRs">%s</div></div><p class="onS">From the DipMapper knowledge graph – <a href="/graph?id=%s">explore every link</a>.</p></section><!--/dmOnto-->') % (
+    return ('<!--dmOnto--><section class="dmOnto" data-dm-section="Overview" aria-labelledby="onH"><span class="onKk">Around here</span><h2 id="onH">Make a day of it around %s</h2>'
+            '<p class="onP">What goes with it, nearest first, and why each one fits – tap one to see it. Within reach: %s.</p><div class="onLeg">%s</div>'
+            '<div class="onW">%s<div class="onRs">%s</div></div><p class="onS"><a href="/graph?id=%s">Everything linked to this place</a></p></section><!--/dmOnto-->') % (
         E(c[2]), ', '.join('%d %s' % (cnt[t], (TY[t][0] if cnt[t] == 1 else TY[t][1]).lower()) for t in ORDER if cnt[t]), leg, ''.join(sv), cards, E(c[0]))
 
 def run():

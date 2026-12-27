@@ -167,7 +167,7 @@ def p_fishwaters(O, pts, seed):
     if not got: return ''
     ws = list(got.values())[:4]
     return alt(seed, 'Anglers have their own map here: %s.', 'For fishing, the waters we describe are %s.') % join([O.a(w[1], w[0]) for w in ws])
-def p_day(O, pts, cc, seed):
+def p_day(O, pts, cc, seed, me=''):
     """A day here, put together from real names and times: something for the morning, a lunch, an afternoon place, sunset and the evening."""
     D = DS.D
     c = collections.Counter(); ex = {}
@@ -177,7 +177,7 @@ def p_day(O, pts, cc, seed):
     base = ex[c.most_common(1)[0][0]] if c else None
     la, lo = (base[3], base[4]) if base else centroid(pts)
     if not cc: cc = D.cc(la, lo)
-    near = [p for d, p in D.plG.near(la, lo, 25, 12)]
+    near = [p for d, p in D.plG.near(la, lo, 25, 12) if not (me and (p['n'].lower() in me.lower() or me.lower() in p['n'].lower()))]   # 24.9.78: never the page's own place
     if len(near) < 2: return ''
     mo = [p for p in near if re.search(r'(?i)swim|beach|snorkel|dive|kayak|paddl|sup|surf|kite|boat|rafting|lido', p['a'])]
     af = [p for p in near if p not in mo[:1] and re.search(r'(?i)cruise|ferry|thermal|spa|waterfall|aquarium|whale|seal|bird|wildlife|museum|lake|park', p['a'])]
@@ -420,7 +420,7 @@ def point_story(O, f, s, title, la, lo, name):
     rl = [TX(x) for x in re.findall(r'<p[^>]*>(.*?)</p>', (re.search(r'id="(?:h-)?rules".*?(?=<h2|$)', s, re.S) or [''])[0][:6000], re.S) if len(TX(x)) > 50][:2]
     if rl: paras.append(('Rules', E(' '.join(first_sentence(x, 300) for x in rl))))
     paras.append(('Getting there', E(p_arrival(O, la, lo, 0, seed, name))))
-    paras.append(('A day here', p_day(O, pts, cc, seed)))
+    paras.append(('A day here', p_day(O, pts, cc, seed, name)))
     paras.append(('The water', p_water(O, pts, seed)))
     paras.append(('Activities', p_activities(O, pts, seed)))
     paras.append(('Wildlife', p_wildlife(O, pts, seed)))

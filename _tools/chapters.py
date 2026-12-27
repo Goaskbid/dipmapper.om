@@ -8,7 +8,7 @@ R = sys.argv[1] if len(sys.argv) > 1 else '.'
 def run():
     ch = []
     for f in sorted(glob.glob(os.path.join(R, '_tools', 'chapters', '*.html'))):
-        page = os.path.join(R, os.path.basename(f))
+        page = os.path.join(R, os.path.basename(f).replace('__', '/'))   # 24.9.78: 'swim__berlin.html' is the chapter of swim/berlin.html
         if not os.path.exists(page): page = os.path.join(R, 'p', os.path.basename(f))   # 24.9.70: the Top 200 pages live under /p/
         if not os.path.exists(page): continue
         body = open(f, encoding='utf8').read().strip()
@@ -21,7 +21,17 @@ def run():
             if s2 != s: open(page, 'w', encoding='utf8').write(s2); ch.append(os.path.relpath(page, R))
             continue
         m = re.search(r'<section class="tbox[^"]*"[^>]*>(?:(?!</section>).)*?(?:At a glance|Beaches and water)', s2, re.S) or re.search(r'<section class="tbox', s2) or re.search(r'<section class="dCondBox', s2) or re.search(r'</main>', s2)
-        if not m: continue
+        if not m:   # 24.9.78: hub pages without boxes – the chapter follows the first block of the page (its map or list)
+            m0 = re.search(r'<main[^>]*>', s2)
+            if not m0: continue
+            ld = re.search(r'<p class="lede">.*?</p>', s2[m0.end():], re.S)
+            if ld: k = m0.end() + ld.end()
+            elif '<!--dmXstatic-->' in s2: k = s2.find('<!--dmXstatic-->')
+            elif '</main>' in s2: k = s2.find('</main>')
+            else: continue
+            s2 = s2[:k] + blk + s2[k:]
+            if s2 != s: open(page, 'w', encoding='utf8').write(s2); ch.append(os.path.relpath(page, R))
+            continue
         k = m.start()
         for mk in re.finditer(r'<!--(dm-[a-z]+)-->', s2[:k]):   # never inside another generator's block
             if s2.find('<!--/%s-->' % mk.group(1), mk.end()) >= k: k = mk.start(); break

@@ -1,6 +1,6 @@
 # DipMapper chapter standard (the "Baedeker of water")
 
-Every page gets one hand-written chapter in `_tools/chapters/<page-file-name>.html` (same name as the page, e.g. `town-nice.html`).
+Every page gets one hand-written chapter in `_tools/chapters/<page-file-name>.html` (same name as the page, e.g. `town-nice.html`; a page in a folder uses `__` for the slash, e.g. `swim__berlin.html` for swim/berlin.html, `fish__wahoo.html`, `curated__spain.html`).
 `python3 _tools/chapters.py .` puts it into the page (Overview tab, between `<!--dm-chapter-->` markers). The nightly refresh does the same.
 
 ## What a chapter is
@@ -19,3 +19,10 @@ Every page gets one hand-written chapter in `_tools/chapters/<page-file-name>.ht
 
 ## Order (QUEUE.md)
 Work top-down through QUEUE.md; mark each finished page with [x]. Ten chapters per run, each checked, then release.
+
+## Hubs and activities (24.9.78)
+Activity hubs (Things to do, the live map, sailing, kite, surf, diving, fishing, sea life, places) get a chapter that reads like
+the opening of a good guidebook section: what the activity is like around the world, the great regions and seasons, how to
+choose a place, what to know before you go and how the page helps. City swim pages (swim/<city>) get the story of swimming in
+that city: its lake, river or sea, the historic baths, the swimming culture, water quality and the season – checked like every
+other chapter.

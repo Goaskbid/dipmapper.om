@@ -185,5 +185,6 @@ window.dmTabData = window.dmTabData || function (box) {
     }).catch(function () {});
   }
   function run() { [].forEach.call(D.querySelectorAll('section.dmTabMap'), shell); }
+  W.dmDiscoRun = run;
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
 })(window, document);

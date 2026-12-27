@@ -94,7 +94,16 @@
     } else add(el);
   });
   var counts = {}; blocks.forEach(function (b) { counts[b.group] = (counts[b.group] || 0) + 1; });
+  /* 24.9.78: one tab vocabulary on every page – Overview · What to do · Conditions · Around · Rules · Sources – in that order;
+     the sections keep their own names inside, only the tab labels and their order are shared */
+  var SHOW = {'Things to do': 'What to do', 'Fishing': 'What to do', 'Fish & methods': 'What to do', 'Fish guides': 'What to do', 'Fish': 'What to do', 'Watching well': 'What to do', 'Spots & hotels': 'What to do', 'Species guides': 'What to do',
+    'When & what': 'Overview', 'Calendar': 'Overview', 'Map & conditions': 'Conditions', 'Nearby': 'Around', 'Where': 'Around', 'Waters': 'Around', 'Where & when': 'Around', 'Food & services': 'Around', 'Nearby & sources': 'Around',
+    'Waters & rules': 'Rules', 'Safety': 'Rules', 'More': 'Sources'};
+  var RANK = ['Overview', 'What to do', 'Conditions', 'Around', 'Rules', 'Sources'];
+  function shown(g) { return SHOW[g] || g; }
   var order = orderByKind[kind].filter(function (g) { return counts[g]; });
+  var _seen = {}; order.forEach(function (g) { _seen[shown(g)] = (_seen[shown(g)] || 0) + 1; });
+  if (!Object.keys(_seen).some(function (k) { return _seen[k] > 1; })) order.sort(function (a, b) { return RANK.indexOf(shown(a)) - RANK.indexOf(shown(b)); }); else shown = function (g) { return g; };
   if (order.length < 2) return;
   main.dataset.dmTabsReady = '1';
   var bar = D.createElement('div'); bar.className = 'dmTabs'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Page sections');
@@ -105,7 +114,7 @@
   order.forEach(function (g) {
     var id = availableId('tab-' + g.toLowerCase().replace(/[^a-z]+/g, '-'));
     var p = D.createElement('section'); p.id = id; p.className = 'dmTabP'; p.setAttribute('role', 'tabpanel'); p.tabIndex = 0;
-    var b = D.createElement('button'); b.type = 'button'; b.id = id + '-b'; b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + (TIC[g] || 'compass') + '"/></svg><span>' + g.replace(/&/g, '&amp;') + '</span>'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', id); p.setAttribute('aria-labelledby', b.id);
+    var b = D.createElement('button'); b.type = 'button'; b.id = id + '-b'; b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + ({'Overview': 'compass', 'What to do': 'star', 'Conditions': 'wind', 'Around': 'pin', 'Rules': 'shield', 'Sources': 'book'}[shown(g)] || TIC[g] || 'compass') + '"/></svg><span>' + shown(g).replace(/&/g, '&amp;') + '</span>'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', id); p.setAttribute('aria-labelledby', b.id);
     panels[g] = p; buttons[g] = b; bar.appendChild(b);
     var wrappers = new Map();
     blocks.filter(function (x) { return x.group === g; }).forEach(function (x) {

@@ -652,7 +652,7 @@ def baedeker(o):
         global _ONTO
         if '_ONTO' not in globals() or _ONTO is None: _ONTO = SA.Onto()
         pts = [(la, lo)]; seed = n + (o.get('a') or '')
-        ex = [('A day here', SA.p_day(_ONTO, pts, o.get('cc'), seed)), ('Activities', SA.p_activities(_ONTO, pts, seed, {o.get('url'), o.get('u'), n})), ('Wildlife', SA.p_wildlife(_ONTO, pts, seed)), ('Fishing', SA.p_fishwaters(_ONTO, pts, seed)), ('Risks', SA.p_risks(_ONTO, pts, seed))]
+        ex = [('A day here', SA.p_day(_ONTO, pts, o.get('cc'), seed, n)), ('Activities', SA.p_activities(_ONTO, pts, seed, {o.get('url'), o.get('u'), n})), ('Wildlife', SA.p_wildlife(_ONTO, pts, seed)), ('Fishing', SA.p_fishwaters(_ONTO, pts, seed)), ('Risks', SA.p_risks(_ONTO, pts, seed))]
         base += ''.join('<p><b class="dsrLead">%s.</b> %s</p>' % (E(h), t) for h, t in ex if t)
     except Exception as e: print('baedeker extras:', str(e)[:80])
     return base

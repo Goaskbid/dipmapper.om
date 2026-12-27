@@ -638,6 +638,7 @@ window.dmTabData = window.dmTabData || function (box) {
     var toc = D.querySelector('.dmIdToc'); if (toc) ord.forEach(function (sc) { var h = sc.querySelector('h3'); var l = h && toc.querySelector('a[href="#' + h.id + '"]'); if (l) toc.appendChild(l); });
   }
   function run() { months(); minis(); tabMaps(); selRow(); hotels(); fishWxAll(); destBox(); try { eatTowns(); richPicks(); wikiStory(); prePhotoCards(); vizCards(); vizTables(); vizLists(); } catch (e) {} }
+  W.dmPlaceRun = run;   // 24.9.78: re-run after a page part is swapped in place
   W.addEventListener('load', function () { setTimeout(function () { try { vizCards(); } catch (e) {} }, 6000); });
   /* 24.9.37: every experience page links into the knowledge graph */
   (function () { var m = /^\/pick\/([a-z0-9-]+)/.exec(location.pathname), main = D.querySelector('main'); if (!m || !main || D.querySelector('.kgGx')) return;
