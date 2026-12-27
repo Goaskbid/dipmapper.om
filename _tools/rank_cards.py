@@ -37,7 +37,7 @@ def rank_block(block, cls):
     return block[:first] + ''.join(out) + block[last:], n
 def run():
     tot = 0; pages = 0
-    for f in sorted(glob.glob(os.path.join(R, 'curated', '*.html'))) + [os.path.join(R, 'fish-restaurants.html')]:
+    for f in sorted(glob.glob(os.path.join(R, 'curated', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html'))) + [os.path.join(R, 'fish-restaurants.html')]:
         if not os.path.exists(f): continue
         s = open(f, encoding='utf8').read(); t = s
         t = re.sub(r'<span class="rkN"[^>]*>#\d+</span>', '', t)

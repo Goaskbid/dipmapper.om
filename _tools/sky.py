@@ -183,7 +183,10 @@ def sky_chapter(tk, town, s):
         e['k'], ' hi' if e.get('hi') else '', E(ds(dt.date.fromisoformat(e['d'][:10]))),
         E(e['txt']), (' · <i>%s</i>' % E(e['when'])) if e.get('when') and e['k'] in ('lunar', 'solar') else '') for e in nxt)
     mw = s.get('mw')
-    mw_txt = ('The core of the Milky Way – the bright, dusty heart of our galaxy – climbs to about %d° above the southern horizon here. It is best seen on moonless nights from %s to %s, late in the evening early in the season and soon after dark towards its end.' % (s['mw_alt'], MN[mw[0] - 1], MN[mw[-1] - 1])) if mw else ('The galactic core stays very low or below the horizon at this latitude, so the summer Milky Way is a faint band rather than the bright core seen further south.')
+    try:
+        import skyglow; _lv, _tn = skyglow.level(s.get('la', 0), s.get('lo', 0)) if s.get('la') is not None else ('dark', None)
+    except Exception: _lv, _tn = 'dark', None
+    mw_txt = ('The core of the Milky Way climbs high enough here from %s to %s, but the lights of %s wash it out – drive half an hour away from the towns on a moonless night to see it.' % (MN[mw[0] - 1], MN[mw[-1] - 1], E(_tn or 'the towns'))) if mw and _lv == 'bright' else ('The core of the Milky Way – the bright, dusty heart of our galaxy – climbs to about %d° above the southern horizon here. It is best seen on moonless nights from %s to %s, late in the evening early in the season and soon after dark towards its end.' % (s['mw_alt'], MN[mw[0] - 1], MN[mw[-1] - 1])) if mw else ('The galactic core stays very low or below the horizon at this latitude, so the summer Milky Way is a faint band rather than the bright core seen further south.')
     au = {'frequent': 'Aurora is frequent: on clear, dark nights from September to March the northern lights appear most weeks.',
           'regular': 'Aurora is a regular sight in the dark season (September to March) when the Sun is active.',
           'occasional': 'Aurora reaches this far only during strong geomagnetic storms – a few nights a year, more often around solar maximum.',

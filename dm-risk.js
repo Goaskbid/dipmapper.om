@@ -43,6 +43,7 @@
     ['algae', 'Sargassum seaweed – Caribbean', [[10, -90, 27, -59]], [4, 5, 6, 7, 8, 9], [6, 7], 'Rotting sargassum piles up on beaches and smells of rotten eggs. Pick a beach facing away from the swell or check local reports.', 'USF Optical Oceanography Lab', 'https://optics.marine.usf.edu/projects/SaWS.html'],
     ['croc', 'Saltwater crocodiles – northern Australia', [[-20, 121, -10, 146]], ALL, [], 'Estuarine crocodiles live in rivers, estuaries and along beaches. Never swim where signs warn – be Crocwise.', 'Queensland Government – Be Crocwise', 'https://www.qld.gov.au/environment/plants-animals/animals/crocodiles']
   ];
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   function inBox(la, lo, b) { return la >= b[0] && la <= b[2] && lo >= b[1] && lo <= b[3]; }
@@ -139,7 +140,8 @@
     var m = new Date().getMonth() + 1, fs = [];
     R.forEach(function (r) {
       if ((r[0] === 'storm' || r[0] === 'algae') && r[3].indexOf(m) < 0) return;
-      r[2].forEach(function (b) { fs.push({type: 'Feature', properties: {k: r[0], c: C[r[0]], n: r[1]}, geometry: {type: 'Polygon', coordinates: [[[b[1], b[0]], [b[3], b[0]], [b[3], b[2]], [b[1], b[2]], [b[1], b[0]]]]}}); });
+      var mt = (r[3].length >= 12 ? 'All year' : MN[r[3][0] - 1] + '–' + MN[r[3][r[3].length - 1] - 1]) + (r[4] && r[4].length && r[3].length < 12 ? ' · peak ' + MN[r[4][0] - 1] + (r[4].length > 1 ? '–' + MN[r[4][r[4].length - 1] - 1] : '') : '');
+      r[2].forEach(function (b) { fs.push({type: 'Feature', properties: {k: r[0], c: C[r[0]], n: r[1], mt: mt, w: r[5], sn: r[6], su: r[7]}, geometry: {type: 'Polygon', coordinates: [[[b[1], b[0]], [b[3], b[0]], [b[3], b[2]], [b[1], b[2]], [b[1], b[0]]]]}}); });
     });
     return {type: 'FeatureCollection', features: fs};
   }
@@ -151,6 +153,14 @@
         m.addSource('dmRisk', {type: 'geojson', data: fc()});
         m.addLayer({id: 'dmRiskF', type: 'fill', source: 'dmRisk', paint: {'fill-color': ['get', 'c'], 'fill-opacity': 0.07}});
         m.addLayer({id: 'dmRiskL', type: 'line', source: 'dmRisk', paint: {'line-color': ['get', 'c'], 'line-width': 1.4, 'line-dasharray': [3, 2], 'line-opacity': 0.75}});
+        /* 24.9.78: every hazard zone says what it is and when – name and main months on the map, the full note on a tap */
+        m.addLayer({id: 'dmRiskT', type: 'symbol', source: 'dmRisk', layout: {'text-field': ['format', ['get', 'n'], {'font-scale': 1}, '\n', {}, ['get', 'mt'], {'font-scale': 0.9}], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 2, 10, 6, 13], 'text-max-width': 14, 'symbol-placement': 'point', 'text-allow-overlap': false, 'text-padding': 8}, paint: {'text-color': ['get', 'c'], 'text-halo-color': 'rgba(255,255,255,.92)', 'text-halo-width': 1.6}});
+        m.on('click', 'dmRiskF', function (e) {
+          if (e.originalEvent && e.originalEvent._dm) return; var f = e.features && e.features[0]; if (!f) return; var q = f.properties;
+          if (m.queryRenderedFeatures(e.point).some(function (x) { return x.layer && x.layer.id !== 'dmRiskF' && x.layer.id !== 'dmRiskL' && x.layer.id !== 'dmRiskT' && x.layer.type !== 'fill' && x.source !== 'openmaptiles'; })) return;
+          if (W.maplibregl) new maplibregl.Popup({maxWidth: '300px', offset: 6}).setLngLat(e.lngLat).setHTML('<div class="rkPop" style="--c:' + q.c + '"><b>' + esc(q.n) + '</b><small>' + esc(q.mt) + '</small><p>' + esc(q.w) + '</p>' + (q.su ? '<a href="' + esc(q.su) + '" target="_blank" rel="noopener">Source: ' + esc(q.sn) + '</a> · ' : '') + '<a href="/danger-zones">All danger zones</a></div>').addTo(m);
+        });
+        m.on('mouseenter', 'dmRiskF', function () { m.getCanvas().style.cursor = 'help'; }); m.on('mouseleave', 'dmRiskF', function () { m.getCanvas().style.cursor = ''; });
       }
       if (!m.getSource('dmLive')) {
         m.addSource('dmLive', {type: 'geojson', data: lfc()});

@@ -193,3 +193,37 @@ M.on('click','eat',function(e){var p=e.features[0].properties,c=e.features[0].ge
 hint(f.length?f.length+' bars, restaurants and cafés in view – pink: restaurants, purple: bars, brown: cafés':'No bars or restaurants mapped in this view');}).catch(function(){tryH(i+1)})})(0)}
 function go(){var M=W.dmHomeMap;if(!M||on)return;on=1;M.on('moveend',function(){clearTimeout(T);T=setTimeout(function(){load(M)},600)})}
 D.addEventListener('dm:map-ready',go);if(W.dmHomeMap)go()})(window,document);
+
+/* 24.9.78 – the home map's own job: every directory place shows on the map (5-degree tiles, loaded for the view), and the
+   "Best picks in this view" board below ranks what the map shows right now – in season this month first, then the places
+   with the most checked facts – each with a picture, distance, the card, a trip slot and directions. */
+(function(W,D){var M=null,TC={},BUSY={},T=0,KIND={};
+function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sat(la,lo){var z=13,n=Math.pow(2,z),x=Math.floor((+lo+180)/360*n),r=la*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/'+z+'/'+y+'/'+x+'.jpg'}
+function km(a,b,c,d){var R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function fk(d){return d<1?Math.round(d*1000)+' m':d<10?d.toFixed(1)+' km':Math.round(d)+' km'}
+function keys(){var b=M.getBounds(),o=[];for(var a=Math.floor(b.getSouth()/5)*5;a<=b.getNorth();a+=5)for(var l=Math.floor(b.getWest()/5)*5;l<=b.getEast();l+=5){var L=((l+180)%360+360)%360-180;o.push(a+'/'+L)}return o}
+function get(k){if(TC[k]!==undefined)return Promise.resolve(TC[k]);if(BUSY[k])return BUSY[k];return BUSY[k]=fetch('/curated/m/t/'+k+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){TC[k]=j;if(j&&j.k)Object.keys(j.k).forEach(function(c){KIND[c]=j.k[c]});return j})}
+function board(){var host=D.getElementById('hPick');if(!host){host=D.createElement('section');host.id='hPick';host.className='hPick';host.setAttribute('aria-live','polite');var mc=D.getElementById('hMapC');if(!mc)return;mc.insertAdjacentElement('afterend',host)}return host}
+function draw(){if(!M)return;var z=M.getZoom();var ks=z>=6?keys():[];if(ks.length>16)ks=[];Promise.all(ks.map(get)).then(function(js){var b=M.getBounds(),c=M.getCenter(),F=[],P=[];
+js.forEach(function(j){if(!j)return;j.p.forEach(function(p){F.push({type:'Feature',geometry:{type:'Point',coordinates:[p[2],p[1]]},properties:{n:p[0],u:p[3],c:p[4],f:p[5],t:p[6],col:(KIND[p[4]]||[])[2]||'#0b6e7f',a:(KIND[p[4]]||[])[0]||'Water place'}});if(b.contains([p[2],p[1]]))P.push(p)})});
+var src=M.getSource('dmCur'),fc={type:'FeatureCollection',features:F};
+if(src)src.setData(fc);else{M.addSource('dmCur',{type:'geojson',data:fc});var before=M.getLayer('dmIns')?'dmIns':undefined;
+M.addLayer({id:'dmCur',type:'circle',source:'dmCur',paint:{'circle-radius':['interpolate',['linear'],['zoom'],6,2.6,10,4.5,14,7],'circle-color':['get','col'],'circle-stroke-color':'#fff','circle-stroke-width':1.2,'circle-opacity':.9}},before);
+M.addLayer({id:'dmCurL',type:'symbol',source:'dmCur',minzoom:11.5,layout:{'text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':11,'text-offset':[0,1],'text-anchor':'top','text-max-width':9,'text-optional':true},paint:{'text-color':'#06343c','text-halo-color':'rgba(255,255,255,.95)','text-halo-width':1.4}},before);
+M.on('click','dmCur',function(e){if(e.originalEvent._dm)return;e.originalEvent._dm=1;var f=e.features[0],p=f.properties,g=f.geometry.coordinates;if(W.dmPreviewOpen)W.dmPreviewOpen({n:p.n,u:p.u,a:p.a,s:p.t,la:g[1],lo:g[0]});else location.href=p.u});
+M.on('mouseenter','dmCur',function(){M.getCanvas().style.cursor='pointer'});M.on('mouseleave','dmCur',function(){M.getCanvas().style.cursor=''})}
+pick(P,c,z)})}
+function pick(P,c,z){var host=board();if(!host)return;var ins=[];try{ins=M.queryRenderedFeatures().filter(function(f){return f.source==='dm'&&f.properties&&f.properties.ins==1})}catch(e){}
+var seen={},L=[];ins.forEach(function(f){var p=f.properties,g=f.geometry.coordinates;if(seen[p.n])return;seen[p.n]=1;L.push({n:p.n,u:p.u,a:p.a||'In season',s:p.s||'',la:g[1],lo:g[0],ins:1})});
+P.slice().sort(function(a,b){return b[5]-a[5]}).forEach(function(p){if(L.length>=24||seen[p[0]])return;seen[p[0]]=1;L.push({n:p[0],u:p[3],a:(KIND[p[4]]||[])[0]||'Water place',s:p[6],la:p[1],lo:p[2],col:(KIND[p[4]]||[])[2]})});
+L.forEach(function(x){x.d=km(c.lat,c.lng,x.la,x.lo)});L=L.filter(function(x){return x.ins}).slice(0,3).concat(L.filter(function(x){return !x.ins}).sort(function(a,b){return a.d-b.d}).slice(0,12)).slice(0,6);
+if(!L.length){host.innerHTML=z<6?'<p class="hPkE">Zoom in on a coast, lake or river – the best places in view appear here.</p>':'<p class="hPkE">Nothing mapped in this view yet – try a wider view.</p>';return}
+var mn=['January','February','March','April','May','June','July','August','September','October','November','December'][(W.dmMapMonth||new Date().getMonth()+1)-1];
+host.innerHTML='<h2 class="hPkH">Best picks in this view<small>'+E(mn)+' · in season first, then the places with the most checked facts · '+fk(0).replace(/.*/,'')+'distances from the map centre</small></h2><div class="hPkG">'+L.map(function(x,i){return'<article class="hPkC" data-i="'+i+'"><span class="hPkP" data-q="'+E(x.n)+'" data-la="'+x.la+'" data-lo="'+x.lo+'" style="background-image:url(&quot;'+sat(x.la,x.lo)+'&quot;)">'+(x.ins?'<em>In season</em>':'')+'</span><div><small style="--c:'+E(x.col||'#0b6e7f')+'">'+E(x.a)+(x.s?' · '+E(x.s):'')+'</small><b>'+E(x.n)+'</b><span class="hPkD">'+fk(x.d)+'</span><p class="hPkA"><button type="button" class="hPkO">Open card</button><button type="button" class="hPkT">Add to trip</button><a href="https://www.google.com/maps/dir/?api=1&amp;destination='+x.la+','+x.lo+'" target="_blank" rel="noopener">Directions</a></p></div></article>'}).join('')+'</div>';
+[].forEach.call(host.querySelectorAll('.hPkC'),function(el){var x=L[+el.dataset.i];el.querySelector('.hPkO').onclick=function(){if(W.dmPreviewOpen)W.dmPreviewOpen({n:x.n,u:x.u,a:x.a,s:x.s,la:x.la,lo:x.lo});else location.href=x.u};
+var t=el.querySelector('.hPkT');t.onclick=function(){if(W.dmTrips)W.dmTrips.add([{n:x.n,u:x.u,la:x.la,lo:x.lo,a:x.a}]);t.textContent='In your trip ✓';t.disabled=true};
+el.addEventListener('mouseenter',function(){M.easeTo({center:[x.lo,x.la],duration:500})});
+var ph=el.querySelector('.hPkP');if(W.dmTourPhoto)W.dmTourPhoto(x.n,300,x.la.toFixed(4)+'|'+x.lo.toFixed(4)).then(function(v){if(v&&v.src)ph.style.backgroundImage='url("'+v.src.replace(/"/g,'')+'")'}).catch(function(){})})}
+function bind(){var m=W.dmHomeMap;if(!m||m===M)return;M=m;var go=function(){clearTimeout(T);T=setTimeout(draw,450)};if(M.loaded())go();M.on('load',go);M.on('moveend',function(e){if(e&&e.originalEvent===undefined&&D.querySelector('.hPkC:hover'))return;go()})}
+D.addEventListener('dm:map-ready',bind);bind()})(window,document);

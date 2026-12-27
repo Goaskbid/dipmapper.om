@@ -251,7 +251,7 @@ def ktip(r, n=1):
     return [L[(h + i * step) % len(L)] for i in range(min(n, len(L)))]
 def describe(r, towns, ram, bw, near_same):
     t, c, n = r['t'], r['c'], r['n']
-    where = r['town'] + (', ' + r['adm'] if r['adm'] and r['adm'] != r['town'] else '')
+    where = ', '.join(x for x in dict.fromkeys((r['town'], r['adm'])) if x) or 'this area'   # 24.9.78: never "in , Region"
     lead = {
         'dive-centre': pick(r['id'], ['%s is a dive centre in %s.', '%s runs dives and courses from %s.', 'Divers heading out around %s can book with %s.']),
         'dive-site': pick(r['id'], ['%s is a mapped dive site near %s.', 'Divers enter the water at %s, close to %s.', '%s is one of the dive entries around %s.']),
@@ -340,7 +340,7 @@ def card(r, desc, ctx):
     dl = []
     addr = ' '.join(x for x in (t.get('addr:street', ''),) if x)
     if addr: dl.append(('Address', addr + ', ' + r['town']))
-    else: dl.append(('Where', r['town'] + (', ' + r['adm'] if r['adm'] else '')))
+    else: dl.append(('Where', ', '.join(x for x in dict.fromkeys((r['town'], r['adm'])) if x) or '–'))
     if t.get('opening_hours'): dl.append(('Opening', hours(t['opening_hours'])))
     ph = phone(t.get('phone') or t.get('contact:phone') or '')
     if ph: dl.append(('Phone', '<a href="tel:%s">%s</a>' % (E(re.sub(r'[^\d+]', '', ph)), E(ph))))
@@ -400,7 +400,7 @@ def mapblock(slugname, label, recs):
         return f or None
     j = {'pts': [[r['n'], r['la'], r['lo'], r.get('u', '#o-' + r['id']), r['c'], CAT[r['c']][1], None, (r['cc'] or '').lower(), r['town'], None, None, fx(r['t'])] for r in recs],
          'cats': [[c, CAT[c][0], CAT[c][3], CAT[c][2]] for c in cats], 'ic': CAT[cats[0]][2] if len(cats) == 1 else 'pin', 'col': CAT[cats[0]][3] if len(cats) == 1 else '#0b6e7f'}
-    os.makedirs(os.path.join(R, 'curated', 'm'), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.join(R, 'curated', 'm', slugname + '.json')), exist_ok=True)
     json.dump(j, open(os.path.join(R, 'curated', 'm', slugname + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     return '<section class="dmTabMap" data-src="/curated/m/%s.json" aria-label="Map: %s"><div class="tmHd"><h2><svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-map"/></svg> On the map</h2><p>Every place on this page – tap a dot to jump to it.</p></div><div class="tmMap" role="region" aria-label="Map: %s"><p class="tmLoad">Loading the map …</p></div><div class="tmBar"></div></section>' % (slugname, E(label), E(label))
 def run():
@@ -449,7 +449,8 @@ def run():
             sub = sorted([r for r in L if r['c'] == c], key=lambda r: (-r['facts'], r['n']))
             parts = [sub[i:i + 120] for i in range(0, len(sub), 120)]
             for pi, part in enumerate(parts):
-                ps = '%s-%s%s' % (c, cs, '' if pi == 0 else '-%d' % (pi + 1)); path = 'curated/%s.html' % ps
+                # 24.9.78: one folder per kind (curated/<kind>/<country>) – GitHub lists at most 1,000 entries per folder
+                ps = '%s/%s%s' % (c, cs, '' if pi == 0 else '-%d' % (pi + 1)); path = 'curated/%s.html' % ps
                 for r in part: r['u'] = '/curated/%s#o-%s' % (ps, r['id'])
                 cards = []
                 for r in part:
@@ -460,7 +461,7 @@ def run():
                 lede = ('%d %s in %s with the facts that matter before you go – hours, contact, access and what is close by. '
                         'Most are in %s. %d have a website and %d mapped opening hours.') % (nrec, CAT[c][0].lower(), cn, ', '.join(x for x, _ in regions) or cn, web_n, oh_n)
                 nav = '<p class="crumb"><a href="/">DipMapper</a> › <a href="/curated/">Water places</a> › <a href="/curated/%s">%s</a> › %s</p>' % (cs, E(cn), E(CAT[c][0]))
-                pn = ''.join('<a href="/curated/%s-%s%s">Part %d</a> ' % (c, cs, '' if k == 0 else '-%d' % (k + 1), k + 1) for k in range(len(parts))) if len(parts) > 1 else ''
+                pn = ''.join('<a href="/curated/%s/%s%s">Part %d</a> ' % (c, cs, '' if k == 0 else '-%d' % (k + 1), k + 1) for k in range(len(parts))) if len(parts) > 1 else ''
                 intro = INTROS.get(c, '')
                 body = nav + '<h1>%s</h1>' % E(title) + mapblock(ps, title, part) + '<p class="lede">%s</p>' % E(lede) + ('<section class="khS cuI"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg> Before you go</h2><p>%s</p></section>' % (CAT[c][2], E(intro)) if intro and pi == 0 else '') + ('<p>%s</p>' % pn if pn else '') + '<section>' + ''.join(cards) + '</section>' + \
                        '<section class="khS"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-book"/></svg> How this list is made</h2><p>Every place here is named in OpenStreetMap and carries enough facts there to help you decide – a website, phone, opening hours, operator, fee or access. DipMapper adds the context: the nearest town guide, the nearest official bathing water and its European Environment Agency rating, protected wetlands and other places close by. Facts can change; the operator\'s own page and local signs always win. Data: OpenStreetMap contributors, ODbL 1.0 – reuse it under that licence.</p></section>'
@@ -469,7 +470,7 @@ def run():
                 words = sorted(len((describe(r, towns, ram, bw, 0)[0] + ' ' + near_line(r)).split()) for r in part)
                 thin = words[len(words) // 2] < 30  # median description under 30 words: kept for visitors, not offered to search engines
                 page(path, title[:68], desc, body, ld, noindex=thin); pages.append(path)
-            tiles.append((c, nrec, '/curated/%s-%s' % (c, cs)))
+            tiles.append((c, nrec, '/curated/%s/%s' % (c, cs)))
         # country page
         cp = 'curated/%s.html' % cs
         tl = '<div class="cuT">' + ''.join('<a href="%s"><i style="--c:%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg></i><span><b>%s</b><small>%d places</small></span></a>' % (u, CAT[c][3], CAT[c][2], E(CAT[c][0]), n) for c, n, u in tiles) + '</div>'
@@ -493,12 +494,30 @@ def run():
     page('curated/index.html', 'Water places worldwide – dive, sail, paddle, surf, swim', ('%d water places from %d countries on one map: dive centres and sites, boat rental, sailing, paddling, surf, kite and bathing places.' % (len(allr), len(hub)))[:168], body,
          {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Water places worldwide'})
     pages.append('curated/index.html')
-    keep = {os.path.basename(p) for p in pages}  # only after a complete run: remove pages whose places are gone (never before – a failed run keeps the site intact)
-    for c in os.listdir(os.path.join(R, 'curated')):
-        if c.endswith('.html') and c not in keep: os.remove(os.path.join(R, 'curated', c))
-    mk = {os.path.basename(p)[:-5] for p in pages} | {'all'}; mk |= {x.replace('.html', '') for x in keep}
-    for c in os.listdir(os.path.join(R, 'curated', 'm')):
-        if c.endswith('.json') and c[:-5] not in mk and c[:-5] != 'index': os.remove(os.path.join(R, 'curated', 'm', c))
+    keep = {os.path.relpath(p, 'curated') for p in pages}  # only after a complete run: remove pages whose places are gone (never before – a failed run keeps the site intact)
+    mk = {x[:-5] for x in keep} | {'all'}
+    for d, ds, fs in os.walk(os.path.join(R, 'curated')):
+        rel = os.path.relpath(d, os.path.join(R, 'curated'))
+        for c in fs:
+            x = c if rel == '.' else os.path.join(rel, c)
+            if x.startswith(os.path.join('m', 't') + os.sep): continue  # map tiles: rewritten below
+            if x.startswith('m' + os.sep):
+                if c.endswith('.json') and x[2:-5] not in mk and x[2:-5] != 'index': os.remove(os.path.join(d, c))
+            elif c.endswith('.html') and x not in keep: os.remove(os.path.join(d, c))
+    for d, ds, fs in sorted(os.walk(os.path.join(R, 'curated')), reverse=True):  # folders left empty by the move
+        if not ds and not fs and d != os.path.join(R, 'curated'): os.rmdir(d)
+    # 24.9.78: every directory place on the home map – 5-degree tiles (curated/m/t/<lat>/<lon>.json), loaded for the view only
+    import shutil as _sh
+    TD = os.path.join(R, 'curated', 'm', 't'); _sh.rmtree(TD, ignore_errors=True)
+    tl5 = collections.defaultdict(list)
+    for r in allr: tl5[(int(math.floor(r['la'] / 5)) * 5, int(math.floor(r['lo'] / 5)) * 5)].append(r)
+    KT = {c: [CAT[c][0], CAT[c][2], CAT[c][3]] for c in CAT}
+    for (a5, o5), L5 in tl5.items():
+        os.makedirs(os.path.join(TD, str(a5)), exist_ok=True)
+        L5 = sorted(L5, key=lambda r: -r['facts'])
+        json.dump({'k': {c: KT[c] for c in {r['c'] for r in L5}}, 'p': [[r['n'], round(r['la'], 5), round(r['lo'], 5), r['u'], r['c'], r['facts'], r['town'] or ''] for r in L5]},
+                  open(os.path.join(TD, str(a5), '%d.json' % o5), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    print('curated tiles: %d' % len(tl5))
     os.makedirs(os.path.join(R, 'water', 'cur'), exist_ok=True)  # compact instance list for the knowledge graph (ODbL)
     json.dump({'licence': 'OpenStreetMap contributors, ODbL 1.0', 'at': TODAY, 'fields': ['id', 'kind', 'name', 'lat', 'lon', 'cc', 'town', 'region', 'url', 'facts', 'sport', 'flags'],
                'p': [[r['id'], r['c'], r['n'], r['la'], r['lo'], r['cc'], r['town'], r['adm'], r['u'], r['facts'], r['t'].get('sport', ''),

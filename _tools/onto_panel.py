@@ -70,10 +70,30 @@ def panel(c, grid):
     W, H, cx, cy, rx, ry = 760, 400, 380, 200, 245, 140
     k = len(pick); nodes = []
     for i, (d, n) in enumerate(pick):
-        a = -math.pi / 2 + 2 * math.pi * i / k
+        a = -math.pi / 2 + math.pi / k + 2 * math.pi * i / k  # 24.9.78: half a step off the vertical – no node sits straight above or below the centre
         nodes.append((cx + rx * math.cos(a), cy + ry * math.sin(a), d, n, i + 1))
+    # 24.9.78: labels never overlap – each pill is placed beside its node, then pushed away from any other pill or node it touches
+    LB = []
+    for x, y, d, n, i in nodes:
+        lab = n[2] if len(n[2]) <= 24 else n[2][:23].rstrip() + '…'
+        tw = 7.2 * len(lab) + 18
+        if abs(x - cx) < 70: lx, ly = x - tw / 2, (y - 56 if y < cy else y + 30)
+        else: lx, ly = (x + 28 if x >= cx else x - 28 - tw), y - 13
+        LB.append([lx, ly, tw, lab])
+    def _hit(a1, b1):
+        return a1[0] < b1[0] + b1[2] + 4 and b1[0] < a1[0] + a1[2] + 4 and a1[1] < b1[1] + b1[3] + 3 and b1[1] < a1[1] + a1[3] + 3
+    for _ in range(40):
+        moved = False
+        for j, (x, y, d, n, i) in enumerate(nodes):
+            r = (LB[j][0], LB[j][1], LB[j][2], 26)
+            obst = [(LB[q][0], LB[q][1], LB[q][2], 26) for q in range(j)] + [(nodes[q][0] - 22, nodes[q][1] - 22, 44, 44) for q in range(len(nodes)) if q != j]
+            if any(_hit(r, o) for o in obst):
+                if abs(x - cx) < 70: LB[j][0] += 10 if x >= cx else -10   # above or below the centre: slide sideways
+                else: LB[j][1] += -8 if y < cy else 8
+                moved = True
+        if not moved: break
     # 24.9.66: ontology redesign – distance rings, curved links in the class colour, icon nodes, labels on pills, a glowing centre
-    sv = ['<svg class="onG" viewBox="-90 0 %d %d" role="img" aria-label="%s and the %d places it connects to">' % (W + 180, H, E(c[2]), k),
+    sv = ['<svg class="onG" viewBox="-90 -30 %d %d" role="img" aria-label="%s and the %d places it connects to">' % (W + 180, H + 60, E(c[2]), k),
           '<defs><radialGradient id="onBg" cx="50%%" cy="50%%" r="50%%"><stop offset="0" stop-color="#e6f6f3"/><stop offset="1" stop-color="#e6f6f3" stop-opacity="0"/></radialGradient>'
           '<radialGradient id="onCt" cx="35%%" cy="30%%" r="75%%"><stop offset="0" stop-color="#0f8f86"/><stop offset="1" stop-color="#053b46"/></radialGradient>'
           '<filter id="onSh" x="-30%%" y="-30%%" width="160%%" height="160%%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#06343c" flood-opacity=".22"/></filter></defs>',
@@ -89,18 +109,17 @@ def panel(c, grid):
     for w in words:
         if len(lines[-1]) + len(w) + 1 > 13 and lines[-1]: lines.append(w)
         else: lines[-1] = (lines[-1] + ' ' + w).strip()
-    if len(lines) > 3: lines = lines[:3]; lines[2] = lines[2][:11].rstrip() + '…'
+    if len(lines) > 4: lines = lines[:4]; lines[3] = lines[3][:11].rstrip() + '…'
     y0 = cy + 5 - (len(lines) - 1) * 8
     sv.append('<text x="%d" y="%d" text-anchor="middle" class="onC">%s</text>' % (cx, y0, ''.join('<tspan x="%d" dy="%d">%s</tspan>' % (cx, 0 if q == 0 else 16, E(l)) for q, l in enumerate(lines))))
     for x, y, d, n, i in nodes:
-        lab = n[2] if len(n[2]) <= 24 else n[2][:23].rstrip() + '…'
-        right = x >= cx; tw = 7.2 * len(lab) + 18; lx = x + 28 if right else x - 28 - tw
+        lx, ly, tw, lab = LB[i - 1]
         col = TY[n[1]][2]
         sv.append('<a href="%s" data-i="%d" data-t="%s"><g class="onN" filter="url(#onSh)"><rect class="onP" x="%.1f" y="%.1f" width="%.1f" height="26" rx="13" fill="#fff" stroke="%s" stroke-opacity=".25"/>'
                   '<text x="%.1f" y="%.1f" text-anchor="start" class="onL">%s</text>'
                   '<circle class="onB" cx="%.1f" cy="%.1f" r="20" style="fill:%s"/><use href="/icons.svg#i-%s" x="%.1f" y="%.1f" width="18" height="18" class="onU" style="color:#fff"/>'
                   '<circle class="onBd" cx="%.1f" cy="%.1f" r="8" style="fill:#fff" stroke="%s" stroke-width="1.5"/><text x="%.1f" y="%.1f" text-anchor="middle" class="onI" fill="%s">%d</text></g></a>' % (
-                      E(url(n)), i, n[1], lx, y - 13, tw, col, lx + 9, y + 4.5, E(lab), x, y, col, TY[n[1]][3], x - 9, y - 9, x + 15, y - 15, col, x + 15, y - 11.5, col, i))
+                      E(url(n)), i, n[1], lx, ly, tw, col, lx + 9, ly + 17.5, E(lab), x, y, col, TY[n[1]][3], x - 9, y - 9, x + 15, y - 15, col, x + 15, y - 11.5, col, i))
     sv.append('</svg>')
     leg = ''.join('<button type="button" class="onK" data-t="%s" style="--c:%s"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-%s"/></svg><b>%d</b> %s</button>' % (
         t, TY[t][2], TY[t][3], cnt[t], TY[t][0] if cnt[t] == 1 else TY[t][1]) for t in ORDER if cnt[t])

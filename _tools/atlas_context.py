@@ -35,7 +35,7 @@ def run():
     towns = Grid(NI.get('towns', []), 3, 4); wild = Grid(NI.get('wild', []), 2, 3, 2.0)
     ram = Grid(json.load(open(os.path.join(R, 'water', 'ramsar.json')))['p'], 2, 3)
     cur = []
-    for f in glob.glob(os.path.join(R, 'curated', 'm', '*.json')):
+    for f in glob.glob(os.path.join(R, 'curated', 'm', 'all.json')):
         if f.endswith('/all.json'):
             try: cur = json.load(open(f))['pts']
             except Exception: pass

@@ -51,11 +51,11 @@ def spot_point(f, h):
     return None
 def run():
     v = phv(); n = add = 0; miss = []
-    for f in sorted(glob.glob(os.path.join(R, 'spot', '*.html')) + glob.glob(os.path.join(R, 'atlas', '*.html')) + glob.glob(os.path.join(R, 'curated', '*.html'))):
+    for f in sorted(glob.glob(os.path.join(R, 'spot', '*.html')) + glob.glob(os.path.join(R, 'atlas', '*.html')) + glob.glob(os.path.join(R, 'curated', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html'))):
         h0 = h = open(f, encoding='utf8').read(); rel = os.path.relpath(f, R).replace(os.sep, '/'); n += 1
         if 'class="dmRot' in h: continue
         if rel.startswith('curated/'):
-            b = os.path.basename(f)[:-5]
+            b = rel[len('curated/'):-5].replace('/', '-')  # curated/<kind>/<country> reads as <kind>-<country>
             if b == 'index': rot = box(q='lake swimming')
             else:
                 k = next((k for k in sorted(KIND_Q, key=len, reverse=True) if b.startswith(k + '-')), None)

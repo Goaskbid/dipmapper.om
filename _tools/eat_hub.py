@@ -23,7 +23,7 @@ def run():
         f = sum(1 for r in L if r['kind'] == 'fish-food'); b = len(L) - f
         u = L[0]['url'].split('#')[0]
         tiles.append('<a class="ehT" href="%s"><img class="fl" src="/flags/%s.png" width="20" height="15" alt="" loading="lazy"><b>%s</b><small>%d fish restaurants · %d bars</small></a>' % (
-            E(u), E(cc), E(re.sub(r'^/curated/(fish-food|water-bar)-', '', u).replace('-', ' ').title()), f, b))
+            E(u), E(cc), E(re.sub(r'^/curated/(fish-food|water-bar)[-/]', '', u).replace('-', ' ').title()), f, b))
     blk = ('<!--dmEatHub--><section class="khS ehS" id="eat-directory"><h2><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-bowl"/></svg> Tables by the water</h2>'
            '<p>%d fish restaurants and waterfront bars in %d countries, each mapped within sight of a beach, lake, river or harbour – a fish hut on a quay, a lakeside terrace, a bar with its feet in the sand. '
            'Each card says where the place sits – on the beach, by the lake, on the harbour – what the kitchen is known for when that is mapped, whether there are tables outside, the opening hours and the nearest parking. The list grows every night as our map data reaches more coasts and lakes; below it, every beach town with its own eating-out guide.</p><div class="ehG">%s</div><h3>By country</h3><div class="ehTs">%s</div></section><!--/dmEatHub-->') % (

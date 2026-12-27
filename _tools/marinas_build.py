@@ -90,7 +90,7 @@ def run():
         berths = sum(m['cap'] for m in grp)
         name = (towns.most_common(1)[0][0] if towns else big['n'])
         waters.append({'n': name, 'la': round(la, 4), 'lo': round(lo, 4), 'k': len(grp), 'b': berths, 'big': big, 'r': big.get('r', ''), 'cc': big.get('cc', ''),
-                       'towns': [t for t, _ in towns.most_common(4)]})
+                       'towns': [t for t, _ in towns.most_common(4)], 'grp': grp})
     waters.sort(key=lambda w: (-w['k'], -w['b']))
     for i, w in enumerate(waters): w['id'] = 'sw%d' % i
     def wtxt(w):
@@ -102,14 +102,77 @@ def run():
     pts += [['Sailing and boating around ' + w['n'], w['la'], w['lo'], '#' + w['id'], 'sw', 'Sailing and boating water', [], (w['cc'] or '').lower(),
              ' · '.join(x for x in dict.fromkeys((', '.join(w['towns'][:3]), w['r'], CN.get(w['cc'], ''))) if x), None, wtxt(w)] for w in waters]
     json.dump({'cats': cats, 'ic': 'ship', 'col': '#1e40af', 'pts': pts}, open(P('sx', 'm-marinas.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    def wcard(w):
-        return ('<article class="hlC mrC mrW" id="%s" data-la="%s" data-lo="%s"><h3>Sailing and boating around %s</h3><small class="kind">Sailing water%s</small>'
-                '<ul class="mrF"><li>%s<b>%d</b> marinas and harbours</li>%s<li>%sLargest: %s</li></ul><p class="mrL"><a href="/spots?lat=%s&amp;lon=%s&amp;act=boat">%s Live wind and the boating map</a></p></article>') % (
-            w['id'], w['la'], w['lo'], E(w['n']), (' · ' + E(' · '.join(x for x in (w['r'], CN.get(w['cc'], '')) if x))) if (w['r'] or w['cc']) else '', ic('ship'), w['k'],
-            ('<li>%s<b>%s</b> berths recorded</li>' % (ic('check'), format(w['b'], ','))) if w['b'] else '', ic('shield'), E(w['big']['n']), w['la'], w['lo'], ic('map'))
+    # 24.9.78: each sailing water reads like a guidebook entry – a portrait, the harbours to call with their contacts and
+    # services (fuel, chandlery, boatyard, showers), and what is ashore (a table by the water, a bed, a slipway, boat hire),
+    # with the place itself from space instead of a stock photo
+    try:
+        _cu = json.load(open(P('water', 'cur', 'curated.json'), encoding='utf8')); _F = _cu['fields']; CU = [dict(zip(_F, x)) for x in _cu['p']]
+    except Exception: CU = []
+    CG = _c.defaultdict(list)
+    for r in CU: CG[(int(r['lat'] // .5), int(r['lon'] // .5))].append(r)
+    def kmx(a, b, c, d):
+        q = math.pi / 180; x = math.sin((c - a) * q / 2); y = math.sin((d - b) * q / 2)
+        return 12742 * math.asin(math.sqrt(x * x + math.cos(a * q) * math.cos(c * q) * y * y))
+    def near(la, lo, kinds, rad=25, n=2):
+        L = []
+        for dk in (-1, 0, 1):
+            for dl in (-1, 0, 1):
+                for r in CG.get((int(la // .5) + dk, int(lo // .5) + dl), []):
+                    if r['kind'] in kinds:
+                        d = kmx(la, lo, r['lat'], r['lon'])
+                        if d <= rad: L.append((d, r))
+        L.sort(key=lambda z: (-(z[1].get('facts') or 0) if z[0] < 5 else 0, z[0]))
+        return L[:n]
+    SC = {'fuel_station': 'fuel', 'chandler': 'chandlery', 'boatyard': 'boatyard', 'boat_hoist': 'boat hoist', 'slipway': 'slipway', 'sailmaker': 'sailmaker', 'pump-out': 'pump-out', 'showers': 'showers', 'toilets': 'toilets', 'electricity': 'shore power', 'water_tap': 'fresh water', 'visitors_berth': 'visitor berths', 'refuse_bin': 'waste', 'laundrette': 'laundry'}
+    def serv(m):
+        t = m['t']; f = list(m['f'])
+        for x in re.split(r'[;,]', t.get('seamark:small_craft_facility:category', '') or ''):
+            lab = SC.get(x.strip())
+            if lab and lab not in f: f.append(lab)
+        return f
+    def fkm(d): return ('%d m' % (round(d * 10) * 100 or 100)) if d < 1 else '%.1f km' % d if d < 10 else '%d km' % round(d)
+    def sat(la, lo, z=14):
+        n = 2 ** z; x = (lo + 180) / 360 * n; r = math.radians(la); y = (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * n
+        tx, ty = int(x), int(y); fx, fy = (x - tx) * 256, (y - ty) * 256
+        im = ''.join('<img src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/%d/%d/%d.jpg" alt="" loading="lazy" decoding="async" style="left:%dpx;top:%dpx">' % (z, (ty + dy) % n, (tx + dx) % n, (dx + 1) * 256, (dy + 1) * 256) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+        return '<div class="g3Sat"><div class="g3SatT" style="transform:translate(calc(-%dpx + 50%%),calc(-%dpx + 50%%))">%s</div><i class="g3SatP"></i><a class="g3SatC" href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX · CC BY 4.0</a></div>' % (round(256 + fx), round(256 + fy), im)
+    def wcard(w, rank):
+        grp = w.get('grp') or [w['big']]
+        top = sorted(grp, key=lambda m: (-m['cap'], -len(m['f'])))[:3]
+        where = ', '.join(w['towns'][:3]) or w['n']
+        allf = _c.Counter(x for m in grp for x in serv(m))
+        fuel = [m for m in grp if 'fuel' in serv(m)]
+        port = ('Around %s lie %d marinas and boat harbours%s – one of the %s harbour areas we know. ' % (E(where), w['k'], (' with at least %s berths' % format(w['b'], ',')) if w['b'] else '', 'ten busiest' if rank < 10 else 'sixty busiest')
+                + ('The biggest is %s%s%s. ' % (E(w['big']['n']), (' with %s berths' % format(w['big']['cap'], ',')) if w['big']['cap'] else '', (', run by %s' % E(w['big']['op'])) if w['big']['op'] else ''))
+                + (('Fuel is mapped at %s. ' % E(', '.join(m['n'] for m in fuel[:2]))) if fuel else 'No fuel berth is mapped – fill up before you leave, or ask the harbour master. ')
+                + (('Across the area the harbours offer %s. ' % ', '.join(k for k, _ in allf.most_common(5))) if allf else '')
+                + 'Harbours this close together mean sheltered water, short hops between ports and somewhere to run to when the wind turns.')
+        hb = []
+        for m in top:
+            t = m['t']; ph = t.get('phone') or t.get('contact:phone') or ''; em = t.get('email') or t.get('contact:email') or ''
+            bits = []
+            if m['cap']: bits.append('%s berths%s' % (format(m['cap'], ','), (', %d for visitors' % m['vis']) if m['vis'] else ''))
+            sv = serv(m)
+            if sv: bits.append(', '.join(sv[:5]))
+            lk = []
+            if ph: lk.append('<a href="tel:%s">%s %s</a>' % (E(re.sub(r'[^+\d]', '', ph.split(';')[0])), ic('phone'), E(ph.split(';')[0])))
+            if m['web'] and re.match(r'^https?://', m['web']): lk.append('<a href="%s" target="_blank" rel="noopener nofollow">%s Website</a>' % (E(m['web']), ic('link')))
+            if em and '@' in em: lk.append('<a href="mailto:%s">%s E-mail</a>' % (E(em.split(';')[0]), ic('mail')))
+            lk.append('<a href="https://www.google.com/maps/dir/?api=1&amp;destination=%s,%s" target="_blank" rel="noopener">%s Route</a>' % (m['la'], m['lo'], ic('compass')))
+            hb.append('<li><b>%s</b>%s<span class="mrWk">%s</span></li>' % (E(m['n']), ('<small>%s</small>' % E(' · '.join(bits))) if bits else '', ''.join(lk)))
+        ash = []
+        for kinds, lab, icn in ((('water-eat', 'fish-food'), 'Eat by the water', 'bowl'), (('water-bar',), 'A drink at the harbour', 'sunrise'), (('water-stay',), 'Stay', 'city'), (('shop',), 'Chandlery and water-sports shop', 'bag'), (('slipway',), 'Slipway', 'ship'), (('boat-rental', 'sailing'), 'Boat hire and sailing schools', 'boat')):
+            L = near(w['la'], w['lo'], set(kinds))
+            if L: ash.append('<li>%s<span><b>%s</b>%s</span></li>' % (ic(icn), lab, ' · '.join('<a href="%s">%s</a> <small>%s</small>' % (E(r['url']), E(r['name']), fkm(d)) for d, r in L)))
+        return ('<article class="hlC mrC mrW mrW2" id="%s" data-la="%s" data-lo="%s" data-nocv="1"><figure class="mrWp">%s</figure><div class="mrWb"><h3>Sailing and boating around %s</h3><small class="kind">Sailing water%s</small>'
+                '<p class="mrWt">%s</p><ul class="mrF"><li>%s<b>%d</b> marinas and harbours</li>%s</ul>%s%s'
+                '<p class="mrL"><a href="/spots?lat=%s&amp;lon=%s&amp;act=boat">%s Live wind and the boating map</a></p></div></article>') % (
+            w['id'], w['la'], w['lo'], sat(w['big']['la'], w['big']['lo']), E(w['n']), (' · ' + E(' · '.join(x for x in (w['r'], CN.get(w['cc'], '')) if x))) if (w['r'] or w['cc']) else '', port, ic('ship'), w['k'],
+            ('<li>%s<b>%s</b> berths recorded</li>' % (ic('check'), format(w['b'], ','))) if w['b'] else '',
+            ('<h4>Harbours to call</h4><ul class="mrH">%s</ul>' % ''.join(hb)) if hb else '', ('<h4>Ashore</h4><ul class="mrA">%s</ul>' % ''.join(ash)) if ash else '', w['la'], w['lo'], ic('map'))
     swblk = ('<section class="mrWaters" id="sailing-waters"><h2>%s Sailing and boating waters: %d areas where the harbours are</h2>'
              '<p>Where four or more marinas sit within one area about 60 km across, the water is sheltered, served and sailed. These are the %d busiest harbour areas we know, each with its marinas, berths and the largest harbour.</p>'
-             '<div class="enList mrList">%s</div></section>') % (ic('ship'), len(waters), min(len(waters), 60), ''.join(wcard(w) for w in waters[:60])) if waters else ''
+             '<div class="enList mrList">%s</div></section>') % (ic('ship'), len(waters), min(len(waters), 60), ''.join(wcard(w, i) for i, w in enumerate(waters[:60]))) if waters else ''
     charts = ''
     if cc: charts += dmchart.box('Marinas by country', dmchart.ranked([(CN.get(k, k), v) for k, v in cc.most_common(12)], 'Marinas by country', n=12), 'Marinas and boat harbours on the map, by country.')
     bigr = [(m['n'], m['cap']) for m in rows if m['cap']][:12]

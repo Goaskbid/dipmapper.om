@@ -149,8 +149,8 @@ class Data:
         cu = J('water/cur/curated.json', {'p': []}) or {'p': []}
         s.cur = {r[0]: r for r in cu.get('p', [])}
         s.vpage = {}
-        for f in glob.glob(P('curated/fish-food-*.html')) + glob.glob(P('curated/water-bar-*.html')):
-            for m in re.finditer(r'id="o-([nwr]\d+)"', open(f, encoding='utf8').read()): s.vpage.setdefault(m.group(1), '/curated/' + os.path.basename(f)[:-5] + '#o-' + m.group(1))
+        for f in glob.glob(P('curated/fish-food/*.html')) + glob.glob(P('curated/water-bar/*.html')):
+            for m in re.finditer(r'id="o-([nwr]\d+)"', open(f, encoding='utf8').read()): s.vpage.setdefault(m.group(1), '/curated/' + os.path.relpath(f, P('curated'))[:-5].replace(os.sep, '/') + '#o-' + m.group(1))
     def nx(s, la, lo, rkm=15):
         """Wikidata nature points (lakes, islands, beaches, waterfalls, reserves …) within rkm, loaded per 5° tile."""
         if not hasattr(s, '_nx'): s._nx = {}
@@ -401,8 +401,13 @@ def sky_block(la, lo, seed):
     if dk:
         d, p = dk[0]
         s.append('The nearest certified dark-sky place is <b>%s</b> (%s), %s away.' % (E(p[1]), E(p[5]), fk(d)))
+    try:
+        import skyglow; _lv, _tn = skyglow.level(la, lo)   # 24.9.78: city light – no Milky Way promised where towns wash it out
+    except Exception: _lv, _tn = 'dark', None
     mw = milky_way_months(la)
-    if mw: s.append('The bright core of the Milky Way rises high enough after dark in %s at this latitude.' % mlist(mw))
+    if mw and _lv == 'bright': s.append('The Milky Way does not show here: the lights of %s wash out the night sky – for the galaxy, drive to the nearest dark-sky place (%s at this latitude).' % (E(_tn or 'the towns around'), mlist(mw)))
+    elif mw and _lv == 'some': s.append('The core of the Milky Way rises high enough in %s, but the glow of %s dims it – look from a dark shore away from the lights.' % (mlist(mw), E(_tn or 'nearby towns')))
+    elif mw: s.append('The bright core of the Milky Way rises high enough after dark in %s, and the sky here is dark enough to see it.' % mlist(mw))
     if abs(la) >= 60: s.append('This far %s, %s lights are possible on clear, dark nights from September to March.' % ('north' if la > 0 else 'south', 'northern' if la > 0 else 'southern'))
     elif abs(la) >= 54: s.append('On nights with strong solar activity the %s lights can reach this latitude – look low over the %s horizon.' % ('northern' if la > 0 else 'southern', 'northern' if la > 0 else 'southern'))
     nm = new_moons(3)
@@ -473,10 +478,17 @@ def clim_near(la, lo, maxkm=40):
         if d <= maxkm and (best is None or d < best[0]): best = (d, c, n)
     return best
 def year_block(name, la, lo, months):
-    tz = D.tzof(la, lo); mw = set(milky_way_months(la)); hz = [h for h in hz_for(la, lo) if len(h[3]) < 12]
+    tz = D.tzof(la, lo); mw = set(milky_way_months(la))
+    try:
+        import skyglow
+        if skyglow.level(la, lo)[0] == 'bright': mw = set()   # 24.9.78: city sky – no Milky Way column
+    except Exception: pass
+    hz = [h for h in hz_for(la, lo) if len(h[3]) < 12]
     evm = {}
     for d, e in D.evG.near(la, lo, 200, 10):
         if e.get('from'): evm.setdefault(dt.date.fromisoformat(e['from']).month, []).append(e['n'])
+        else:
+            for _m in e.get('mo') or []: evm.setdefault(_m, []).append(e['n'])   # 24.9.78: yearly festivals whose exact date is not out yet
     rows = []
     for m in range(1, 13):
         r, st, dl = sun_times(la, lo, tz, m)
@@ -510,6 +522,13 @@ PAIRS = {'swim': {'dive': 'snorkel the same water', 'boat': 'see the shore from 
 def pcat(a):
     import region_build as RB
     return RB.cat(a)
+def whole(t, n=260):  # 24.9.78: never a sentence cut in half – whole sentences up to about n characters
+    t = re.sub(r'\s*…$', '', (t or '').strip()); ss = re.split(r'(?<=[.!?])\s+', t); out = ''
+    for x in ss:
+        if not re.search(r'[.!?]$', x): break
+        if out and len(out) + len(x) > n: break
+        out = (out + ' ' + x).strip()
+    return out
 def combine_block(name, la, lo, seed, a='', months=None):
     ns = near_places(la, lo, 80, name, 30)
     if not ns: return ''
@@ -527,7 +546,7 @@ def combine_block(name, la, lo, seed, a='', months=None):
         pm = set(i + 1 for i in range(12) if (p.get('m') or 0) >> i & 1)
         both = months & pm
         if both and len(both) < 12: why += '; in season together ' + mlist(sorted(both))
-        li.append('<li><span><a href="%s">%s</a><small> · %s · %s (straight line)</small><span class="dsrWhy">%s</span>%s</span></li>' % (E(p.get('u') or ('/spots?lat=%s&amp;lon=%s' % (p['la'], p['lo']))), E(p['n']), E(p['a']), fk(d), E(why), ('<span class="dsrW">%s</span>' % E(re.sub(r'…$', '', p['w']))) if p.get('w') else ''))
+        li.append('<li><span><a href="%s">%s</a><small> · %s · %s (straight line)</small><span class="dsrWhy">%s</span>%s</span></li>' % (E(p.get('u') or ('/spots?lat=%s&amp;lon=%s' % (p['la'], p['lo']))), E(p['n']), E(p['a']), fk(d), E(why), ('<span class="dsrW">%s</span>' % E(whole(D.full.get(p.get('id')) or p['w']))) if p.get('w') else ''))
     items = json.dumps([[name, '', la, lo]] + [[p['n'], p.get('u') or '', p['la'], p['lo']] for d, p, w in pick_], ensure_ascii=False, separators=(',', ':'))
     return '<ul class="dsrL">%s</ul><p><button type="button" class="dsrTrip" data-trip-items="%s">%sSave all %d to a list</button></p>' % (''.join(li), E(items), ic('heart'), len(pick_) + 1)
 
@@ -961,7 +980,7 @@ try:
     for _k in ('fish-food', 'water-bar'): GENERIC += list(_co.KTIP.get(_k, [])) + list(_co.MOREK.get(_k, []))
 except Exception as _x: print('dossier: tip pools not loaded', _x)
 def venue_cards():
-    files = glob.glob(P('curated/*.html')); n = 0
+    files = glob.glob(P('curated/*.html')) + [f for f in glob.glob(P('curated/*/*.html')) if '/m/' not in f]; n = 0
     for f in files:
         s = open(f, encoding='utf8').read()
         s = re.sub(r'<div class="dsrV">.*?</div><!--/dsrV-->', '', s, flags=re.S)

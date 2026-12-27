@@ -84,7 +84,7 @@ RANKF = {'ranking-thermal-bath-countries': lambda a: any(w in a.lower() for w in
 def run():
     P = {p['id']: p for p in json.load(open(os.path.join(R, 'picks.json'), encoding='utf8')) if p.get('id')}
     pages = cards = 0
-    for f in glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html')):
+    for f in glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html')):
         rel = os.path.relpath(f, R)
         if rel.startswith(('_tools', 'sx', 'vendor', 'pick', 'p' + os.sep)): continue
         s0 = s = open(f, encoding='utf8').read()

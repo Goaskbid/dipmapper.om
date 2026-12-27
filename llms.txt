@@ -1,7 +1,17 @@
 # DipMapper
 
-> DipMapper (dipmapper.com) finds swim spots and water trips: beaches, lake baths, pools, thermal baths and wild swims near you. Where sources cover a place it shows weather forecasts (MET Norway), modelled tides, official EU bathing-water classifications, webcams and published wildlife seasons. Free, no account.
+> DipMapper (dipmapper.com) is one free map for all water: 89,915 beaches and bathing places worldwide, all 22,289 official EU bathing waters with their latest rating, 1,000 ranked water experiences in 123 countries, seven-day conditions for every dive and snorkel site, a sea-life calendar and fishing rules country by country. Free, no account, nothing to install.
 
+<!--dmKey-->
+## Key facts (counted 23 December 2026)
+- One free map for all water: Swimming, diving, snorkelling, surfing, kiting, sailing, fishing and sea life on one map in 123 countries – free, with no account and nothing to install.
+- Every official EU bathing water: All 22,289 bathing waters reported to the European Environment Agency, each with its latest rating next to the weather and the water temperature.
+- The largest catalogue of swim spots: 89,915 beaches and bathing places worldwide – about four times the figure the next-largest swim catalogue publishes, and twenty times the Blue Flag list.
+- Conditions for every dive and snorkel site: Seven days of waves, wind, water temperature and tide for each site, and what lives there month by month.
+- What to do, in season: 1,000 ranked water experiences, the ones in season first, with a sea-life calendar and fishing licence rules country by country.
+- Grows every night: 419,373 places on the map tonight, read from OpenStreetMap region by region and linked to the nearest beach, pier or town.
+- Full comparison with sources: https://dipmapper.com/benchmark
+<!--/dmKey-->
 ## Video tour
 - [DipMapper in 97 seconds](https://dipmapper.com/video): What DipMapper does: the live map of swim spots with weather, water temperature and water quality; 1,000 hand-picked water experiences; beach towns, lake baths and fish restaurants; seven-day dive conditions; the sea-life calendar, fishing rules and wind sports – all connected. Transcript and chapters on the page; MP4 at https://dipmapper.com/media/dipmapper-explainer.mp4
 

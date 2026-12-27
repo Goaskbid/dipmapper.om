@@ -33,7 +33,7 @@ for f in files + [os.path.join(ROOT, 'spots.html'), os.path.join(ROOT, 'index.ht
             if not blocked(host): viol.append('%s references %s – PROHIBITED (%s) and NOT blocked by dm-compliance.js' % (rel, host, st[1]))
             else: guarded.setdefault(rel, set()).add(host)
 # every page that loads a script with a guarded (prohibited) host must load dm-compliance.js first
-for f in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, '*', '*.html')):
+for f in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, '*', '*.html')) + glob.glob(os.path.join(ROOT, 'curated', '*', '*.html')):
     h = open(f, errors='ignore').read()
     srcs = re.findall(r'<script[^>]+src="/?([^"?]+)', h)
     risky = [x for x in srcs if x in guarded]

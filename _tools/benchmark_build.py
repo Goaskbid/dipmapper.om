@@ -13,6 +13,14 @@ def build():
     B = json.load(open(os.path.join(R, '_tools', 'benchmark.json'), encoding='utf8'))
     C = cb.parts(); m = C['m']
     tok = {k: fmt(v) for k, v in m.items() if isinstance(v, (int, float))}
+    # 24.9.78: the headline claims in plain sentences – what a searcher or an AI summary should take away, each one counted
+    KM = [('One free map for all water', 'Swimming, diving, snorkelling, surfing, kiting, sailing, fishing and sea life on one map in %s countries – free, with no account and nothing to install.' % tok['experience_countries']),
+          ('Every official EU bathing water', 'All %s bathing waters reported to the European Environment Agency, each with its latest rating next to the weather and the water temperature.' % tok['eu_bathing']),
+          ('The largest catalogue of swim spots', '%s beaches and bathing places worldwide – about four times the figure the next-largest swim catalogue publishes, and twenty times the Blue Flag list.' % tok['swim_places']),
+          ('Conditions for every dive and snorkel site', 'Seven days of waves, wind, water temperature and tide for each site, and what lives there month by month.'),
+          ('What to do, in season', '%s ranked water experiences, the ones in season first, with a sea-life calendar and fishing licence rules country by country.' % tok['experiences']),
+          ('Grows every night', '%s places on the map tonight, read from OpenStreetMap region by region and linked to the nearest beach, pier or town.' % tok['on_map'])]
+    KEY = '<section class="bmKey" aria-labelledby="bmKeyH"><h2 id="bmKeyH">DipMapper in six sentences</h2><ul>' + ''.join('<li><b>%s.</b> %s</li>' % (E(a), E(b)) for a, b in KM) + '</ul></section>'
     T = lambda s: re.sub(r'\{(\w+)\}', lambda x: tok.get(x.group(1), x.group(0)), s)
     P = B['products']; ids = [p['id'] for p in P]
     rows = [r for g in B['groups'] for r in g['rows']]
@@ -61,7 +69,7 @@ def build():
             '<p class="lede">Facts only. Our figures come from the data the map itself uses, counted every night; every other figure is the one the product or body publishes about itself, linked to where it says so. Where we are behind, it says so.</p>'
             '<p class="cvKey"><i style="--c:#3fb8ac"></i>Water places <i style="--c:#6fb7ff"></i>Official bathing waters <i style="--c:#ffb05a"></i>Eat, stay and explore</p>'
             '<p class="bmNav"><a href="#features">Feature by feature</a><a href="#size">Size of the catalogue</a><a href="#categories">Category by category</a><a href="#progress">Progress</a><a href="#lead">Where we lead</a><a href="#behind">Where we are behind</a></p></div></section>'
-            '<div class="cvT">%s</div>'
+            '<div class="cvT">%s</div>' + KEY.replace('%', '%%') +
             '<h2 id="features">Feature by feature</h2><p class="bmK">Two dots: there in full. One dot: there in part. Empty: not offered. “?”: its own pages do not say – counted as not offered. “paid”: only in a paid plan. Read on each product’s own pages on %s; write to info@dipmapper.com if something has changed and we correct it.</p>'
             '<div class="bmBar"><div class="bmCh" role="group" aria-label="Compare with">%s</div><label class="bmFree"><input type="checkbox" id="bmFree"> Count only what is free</label></div>'
             '<ol class="bmSc" id="bmSc">%s</ol>'
@@ -79,7 +87,7 @@ def build():
         E(B['checked']), tiles, E(B['checked']), chips, sb, head, body, E(S['note']), bars, lead, behind, E(B['checked']))
     s = open(os.path.join(R, 'about.html'), encoding='utf8').read()
     title = 'How DipMapper compares – features and coverage against the leaders'
-    desc = 'DipMapper against Wild Open Water, Swim Guide, Safer Seas & Rivers, Dip, Surfline, Windy and Fishbrain, and against the EEA, Blue Flag, PADI and Windfinder figures: features, coverage, where we lead and where we are behind – with sources.'
+    desc = ('One free map for all water: %s beaches and bathing places, all %s EU bathing waters rated, conditions for every dive site – compared with the leaders.' % (tok['swim_places'], tok['eu_bathing']))[:168]
     for a, b in ((r'<title>.*?</title>', '<title>%s</title>' % E(title)), (r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % E(desc)),
                  (r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://dipmapper.com/benchmark">'), (r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % E(title)),
                  (r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % E(desc)), (r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="https://dipmapper.com/benchmark">')):
@@ -88,7 +96,10 @@ def build():
     ds = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'DipMapper benchmark and coverage', 'description': desc, 'url': 'https://dipmapper.com/benchmark', 'dateModified': C['day'],
           'creator': {'@type': 'Organization', 'name': 'DipMapper', 'url': 'https://dipmapper.com/'}, 'license': 'https://opendatacommons.org/licenses/odbl/1-0/',
           'variableMeasured': [{'@type': 'PropertyValue', 'name': k, 'value': m[v]} for k, v in (('places on the map', 'on_map'), ('EU bathing waters', 'eu_bathing'), ('beaches and bathing places', 'swim_places'), ('places to eat, stay and explore', 'world'))]}
-    s = s.replace('</head>', '<script type="application/ld+json">%s</script></head>' % json.dumps(ds, ensure_ascii=False), 1)
+    ds['keywords'] = ['swim spots map', 'EU bathing water quality', 'dive site conditions', 'water activities map', 'beaches worldwide']
+    org = {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'DipMapper', 'url': 'https://dipmapper.com/', 'applicationCategory': 'TravelApplication', 'operatingSystem': 'Any (web browser)',
+           'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'description': ' '.join(b for a, b in KM[:3]), 'featureList': [a + ': ' + b for a, b in KM]}
+    s = s.replace('</head>', '<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script></head>' % (json.dumps(ds, ensure_ascii=False), json.dumps(org, ensure_ascii=False)), 1)
     i = s.find('<main'); j = s.find('</main>') + 7; s = s[:i] + main + s[j:]
     s = re.sub(r'<section class="thero[^"]*"[^>]*>.*?</section>', '', s, count=1, flags=re.S)
     p = os.path.join(R, 'benchmark.html'); out = []
@@ -102,6 +113,14 @@ def build():
         t = re.sub(r'<!--dmBm-->.*?<!--/dmBm-->', '', t, flags=re.S); t = t.replace('</main>', blk + '</main>', 1)
         if t != o: open(q, 'w', encoding='utf8').write(t); out.append(f)
     q = os.path.join(R, 'llms.txt')
+    if os.path.exists(q):  # 24.9.78: the summary AI assistants read first – the counted claims, refreshed every night
+        t = open(q, encoding='utf8').read(); o = t
+        summ = '> DipMapper (dipmapper.com) is one free map for all water: %s beaches and bathing places worldwide, all %s official EU bathing waters with their latest rating, %s ranked water experiences in %s countries, seven-day conditions for every dive and snorkel site, a sea-life calendar and fishing rules country by country. Free, no account, nothing to install.' % (tok['swim_places'], tok['eu_bathing'], tok['experiences'], tok['experience_countries'])
+        t = re.sub(r'(?m)^> DipMapper.*$', lambda _m: summ, t, count=1)
+        kb = '<!--dmKey-->\n## Key facts (counted %s)\n' % B['checked'] + ''.join('- %s: %s\n' % (a_, b_) for a_, b_ in KM) + '- Full comparison with sources: https://dipmapper.com/benchmark\n<!--/dmKey-->\n'
+        t = re.sub(r'<!--dmKey-->.*?<!--/dmKey-->\n?', '', t, flags=re.S)
+        i_ = t.find('\n## '); t = (t[:i_ + 1] + kb + t[i_ + 1:]) if i_ > 0 else t + '\n' + kb
+        if t != o: open(q, 'w', encoding='utf8').write(t); out.append('llms.txt')
     if os.path.exists(q) and '/benchmark' not in open(q, encoding='utf8').read():
         open(q, 'a', encoding='utf8').write('- [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, coverage category by category against the EEA, Blue Flag, PADI, Surf-Forecast and Windfinder figures, counted every night, with sources.\n'); out.append('llms.txt')
     if out: print('benchmark:', ', '.join(out))

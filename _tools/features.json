@@ -1777,8 +1777,11 @@
      "_tools/curated/intros.json"
     ],
     [
-     "contains",
-     "curated/dive-centre-italy.html",
+     "contains_any",
+     [
+      "curated/dive-centre-italy.html",
+      "curated/dive-centre/italy.html"
+     ],
      "Before you go"
     ]
    ]
@@ -2111,8 +2114,11 @@
      "dmWideM"
     ],
     [
-     "contains",
-     "curated/dive-centre-italy.html",
+     "contains_any",
+     [
+      "curated/dive-centre-italy.html",
+      "curated/dive-centre/italy.html"
+     ],
      "class=\"thero"
     ],
     [
@@ -2347,8 +2353,11 @@
    "name": "Restaurants and bars: teaser, when to go (hours vs sunset), what to order, booking, cost, getting there (24.9.43)",
    "checks": [
     [
-     "contains",
-     "curated/fish-food-spain.html",
+     "contains_any",
+     [
+      "curated/fish-food-spain.html",
+      "curated/fish-food/spain.html"
+     ],
      "class=\"dsrV\""
     ],
     [

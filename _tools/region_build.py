@@ -139,7 +139,7 @@ def guide(cc, cname, D, page_has_map, ccs=None, intro=None):
     prac = []
     if air: prac.append('<li><b>Airports with the most connections</b><span>%s</span></li>' % E(', '.join('%s (%s)' % (a[0], a[1]) for a in air)))
     fslug = 'ferry-' + re.sub(r'[^a-z]+', '-', cname.lower())
-    if ferr and os.path.exists(os.path.join(R, 'curated', fslug + '.html')): prac.append('<li><b>Ferries and boat piers</b><span>%d mapped – boats are often the nicest way between places here; see the <a href="/curated/ferry-%s">piers and departures</a>.</span></li>' % (ferr, E(re.sub(r'[^a-z]+', '-', cname.lower()))))
+    if ferr and os.path.exists(os.path.join(R, 'curated', 'ferry', fslug[6:] + '.html')): prac.append('<li><b>Ferries and boat piers</b><span>%d mapped – boats are often the nicest way between places here; see the <a href="/curated/ferry/%s">piers and departures</a>.</span></li>' % (ferr, E(re.sub(r'[^a-z]+', '-', cname.lower()))))
     if towns: prac.append('<li><b>Where to base yourself</b><span>%s</span></li>' % ', '.join('<a href="/%s">%s</a>' % (E(t[0]), E(t[1])) for t in towns[:8]))
     if spots: prac.append('<li><b>Wind and waves</b><span>%s</span></li>' % ', '.join('<a href="%s">%s</a>' % (E(u), E(n)) for u, n in spots[:6]))
     know = ''.join('<li><b>%s</b><span>%s Season: %s. %d of the places above lie in this zone. <a href="%s" target="_blank" rel="noopener nofollow">%s</a></span></li>' % (E(h[1]), E(h[5]), E(DS.mlist(h[3])), n, E(h[7]), E(h[6])) for h, n in hz[:4])
@@ -205,7 +205,7 @@ def run():
     targets = []
     for f in glob.glob(os.path.join(R, 'curated', '*.html')):
         b = os.path.basename(f)[:-5]
-        cc = next((c for c, v in cur_cc.items() if any(x.endswith('-' + b) or x.endswith('-' + b + '-2') for x in v)), None) or names.get(b)
+        cc = next((c for c, v in cur_cc.items() if any(x == b or x == b + '-2' or x.endswith('-' + b) or x.endswith('-' + b + '-2') for x in v)), None) or names.get(b)
         if cc: targets.append((f, cc, b))
     for b, cc in names.items(): targets.append((os.path.join(R, 'water-experiences-%s.html' % b), cc, b))
     for f, cc, b in targets:

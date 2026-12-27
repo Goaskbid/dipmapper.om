@@ -34,7 +34,7 @@ def eat():
         if any(same(r, k) for k in keep[-60:]): continue
         keep.append(r)
     info = {}
-    for f in glob.glob(os.path.join(R, 'curated', 'fish-food-*.html')) + glob.glob(os.path.join(R, 'curated', 'water-bar-*.html')):
+    for f in glob.glob(os.path.join(R, 'curated', 'fish-food', '*.html')) + glob.glob(os.path.join(R, 'curated', 'water-bar', '*.html')):
         t = open(f, encoding='utf8').read()
         for m in re.finditer(r'<article class="spot cuS[^"]*"[^>]*id="(o-[^"]+)"[^>]*>(.*?)</article>', t, re.S):
             body = m.group(2); x = []

@@ -68,8 +68,14 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     try:
         import curated_photos; curated_photos.run(); add('water/cur/photos.json')
     except Exception as e: print('curated photos: skipped tonight -', str(e)[:80])
+    try:
+        import pick_geofix; add(*pick_geofix.run())  # 24.9.78: rough experience positions placed where they really are
+    except Exception as e: print('geofix: skipped -', str(e)[:120])
     import curate_osm
     cu = curate_osm.run()
+    try:
+        import curated_move; add(*curated_move.run())  # 24.9.78: links follow the directory into its per-kind folders
+    except Exception as e: print('curated move: skipped -', str(e)[:120])
     import atlas_context
     ac = atlas_context.run(); add('atlas')
     import atlas_prose; atlas_prose.run()  # 24.9.39: varied card descriptions for new atlas entries
@@ -103,7 +109,7 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import count_sync; add('rankings.html', 'counts.json', *count_sync.run(), *count_sync.facts())
     import onto_panel; add(*onto_panel.run())
     import photo_audit; add('water/photo-audit.json', *photo_audit.run())  # 24.9.63: every picture audited against the picture standard
-    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'chapters.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'compact_facts.py', 'links_index.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
+    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'chapters.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'fish_map.py', 'compact_facts.py', 'links_index.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
         _sp9.run([sys.executable, '_tools/' + _x, '.'], check=False)
     add('water', 'sx', 'p', 'curated', 'dm-rel.css', *_g.glob('*.js'), *_g.glob('js/*.js'), 'sailing-explorer.html', 'night-sky.html', 'wildlife-encounters.html', 'marinas.html', *_g.glob('pick-*.html'), *(_g.glob('town-*.html') + _g.glob('wildlife-species-*.html') + _g.glob('palma.html')))
     import dive_cond; add(*dive_cond.run())  # 24.9.49: dive conditions on every dive, snorkel and wreck page  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages

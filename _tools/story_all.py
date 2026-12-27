@@ -195,7 +195,9 @@ def p_day(O, pts, cc, seed):
     s = s[0].upper() + s[1:]
     s += lunch + '; '
     s += alt(seed, 'in the afternoon go on to %s', 'then give the afternoon to %s', 'after lunch, %s') % O.place(a1)
-    if st: s += alt(seed, ', and be back by the water for sunset at about %s.', ' – sunset this month is around %s, worth timing.', '; the sun goes down around %s.') % st
+    indoor = re.search(r'(?i)thermal|spa\b|aquarium|museum|water ?park|indoor|pool|bath', a1['a'] + ' ' + a1['n'])  # 24.9.78: no sunset inside a water park
+    if st and indoor: s += alt(seed, ' – it is indoors, so the weather does not matter; step outside to the shore for sunset at about %s.', ', warm whatever the weather, then out to the water for sunset at about %s.', '; come out in time for sunset on the shore at about %s.') % st
+    elif st: s += alt(seed, ', and be back by the water for sunset at about %s.', ' – sunset this month is around %s, worth timing.', '; the sun goes down around %s.') % st
     else: s += '.'
     return s
 def p_risks(O, pts, seed):
@@ -246,7 +248,10 @@ def p_seasons(O, pts, la, lo, seed, months=None):
             if e.get('from') and e['n'] not in [x['n'] for x in ev]: ev.append(e)
     if ev: bits.append('On the water calendar: %s.' % join(['%s (%s)' % (E(e['n']), DS.dt.date.fromisoformat(e['from']).strftime('%-d %B')) for e in ev[:3]]))
     mw = DS.milky_way_months(la)
-    if mw and abs(la) < 60: bits.append('On clear, dark nights the Milky Way core shows from %s.' % DS.mlist(mw))
+    try:
+        import skyglow; _lv = skyglow.level(la, lo)[0]
+    except Exception: _lv = 'dark'
+    if mw and abs(la) < 60 and _lv != 'bright': bits.append('On clear, dark nights the Milky Way core shows from %s%s.' % (DS.mlist(mw), ', best from a shore away from the lights' if _lv == 'some' else ''))
     return ' '.join(bits)
 def p_beyond(O, pts, seed, skip=()):
     D = DS.D; la, lo = centroid(pts); out = []
@@ -489,7 +494,7 @@ def insert(s, sec):
 def run():
     if DS.D is None: DS.D = DS.Data()
     O = Onto(); n = collections.Counter()
-    files = sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html')))
+    files = sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html')))
     for f in files:
         rel = os.path.relpath(f, R).replace(os.sep, '/')
         if rel.startswith(('_tools/', 'hl/', 'pick/', 'spot/', 'p/')) or re.match(r'(pick|town)-', rel) or SKIP.match(os.path.basename(rel)) or rel in SKIPREL: continue

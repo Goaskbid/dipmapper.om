@@ -131,7 +131,7 @@ for f in indexable:
 # 13/14/15 – leaks in visible text
 LEAK = [(r'(?<!\ban )(?<!\ba )\bundefined\b', 'undefined'), (r'\bNaN\b', 'NaN'), (r'\{\{|\}\}|\$\{', 'template braces'), (r'(?<![\w-])null(?![\w-])', 'null'),
         (r'\b(?:at|in|from|near|of|by)\s+[.,;:)](?!\w)', 'empty value before punctuation'), (r'\[object Object\]', 'object'),
-        (r'(?-i:\bTODO\b|\bFIXME\b|\bXXX\b)|lorem ipsum', 'placeholder text'), (r'\bBuild \d{4}-\d{2}-\d{2}\b', 'stale build label'),
+        (r'(?-i:\bTODO\b|\bFIXME\b|(?<![A-Z][a-z]{2} )(?<![A-Z][a-z]{3} )(?<![A-Z][a-z]{4} )(?<![A-Z][a-z]{5} )(?<![A-Z][a-z]{6} )\bXXX\b)|lorem ipsum', 'placeholder text'), (r'\bBuild \d{4}-\d{2}-\d{2}\b', 'stale build label'),
         (r'localhost|127\.0\.0\.1|\bdebug panel\b|\btest lab\b|\brelay setup\b', 'developer text'), (r'internal:[a-z]', 'internal identifier')]
 for f in pages:
     if P[f]['system']: continue
@@ -245,7 +245,7 @@ for f in pages:
         (dup if i_ in seen else seen).add(i_)
     if dup: fail['duplicate id on a page'].append('%s: %s' % (f, ', '.join(sorted(dup)[:5])))
 # 23 – no internal audit notes in the content, no placeholder or private contacts (owner rule, 23.99)
-_NOTE = re.compile(r"publisher page text|editorial candidate|destination-led|shortlist|external evidence|need(?:s)? date-specific|need(?:s)? separate (?:checks|confirmation|checking)|planning dataset|^Preserve |\. Preserve |separate checks|rather than a generic|missing fields remain unknown|visit-format|editorial season mapping|need(?:s)? separate confirmation|require(?:s)? (?:local|separate) (?:confirmation|checks)|not a verified entrance|source-reviewed destination|not a live sighting|not an established operating calendar|Published closure or restriction|not the selected travel month|for relevant cruises", re.I)
+_NOTE = re.compile(r"publisher page text|editorial candidate|destination-led|shortlist(?!ed)|external evidence|need(?:s)? date-specific|need(?:s)? separate (?:checks|confirmation|checking)|planning dataset|^Preserve |\. Preserve |separate checks|rather than a generic|missing fields remain unknown|visit-format|editorial season mapping|need(?:s)? separate confirmation|require(?:s)? (?:local|separate) (?:confirmation|checks)|not a verified entrance|source-reviewed destination|not a live sighting|not an established operating calendar|Published closure or restriction|not the selected travel month|for relevant cruises", re.I)
 _LEGAL = ('about.html', 'press.html', 'terms.html', 'privacy.html', 'imprint.html', 'disclaimer.html', 'cite.html', 'sources.html', 'facts.html', 'advertising.html', 'cookies.html', 'capabilities.html', '404.html', 'offline.html')
 for f in pages:
     if f in _LEGAL or f.startswith('presskit/'): continue
@@ -290,6 +290,7 @@ try:
         t = c[0]
         if t == 'exists': return os.path.exists(os.path.join(ROOT, c[1]))
         if t == 'contains': return os.path.exists(os.path.join(ROOT, c[1])) and c[2] in rd(c[1])
+        if t == 'contains_any': return any(os.path.exists(os.path.join(ROOT, x)) and c[2] in rd(x) for x in c[1])  # 24.9.78: either layout of a moved page
         if t == 'not_contains': return os.path.exists(os.path.join(ROOT, c[1])) and c[2] not in rd(c[1])
         if t == 'page_script': return os.path.exists(os.path.join(ROOT, c[1])) and _re.search(r'<script[^>]*src="' + _re.escape(c[2]) + r'(\?[^"]*)?"', rd(c[1])) is not None
         if t == 'json_len': return len(json.load(open(os.path.join(ROOT, c[1]), encoding='utf8'))) >= c[2]

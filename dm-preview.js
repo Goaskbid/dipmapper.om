@@ -22,6 +22,16 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function ic(n) { return '<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-' + n + '"/></svg>'; }
   function km(a, b, c, d) { var p = Math.PI / 180, x = Math.sin((c - a) * p / 2), y = Math.sin((d - b) * p / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * p) * Math.cos(c * p) * y * y)); }
+  function satT(la, lo) { var z = 13, n = Math.pow(2, z), x = Math.floor((+lo + 180) / 360 * n), r = la * Math.PI / 180, y = Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n); return 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/' + z + '/' + y + '/' + x + '.jpg'; }
+  function miniMap(la, lo, L) {  // 24.9.78: where the pairings lie around this place – north up, true bearings, scaled to the farthest
+    var k = Math.cos(la * Math.PI / 180), P = L.map(function (x) { return [(x.p.lo - lo) * k, x.p.la - la]; }), m = Math.max.apply(null, P.map(function (q) { return Math.max(Math.abs(q[0]), Math.abs(q[1])); }).concat([1e-4]));
+    var W0 = 300, H0 = 120, cx = W0 / 2, cy = H0 / 2, sx = (W0 / 2 - 22) / m, sy = (H0 / 2 - 16) / m, sc = Math.min(sx, sy * 1.0);
+    var g = '<rect width="300" height="120" rx="12" fill="#e6f4f1"/><path d="M0 60H300M150 0V120" stroke="#cfe6e1" stroke-dasharray="3 4"/><text x="292" y="14" text-anchor="end" font-size="10" fill="#3d5d63">N ↑</text>';
+    P.forEach(function (q, i) { var x = cx + q[0] * sc, y = cy - q[1] * sc; g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#0b6e7f" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="10" fill="#0b6e7f" stroke="#fff" stroke-width="2"/><text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + (i + 1) + '</text>'; });
+    g += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="#e8590c" stroke="#fff" stroke-width="3"/>';
+    return '<svg class="pvMini" viewBox="0 0 300 120" role="img" aria-label="Where the suggestions lie from here">' + g + '</svg>';
+  }
+
   function fk(d) { return d < 1 ? Math.round(d * 1000) + ' m' : d < 10 ? d.toFixed(1) + ' km' : Math.round(d) + ' km'; }
   function months(mask) { var o = []; for (var i = 0; i < 12; i++) if (mask >> i & 1) o.push(i + 1); return o; }
   function mlist(ms) {
@@ -112,12 +122,15 @@
       near.sort(function (x, y) { return x.d - y.d; });
       var comp = [], alt = [];
       near.forEach(function (x) { var cc = cat(x.p.a); if (cc === c) { if (alt.length < 1) alt.push(x); } else if (comp.length < 2 && !comp.some(function (y) { return cat(y.p.a) === cc; })) comp.push(x); });
+      var RN = 0;
       var rel = comp.concat(alt).slice(0, 3).map(function (x) {
         var cc = cat(x.p.a), pm = x.p.m ? months(x.p.m) : [], both = ms.length && pm.length && ms.filter(function (m) { return pm.indexOf(m) >= 0; });
         var an = String(x.p.a).toLowerCase(); an = /ing$/.test(an) ? an + ' spot' : an; var reason = cc === c ? 'Alternative – another ' + an : 'Pairs well – ' + ((PAIR[c] || {})[cc] || 'a different side of the same trip');
         if (both && both.length && both.length < 12) reason += '; in season together ' + mlist(both);
-        return '<li><a href="' + esc(x.p.u || '/spots?lat=' + x.p.la + '&lon=' + x.p.lo) + '">' + esc(x.p.n) + '</a><small>' + esc(reason) + ' · ' + fk(x.d) + ' (straight line)</small></li>';
+        // 24.9.78: every pairing gets a picture (satellite view first, a photo when one is found) and a number on the mini map
+        return '<li class="pvLi"><span class="pvLp" data-q="' + esc(x.p.n) + '" data-la="' + x.p.la + '" data-lo="' + x.p.lo + '" style="background-image:url(&quot;' + satT(x.p.la, x.p.lo) + '&quot;)"><b>' + (++RN) + '</b></span><span class="pvLt"><a href="' + esc(x.p.u || '/spots?lat=' + x.p.la + '&lon=' + x.p.lo) + '">' + esc(x.p.n) + '</a><small>' + esc(reason) + ' · ' + fk(x.d) + ' (straight line)</small></span></li>';
       }).join('');
+      var mini = rel ? miniMap(la, lo, comp.concat(alt).slice(0, 3)) : '';
       var url = o.u && o.u.charAt(0) === '/' ? o.u : (o.u && o.u.charAt(0) === '#' ? location.pathname.replace(/\.html$/, '') + o.u : '/spots?lat=' + la + '&lon=' + lo + '&name=' + encodeURIComponent(o.n));
       var abs = 'https://dipmapper.com' + url;
       var rows = card && card.rows.length ? '<dl class="pvR">' + card.rows.map(function (r2) { return '<dt>' + esc(r2[0]) + '</dt><dd>' + r2[1] + '</dd>'; }).join('') + '</dl>' : '';
@@ -130,8 +143,9 @@
         seasonChip(ms, mo, c) +
         (hz.length ? '<p class="pvH">' + ic('shield') + '<span><b>Know before:</b> ' + esc(hz.slice(0, 2).map(function (h) { return h[1]; }).join('; ')) + ' – <a href="/danger-zones">what to do</a></span></p>' : '') +
         rows +
-        (rel ? '<h3 class="pvC">' + ic('pin') + ' Combine it with</h3><ul class="pvL">' + rel + '</ul>' : '') +
+        (rel ? '<h3 class="pvC">' + ic('pin') + ' Combine it with</h3>' + mini + '<ul class="pvL">' + rel + '</ul>' : '') +
 '';
+      [].forEach.call(b.querySelectorAll('.pvLp'), function (el) { if (!W.dmTourPhoto) return; W.dmTourPhoto(el.dataset.q, 200, (+el.dataset.la).toFixed(4) + '|' + (+el.dataset.lo).toFixed(4)).then(function (v) { if (v && v.src) el.style.backgroundImage = 'url("' + v.src.replace(/"/g, '') + '")'; }).catch(function () {}); });
       var sv = b.querySelector('.pvSave');
       function inTrip() { try { var s = JSON.parse(localStorage.getItem('dm_trips') || 'null'); return !!(s && s.t && s.t.some(function (t) { return t.items.some(function (x) { return x.n === o.n; }); })); } catch (e) { return false; } }
       function paint() { var on = inTrip(); sv.setAttribute('aria-pressed', on ? 'true' : 'false'); sv.lastChild.textContent = on ? 'Saved' : 'Save'; }

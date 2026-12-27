@@ -29,6 +29,7 @@ def meta(h, name):
     return (m.group(1) if m else '').lower()
 pages, skipped = {}, []
 _sub = [d + '/' + x for d in ('guides', 'waters', 'fish', 'bathing-waters', 'atlas', 'pick', 'spot', 'curated', 'hl') if os.path.isdir(os.path.join(ROOT, d)) for x in sorted(os.listdir(os.path.join(ROOT, d)))]
+_sub += ['curated/%s/%s' % (k, x) for k in sorted(os.listdir(os.path.join(ROOT, 'curated'))) if k != 'm' and os.path.isdir(os.path.join(ROOT, 'curated', k)) for x in sorted(os.listdir(os.path.join(ROOT, 'curated', k)))] if os.path.isdir(os.path.join(ROOT, 'curated')) else []  # 24.9.78: one folder per kind
 for f in sorted(os.listdir(ROOT)) + _sub:
     if not f.endswith('.html'): continue
     p = os.path.join(ROOT, f); h = open(p, encoding='utf8', errors='ignore').read()

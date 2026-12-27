@@ -11,7 +11,7 @@ QUERY = {'Surfing': 'surfer riding wave|surfing hossegor|river surfing eisbach',
          'Wetlands': 'wetland birds', 'Sea life': 'humpback whale', 'Aquariums': 'aquarium tunnel', 'Diving': 'coral reef diver'}
 def run():
     n = 0
-    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html'))):
+    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html'))):
         rel = os.path.relpath(f, R).replace(os.sep, '/')
         if rel.startswith(('_tools/', 'vendor/', 'sx/')): continue
         s = open(f, encoding='utf8').read()
@@ -27,7 +27,7 @@ def run():
         s = s[:m.start()] + new + s[m.end():]
         open(f, 'w', encoding='utf8').write(s); n += 1
     # 24.9.39: pages built on the narrow 820 px shell (directory, events, highlights, hub pages) get the same hero and width as Fishing
-    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'curated', '*.html')) + glob.glob(os.path.join(R, 'hl', '*.html'))):
+    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, 'curated', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html')) + glob.glob(os.path.join(R, 'hl', '*.html'))):
         s = open(f, encoding='utf8').read()
         m = re.search(r'<main id="main"><div class="wrap">\s*(?:<p class="crumb">(.*?)</p>|<header><nav>(.*?)</nav></header>)?\s*(<h1[^>]*>.*?</h1>)(\s*<p class="lede">.*?</p>)?', s, re.S)
         if not m: continue
@@ -65,7 +65,7 @@ POOL = [(r'aquarium', ['aquarium tunnel sharks', 'jellyfish aquarium', 'coral re
         (r'', ['turquoise sea beach aerial', 'alpine lake swimming', 'mediterranean harbour town'])]
 def dedupe():
     n = 0
-    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html'))):
+    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html'))):
         rel = os.path.relpath(f, R).replace(os.sep, '/'); s = open(f, encoding='utf8').read()
         m = re.search(r'data-heroph="([^"]*)"', s)
         if not m: continue
@@ -97,7 +97,7 @@ def dedupe():
 def fill():
     """24.9.45: every photo header (thero) gets a photo search with at least three rotating photos."""
     n = 0
-    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html'))):
+    for f in sorted(glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html'))):
         rel = os.path.relpath(f, R).replace(os.sep, '/')
         if rel.startswith(('_tools/', 'embed-', 'pick-', 'town-', 'hl/', 'spot/', 'p/', 'curated/', 'waters/', 'fish/', 'guides/', 'wildlife-species-', 'atlas/', 'pick/')) or rel in ('404.html', 'index.html'): continue  # place pages keep their own photos
         s = open(f, encoding='utf8').read()

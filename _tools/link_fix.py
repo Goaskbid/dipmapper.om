@@ -23,7 +23,7 @@ def resolve(path, frag):
     return path
 def run(check_only=False):
     bad = []; fixed = 0
-    files = glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html'))
+    files = glob.glob(os.path.join(R, '*.html')) + glob.glob(os.path.join(R, '*', '*.html')) + glob.glob(os.path.join(R, 'curated', '*', '*.html'))
     for f in files:
         if '/_tools/' in f.replace(os.sep, '/'): continue
         s = open(f, encoding='utf8').read()
