@@ -385,8 +385,8 @@
 - [ ] town-sayulita  (Sayulita, MX)
 - [ ] town-railay  (Railay, TH)
 - [ ] town-koh-lanta  (Koh Lanta, TH)
-- [ ] town-uluwatu  (Uluwatu, ID)
-- [ ] town-gili-trawangan  (Gili Trawangan, ID)
+- [x] town-uluwatu  (verified)
+- [x] town-gili-trawangan  (verified)
 - [x] town-ipanema  (verified)
 - [x] town-camps-bay  (verified)
 - [x] town-umhlanga  (verified)
@@ -510,12 +510,12 @@
 - [x] pick-beach-ksamil  (verified)
 - [x] pick-beach-kuta  (verified)
 - [x] pick-beach-kynance  (verified)
-- [ ] pick-beach-la-concha
-- [ ] pick-beach-la-jolla-cove
-- [ ] pick-beach-la-pelosa
-- [ ] pick-beach-lanikai
-- [ ] pick-beach-le-morne
-- [ ] pick-beach-long-beach-tofino
+- [x] pick-beach-la-concha  (verified)
+- [x] pick-beach-la-jolla-cove  (verified)
+- [x] pick-beach-la-pelosa  (verified)
+- [x] pick-beach-lanikai  (verified)
+- [x] pick-beach-le-morne  (verified)
+- [x] pick-beach-long-beach-tofino  (verified)
 - [ ] pick-beach-lopes-mendes
 - [ ] pick-beach-lord-howe
 - [ ] pick-beach-luskentyre
