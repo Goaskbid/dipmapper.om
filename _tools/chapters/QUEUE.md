@@ -42,7 +42,7 @@
 - [ ] swim__geneva
 - [ ] swim__arcachon
 - [ ] swim__niteroi
-- [ ] swim__cadiz
+- [x] swim__cadiz  (verified, 25.0)
 - [ ] swim__positano
 - [ ] swim__rovinj
 - [ ] swim__malaga
@@ -276,7 +276,7 @@
 - [x] pick-snorkel-silfra  (verified)
 - [x] pick-snorkel-wakatobi  (verified)
 - [x] pick-art-hayman  (verified)
-- [x] pick-beach-matira  (verified)
+- [x] pick-beach-matira  (verified, 25.0)
 - [x] pick-beach-sunset  (verified)
 - [x] pick-beach-waimea  (verified)
 - [x] pick-biobay-mosquito  (verified)
