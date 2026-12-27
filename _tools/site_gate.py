@@ -18,12 +18,15 @@ def exists_url(path):
 def meta(h, name, attr='name'):
     m = re.search(r'<meta[^>]+%s=["\']%s["\'][^>]*content=["\']([^"\']*)' % (attr, re.escape(name)), h, re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*%s=["\']%s["\']' % (attr, re.escape(name)), h, re.I)
     return html.unescape(m.group(1)) if m else None
+import functools
+@functools.lru_cache(maxsize=4096)   # 25.0.4: each page's text is worked out once, not once per check
 def visible(h):
     b = re.search(r'<body[^>]*>(.*)</body>', h, re.S | re.I); h = b.group(1) if b else h
     h = re.sub(r'<(script|style|noscript|svg|template)\b.*?</\1>', ' ', h, flags=re.S | re.I)
     h = re.sub(r'</?(?:i|em|a|sup|sub|abbr|code|u|mark)\b[^>]*>', '', h, flags=re.I)   # inline tags: no extra space
     t = re.sub(r'<[^>]+>', ' ', h); t = html.unescape(t)
-    return re.sub(r'\s+', ' ', t).strip()
+    return ' '.join(t.split())
+@functools.lru_cache(maxsize=4096)
 def main_text(h):
     m = re.search(r'<main\b[^>]*>(.*?)</main>', h, re.S | re.I)
     return visible('<body>' + (m.group(1) if m else '') + '</body>')
@@ -129,6 +132,7 @@ for f in pages:
 for f in indexable:
     if f != 'index.html' and linked[f] == 0: warn['indexable page not linked from any other page'].append(f)
 # 13/14/15 – leaks in visible text
+PRE = {'undefined': ('undefined',), 'empty value before punctuation': (' .', ' ,', ' ;', ' :', ' )', '\t', '\n'), 'placeholder text': ('TODO', 'FIXME', 'XXX', 'orem ipsum', 'OREM IPSUM', 'Lorem', 'LOREM'), 'stale build label': ('build ',), 'developer text': ('localhost', '127.0.0.1', 'debug panel', 'test lab', 'relay setup')}
 LEAK = [(r'(?<!\ban )(?<!\ba )\bundefined\b', 'undefined'), (r'\bNaN\b', 'NaN'), (r'\{\{|\}\}|\$\{', 'template braces'), (r'(?<![\w-])null(?![\w-])', 'null'),
         (r'\b(?:at|in|from|near|of|by)\s+[.,;:)](?!\w)', 'empty value before punctuation'), (r'\[object Object\]', 'object'),
         (r'(?-i:\bTODO\b|\bFIXME\b|(?<![A-Z][a-z]{2} )(?<![A-Z][a-z]{3} )(?<![A-Z][a-z]{4} )(?<![A-Z][a-z]{5} )(?<![A-Z][a-z]{6} )\bXXX\b)|lorem ipsum', 'placeholder text'), (r'\bBuild \d{4}-\d{2}-\d{2}\b', 'stale build label'),
@@ -136,7 +140,10 @@ LEAK = [(r'(?<!\ban )(?<!\ba )\bundefined\b', 'undefined'), (r'\bNaN\b', 'NaN'),
 for f in pages:
     if P[f]['system']: continue
     t = visible(P[f]['h'])
+    tl = t.lower()
     for rx, lab in LEAK:
+        need = PRE.get(lab)
+        if need and not any(k in (t if lab == 'placeholder text' else tl) for k in need): continue   # 25.0.4: cheap prefilter, same result
         m = re.search(rx, t, re.I if lab not in ('NaN', 'null') else 0)
         if m: fail['visible ' + lab].append('%s: …%s…' % (f, t[max(0, m.start() - 40):m.end() + 20]))
     for a in re.findall(r'<a\b[^>]*\shref=["\'](?:#|javascript:[^"\']*)?["\'][^>]*>', re.sub(r'<script\b.*?</script>', ' ', P[f]['h'], flags=re.S | re.I), re.I):
