@@ -3,7 +3,7 @@
 - [x] best-public-aquariums  (verified, 25.0)
 - [x] night-sky
 - [x] palma  (verified, 25.0)
-- [x] pick-dolphin-losinj
+- [x] pick-dolphin-losinj  (verified, 25.0)
 - [x] town-costa-maya
 - [x] town-sharm  (verified, 25.0)
 - [x] wildlife-species-humpback-whale  (verified, 25.0)
@@ -15,7 +15,7 @@
 - [x] spots  (verified, 25.0)
 - [ ] diving
 - [x] fishing  (verified, 25.0)
-- [ ] waterfront-towns
+- [x] waterfront-towns  (verified, 25.0)
 - [ ] wildlife-calendar
 - [x] fish-restaurants  (verified, 25.0)
 - [x] house-reef-hotels  (verified, 25.0)
@@ -23,7 +23,7 @@
 - [x] water-atlas  (verified, 25.0)
 - [ ] events
 - [x] swim__index  (verified, 25.0)
-- [ ] curated__index
+- [x] curated__index  (verified, 25.0)
 - [ ] swim__cannes
 - [x] swim__villefranche-sur-mer-nice-monaco  (verified, 25.0)
 - [x] swim__saint-malo  (verified, 25.0)
@@ -265,7 +265,7 @@
 
 ## Top 200 experiences (p/)
 - [x] pick-beach-whitehaven  (verified)
-- [x] pick-cruise-naeroyfjord  (verified)
+- [x] pick-cruise-naeroyfjord  (verified, 25.0)
 - [x] pick-dive-galapagos  (verified)
 - [x] pick-dive-raja-ampat  (verified, 25.0)
 - [x] pick-dive-tubbataha  (verified, 25.0)
