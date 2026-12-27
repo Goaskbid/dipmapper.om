@@ -465,8 +465,8 @@
 - [x] pick-raft-boquete  (verified)
 - [x] pick-rental-matevulu  (verified)
 - [x] pick-rental-soomaa  (verified)
-- [ ] pick-tube-vangvieng
-- [ ] pick-wind-nin
+- [x] pick-tube-vangvieng  (verified, 25.0)
+- [x] pick-wind-nin  (verified, 25.0)
 
 ## Destinations
 - [x] town-palma  (Palma de Mallorca, ES)  (verified)
@@ -531,8 +531,8 @@
 - [x] town-kiel  (Kiel, DE)
 - [x] town-miami  (Miami, US)
 - [x] town-fort-lauderdale  (Fort Lauderdale, US)
-- [x] town-port-canaveral  (Port Canaveral (Cocoa Beach), US)
-- [x] town-galveston  (Galveston, US)
+- [x] town-port-canaveral  (verified, 25.0)
+- [x] town-galveston  (verified, 25.0)
 - [x] town-key-west  (Key West, US)
 - [x] town-new-york  (New York, US)
 - [x] town-seattle  (Seattle, US)
