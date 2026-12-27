@@ -650,8 +650,232 @@
    "shared": 0,
    "examples": [],
    "flag": false
+  },
+  "town-can-pastilla.html": {
+   "at": "2026-12-26",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-galveston.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Galveston"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-benidorm.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Benidorm"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-barcelona.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Barcelona"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-oranjestad.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Aruba"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-puerto-vallarta.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Puerto_Vallarta"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-san-sebastian.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/San_Sebastián"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-saint-tropez.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Saint-Tropez"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-mount-maunganui.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Mount_Maunganui"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-tallinn.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Tallinn"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-seattle.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Seattle"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-binz.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Binz"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-patong.html": {
+   "at": "2026-12-26",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-kusadasi.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Kuşadası"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-st-ives.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/St_Ives_(Cornwall)"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-ko-tao.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ko_Tao"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-riva.html": {
+   "at": "2026-12-26",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-ocho-rios.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ocho_Rios"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-molinar.html": {
+   "at": "2026-12-26",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-umhlanga.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Umhlanga"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-surfers-paradise.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Gold_Coast"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-sayulita.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Sayulita"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-hoi-an.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Hoi_An"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-scheveningen.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikipedia.org/wiki/Kurhaus_of_Scheveningen",
+    "https://en.wikivoyage.org/wiki/Scheveningen"
+   ],
+   "shared": 32,
+   "examples": [
+    "2014 it is located in the main seaside",
+    "a hotel which has been called the grand",
+    "amr th kurhaus the hague since october 2014"
+   ],
+   "flag": true
+  },
+  "town-port-canaveral.html": {
+   "at": "2026-12-26",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Cocoa_Beach"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
   }
  },
- "checked_pages": 75,
- "flagged": []
+ "checked_pages": 100,
+ "flagged": [
+  "town-scheveningen.html"
+ ]
 }

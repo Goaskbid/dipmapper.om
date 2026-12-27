@@ -1,10 +1,10 @@
 {
- "built": "2026-12-23",
+ "built": "2026-12-26",
  "metrics": [
   {
    "area": "Swim places (OSM preload)",
    "metric": "records",
-   "value": 72166,
+   "value": 149998,
    "denominator": "all preloaded places",
    "calculation": "rows in water/pre/*.json",
    "status": null
@@ -12,23 +12,23 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "named share",
-   "value": 0.412,
-   "denominator": "72166 places",
+   "value": 0.416,
+   "denominator": "149998 places",
    "calculation": "places with a name / all places",
    "status": "weak"
   },
   {
    "area": "Swim places (OSM preload)",
    "metric": "near-duplicate rate",
-   "value": 0.0082,
-   "denominator": "72166 places",
+   "value": 0.007,
+   "denominator": "149998 places",
    "calculation": "same name within 60 m / all places",
    "status": "ok"
   },
   {
    "area": "Swim places (OSM preload)",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 3.0,
    "denominator": "-",
    "calculation": "today minus water/pre/index.json \"at\"",
    "status": "ok"
@@ -36,7 +36,7 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "tiles",
-   "value": 277,
+   "value": 549,
    "denominator": "-",
    "calculation": "tile files present",
    "status": null
@@ -44,7 +44,7 @@
   {
    "area": "Activity points: sail",
    "metric": "records",
-   "value": 6149,
+   "value": 8723,
    "denominator": "-",
    "calculation": "rows in water/xs/sail.json",
    "status": null
@@ -52,23 +52,23 @@
   {
    "area": "Activity points: sail",
    "metric": "near-duplicate rate",
-   "value": 0.0057,
-   "denominator": "6149 points",
+   "value": 0.0048,
+   "denominator": "8723 points",
    "calculation": "same name within 60 m / all points",
    "status": "ok"
   },
   {
    "area": "Activity points: sail",
    "metric": "days since refresh",
-   "value": 0.0,
+   "value": 3.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "stale"
+   "status": "ok"
   },
   {
    "area": "Activity points: sail",
    "metric": "geographic cells covered",
-   "value": 102,
+   "value": 163,
    "denominator": "10-degree cells",
    "calculation": "distinct 10°x10° cells with at least one point",
    "status": null
@@ -92,7 +92,7 @@
   {
    "area": "Activity points: kite",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 3.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -108,7 +108,7 @@
   {
    "area": "Activity points: wind",
    "metric": "records",
-   "value": 406,
+   "value": 408,
    "denominator": "-",
    "calculation": "rows in water/xs/wind.json",
    "status": null
@@ -117,14 +117,14 @@
    "area": "Activity points: wind",
    "metric": "near-duplicate rate",
    "value": 0.0123,
-   "denominator": "406 points",
+   "denominator": "408 points",
    "calculation": "same name within 60 m / all points",
    "status": "ok"
   },
   {
    "area": "Activity points: wind",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 3.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -132,7 +132,7 @@
   {
    "area": "Activity points: wind",
    "metric": "geographic cells covered",
-   "value": 43,
+   "value": 44,
    "denominator": "10-degree cells",
    "calculation": "distinct 10°x10° cells with at least one point",
    "status": null
@@ -156,7 +156,7 @@
   {
    "area": "Activity points: surf",
    "metric": "days since refresh",
-   "value": 1.0,
+   "value": 3.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -220,10 +220,10 @@
   {
    "area": "Curated guide: sail",
    "metric": "with facilities checked",
-   "value": 0.839,
+   "value": 1.0,
    "denominator": "31 entries",
    "calculation": "entries with an OSM facilities lookup / all",
-   "status": "filling nightly"
+   "status": "ok"
   },
   {
    "area": "Curated guide: kite",
@@ -244,10 +244,10 @@
   {
    "area": "Curated guide: kite",
    "metric": "with facilities checked",
-   "value": 0.5,
+   "value": 1.0,
    "denominator": "30 entries",
    "calculation": "entries with an OSM facilities lookup / all",
-   "status": "filling nightly"
+   "status": "ok"
   },
   {
    "area": "Curated guide: wind",
@@ -268,10 +268,10 @@
   {
    "area": "Curated guide: wind",
    "metric": "with facilities checked",
-   "value": 0.0,
+   "value": 1.0,
    "denominator": "23 entries",
    "calculation": "entries with an OSM facilities lookup / all",
-   "status": "filling nightly"
+   "status": "ok"
   },
   {
    "area": "Curated guide: surf",
@@ -292,7 +292,7 @@
   {
    "area": "Curated guide: surf",
    "metric": "with facilities checked",
-   "value": 0.0,
+   "value": 0.467,
    "denominator": "30 entries",
    "calculation": "entries with an OSM facilities lookup / all",
    "status": "filling nightly"
@@ -340,7 +340,7 @@
   {
    "area": "Photos",
    "metric": "pages with third-party photos",
-   "value": 771,
+   "value": 792,
    "denominator": "-",
    "calculation": "HTML pages with a Commons or Unsplash image in the static page",
    "status": null
@@ -348,16 +348,16 @@
   {
    "area": "Photos",
    "metric": "third-party images / credit elements in static pages",
-   "value": "12723 / 37786",
-   "denominator": "12723 images",
+   "value": "12007 / 35330",
+   "denominator": "12007 images",
    "calculation": "static count only; the browser guard credits each Commons photo from its file record or removes it, and the nightly bake writes credits into the pages",
    "status": "filling nightly"
   },
   {
    "area": "Curated from OpenStreetMap",
    "metric": "places",
-   "value": 10504,
-   "denominator": "56 countries",
+   "value": 103042,
+   "denominator": "193 countries",
    "calculation": "named places with enough mapped facts (website, phone, hours, operator, fee, access …)",
    "status": "ok"
   },
@@ -373,11 +373,11 @@
    "area": "Rights register",
    "metric": "sources by status",
    "value": {
-    "APPROVED_WITH_CONDITIONS": 27,
+    "APPROVED_WITH_CONDITIONS": 28,
     "PROHIBITED": 7,
     "APPROVED": 13
    },
-   "denominator": "47 sources",
+   "denominator": "48 sources",
    "calculation": "status field in _tools/rights/register.json",
    "status": null
   },
