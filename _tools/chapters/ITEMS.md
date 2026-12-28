@@ -3334,7 +3334,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w451763556 · Zwem.com · pool · BE · /curated/pool/belgium#o-w451763556
 - [ ] w655345099 · Eurêka · pool · BE · /curated/pool/belgium#o-w655345099
 - [ ] w1186508015 · Piscine du CERIA - COOVI zwembad · pool · BE · /curated/pool/belgium#o-w1186508015
-- [ ] n7296367287 · Кухня · fish-food · RU · /curated/fish-food/russia#o-n7296367287
+- [~] n7296367287 · Кухня · fish-food · RU · /curated/fish-food/russia#o-n7296367287
 - [ ] n12544998455 · Cleavage Axe Co · paddle-row · CA · /curated/paddle-row/canada#o-n12544998455
 - [ ] w1298729723 · Escuela de Natación Hércules · pool · BO · /curated/pool/bolivia#o-w1298729723
 - [ ] n1435471778 · Club de Remo Camargo · paddle-row · ES · /curated/paddle-row/spain#o-n1435471778
@@ -3348,7 +3348,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9171448378 · Cocktail Aventure · paddle-row · FR · /curated/paddle-row/france#o-n9171448378
 - [ ] n9643471780 · Go And Surf Attitude Stand Up · paddle-row · FR · /curated/paddle-row/france#o-n9643471780
 - [ ] n11101609097 · Amazone Canoë · boat-rental · FR · /curated/boat-rental/france#o-n11101609097
-- [ ] n12089164593 · Safe Ocean · pool · FR · /curated/pool/france#o-n12089164593
+- [~] n12089164593 · Safe Ocean · pool · FR · /curated/pool/france#o-n12089164593
 - [ ] n12260547249 · H20 Aventure · boat-rental · FR · /curated/boat-rental/france#o-n12260547249
 - [ ] n13894801543 · WAM PARK Bordeaux Sud - Baurech · wake · FR · /curated/wake/france#o-n13894801543
 - [ ] w65145264 · Centre Aquatique Sourcéo · pool · FR · /curated/pool/france#o-w65145264
@@ -3362,7 +3362,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1340479022 · Ur Ederra rafting · paddle-row · FR · /curated/paddle-row/france#o-w1340479022
 - [ ] n2323337696 · Canoéric · paddle-row · FR · /curated/paddle-row/france#o-n2323337696
 - [ ] n6259226787 · SUSHIлка · fish-food · RU · /curated/fish-food/russia#o-n6259226787
-- [ ] r15685195 · Пляж Прибой · swim · RU · /curated/swim/russia#o-r15685195
+- [~] r15685195 · Пляж Прибой · swim · RU · /curated/swim/russia#o-r15685195
 - [ ] n13183703675 · Local Boys Surf & Skate · shop · US · /curated/shop/united-states#o-n13183703675
 - [ ] n5755091321 · Multiaventuras Parres · paddle-row · ES · /curated/paddle-row/spain#o-n5755091321
 - [ ] w274704100 · Piscina Fluvial de Sollovio · pool · ES · /curated/pool/spain#o-w274704100
@@ -3376,7 +3376,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w43939881 · Goldfish Swim School · pool · CA · /curated/pool/canada#o-w43939881
 - [ ] w156233766 · Gus Ryder Outdoor Pool · pool · CA · /curated/pool/canada#o-w156233766
 - [ ] w1098915583 · Olympian School of Swimming (Midland Location) · pool · CA · /curated/pool/canada#o-w1098915583
-- [ ] w1164893999 · Port Dalhousie Pool · pool · CA · /curated/pool/canada#o-w1164893999
+- [x] w1164893999 · Port Dalhousie Pool · pool · CA · /curated/pool/canada#o-w1164893999
 - [ ] n12414130026 · Lumberjacks Axe Throwing · paddle-row · CA · /curated/paddle-row/canada#o-n12414130026
 - [ ] w256609960 · The Boathouse · water-eat · CA · /curated/water-eat/canada#o-w256609960
 - [ ] n5141248905 · H2O · dive-centre · FR · /curated/dive-centre/france#o-n5141248905
@@ -3390,7 +3390,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11961336937 · Mio Palmo · dive-centre · FR · /curated/dive-centre/france#o-n11961336937
 - [ ] n12841533778 · Piscine municipale · pool · FR · /curated/pool/france#o-n12841533778
 - [ ] w145376413 · Aviron Toulonnais · paddle-row · FR · /curated/paddle-row/france#o-w145376413
-- [ ] w304183682 · Base du Rocher - Canoe Kayak · paddle-row · FR · /curated/paddle-row/france#o-w304183682
+- [x] w304183682 · Base du Rocher - Canoe Kayak · paddle-row · FR · /curated/paddle-row/france#o-w304183682
 - [ ] w313637573 · Piscine Yves Blanc · pool · FR · /curated/pool/france#o-w313637573
 - [ ] w390689120 · Piscine Cap Provence · pool · FR · /curated/pool/france#o-w390689120
 - [ ] w653145741 · Puget Plage - Canoe Kayak Paddle · boat-rental · FR · /curated/boat-rental/france#o-w653145741
@@ -3404,7 +3404,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n8980628803 · Public Canoe/Kayak Launch · slipway · CA · /curated/slipway/canada#o-n8980628803
 - [ ] n2396196275 · Island View Lake Boat Launch · slipway · CA · /curated/slipway/canada#o-n2396196275
 - [ ] w39635394 · Ottawa Rowing Club · paddle-row · CA · /curated/paddle-row/canada#o-w39635394
-- [ ] w84071230 · Wading Pool - Champlain · pool · CA · /curated/pool/canada#o-w84071230
+- [x] w84071230 · Wading Pool - Champlain · pool · CA · /curated/pool/canada#o-w84071230
 - [ ] w89795830 · Wading Pool - St. Luke's · pool · CA · /curated/pool/canada#o-w89795830
 - [ ] w128240576 · Wading Pool - Jules Morin · pool · CA · /curated/pool/canada#o-w128240576
 - [ ] w129446282 · Wading Pool - Hampton · pool · CA · /curated/pool/canada#o-w129446282
@@ -3418,7 +3418,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w161375140 · Wading Pool - Raven · pool · CA · /curated/pool/canada#o-w161375140
 - [ ] w165789626 · Wading Pool - Sandy Hill · pool · CA · /curated/pool/canada#o-w165789626
 - [ ] w165789712 · Wading Pool - Strathcona · pool · CA · /curated/pool/canada#o-w165789712
-- [ ] w181200905 · Wading Pool - Frank Ryan · pool · CA · /curated/pool/canada#o-w181200905
+- [x] w181200905 · Wading Pool - Frank Ryan · pool · CA · /curated/pool/canada#o-w181200905
 - [ ] w181202322 · Wading Pool - Ruth Wildgen · pool · CA · /curated/pool/canada#o-w181202322
 - [ ] w186946370 · Wading Pool - Elizabeth Manley · pool · CA · /curated/pool/canada#o-w186946370
 - [ ] w200363772 · Wading Pool - Brantwood · pool · CA · /curated/pool/canada#o-w200363772
@@ -3432,7 +3432,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w255240786 · Wading Pool - Dutchie's Hole · pool · CA · /curated/pool/canada#o-w255240786
 - [ ] w257903812 · Wading Pool - Reid · pool · CA · /curated/pool/canada#o-w257903812
 - [ ] w258216972 · Wading Pool - Greenboro · pool · CA · /curated/pool/canada#o-w258216972
-- [ ] w285790220 · Wading Pool - Michèle · pool · CA · /curated/pool/canada#o-w285790220
+- [x] w285790220 · Wading Pool - Michèle · pool · CA · /curated/pool/canada#o-w285790220
 - [ ] w290422674 · Wading Pool - Kingsmere · pool · CA · /curated/pool/canada#o-w290422674
 - [ ] w301576425 · Wading Pool - Lisa · pool · CA · /curated/pool/canada#o-w301576425
 - [ ] w307342749 · Wading Pool - McNabb · pool · CA · /curated/pool/canada#o-w307342749
@@ -3446,7 +3446,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w547951238 · Wading Pool - Crestview · pool · CA · /curated/pool/canada#o-w547951238
 - [ ] w547952004 · Wading Pool - Pauline Vanier · pool · CA · /curated/pool/canada#o-w547952004
 - [ ] w547957240 · Wading Pool - Hawthorne · pool · CA · /curated/pool/canada#o-w547957240
-- [ ] n53080401 · Seattle · ferry · US · /curated/ferry/united-states#o-n53080401
+- [x] n53080401 · Seattle · ferry · US · /curated/ferry/united-states#o-n53080401
 - [ ] n1686416218 · Nanaimo Harbour Ferry Terminal · ferry · CA · /curated/ferry/canada#o-n1686416218
 - [ ] n2774325367 · Victoria Kayak - Tours & Rentals · boat-rental · CA · /curated/boat-rental/canada#o-n2774325367
 - [ ] w438734425 · Ravensong Aquatic Centre · pool · CA · /curated/pool/canada#o-w438734425
@@ -3460,7 +3460,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5276076608 · AquaClub Valle del Chiese · pool · IT · /curated/pool/italy#o-n5276076608
 - [ ] n5299941771 · KAJAK & KANU SALZKAMMERGUT · shop · AT · /curated/shop/austria#o-n5299941771
 - [ ] n7100007645 · Tauchschule Rabediver · dive-centre · AT · /curated/dive-centre/austria#o-n7100007645
-- [ ] n7148557556 · Santa Lucia Velden · ferry · AT · /curated/ferry/austria#o-n7148557556
+- [x] n7148557556 · Santa Lucia Velden · ferry · AT · /curated/ferry/austria#o-n7148557556
 - [ ] n9921446200 · Ruderverein Albatros · paddle-row · AT · /curated/paddle-row/austria#o-n9921446200
 - [ ] n9976563034 · Hallenbad Pöcking · pool · DE · /curated/pool/germany#o-n9976563034
 - [ ] n10608977475 · Tauchsport YACHTDIVER Weissensee · dive-centre · AT · /curated/dive-centre/austria#o-n10608977475
@@ -3488,7 +3488,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6665357129 · Tauchshop Piberstein/Graz · dive-centre · AT · /curated/dive-centre/austria#o-n6665357129
 - [ ] n7800721596 · SUP & Kayak Center Wien · boat-rental · AT · /curated/boat-rental/austria#o-n7800721596
 - [ ] n8794810415 · Teichquartier · boat-rental · AT · /curated/boat-rental/austria#o-n8794810415
-- [ ] n10942174290 · ZwettlBad · pool · AT · /curated/pool/austria#o-n10942174290
+- [x] n10942174290 · ZwettlBad · pool · AT · /curated/pool/austria#o-n10942174290
 - [ ] r2759243 · Theresienbad · pool · AT · /curated/pool/austria#o-r2759243
 - [ ] w28918592 · Dragonerhäufel · pool · AT · /curated/pool/austria#o-w28918592
 - [ ] w28918632 · ArbeiterInnenstrand · pool · AT · /curated/pool/austria#o-w28918632
@@ -3502,7 +3502,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4128431144 · Дэда · fish-food · RU · /curated/fish-food/russia#o-n4128431144
 - [ ] n5108007964 · Голый Повар · fish-food · RU · /curated/fish-food/russia#o-n5108007964
 - [ ] n6200649086 · Суши&Роллы KOTE · fish-food · RU · /curated/fish-food/russia#o-n6200649086
-- [ ] n12373154177 · Пляж 117 · swim · UA · /curated/swim/ukraine#o-n12373154177
+- [~] n12373154177 · Пляж 117 · swim · UA · /curated/swim/ukraine#o-n12373154177
 - [ ] w1183448656 · Ресторан Рётэй · fish-food · RU · /curated/fish-food/russia#o-w1183448656
 - [ ] n12705123547 · H20 Academy · pool · CA · /curated/pool/canada#o-n12705123547
 - [ ] w27520707 · Centre Aquatique Les Hautes Roches · pool · FR · /curated/pool/france#o-w27520707
@@ -3516,7 +3516,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6510931496 · Espace Crouesty · boat-rental · FR · /curated/boat-rental/france#o-n6510931496
 - [ ] n8500704809 · Grolleau Sport · dive-centre · FR · /curated/dive-centre/france#o-n8500704809
 - [ ] n8754005946 · Les P’tits Bateaux · boat-rental · FR · /curated/boat-rental/france#o-n8754005946
-- [ ] n13960943587 · Canoë Kayak Medoc Explorer · boat-rental · FR · /curated/boat-rental/france#o-n13960943587
+- [x] n13960943587 · Canoë Kayak Medoc Explorer · boat-rental · FR · /curated/boat-rental/france#o-n13960943587
 - [ ] n13960943588 · Kayak Café - Kayak et Découvertes · boat-rental · FR · /curated/boat-rental/france#o-n13960943588
 - [ ] w42513422 · Piscine de Kerhallet · pool · FR · /curated/pool/france#o-w42513422
 - [ ] w42518720 · Piscine Ferdinand Buisson · pool · FR · /curated/pool/france#o-w42518720
@@ -3530,7 +3530,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w618979600 · Piscine de Kerdurand · pool · FR · /curated/pool/france#o-w618979600
 - [ ] w1010162982 · Aquagolfe · pool · FR · /curated/pool/france#o-w1010162982
 - [ ] w1292924276 · Centre aqualudique Aqua Diva · pool · FR · /curated/pool/france#o-w1292924276
-- [ ] w1447653265 · Centre aquatique Dunéo · pool · FR · /curated/pool/france#o-w1447653265
+- [x] w1447653265 · Centre aquatique Dunéo · pool · FR · /curated/pool/france#o-w1447653265
 - [ ] n295421754 · Schiffsanlagestelle Baumann · ferry · DE · /curated/ferry/germany#o-n295421754
 - [ ] n1721469842 · Decathlon · dive-centre · CH · /curated/dive-centre/switzerland#o-n1721469842
 - [ ] n2048993975 · Piscine de Varembé · pool · CH · /curated/pool/switzerland#o-n2048993975
@@ -3544,7 +3544,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13098142297 · Bootsvermietung Bregenz · boat-rental · AT · /curated/boat-rental/austria#o-n13098142297
 - [ ] r7559361 · Piscine de Monthey · pool · CH · /curated/pool/switzerland#o-r7559361
 - [ ] r9135399 · Erlebnisbad Wallbach · pool · CH · /curated/pool/switzerland#o-r9135399
-- [ ] r20409023 · Canottieri Gavirate · paddle-row · IT · /curated/paddle-row/italy#o-r20409023
+- [x] r20409023 · Canottieri Gavirate · paddle-row · IT · /curated/paddle-row/italy#o-r20409023
 - [ ] w19829111 · Piscine du Wacken · pool · FR · /curated/pool/france#o-w19829111
 - [ ] w32817763 · Piscine de la Maladaire · pool · CH · /curated/pool/switzerland#o-w32817763
 - [ ] w34697430 · Aviron Grenoblois · paddle-row · FR · /curated/paddle-row/france#o-w34697430
@@ -3572,7 +3572,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w742008868 · Campus Sursee Sportarena · pool · CH · /curated/pool/switzerland#o-w742008868
 - [ ] w815751320 · Alpo Vive Rafting · paddle-row · FR · /curated/paddle-row/france#o-w815751320
 - [ ] w1446261820 · Magic Pool · pool · FR · /curated/pool/france#o-w1446261820
-- [ ] n4233697691 · Сетберри · fish-food · RU · /curated/fish-food/russia#o-n4233697691
+- [~] n4233697691 · Сетберри · fish-food · RU · /curated/fish-food/russia#o-n4233697691
 - [ ] n9744034487 · СушиВёсла · fish-food · RU · /curated/fish-food/russia#o-n9744034487
 - [ ] n10042070221 · Терияки · fish-food · RU · /curated/fish-food/russia#o-n10042070221
 - [ ] n9133363915 · Baja Discovery Whale Watching Camp · wildlife · MX · /curated/wildlife/mexico#o-n9133363915
@@ -3586,7 +3586,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n8478509429 · SWIMTIME Learn-to-Swim Centre · pool · AE · /curated/pool/united-arab-emirates#o-n8478509429
 - [ ] n10127692912 · Dubriani Yacht Rental Dubai · boat-rental · AE · /curated/boat-rental/united-arab-emirates#o-n10127692912
 - [ ] n4936215524 · Lanzarote Non Stop Divers · dive-centre · ES · /curated/dive-centre/spain#o-n4936215524
-- [ ] n13453043321 · B1 Kiteboarding · shop · ES · /curated/shop/spain#o-n13453043321
+- [x] n13453043321 · B1 Kiteboarding · shop · ES · /curated/shop/spain#o-n13453043321
 - [ ] w238806591 · Island Watersports · dive-centre · ES · /curated/dive-centre/spain#o-w238806591
 - [ ] n5023783022 · رمانه - جذور الرمان · fish-food · BH · /curated/fish-food/bahrain#o-n5023783022
 - [ ] n886090128 · Centro de Buceo El Cardumen · dive-centre · ES · /curated/dive-centre/spain#o-n886090128
@@ -3600,7 +3600,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n2002800643 · Golden Dolphin Diving Centre · dive-centre · EG · /curated/dive-centre/egypt#o-n2002800643
 - [ ] n4592905690 · Planet Divers · dive-centre · EG · /curated/dive-centre/egypt#o-n4592905690
 - [ ] w321166508 · Scuba Seekers · dive-centre · EG · /curated/dive-centre/egypt#o-w321166508
-- [ ] w1197287138 · Port of Nagoya Public Aquarium · aquarium · JP · /curated/aquarium/japan#o-w1197287138
+- [x] w1197287138 · Port of Nagoya Public Aquarium · aquarium · JP · /curated/aquarium/japan#o-w1197287138
 - [ ] w197447638 · Ripley's Aquarium of Canada · aquarium · CA · /curated/aquarium/canada#o-w197447638
 - [ ] w378561133 · AquaRio · aquarium · BR · /curated/aquarium/brazil#o-w378561133
 - [ ] w678609025 · Acuario Poema del Mar · aquarium · ES · /curated/aquarium/spain#o-w678609025
@@ -3614,7 +3614,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w201383503 · Rahinge Wakepark · wake · EE · /curated/wake/estonia#o-w201383503
 - [ ] w675878287 · Sun City Szabadidőközpont · wake · HU · /curated/wake/hungary#o-w675878287
 - [ ] n11044032239 · Stadtsportbund Göttingen e.V. · paddle-row · DE · /curated/paddle-row/germany#o-n11044032239
-- [ ] n11922517944 · Boat House Cala Ponset · paddle-row · ES · /curated/paddle-row/spain#o-n11922517944
+- [~] n11922517944 · Boat House Cala Ponset · paddle-row · ES · /curated/paddle-row/spain#o-n11922517944
 - [ ] n12006354979 · Kayaking Costa Brava · boat-rental · ES · /curated/boat-rental/spain#o-n12006354979
 - [ ] n12014658709 · Banana Sea Club · paddle-row · SC · /curated/seychelles#o-n12014658709
 - [ ] n12044567669 · Nature Escapade · boat-rental · FR · /curated/boat-rental/france#o-n12044567669
@@ -3628,7 +3628,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14477226806 · SV 1860 Minden e. V. · paddle-row · DE · /curated/paddle-row/germany#o-n14477226806
 - [ ] n1877918190 · Bootsvermietung Hübner · boat-rental · DE · /curated/boat-rental/germany#o-n1877918190
 - [ ] n1939509184 · Cat Ba Local · paddle-row · VN · /curated/vietnam#o-n1939509184
-- [ ] n2157952429 · Base Nautique de la Villette · paddle-row · FR · /curated/paddle-row/france#o-n2157952429
+- [x] n2157952429 · Base Nautique de la Villette · paddle-row · FR · /curated/paddle-row/france#o-n2157952429
 - [ ] n2925164032 · Decathlon · paddle-row · CZ · /curated/paddle-row/czechia#o-n2925164032
 - [ ] n4018186017 · sun sport · paddle-row · AT · /curated/paddle-row/austria#o-n4018186017
 - [ ] n4587931399 · Planet Fitness · paddle-row · US · /curated/paddle-row/united-states#o-n4587931399
@@ -3656,7 +3656,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w559521756 · Carried Away Recreation · paddle-row · US · /curated/paddle-row/united-states#o-w559521756
 - [ ] w603516121 · Kanu-Club Kelheim · paddle-row · DE · /curated/paddle-row/germany#o-w603516121
 - [ ] w681038214 · Boat beach · paddle-row · US · /curated/paddle-row/united-states#o-w681038214
-- [ ] w729958296 · Decathlon · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w729958296
+- [~] w729958296 · Decathlon · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w729958296
 - [ ] w84738711 · ISAC Canoë Kayak · paddle-row · FR · /curated/paddle-row/france#o-w84738711
 - [ ] w84744394 · Bureau d'information touristique Entre Brière et Canal · paddle-row · FR · /curated/paddle-row/france#o-w84744394
 - [ ] n10123374391 · Spływy kajakowe Czarną Hańczą · boat-rental · PL · /curated/boat-rental/poland#o-n10123374391
@@ -3670,7 +3670,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11137118323 · Kayakomat Schwerin Lankower See · boat-rental · DE · /curated/boat-rental/germany#o-n11137118323
 - [ ] n11137124140 · Kayakomat Schwerin Zippendorfer Strand · boat-rental · DE · /curated/boat-rental/germany#o-n11137124140
 - [ ] n11669454002 · Costa Brava Boats · boat-rental · ES · /curated/boat-rental/spain#o-n11669454002
-- [ ] n11700664416 · Kesäpäivä Rent & Adventures · boat-rental · FI · /curated/boat-rental/finland#o-n11700664416
+- [x] n11700664416 · Kesäpäivä Rent & Adventures · boat-rental · FI · /curated/boat-rental/finland#o-n11700664416
 - [ ] n11806007570 · Skyline Cruise Lines, Inc · boat-rental · US · /curated/boat-rental/united-states#o-n11806007570
 - [ ] n11851428890 · Neptun · boat-rental · CH · /curated/boat-rental/switzerland#o-n11851428890
 - [ ] n11898860667 · Rent.Fun · boat-rental · US · /curated/boat-rental/united-states#o-n11898860667
@@ -3712,7 +3712,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13729116239 · Houseboat Zaindari Palace · boat-rental · IN · /curated/boat-rental/india#o-n13729116239
 - [ ] n13771104275 · In Too Deep Charters · boat-rental · US · /curated/boat-rental/united-states#o-n13771104275
 - [ ] n13815606818 · Surfschule Radolfzell · boat-rental · DE · /curated/boat-rental/germany#o-n13815606818
-- [ ] n13897298445 · Relleus Kayak Lloguer · boat-rental · ES · /curated/boat-rental/spain#o-n13897298445
+- [~] n13897298445 · Relleus Kayak Lloguer · boat-rental · ES · /curated/boat-rental/spain#o-n13897298445
 - [ ] n13993704001 · Olympia Sailing Company · boat-rental · US · /curated/boat-rental/united-states#o-n13993704001
 - [ ] n13995135025 · Noah's Ark Skadar Lake Boat Tours Virpazar · boat-rental · ME · /curated/boat-rental/montenegro#o-n13995135025
 - [ ] n14039636013 · Keuka Watersports · boat-rental · US · /curated/boat-rental/united-states#o-n14039636013
