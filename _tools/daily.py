@@ -117,6 +117,9 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
         _sp9.run([sys.executable, '_tools/' + _x, '.'], check=False)
     add('water', 'sx', 'p', 'curated', 'swim', 'llms.txt', 'explore.html', 'dm-rel.css', *_g.glob('*.js'), *_g.glob('js/*.js'), 'sailing-explorer.html', 'night-sky.html', 'wildlife-encounters.html', 'marinas.html', *_g.glob('pick-*.html'), *(_g.glob('town-*.html') + _g.glob('wildlife-species-*.html') + _g.glob('palma.html')))
     import dive_cond; add(*dive_cond.run())  # 24.9.49: dive conditions on every dive, snorkel and wreck page  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages
+    try:   # 25.1: the ontology made real – water bodies, typed relations, entity registry, breadcrumbs
+        import ontology_build, glob as _g2; ontology_build.run(); add('seas', 'lakes', 'rivers', 'water-bodies.html', 'water/kg', 'spot', 'waters', 'hl', 'curated', 'swim', 'atlas', *_g2.glob('town-*.html'), *_g2.glob('wildlife-species-*.html'), *_g2.glob('*.html'))
+    except Exception as e: print('ontology skipped:', str(e)[:160])
     import map_clean; add('sx', '_tools/map-check.json', *map_clean.run())
     try:
         import sx_prune; sx_prune.run(); add('sx')  # 25.0: unreferenced hashed map files go, so sx/ stays under GitHub's 1,000-entry listing limit

@@ -1,0 +1,151 @@
+{
+ "@context": {
+  "@vocab": "https://dipmapper.com/ontology#",
+  "schema": "https://schema.org/"
+ },
+ "name": "DipMapper water ontology",
+ "version": "25.1",
+ "built": "2026-12-28",
+ "classes": [
+  {
+   "id": "WaterBody",
+   "schema": "schema:BodyOfWater",
+   "comment": "Ocean, sea, gulf, bay, strait, sound, channel, lagoon, fjord, lake or river (Natural Earth, Wikidata)"
+  },
+  {
+   "id": "Country",
+   "schema": "schema:Country",
+   "comment": "Sovereign country or territory"
+  },
+  {
+   "id": "Town",
+   "schema": "schema:TouristDestination",
+   "comment": "Waterfront town guide"
+  },
+  {
+   "id": "SwimCity",
+   "schema": "schema:Place",
+   "comment": "Where-to-swim city page"
+  },
+  {
+   "id": "SurfSpot",
+   "schema": "schema:SportsActivityLocation",
+   "comment": "Surf spot guide"
+  },
+  {
+   "id": "KiteSpot",
+   "schema": "schema:SportsActivityLocation",
+   "comment": "Kite spot guide"
+  },
+  {
+   "id": "WindsurfSpot",
+   "schema": "schema:SportsActivityLocation",
+   "comment": "Windsurf spot guide"
+  },
+  {
+   "id": "SailingArea",
+   "schema": "schema:SportsActivityLocation",
+   "comment": "Sailing area guide"
+  },
+  {
+   "id": "FishingWater",
+   "schema": "schema:Place",
+   "comment": "Fishing water"
+  },
+  {
+   "id": "Experience",
+   "schema": "schema:TouristAttraction",
+   "comment": "Hand-picked highlight"
+  },
+  {
+   "id": "WildlifeEncounter",
+   "schema": "schema:TouristAttraction",
+   "comment": "Responsible in-water or boat encounter with an authority"
+  },
+  {
+   "id": "WildlifeSpot",
+   "schema": "schema:Place",
+   "comment": "Place and months where a species is seen"
+  },
+  {
+   "id": "Species",
+   "schema": "schema:Taxon",
+   "comment": "Fish or wildlife species"
+  },
+  {
+   "id": "Event",
+   "schema": "schema:Event",
+   "comment": "Water event or festival"
+  },
+  {
+   "id": "Wetland",
+   "schema": "schema:Place",
+   "comment": "Ramsar wetland (Wikidata)"
+  },
+  {
+   "id": "WaterFeature",
+   "schema": "schema:Place",
+   "comment": "Atlas feature: beach, bay, island, lagoon, waterfall, hot spring, lighthouse, reservoir, fjord, cove, spring, marina"
+  },
+  {
+   "id": "BathingWater",
+   "schema": "schema:Place",
+   "comment": "Official EU bathing water with four seasons of classes (EEA)"
+  },
+  {
+   "id": "CuratedPlace",
+   "schema": "schema:Place",
+   "comment": "Mapped place by the water (OpenStreetMap)"
+  }
+ ],
+ "relations": [
+  {
+   "id": "liesOn",
+   "domain": "Any place",
+   "range": "WaterBody",
+   "rule": "nearest water body: 25 km sea, 2.5 km lake, 1 km river"
+  },
+  {
+   "id": "partOf",
+   "domain": "WaterBody",
+   "range": "WaterBody",
+   "rule": "gulf or bay in its sea, sea in its ocean (shared outline)"
+  },
+  {
+   "id": "borders",
+   "domain": "WaterBody",
+   "range": "WaterBody",
+   "rule": "outlines touch"
+  },
+  {
+   "id": "locatedIn",
+   "domain": "Any place",
+   "range": "Country",
+   "rule": "country"
+  },
+  {
+   "id": "observes",
+   "domain": "WildlifeEncounter / WildlifeSpot",
+   "range": "Species",
+   "rule": "with months"
+  },
+  {
+   "id": "sameWater",
+   "domain": "Place",
+   "range": "Place",
+   "rule": "two guides on the same water body"
+  },
+  {
+   "id": "offers",
+   "domain": "Place",
+   "range": "Activity",
+   "rule": "activity class"
+  },
+  {
+   "id": "near",
+   "domain": "Town",
+   "range": "Place",
+   "rule": "within 25 km"
+  }
+ ]
+}

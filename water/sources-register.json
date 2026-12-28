@@ -200,6 +200,16 @@
    "status": "ok",
    "use": "Sea temperature now and by month on the swim-city pages; sea temperature on the live map",
    "limits": "Ocean pixels only (5 km); lakes and rivers not covered"
+  },
+  {
+   "id": "natural-earth",
+   "name": "Natural Earth – marine areas, lakes and rivers (1:10m, with Europe and North America supplements)",
+   "url": "https://www.naturalearthdata.com/",
+   "kind": "reference",
+   "licence": "Public domain",
+   "status": "ok",
+   "use": "Water-body outlines, names and Wikidata identifiers for the ontology: seas, lakes and rivers pages and the \"Where it belongs\" block",
+   "limits": "Small lakes and rivers are not in the 1:10m data; places are assigned to the nearest water body within 25 km (sea), 2.5 km (lake) or 1 km (river)"
   }
  ]
 }
