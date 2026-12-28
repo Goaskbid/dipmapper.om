@@ -41,9 +41,9 @@
 - [x] swim__rijeka  (verified, 25.0)
 - [x] swim__geneva  (verified, 25.0)
 - [x] swim__arcachon  (verified, 25.0)
-- [ ] swim__niteroi
+- [x] swim__niteroi  (verified, 25.0)
 - [x] swim__cadiz  (verified, 25.0)
-- [ ] swim__positano
+- [x] swim__positano  (verified, 25.0)
 - [ ] swim__rovinj
 - [ ] swim__malaga
 - [ ] swim__gijon
@@ -287,9 +287,9 @@
 - [x] pick-kayak-marble-caves  (verified)
 - [x] pick-kayak-southgreenland  (verified)
 - [x] pick-snorkel-ile-cocos  (verified)
-- [x] pick-snorkel-jellyfish-lake  (verified)
+- [x] pick-snorkel-jellyfish-lake  (verified, 25.0)
 - [x] pick-snorkel-lady-elliot  (verified)
-- [x] pick-snorkel-moorea  (verified)
+- [x] pick-snorkel-moorea  (verified, 25.0)
 - [x] pick-snorkel-ribbon-reefs  (verified)
 - [x] pick-snorkel-sainte-anne  (verified)
 - [x] pick-snorkel-taveuni  (verified)
