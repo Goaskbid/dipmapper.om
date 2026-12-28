@@ -1990,7 +1990,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] r1534620 · Playa de Tebeto · swim · ES · /curated/swim/spain#o-r1534620
 - [ ] r1534629 · Caleta del Cotillo · swim · ES · /curated/swim/spain#o-r1534629
 - [ ] w1126791372 · Playa de La Lajita · swim · ES · /curated/swim/spain#o-w1126791372
-- [ ] n5552367189 · Bait Al Majbous · fish-food · QA · /curated/fish-food/qatar#o-n5552367189
+- [~] n5552367189 · Bait Al Majbous · fish-food · QA · /curated/fish-food/qatar#o-n5552367189
 - [ ] n844501555 · El Rompecabos · fish-food · ES · /curated/fish-food/spain#o-n844501555
 - [ ] n886103029 · El Pescador · fish-food · ES · /curated/fish-food/spain#o-n886103029
 - [ ] n2425947765 · El Jardín de la Sal · fish-food · ES · /curated/fish-food/spain#o-n2425947765
@@ -2004,7 +2004,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] r14888912 · Playa de Punta Larga · swim · ES · /curated/swim/spain#o-r14888912
 - [ ] w124154837 · Playa del Hombre · swim · ES · /curated/swim/spain#o-w124154837
 - [ ] w1291996397 · Playa del Llano · swim · ES · /curated/swim/spain#o-w1291996397
-- [ ] n5745844421 · Playkite Watersports · kite-wind · EG · /curated/kite-wind/egypt#o-n5745844421
+- [x] n5745844421 · Playkite Watersports · kite-wind · EG · /curated/kite-wind/egypt#o-n5745844421
 - [ ] n13456533156 · WYTE Soma Beach Club · water-bar · EG · /curated/water-bar/egypt#o-n13456533156
 - [ ] w868906193 · Riah Kite Academy · kite-wind · EG · /curated/kite-wind/egypt#o-w868906193
 - [ ] w1382219087 · Makani Beach Club El Gouna · kite-wind · EG · /curated/kite-wind/egypt#o-w1382219087
@@ -2018,7 +2018,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9856253903 · Hummerkoje · fish-food · DE · /curated/fish-food/germany#o-n9856253903
 - [ ] n1313543965 · Sunset Beach · water-bar · DE · /curated/water-bar/germany#o-n1313543965
 - [ ] n4395973172 · Beachhouse Sylt · water-bar · DE · /curated/water-bar/germany#o-n4395973172
-- [ ] n11195236525 · Chalet and Co. · water-bar · AU · /curated/water-bar/australia#o-n11195236525
+- [x] n11195236525 · Chalet and Co. · water-bar · AU · /curated/water-bar/australia#o-n11195236525
 - [ ] n12990110720 · Aloha Hawaiian Restaurant · water-bar · BR · /curated/water-bar/brazil#o-n12990110720
 - [ ] n2012643825 · Arabay · water-bar · ES · /curated/water-bar/spain#o-n2012643825
 - [ ] n473003162 · GOSCH Sylt · fish-food · DE · /curated/fish-food/germany#o-n473003162
@@ -2032,7 +2032,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w793463256 · Base Nautique Jose Bahadour · kite-wind · GP · /curated/guadeloupe#o-w793463256
 - [ ] n10559321684 · Natespa · thermal · FR · /curated/thermal/france#o-n10559321684
 - [ ] n10574331333 · Original Beer Spa · thermal · CZ · /curated/thermal/czechia#o-n10574331333
-- [ ] n11271601179 · Kaléa - Bains et Spa · thermal · FR · /curated/thermal/france#o-n11271601179
+- [x] n11271601179 · Kaléa - Bains et Spa · thermal · FR · /curated/thermal/france#o-n11271601179
 - [ ] n11960564981 · Rügen-Therme · thermal · DE · /curated/thermal/germany#o-n11960564981
 - [ ] n12296947128 · Island spa · thermal · IT · /curated/thermal/italy#o-n12296947128
 - [ ] n12600188565 · Thermenlandschaft der Adelindis Therme · thermal · DE · /curated/thermal/germany#o-n12600188565
@@ -2046,7 +2046,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7023300899 · Hamam – Wellness & Spa · thermal · DE · /curated/thermal/germany#o-n7023300899
 - [ ] n7807736293 · Hothouse Spa & Sauna · thermal · US · /curated/thermal/united-states#o-n7807736293
 - [ ] n8268916666 · Valley View Hot Springs · thermal · US · /curated/thermal/united-states#o-n8268916666
-- [ ] n8569916006 · Polis Hammam Spa · thermal · GR · /curated/thermal/greece#o-n8569916006
+- [x] n8569916006 · Polis Hammam Spa · thermal · GR · /curated/thermal/greece#o-n8569916006
 - [ ] r1381878 · Lohengrin-Therme · thermal · DE · /curated/thermal/germany#o-r1381878
 - [ ] r14161793 · Driburg Therme · thermal · DE · /curated/thermal/germany#o-r14161793
 - [ ] r4459367 · Lenti Termálfürdő és Szent György Energiapark · thermal · HU · /curated/thermal/hungary#o-r4459367
@@ -2060,7 +2060,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1236324177 · Bodensee-Therme · thermal · DE · /curated/thermal/germany#o-w1236324177
 - [ ] w1272632535 · SPA Schwanefeld · thermal · DE · /curated/thermal/germany#o-w1272632535
 - [ ] w1386601749 · Jod-Sole Therme Bad Bevensen · thermal · DE · /curated/thermal/germany#o-w1386601749
-- [ ] w164757719 · Bibione Thermae · thermal · IT · /curated/thermal/italy#o-w164757719
+- [x] w164757719 · Bibione Thermae · thermal · IT · /curated/thermal/italy#o-w164757719
 - [ ] w174376997 · Schwimmbad Sandhöli · thermal · CH · /curated/thermal/switzerland#o-w174376997
 - [ ] w204182852 · Vital Therme · thermal · DE · /curated/thermal/germany#o-w204182852
 - [ ] w215814539 · Kaiser Therme · thermal · DE · /curated/thermal/germany#o-w215814539
@@ -2074,7 +2074,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w342560132 · Weser-Therme · thermal · DE · /curated/thermal/germany#o-w342560132
 - [ ] w362592489 · Szarvasi Szent Klára Gyógyfürdő · thermal · HU · /curated/thermal/hungary#o-w362592489
 - [ ] w37192468 · Schwimmbad Rorbas · thermal · CH · /curated/thermal/switzerland#o-w37192468
-- [ ] w37333621 · Flussbad Au-Höngg · thermal · CH · /curated/thermal/switzerland#o-w37333621
+- [x] w37333621 · Flussbad Au-Höngg · thermal · CH · /curated/thermal/switzerland#o-w37333621
 - [ ] w37452777 · Strandbad Nußdorf · thermal · DE · /curated/thermal/germany#o-w37452777
 - [ ] w381984373 · Thermalbad Überkingen · thermal · DE · /curated/thermal/germany#o-w381984373
 - [ ] w383624267 · Бридж · waterpark · UA · /curated/waterpark/ukraine#o-w383624267
@@ -2088,7 +2088,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w586106702 · Nagyszénási parkfürdő · thermal · HU · /curated/thermal/hungary#o-w586106702
 - [ ] w608190748 · Sluseholmen Havnebad · thermal · DK · /curated/thermal/denmark#o-w608190748
 - [ ] w685123450 · Thermalbad Therme Miriquidi · thermal · DE · /curated/thermal/germany#o-w685123450
-- [ ] w694031923 · פארק המים שפיים · waterpark · IL · /curated/waterpark/israel#o-w694031923
+- [x] w694031923 · פארק המים שפיים · waterpark · IL · /curated/waterpark/israel#o-w694031923
 - [ ] w714986639 · Terme di Petriolo · thermal · IT · /curated/thermal/italy#o-w714986639
 - [ ] w785449446 · Carson Hot Springs · thermal · US · /curated/thermal/united-states#o-w785449446
 - [ ] w874064411 · Terme San Giovanni · thermal · IT · /curated/thermal/italy#o-w874064411
@@ -2102,7 +2102,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w391059856 · Ледовый каток · ice · BY · /curated/ice/belarus#o-w391059856
 - [ ] w444237520 · どうぎんカーリングスタジアム · ice · JP · /curated/ice/japan#o-w444237520
 - [ ] n13775833602 · Dewsbury and District Sea Cadets · kite-wind · GB · /curated/kite-wind/united-kingdom#o-n13775833602
-- [ ] n6705122813 · Wassersport Grömitz · kite-wind · DE · /curated/kite-wind/germany#o-n6705122813
+- [x] n6705122813 · Wassersport Grömitz · kite-wind · DE · /curated/kite-wind/germany#o-n6705122813
 - [ ] w800294767 · 悠久山プール · pool · JP · /curated/pool/japan#o-w800294767
 - [ ] n7136786720 · Club Náutico Puente de Hierro · marina · ES · /curated/marina/spain#o-n7136786720
 - [ ] w31513490 · Marina Bay · marina · GI · /curated/marina/gibraltar#o-w31513490
@@ -2116,7 +2116,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1230376433 · Millerton Marina · marina · US · /curated/marina/united-states#o-w1230376433
 - [ ] w243269135 · Aquatropic · waterpark · ES · /curated/waterpark/spain#o-w243269135
 - [ ] w376518004 · Marina Real Club Mediterráneo · marina · ES · /curated/marina/spain#o-w376518004
-- [ ] n4470351842 · Puerto de Empedrado · marina · AR · /curated/marina/argentina#o-n4470351842
+- [x] n4470351842 · Puerto de Empedrado · marina · AR · /curated/marina/argentina#o-n4470351842
 - [ ] r11216557 · Água Show Park · waterpark · BR · /curated/waterpark/brazil#o-r11216557
 - [ ] w1238740906 · Parque Aquático Águas de São Bernardo · waterpark · BR · /curated/waterpark/brazil#o-w1238740906
 - [ ] w1343492279 · Marina Carolinaz · marina · BR · /curated/marina/brazil#o-w1343492279
@@ -2130,7 +2130,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4414344543 · Clube de Campo Pedrinhas · waterpark · BR · /curated/waterpark/brazil#o-n4414344543
 - [ ] w698804200 · Clube Thermas do Vale · waterpark · BR · /curated/waterpark/brazil#o-w698804200
 - [ ] w733653772 · Marina Vitória · marina · BR · /curated/marina/brazil#o-w733653772
-- [ ] w1349106548 · Vale das Águas Thermas Park · waterpark · BR · /curated/waterpark/brazil#o-w1349106548
+- [x] w1349106548 · Vale das Águas Thermas Park · waterpark · BR · /curated/waterpark/brazil#o-w1349106548
 - [ ] n6030982035 · Ecole de voile VMG+ · sailing · NC · /curated/sailing/new-caledonia#o-n6030982035
 - [ ] n1914728062 · Puerto de Puerto Cabezas · marina · NI · /curated/marina/nicaragua#o-n1914728062
 - [ ] w314353852 · Marina del Venetur · marina · VE · /curated/marina/venezuela#o-w314353852
@@ -2144,7 +2144,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n8199075552 · Marina del Ítalo · marina · VE · /curated/marina/venezuela#o-n8199075552
 - [ ] w485760889 · Poseidón · waterpark · AR · /curated/waterpark/argentina#o-w485760889
 - [ ] w128038436 · Club de Yates Valdivia · marina · CL · /curated/marina/chile#o-w128038436
-- [ ] w339841313 · Royal New Zealand Yacht Squadron · sailing · NZ · /curated/sailing/new-zealand#o-w339841313
+- [x] w339841313 · Royal New Zealand Yacht Squadron · sailing · NZ · /curated/sailing/new-zealand#o-w339841313
 - [ ] n11472460371 · iSkate Park · ice · AU · /curated/ice/australia#o-n11472460371
 - [ ] w1020016020 · Iate Clube de Aracaju · sailing · BR · /curated/sailing/brazil#o-w1020016020
 - [ ] w324623410 · Alpine Ice Sports Centre · ice · NZ · /curated/ice/new-zealand#o-w324623410
@@ -2158,7 +2158,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n3586140198 · Segelverein "Weser" e.V. · sailing · DE · /curated/sailing/germany#o-n3586140198
 - [ ] n12375669380 · Waldfreibad Anröchte · waterpark · DE · /curated/waterpark/germany-4#o-n12375669380
 - [ ] w27134750 · Olympische indoor schaatsbaan · ice · BE · /curated/ice/belgium#o-w27134750
-- [ ] w90842611 · Hallenbad Familien-Oase Heessen · waterpark · DE · /curated/waterpark/germany-3#o-w90842611
+- [x] w90842611 · Hallenbad Familien-Oase Heessen · waterpark · DE · /curated/waterpark/germany-3#o-w90842611
 - [ ] w90973467 · Hallenfreibad Hofstede · waterpark · DE · /curated/waterpark/germany-3#o-w90973467
 - [ ] w108151545 · Freibad Süd · waterpark · DE · /curated/waterpark/germany-3#o-w108151545
 - [ ] w118332288 · Wasserwelten Langendreer · waterpark · DE · /curated/waterpark/germany-4#o-w118332288
@@ -2172,7 +2172,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w728782144 · Басейн №2 · pool · BY · /curated/pool/belarus#o-w728782144
 - [ ] w124947810 · Kamloops Curling Centre · ice · CA · /curated/ice/canada-2#o-w124947810
 - [ ] w448626256 · Downtown Community Arena · ice · CA · /curated/ice/canada#o-w448626256
-- [ ] n1779452054 · Паромная переправа · ferry · RU · /curated/ferry/russia#o-n1779452054
+- [x] n1779452054 · Паромная переправа · ferry · RU · /curated/ferry/russia#o-n1779452054
 - [ ] n13588174620 · Паромная переправа · ferry · RU · /curated/ferry/russia#o-n13588174620
 - [ ] n5806552572 · Спартыўная школа плавання Swimming.by · pool · BY · /curated/pool/belarus#o-n5806552572
 - [ ] n5806597680 · Спартыўная школа плавання swimming.by · pool · BY · /curated/pool/belarus#o-n5806597680
@@ -2186,7 +2186,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n614682346 · Stolpsee Bootshaus · marina · DE · /curated/marina/germany#o-n614682346
 - [ ] n672105788 · Brauckmann Boote · marina · DE · /curated/marina/germany#o-n672105788
 - [ ] n685219330 · Bootshaus Roll · marina · DE · /curated/marina/germany#o-n685219330
-- [ ] n997673413 · Marina Werbellinsee · marina · DE · /curated/marina/germany#o-n997673413
+- [x] n997673413 · Marina Werbellinsee · marina · DE · /curated/marina/germany#o-n997673413
 - [ ] n1353947285 · Marina Röblinsee Cardinal Boating · marina · DE · /curated/marina/germany#o-n1353947285
 - [ ] n1422532853 · Wasserwanderrastplatz Brielow · marina · DE · /curated/marina/germany#o-n1422532853
 - [ ] n1744587414 · PSB 24 · marina · DE · /curated/marina/germany#o-n1744587414
@@ -2200,7 +2200,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n2026274716 · Hafen Cecilienpark · marina · DE · /curated/marina/germany#o-n2026274716
 - [ ] n2074636440 · Schiffswerft & Yachthafen D. Büttner · marina · DE · /curated/marina/germany#o-n2074636440
 - [ ] n2076087432 · Marina Ferch · marina · DE · /curated/marina/germany#o-n2076087432
-- [ ] n2076087567 · Wassersportfreunde Pirschheide Potsdam · marina · DE · /curated/marina/germany#o-n2076087567
+- [x] n2076087567 · Wassersportfreunde Pirschheide Potsdam · marina · DE · /curated/marina/germany#o-n2076087567
 - [ ] n2076369263 · Marina Wassersportzentrum Alte Feuerwache · marina · DE · /curated/marina/germany#o-n2076369263
 - [ ] n2112453418 · BunBo - das Bungalowboot - Standort Lychen · marina · DE · /curated/marina/germany#o-n2112453418
 - [ ] n2115693312 · Segel-Klub Nixe - SK Nixe · marina · DE · /curated/marina/germany#o-n2115693312
@@ -2214,7 +2214,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11072948019 · TURM ErlebnisCity · waterpark · DE · /curated/waterpark/germany-4#o-n11072948019
 - [ ] n12498473907 · Anglerverein Plötze 1894 e.V. · marina · DE · /curated/marina/germany#o-n12498473907
 - [ ] n14180406632 · Wasserstportclub Wildau · marina · DE · /curated/marina/germany#o-n14180406632
-- [ ] n14421077153 · VIP-Marina Alt-Heiligensee · marina · DE · /curated/marina/germany#o-n14421077153
+- [x] n14421077153 · VIP-Marina Alt-Heiligensee · marina · DE · /curated/marina/germany#o-n14421077153
 - [ ] w24692254 · Strandbad Bötzsee · waterpark · DE · /curated/waterpark/germany-4#o-w24692254
 - [ ] w71326201 · Freibad Neuzelle · waterpark · DE · /curated/waterpark/germany-3#o-w71326201
 - [ ] w89083751 · Marina Quenzsee · marina · DE · /curated/marina/germany#o-w89083751
@@ -2228,7 +2228,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w213185609 · Berliner Ruder-Club Welle-Poseidon · marina · DE · /curated/marina/germany#o-w213185609
 - [ ] w317069996 · Hafen Liebenwalde · marina · DE · /curated/marina/germany#o-w317069996
 - [ ] w318126927 · Hafen Nahmitz · marina · DE · /curated/marina/germany#o-w318126927
-- [ ] w369965033 · WSW Berlin · marina · DE · /curated/marina/germany#o-w369965033
+- [x] w369965033 · WSW Berlin · marina · DE · /curated/marina/germany#o-w369965033
 - [ ] w439911988 · NaturTherme Templin · waterpark · DE · /curated/waterpark/germany-3#o-w439911988
 - [ ] w631629525 · Segler-Club Oberspree e.V. · sailing · DE · /curated/sailing/germany#o-w631629525
 - [ ] w725201047 · SG Wasserfreunde Brieselang e.V. · marina · DE · /curated/marina/germany#o-w725201047
@@ -2242,7 +2242,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w601140024 · Lago Abdijkaai · waterpark · BE · /curated/waterpark/belgium#o-w601140024
 - [ ] w982163332 · Piscina Parque del Bicentenario · waterpark · BO · /curated/waterpark/bolivia#o-w982163332
 - [ ] w388832074 · Therme București · waterpark · RO · /curated/waterpark/romania#o-w388832074
-- [ ] n1707484684 · Halte nautique · marina · FR · /curated/marina/france#o-n1707484684
+- [x] n1707484684 · Halte nautique · marina · FR · /curated/marina/france#o-n1707484684
 - [ ] n11886665441 · Aqua Warriors · waterpark · FR · /curated/waterpark/france#o-n11886665441
 - [ ] w24726702 · Patinoire de Bordeaux · ice · FR · /curated/ice/france#o-w24726702
 - [ ] w157126332 · Patinoire de la Barre · ice · FR · /curated/ice/france#o-w157126332
@@ -2256,7 +2256,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n979121909 · Dartmouth Yacht Club · marina · CA · /curated/marina/canada#o-n979121909
 - [ ] w332308713 · East Hants Sportsplex · ice · CA · /curated/ice/canada#o-w332308713
 - [ ] w232194311 · Fallsview Indoor Waterpark · waterpark · CA · /curated/waterpark/canada#o-w232194311
-- [ ] w300875756 · Royal Canadian Curling Club · ice · CA · /curated/ice/canada-2#o-w300875756
+- [x] w300875756 · Royal Canadian Curling Club · ice · CA · /curated/ice/canada-2#o-w300875756
 - [ ] w466960620 · Meridian Centre · ice · CA · /curated/ice/canada-2#o-w466960620
 - [ ] w703439385 · Leaside Memorial Community Gardens · ice · CA · /curated/ice/canada-2#o-w703439385
 - [ ] w974065335 · Carveth's Marina · marina · CA · /curated/marina/canada#o-w974065335
@@ -2270,7 +2270,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1038826750 · Marina Austral / Refugio Marítimo · marina · CL · /curated/marina/chile#o-w1038826750
 - [ ] n5672195834 · Guysborough Marina · marina · CA · /curated/marina/canada#o-n5672195834
 - [ ] r11661585 · Souris Marina · marina · CA · /curated/marina/canada#o-r11661585
-- [ ] w1005075628 · Buck’s Marina · marina · CA · /curated/marina/canada#o-w1005075628
+- [x] w1005075628 · Buck’s Marina · marina · CA · /curated/marina/canada#o-w1005075628
 - [ ] n838216288 · White Lake Marina · marina · CA · /curated/marina/canada#o-n838216288
 - [ ] n5315660576 · Ted Hay Rink · ice · CA · /curated/ice/canada-3#o-n5315660576
 - [ ] n5315686896 · Barrington Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315686896
@@ -2284,7 +2284,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5315696282 · Rooney Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315696282
 - [ ] n5315696309 · Palmerston Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315696309
 - [ ] n5315699047 · Agincourt Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315699047
-- [ ] n5315711032 · Richelieu Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315711032
+- [x] n5315711032 · Richelieu Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315711032
 - [ ] n5315760806 · Acres Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315760806
 - [ ] n5315763168 · Balena Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315763168
 - [ ] n5315780476 · Fountainhead Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315780476
@@ -2298,7 +2298,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5315809153 · Leslie Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315809153
 - [ ] n5315810020 · Aquaview Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315810020
 - [ ] n5315811583 · Delorme Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315811583
-- [ ] n5315813544 · Brewer Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315813544
+- [x] n5315813544 · Brewer Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315813544
 - [ ] n5315819839 · Brian Parsons Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315819839
 - [ ] n5315820080 · Paget Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315820080
 - [ ] n5315822445 · Fosterbrook Park Ice Rink · ice · CA · /curated/ice/canada#o-n5315822445
@@ -2312,7 +2312,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5315840521 · Proudmore Romina Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315840521
 - [ ] n5315845058 · Isaie Savage Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315845058
 - [ ] n5315845402 · Kilreen Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315845402
-- [ ] n5315849353 · Ralph Street Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315849353
+- [x] n5315849353 · Ralph Street Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315849353
 - [ ] n5315849362 · Morrison Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315849362
 - [ ] n5315849502 · Lexington Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315849502
 - [ ] n5315851521 · Harkness Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5315851521
@@ -2326,7 +2326,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5316548291 · Dr. John Hopps Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316548291
 - [ ] n5316548784 · Glebe Community Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316548784
 - [ ] n5316551724 · New Edinburgh Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316551724
-- [ ] n5316552608 · Pierre Rocque Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316552608
+- [x] n5316552608 · Pierre Rocque Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316552608
 - [ ] n5316554011 · Harold Diceman Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316554011
 - [ ] n5316555143 · Wisteria Park Ice Rink · ice · CA · /curated/ice/canada-3#o-n5316555143
 - [ ] n5316563404 · Barnabe Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316563404
@@ -2340,7 +2340,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5316588623 · Gérald Poulin Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316588623
 - [ ] n5316590108 · Kingsmere Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316590108
 - [ ] n5316591929 · Russell Boyd Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316591929
-- [ ] n5316593317 · Pioneer Plains Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316593317
+- [x] n5316593317 · Pioneer Plains Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316593317
 - [ ] n5316596317 · Baden Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316596317
 - [ ] n5316600143 · Neill Nesbitt Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316600143
 - [ ] n5316600172 · Arcadia Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316600172
@@ -2354,7 +2354,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5316680769 · St. Ambroise Park Ice Rink · ice · CA · /curated/ice/canada-3#o-n5316680769
 - [ ] n5316682465 · Roy G. Hobbs Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316682465
 - [ ] n5316692235 · Larkin Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316692235
-- [ ] n5316692687 · Arnott Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316692687
+- [x] n5316692687 · Arnott Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316692687
 - [ ] n5316697173 · Woodroffe Park Ice Rink · ice · CA · /curated/ice/canada-3#o-n5316697173
 - [ ] n5316702576 · Whiterock Park Ice Rink · ice · CA · /curated/ice/canada-3#o-n5316702576
 - [ ] n5316736151 · Michael Budd Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316736151
@@ -2368,7 +2368,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5316791441 · Applewood Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316791441
 - [ ] n5316802424 · Ben Franklin Place Ice Rink · ice · CA · /curated/ice/canada#o-n5316802424
 - [ ] n5316810246 · Bel-Air Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316810246
-- [ ] n5316816243 · Nanaimo Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316816243
+- [x] n5316816243 · Nanaimo Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316816243
 - [ ] n5316817061 · Britannia Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316817061
 - [ ] n5316817557 · Lincoln Heights Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5316817557
 - [ ] n5316821659 · Doug Frobel Park Ice Rink · ice · CA · /curated/ice/canada#o-n5316821659
@@ -2382,7 +2382,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5317467863 · Louis Perrault Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5317467863
 - [ ] n5317469286 · Marcel Bériault Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5317469286
 - [ ] n5317475959 · Young's Pond Park Ice Rink · ice · CA · /curated/ice/canada-3#o-n5317475959
-- [ ] n5317479441 · Cecil Morrison Park Ice Rink · ice · CA · /curated/ice/canada#o-n5317479441
+- [x] n5317479441 · Cecil Morrison Park Ice Rink · ice · CA · /curated/ice/canada#o-n5317479441
 - [ ] n5317481104 · Plouffe Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5317481104
 - [ ] n5317482630 · Billy Bishop Park Ice Rink · ice · CA · /curated/ice/canada#o-n5317482630
 - [ ] n5317482692 · Carson Grove Park Ice Rink · ice · CA · /curated/ice/canada#o-n5317482692
@@ -2396,7 +2396,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5318480843 · Russell Heights Outdoor Rink · ice · CA · /curated/ice/canada-2#o-n5318480843
 - [ ] n5318486001 · Roland Michener Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5318486001
 - [ ] n5318509076 · Dale Park Ice Rink · ice · CA · /curated/ice/canada#o-n5318509076
-- [ ] n5318520182 · City Centre Park Ice Rink · ice · CA · /curated/ice/canada#o-n5318520182
+- [x] n5318520182 · City Centre Park Ice Rink · ice · CA · /curated/ice/canada#o-n5318520182
 - [ ] n5318521713 · Cyrville Park Ice Rink · ice · CA · /curated/ice/canada#o-n5318521713
 - [ ] n5318538072 · North Vineyard Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5318538072
 - [ ] n5318538093 · Glen Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n5318538093
@@ -2410,7 +2410,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14378463557 · Watershield Park Ice Rink · ice · CA · /curated/ice/canada-3#o-n14378463557
 - [ ] n14378463558 · Evergreen Park Ice Rink · ice · CA · /curated/ice/canada#o-n14378463558
 - [ ] n14378463559 · Richmond Lions Community Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n14378463559
-- [ ] n14378463560 · Laroche Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n14378463560
+- [x] n14378463560 · Laroche Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n14378463560
 - [ ] n14378463561 · Glebe Memorial Park Ice Rink · ice · CA · /curated/ice/canada-2#o-n14378463561
 - [ ] n14378463562 · Centennial Park Ice Rink · ice · CA · /curated/ice/canada#o-n14378463562
 - [ ] n14378463563 · Katimavik School Outdoor Rink · ice · CA · /curated/ice/canada-2#o-n14378463563
