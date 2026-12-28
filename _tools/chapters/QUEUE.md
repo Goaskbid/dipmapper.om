@@ -48,9 +48,9 @@
 - [x] swim__malaga  (verified, 25.0)
 - [x] swim__gijon  (verified, 25.0)
 - [x] swim__durres  (verified, 25.0)
-- [ ] swim__angra-dos-reis
+- [x] swim__angra-dos-reis  (verified, 25.0)
 - [ ] swim__santander
-- [ ] swim__copacabana-rio
+- [x] swim__copacabana-rio  (verified, 25.0)
 - [ ] swim__santa-cruz-de-tenerife
 - [ ] swim__minsk
 - [ ] swim__nerja
