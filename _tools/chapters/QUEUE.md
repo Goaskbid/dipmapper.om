@@ -37,9 +37,9 @@
 - [x] swim__marino  (verified, 25.0)
 - [x] swim__mar-del-plata  (verified, 25.0)
 - [x] swim__marseille  (verified, 25.0)
-- [ ] swim__vigo
+- [x] swim__vigo  (verified, 25.0)
 - [ ] swim__rijeka
-- [ ] swim__geneva
+- [x] swim__geneva  (verified, 25.0)
 - [ ] swim__arcachon
 - [ ] swim__niteroi
 - [x] swim__cadiz  (verified, 25.0)
@@ -281,9 +281,9 @@
 - [x] pick-beach-waimea  (verified, 25.0)
 - [x] pick-biobay-mosquito  (verified, 25.0)
 - [x] pick-boat-aitutaki-vaka  (verified)
-- [x] pick-boat-ilulissat  (verified)
+- [x] pick-boat-ilulissat  (verified, 25.0)
 - [x] pick-boat-marble-caves  (verified)
-- [x] pick-boat-palau-rockislands  (verified)
+- [x] pick-boat-palau-rockislands  (verified, 25.0)
 - [x] pick-kayak-marble-caves  (verified)
 - [x] pick-kayak-southgreenland  (verified)
 - [x] pick-snorkel-ile-cocos  (verified)
