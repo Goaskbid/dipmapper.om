@@ -1,7 +1,7 @@
 {
  "pages": {
   "town-piraeus.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Piraeus"
    ],
@@ -10,16 +10,18 @@
    "flag": false
   },
   "town-st-maarten.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Sint_Maarten"
    ],
-   "shared": 0,
-   "examples": [],
+   "shared": 1,
+   "examples": [
+    "american university of the caribbean school of medicine"
+   ],
    "flag": false
   },
   "town-falmouth.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Falmouth_(Jamaica)"
    ],
@@ -28,16 +30,21 @@
    "flag": false
   },
   "town-ipanema.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
+    "https://en.wikipedia.org/wiki/Ipanema",
     "https://en.wikivoyage.org/wiki/Rio_de_Janeiro/Ipanema"
    ],
-   "shared": 0,
-   "examples": [],
-   "flag": false
+   "shared": 61,
+   "examples": [
+    "a neighbourhood located in the south zone of",
+    "and arpoador the beach at ipanema became known",
+    "and vin cius de moraes it borders the"
+   ],
+   "flag": true
   },
   "town-genoa.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Genoa"
    ],
@@ -46,7 +53,7 @@
    "flag": false
   },
   "town-ko-phangan.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Ko_Pha-ngan"
    ],
@@ -55,7 +62,7 @@
    "flag": false
   },
   "town-dubai.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Dubai"
    ],
@@ -64,14 +71,14 @@
    "flag": false
   },
   "town-jomtien.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [],
    "shared": 0,
    "examples": [],
    "flag": false
   },
   "town-nazare.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Nazaré"
    ],
@@ -80,7 +87,7 @@
    "flag": false
   },
   "town-newquay.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Newquay"
    ],
@@ -89,7 +96,7 @@
    "flag": false
   },
   "town-seminyak.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Seminyak"
    ],
@@ -98,7 +105,7 @@
    "flag": false
   },
   "town-unawatuna.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Unawatuna"
    ],
@@ -107,7 +114,7 @@
    "flag": false
   },
   "town-biarritz.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Biarritz"
    ],
@@ -116,14 +123,14 @@
    "flag": false
   },
   "town-westerland.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [],
    "shared": 0,
    "examples": [],
    "flag": false
   },
   "town-prerow.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-28",
    "refs": [
     "https://en.wikivoyage.org/wiki/Prerow"
    ],
@@ -1534,10 +1541,95 @@
    "shared": 0,
    "examples": [],
    "flag": false
+  },
+  "town-fort-lauderdale.html": {
+   "at": "2026-12-28",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Fort_Lauderdale"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-ericeira.html": {
+   "at": "2026-12-28",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Ericeira"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-palma.html": {
+   "at": "2026-12-28",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-hua-hin.html": {
+   "at": "2026-12-28",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-taormina.html": {
+   "at": "2026-12-28",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Taormina"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-villefranche.html": {
+   "at": "2026-12-28",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Villefranche-sur-Mer"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-marseille.html": {
+   "at": "2026-12-28",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Marseille"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-sellin.html": {
+   "at": "2026-12-28",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Sellin"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-antalya.html": {
+   "at": "2026-12-28",
+   "refs": [
+    "https://en.wikivoyage.org/wiki/Antalya"
+   ],
+   "shared": 0,
+   "examples": [],
+   "flag": false
+  },
+  "town-arenal.html": {
+   "at": "2026-12-28",
+   "refs": [],
+   "shared": 0,
+   "examples": [],
+   "flag": false
   }
  },
- "checked_pages": 175,
+ "checked_pages": 185,
  "flagged": [
+  "town-ipanema.html",
   "town-myrtle-beach.html",
   "town-scheveningen.html"
  ]

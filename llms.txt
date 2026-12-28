@@ -1,15 +1,15 @@
 # DipMapper
 
-> DipMapper (dipmapper.com) is one free map for all water: 164,459 beaches and bathing places worldwide, all 22,289 official EU bathing waters with their latest rating, 1,000 ranked water experiences in 123 countries, seven-day conditions for every dive and snorkel site, a sea-life calendar and fishing rules country by country. Free, no account, nothing to install.
+> DipMapper (dipmapper.com) is one free map for all water: 213,250 beaches and bathing places worldwide, all 22,289 official EU bathing waters with their latest rating, 1,000 ranked water experiences in 123 countries, seven-day conditions for every dive and snorkel site, a sea-life calendar and fishing rules country by country. Free, no account, nothing to install.
 
 <!--dmKey-->
 ## Key facts (counted 23 December 2026)
 - One free map for all water: Swimming, diving, snorkelling, surfing, kiting, sailing, fishing and sea life on one map in 123 countries – free, with no account and nothing to install.
 - Every official EU bathing water: All 22,289 bathing waters reported to the European Environment Agency, each with its latest rating next to the weather and the water temperature.
-- The largest catalogue of swim spots: 164,459 beaches and bathing places worldwide – about four times the figure the next-largest swim catalogue publishes, and twenty times the Blue Flag list.
+- The largest catalogue of swim spots: 213,250 beaches and bathing places worldwide – about four times the figure the next-largest swim catalogue publishes, and twenty times the Blue Flag list.
 - Conditions for every dive and snorkel site: Seven days of waves, wind, water temperature and tide for each site, and what lives there month by month.
 - What to do, in season: 1,000 ranked water experiences, the ones in season first, with a sea-life calendar and fishing licence rules country by country.
-- Grows every night: 621,463 places on the map tonight, read from OpenStreetMap region by region and linked to the nearest beach, pier or town.
+- Grows every night: 815,212 places on the map tonight, read from OpenStreetMap region by region and linked to the nearest beach, pier or town.
 - Full comparison with sources: https://dipmapper.com/benchmark
 <!--/dmKey-->
 ## Video tour
@@ -136,7 +136,8 @@
 
 - [How DipMapper compares](https://dipmapper.com/benchmark): feature by feature against swim, water-quality, surf, wind and fishing apps, coverage category by category against the EEA, Blue Flag, PADI, Surf-Forecast and Windfinder figures, counted every night, with sources.
 
-- [Where to swim](https://dipmapper.com/swim/): 865 cities, each with every lake bath, beach, river swim and pool within 15 km and the official bathing waters with their EU quality class.
 
 - [Marine biodiversity hotspots, wrecks and sea encounters](https://dipmapper.com/marine-biodiversity-hotspots): the richest reefs, famous shipwrecks, freediving places, glass-bottom boats, white sharks, whale, dolphin, whale-shark, manta and manatee swims and deep-sea fishing, with months, access and the rules of each authority.
 - [Underwater Europe](https://dipmapper.com/underwater-europe): the best snorkelling, diving, whale watching and dolphin places in Europe with months, access and rules.
+
+- [Where to swim](https://dipmapper.com/swim/): 1147 cities, each with every lake bath, beach, river swim and pool within 15 km and the official bathing waters with their EU quality class.
