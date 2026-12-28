@@ -3866,7 +3866,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5021578905 · Zenobia Shipwreck · wreck · CY · /curated/wreck/cyprus#o-n5021578905
 - [ ] n5037261849 · Anti Gravity Divers · dive-centre · MY · /curated/dive-centre/malaysia#o-n5037261849
 - [ ] n5098200996 · Deep Turtle · dive-centre · CH · /curated/dive-centre/switzerland#o-n5098200996
-- [ ] n5181438840 · Bali Dive Cove · dive-centre · ID · /curated/dive-centre/indonesia#o-n5181438840
+- [x] n5181438840 · Bali Dive Cove · dive-centre · ID · /curated/dive-centre/indonesia#o-n5181438840
 - [ ] n5372439402 · Tabanka Divers · dive-centre · PH · /curated/dive-centre/philippines#o-n5372439402
 - [ ] n5511484564 · Diving4all · dive-centre · CH · /curated/dive-centre/switzerland#o-n5511484564
 - [ ] n5590005321 · BLD - Bali Luxury Divers · dive-centre · ID · /curated/dive-centre/indonesia#o-n5590005321
@@ -3894,7 +3894,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7396852916 · Twin Island Dive · dive-centre · ID · /curated/dive-centre/indonesia#o-n7396852916
 - [ ] n7565362629 · ASD Anguillara nuoto · dive-centre · IT · /curated/dive-centre/italy#o-n7565362629
 - [ ] n7615949712 · Västerorts Dyk & Kompressorer AB · dive-centre · SE · /curated/dive-centre/sweden#o-n7615949712
-- [ ] n7691561727 · International Diving Institute · dive-centre · US · /curated/dive-centre/united-states#o-n7691561727
+- [~] n7691561727 · International Diving Institute · dive-centre · US · /curated/dive-centre/united-states#o-n7691561727
 - [ ] n7776719701 · Divers Supply Marietta · dive-centre · US · /curated/dive-centre/united-states#o-n7776719701
 - [ ] n7990563422 · Dive Spot Asia · dive-centre · PH · /curated/dive-centre/philippines#o-n7990563422
 - [ ] n8303514746 · Scubaland Adventures North Austin · dive-centre · US · /curated/dive-centre/united-states#o-n8303514746
@@ -3922,7 +3922,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w395204400 · El Mar Diving Center · dive-centre · US · /curated/dive-centre/united-states#o-w395204400
 - [ ] w419177163 · Merlin Divers · dive-centre · TH · /curated/dive-centre/thailand#o-w419177163
 - [ ] w430461053 · Poni Divers · dive-centre · BN · /curated/brunei-darussalam#o-w430461053
-- [ ] w499179314 · Explorasub · dive-centre · FR · /curated/dive-centre/france#o-w499179314
+- [~] w499179314 · Explorasub · dive-centre · FR · /curated/dive-centre/france#o-w499179314
 - [ ] w575033955 · Tauchzentrum Pfullendorf · dive-centre · DE · /curated/dive-centre/germany#o-w575033955
 - [ ] w680167112 · ScubaTech · dive-centre · US · /curated/dive-centre/united-states#o-w680167112
 - [ ] w924576389 · Murakabay Dive Center · dive-centre · MV · /curated/dive-centre/maldives#o-w924576389
@@ -3936,7 +3936,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w729981443 · Poça da Rainha (Lajinha) · swim · PT · /curated/swim/portugal#o-w729981443
 - [ ] w729981446 · Porto da Feteira · swim · PT · /curated/swim/portugal#o-w729981446
 - [ ] w729981447 · Poça da Rainha (Feteira) · swim · PT · /curated/swim/portugal#o-w729981447
-- [ ] w729981448 · Porto do Comprido · swim · PT · /curated/swim/portugal#o-w729981448
+- [x] w729981448 · Porto do Comprido · swim · PT · /curated/swim/portugal#o-w729981448
 - [ ] w729981449 · Porto do Salão · swim · PT · /curated/swim/portugal#o-w729981449
 - [ ] n8804484335 · Xtreme Gene Watersports · surf · ES · /curated/surf/spain#o-n8804484335
 - [ ] r1719450 · Playa de Poniente · swim · ES · /curated/swim/spain#o-r1719450
