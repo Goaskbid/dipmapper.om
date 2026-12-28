@@ -45,9 +45,9 @@
 - [x] swim__cadiz  (verified, 25.0)
 - [x] swim__positano  (verified, 25.0)
 - [x] swim__rovinj  (verified, 25.0)
-- [ ] swim__malaga
+- [x] swim__malaga  (verified, 25.0)
 - [x] swim__gijon  (verified, 25.0)
-- [ ] swim__durres
+- [x] swim__durres  (verified, 25.0)
 - [ ] swim__angra-dos-reis
 - [ ] swim__santander
 - [ ] swim__copacabana-rio
@@ -285,13 +285,13 @@
 - [x] pick-boat-marble-caves  (verified, 25.0)
 - [x] pick-boat-palau-rockislands  (verified, 25.0)
 - [x] pick-kayak-marble-caves  (verified, 25.0)
-- [x] pick-kayak-southgreenland  (verified)
+- [x] pick-kayak-southgreenland  (verified, 25.0)
 - [x] pick-snorkel-ile-cocos  (verified, 25.0)
 - [x] pick-snorkel-jellyfish-lake  (verified, 25.0)
 - [x] pick-snorkel-lady-elliot  (verified)
 - [x] pick-snorkel-moorea  (verified, 25.0)
 - [x] pick-snorkel-ribbon-reefs  (verified)
-- [x] pick-snorkel-sainte-anne  (verified)
+- [x] pick-snorkel-sainte-anne  (verified, 25.0)
 - [x] pick-snorkel-taveuni  (verified)
 - [x] pick-snorkel-vatui  (verified)
 - [x] pick-whale-juneau  (verified)
