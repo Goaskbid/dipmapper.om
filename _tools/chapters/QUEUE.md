@@ -44,9 +44,9 @@
 - [x] swim__niteroi  (verified, 25.0)
 - [x] swim__cadiz  (verified, 25.0)
 - [x] swim__positano  (verified, 25.0)
-- [ ] swim__rovinj
+- [x] swim__rovinj  (verified, 25.0)
 - [ ] swim__malaga
-- [ ] swim__gijon
+- [x] swim__gijon  (verified, 25.0)
 - [ ] swim__durres
 - [ ] swim__angra-dos-reis
 - [ ] swim__santander
@@ -284,9 +284,9 @@
 - [x] pick-boat-ilulissat  (verified, 25.0)
 - [x] pick-boat-marble-caves  (verified, 25.0)
 - [x] pick-boat-palau-rockislands  (verified, 25.0)
-- [x] pick-kayak-marble-caves  (verified)
+- [x] pick-kayak-marble-caves  (verified, 25.0)
 - [x] pick-kayak-southgreenland  (verified)
-- [x] pick-snorkel-ile-cocos  (verified)
+- [x] pick-snorkel-ile-cocos  (verified, 25.0)
 - [x] pick-snorkel-jellyfish-lake  (verified, 25.0)
 - [x] pick-snorkel-lady-elliot  (verified)
 - [x] pick-snorkel-moorea  (verified, 25.0)
