@@ -3880,7 +3880,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6571985531 · Tasmanian Divers - South · dive-centre · AU · /curated/dive-centre/australia#o-n6571985531
 - [ ] n663869446 · USS Oriskany · wreck · US · /curated/wreck/united-states#o-n663869446
 - [ ] n663869447 · USS Massachusetts · wreck · US · /curated/wreck/united-states#o-n663869447
-- [ ] n663869520 · Champlain II · wreck · US · /curated/wreck/united-states#o-n663869520
+- [x] n663869520 · Champlain II · wreck · US · /curated/wreck/united-states#o-n663869520
 - [ ] n663869712 · Baron Gautsch · wreck · HR · /curated/wreck/croatia#o-n663869712
 - [ ] n663870560 · Indoor-Tauchcenter dive4life · dive-centre · DE · /curated/dive-centre/germany#o-n663870560
 - [ ] n663870800 · Diver's Indoor Tauchsportzentrum · dive-centre · DE · /curated/dive-centre/germany#o-n663870800
