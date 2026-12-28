@@ -3782,7 +3782,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w128802603 · Wheel Fun Rentals Bde Maka Ska · boat-rental · US · /curated/boat-rental/united-states#o-w128802603
 - [ ] w171666144 · Campingplatz mit Wassersport und Bootsverleih / Gröninger Bode Bootsverleih · boat-rental · DE · /curated/boat-rental/germany#o-w171666144
 - [ ] w184972859 · Wingra Boats · boat-rental · US · /curated/boat-rental/united-states#o-w184972859
-- [ ] w229605231 · Aktiv Skärgård Utö · boat-rental · SE · /curated/boat-rental/sweden#o-w229605231
+- [x] w229605231 · Aktiv Skärgård Utö · boat-rental · SE · /curated/boat-rental/sweden#o-w229605231
 - [ ] w251477331 · Seals Boat trip · wildlife · GB · /curated/united-kingdom#o-w251477331
 - [ ] w274808248 · Bateau Promenade · boat-rental · FR · /curated/boat-rental/france#o-w274808248
 - [ ] w291397839 · Yarkoe Country Club · boat-rental · RU · /curated/boat-rental/russia#o-w291397839
@@ -3810,7 +3810,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w978802608 · AS-TOUR – Kajaki Czarna Hańcza i Rospuda. · boat-rental · PL · /curated/boat-rental/poland#o-w978802608
 - [ ] n2417779397 · Sukayu Onsen (酸ヶ湯) · thermal · JP · /curated/thermal/japan#o-n2417779397
 - [ ] n7776300769 · Badeanlage Steinrad · pool · CH · /curated/pool/switzerland#o-n7776300769
-- [ ] n827172094 · Langwasserbad · dive-centre · DE · /curated/dive-centre/germany#o-n827172094
+- [x] n827172094 · Langwasserbad · dive-centre · DE · /curated/dive-centre/germany#o-n827172094
 - [ ] w236799750 · Bain Morgan · pool · CA · /curated/pool/canada#o-w236799750
 - [ ] w243555144 · Seljavallalaug · pool · IS · /curated/pool/iceland#o-w243555144
 - [ ] w26119722 · Monte Mare Rheinbach · dive-centre · DE · /curated/dive-centre/germany#o-w26119722
@@ -3908,7 +3908,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1304233716 · Borneo Dive Network · dive-centre · MY · /curated/dive-centre/malaysia#o-w1304233716
 - [ ] w1319944515 · Calypso Diving Bali · dive-centre · ID · /curated/dive-centre/indonesia#o-w1319944515
 - [ ] w1356410436 · Rainbow Reef Dive Center (Boat Docks) · dive-centre · US · /curated/dive-centre/united-states#o-w1356410436
-- [ ] w166553890 · John D. MacArthur Beach State Park · dive-centre · US · /curated/dive-centre/united-states#o-w166553890
+- [x] w166553890 · John D. MacArthur Beach State Park · dive-centre · US · /curated/dive-centre/united-states#o-w166553890
 - [ ] w186910873 · Extremo · dive-centre · SI · /curated/dive-centre/slovenia#o-w186910873
 - [ ] w197501852 · Tauchcenter Magdeburg · dive-centre · DE · /curated/dive-centre/germany#o-w197501852
 - [ ] w200506133 · Klubhaus SSV Union 06 · dive-centre · DE · /curated/dive-centre/germany#o-w200506133
@@ -3950,7 +3950,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n477129154 · McCormick & Schmick's · fish-food · US · /curated/fish-food/united-states-2#o-n477129154
 - [ ] n547544818 · Sushi Broadway · fish-food · US · /curated/fish-food/united-states-2#o-n547544818
 - [ ] n621818322 · Akiko's Sushi Bar · fish-food · US · /curated/fish-food/united-states#o-n621818322
-- [ ] n669137815 · Scoma's · fish-food · US · /curated/fish-food/united-states-2#o-n669137815
+- [x] n669137815 · Scoma's · fish-food · US · /curated/fish-food/united-states-2#o-n669137815
 - [ ] n732009029 · Sushi Sato · fish-food · US · /curated/fish-food/united-states-3#o-n732009029
 - [ ] n808884850 · Miyabiya Sushi and Grill · fish-food · US · /curated/fish-food/united-states-2#o-n808884850
 - [ ] n960932055 · Java Beach Cafe · water-bar · US · /curated/water-bar/united-states#o-n960932055
@@ -4076,7 +4076,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14204452241 · Mariscos El Ajovano · fish-food · US · /curated/fish-food/united-states-2#o-n14204452241
 - [ ] n14253552202 · Fujiya · fish-food · US · /curated/fish-food/united-states-2#o-n14253552202
 - [ ] n14256512657 · Kintaro Sushi Bar · fish-food · US · /curated/fish-food/united-states-2#o-n14256512657
-- [ ] r6260732 · Baker Beach · swim · US · /curated/swim/united-states#o-r6260732
+- [x] r6260732 · Baker Beach · swim · US · /curated/swim/united-states#o-r6260732
 - [ ] r7037899 · Bubba Gump Shrimp Company · fish-food · US · /curated/fish-food/united-states#o-r7037899
 - [ ] r7063041 · Cowell Beach · swim · US · /curated/swim/united-states#o-r7063041
 - [ ] r11516530 · Robert W. Crown Memorial State Beach · swim · US · /curated/swim/united-states#o-r11516530
