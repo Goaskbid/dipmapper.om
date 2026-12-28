@@ -3306,7 +3306,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w524924660 · MAGIX Wakeboarding · wake · DE · /curated/wake/germany#o-w524924660
 - [ ] w588742072 · Schlossboote · boat-rental · DE · /curated/boat-rental/germany#o-w588742072
 - [ ] w617432877 · Surfcenter Wandlitz · shop · DE · /curated/shop/germany#o-w617432877
-- [ ] w617838383 · Kanu Club Rehbrücke · paddle-row · DE · /curated/paddle-row/germany#o-w617838383
+- [~] w617838383 · Kanu Club Rehbrücke · paddle-row · DE · /curated/paddle-row/germany#o-w617838383
 - [ ] w927609505 · Paddelclub "Gut-Naß" Tegel 1924 e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w927609505
 - [ ] w955052528 · Schwimmhalle Zingster Straße · pool · DE · /curated/pool/germany#o-w955052528
 - [ ] w1079874241 · Seebadeanstalt "Jahnbad" Neuruppin · pool · DE · /curated/pool/germany#o-w1079874241
@@ -3320,7 +3320,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11086821315 · Minerva Boat Company · boat-rental · BE · /curated/boat-rental/belgium#o-n11086821315
 - [ ] w23793778 · Jesus Green Lido · pool · GB · /curated/pool/united-kingdom#o-w23793778
 - [ ] w49138144 · Zwem.com · pool · BE · /curated/pool/belgium#o-w49138144
-- [ ] w83253275 · De Amfoor · pool · BE · /curated/pool/belgium#o-w83253275
+- [~] w83253275 · De Amfoor · pool · BE · /curated/pool/belgium#o-w83253275
 - [ ] w89488226 · Piscine Communale de Jambes · pool · BE · /curated/pool/belgium#o-w89488226
 - [ ] w105842411 · LAGO Mons · pool · BE · /curated/pool/belgium#o-w105842411
 - [ ] w148481533 · Piscine communale de Soignies · pool · BE · /curated/pool/belgium#o-w148481533
@@ -3474,7 +3474,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w23915173 · Centro natatorio Santini · pool · IT · /curated/pool/italy#o-w23915173
 - [ ] w28488778 · Alpenbad Wattens · pool · AT · /curated/pool/austria#o-w28488778
 - [ ] w39894627 · Hallenbad Höttinger Au · pool · AT · /curated/pool/austria#o-w39894627
-- [ ] w57830454 · Hallenbad BernaMare · pool · DE · /curated/pool/germany#o-w57830454
+- [x] w57830454 · Hallenbad BernaMare · pool · DE · /curated/pool/germany#o-w57830454
 - [ ] w103452384 · Freibad Schönauer Weiher · pool · DE · /curated/pool/germany#o-w103452384
 - [ ] w136869246 · Obstansersee-Hütte · boat-rental · AT · /curated/boat-rental/austria#o-w136869246
 - [ ] w142701331 · Trend Travel & Yachting · boat-rental · AT · /curated/boat-rental/austria#o-w142701331
@@ -3558,7 +3558,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w104533737 · Waldschwimmbad Zimmeregg · pool · CH · /curated/pool/switzerland#o-w104533737
 - [ ] w113442279 · Piscine de Thônex · pool · CH · /curated/pool/switzerland#o-w113442279
 - [ ] w115606613 · Landungssteg 1 (SGV) Bahnhofquai · ferry · CH · /curated/ferry/switzerland#o-w115606613
-- [ ] w122943769 · Apach · paddle-row · FR · /curated/paddle-row/france#o-w122943769
+- [~] w122943769 · Apach · paddle-row · FR · /curated/paddle-row/france#o-w122943769
 - [ ] w135110972 · Freibad Kehl-Auenheim · pool · DE · /curated/pool/germany#o-w135110972
 - [ ] w181723557 · L'O - Espace Aquatique · pool · FR · /curated/pool/france#o-w181723557
 - [ ] w185448880 · Centre nautique Lino Refuggi · pool · FR · /curated/pool/france#o-w185448880
@@ -3642,7 +3642,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w126147044 · ESV Lok Raw Cottbus e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w126147044
 - [ ] w139746783 · Kanu-Club Hameln · paddle-row · DE · /curated/paddle-row/germany#o-w139746783
 - [ ] w1424971792 · Hamnkontor Grinda gästhamn · boat-rental · SE · /curated/boat-rental/sweden#o-w1424971792
-- [ ] w1466115732 · SV Motor Süd · paddle-row · DE · /curated/paddle-row/germany#o-w1466115732
+- [~] w1466115732 · SV Motor Süd · paddle-row · DE · /curated/paddle-row/germany#o-w1466115732
 - [ ] w161079429 · Canu-Camping-Freunde e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w161079429
 - [ ] w191394858 · Bootsverleih am Wasserturm · boat-rental · DE · /curated/boat-rental/germany#o-w191394858
 - [ ] w213985397 · Club Náutico de Piragüismo Ría de Betanzos · paddle-row · ES · /curated/paddle-row/spain#o-w213985397
@@ -3684,7 +3684,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12114524315 · Recreatiecentrum Sneek · boat-rental · NL · /curated/boat-rental/netherlands#o-n12114524315
 - [ ] n12199488226 · KAYAKOMAT Stockholm Djurgårgskanalen · boat-rental · SE · /curated/boat-rental/sweden#o-n12199488226
 - [ ] n12327692833 · Parks & Rec Watercraft Rentals · boat-rental · US · /curated/boat-rental/united-states#o-n12327692833
-- [ ] n12351428397 · Oahu Ocean Adventures · boat-rental · US · /curated/boat-rental/united-states#o-n12351428397
+- [~] n12351428397 · Oahu Ocean Adventures · boat-rental · US · /curated/boat-rental/united-states#o-n12351428397
 - [ ] n12353571775 · Miami Life Yacht Rentals · boat-rental · US · /curated/boat-rental/united-states#o-n12353571775
 - [ ] n12360091450 · Aventure Nautique · boat-rental · FR · /curated/boat-rental/france#o-n12360091450
 - [ ] n12584698576 · BED & BOAT - Mythos  by Il Gambero Rosso · boat-rental · IT · /curated/boat-rental/italy#o-n12584698576
@@ -3698,7 +3698,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12950314484 · Killer's Cove Boat Rentals · boat-rental · CA · /curated/boat-rental/canada#o-n12950314484
 - [ ] n12965179379 · R&R Surf Rentals · boat-rental · US · /curated/boat-rental/united-states#o-n12965179379
 - [ ] n13020887461 · Esprit Glisse (SUP Rental) · boat-rental · FR · /curated/boat-rental/france#o-n13020887461
-- [ ] n13038834170 · Båt østre Sulsjøen · boat-rental · NO · /curated/boat-rental/norway#o-n13038834170
+- [~] n13038834170 · Båt østre Sulsjøen · boat-rental · NO · /curated/boat-rental/norway#o-n13038834170
 - [ ] n13045104835 · Kayakomat · boat-rental · SE · /curated/boat-rental/sweden#o-n13045104835
 - [ ] n13120776182 · Centrul de agrement Canal Cama · boat-rental · RO · /curated/boat-rental/romania#o-n13120776182
 - [ ] n13121972862 · Revier Charter · boat-rental · DE · /curated/boat-rental/germany#o-n13121972862
