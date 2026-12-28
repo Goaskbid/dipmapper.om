@@ -18,6 +18,7 @@ E = lambda s: html.escape(str(s), quote=True)
 TODAY = time.strftime('%Y-%m-%d')
 SITE = 'https://dipmapper.com'
 MS = 'JFMAMJJASOND'
+MN3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 def ic(n): return '<svg class="ic" aria-hidden="true" focusable="false"><use href="/icons.svg#i-%s"/></svg>' % n
 def P(*a): return os.path.join(R, *a)
 def J(p, d=None):
@@ -293,6 +294,7 @@ def run():
         rel = [['locatedIn', 'country:' + e['cc']]] if e.get('cc') else []
         if e['wb'] is not None: rel.append(['liesOn', 'wb:' + G.B[e['wb']]['slug']])
         for sp in e.get('species', []): rel.append(['observes', 'species:' + sp])
+        for g in e.get('groups', []) if e['type'] == 'FishingWater' else []: rel.append(['knownFor', 'fishgroup:' + g])
         reg.append({'id': e['id'], 'type': e['type'], 'name': e['name'], 'la': round(e['la'], 5), 'lo': round(e['lo'], 5), 'page': e.get('url') or None, 'rel': rel})
     # species -> water bodies with months (from encounters and wildlife spots)
     spw = collections.defaultdict(lambda: collections.defaultdict(set))
@@ -332,6 +334,21 @@ def run():
     return len(pages)
 
 PLURAL = {'Town guide': 'Town guides', 'Where to swim': 'Where to swim', 'Highlight': 'Highlights', 'Event': 'Events', 'Ramsar wetland': 'Ramsar wetlands', 'Atlas feature': 'Atlas features', 'Fishing water': 'Fishing waters', 'Surf spot': 'Surf spots', 'Kite spot': 'Kite spots', 'Windsurf spot': 'Windsurf spots', 'Sailing area': 'Sailing areas', 'Wildlife encounter': 'Wildlife encounters', 'Wildlife season': 'Wildlife seasons'}
+FGRP = {'pred': ('Predators', 'asp pike perch zander walleye muskellunge largemouth-bass smallmouth-bass peacock-bass huchen giant-snakehead dorado-river murray-cod barramundi catfish'),
+        'trout': ('Trout, char and grayling', 'brown-trout brown-trout-south rainbow-trout rainbow-trout-south sea-trout char arctic-char-na lake-trout lake-trout-na grayling yamame ayu whitefish steelhead'),
+        'salmon': ('Salmon', 'atlantic-salmon chinook coho sockeye steelhead sea-trout huchen'),
+        'carp': ('Carp and coarse fish', 'carp tench bream white-bream roach barbel chub mekong-catfish'),
+        'night': ('Night fishing', 'catfish eel burbot'),
+        'coastal': ('Coastal sea fish', 'sea-bass gilthead dentex red-mullet garfish mackerel horse-mackerel bluefish striped-bass red-drum kob mulloway leerfish kahawai wrasse japanese-seabass red-seabream nz-snapper snapper-red black-sea-bass shad-elf'),
+        'bottom': ('Bottom fish', 'cod atlantic-cod-arctic pacific-cod halibut atlantic-halibut ling lingcod saithe plaice grouper hamour sablefish whiting pollack flathead'),
+        'pelagic': ('Offshore and big game', 'blue-marlin sailfish bluefin yellowfin wahoo mahi-mahi giant-trevally roosterfish amberjack barracuda cobia kingfish queenfish yellowtail-sa mackerel-sa'),
+        'flats': ('Flats fishing', 'bonefish permit tarpon snook barracuda')}
+_FN = {}
+def fname(sl):
+    if sl not in _FN:
+        try: _FN[sl] = h1(open(P('fish', sl + '.html'), encoding='utf8').read()) or sl
+        except Exception: _FN[sl] = sl.replace('-', ' ').capitalize()
+    return _FN[sl]
 TYPEICON = {'Town': ('city', 'Town guide'), 'KiteSpot': ('wind', 'Kite spot'), 'WindsurfSpot': ('wind', 'Windsurf spot'), 'SurfSpot': ('surf', 'Surf spot'), 'SailingArea': ('boat', 'Sailing area'),
             'FishingWater': ('fish', 'Fishing water'), 'Experience': ('star', 'Highlight'), 'WildlifeEncounter': ('whale', 'Wildlife encounter'), 'WildlifeSpot': ('binoculars', 'Wildlife season'),
             'Event': ('calendar', 'Event'), 'Wetland': ('leaf', 'Ramsar wetland'), 'WaterFeature': ('pin', 'Atlas feature'), 'SwimCity': ('swim', 'Where to swim')}
@@ -477,6 +494,18 @@ def place_blocks(G, ents, url, pages, parent, spw):
             if wb in pages: node['@id'] = SITE + url(wb) + '#water'
             if b.get('q'): node['sameAs'] = 'https://www.wikidata.org/wiki/' + b['q']
             within.append(node)
+        if e['type'] == 'Town' or e['type'] in ('KiteSpot', 'WindsurfSpot', 'SurfSpot', 'SailingArea'):
+            if not hasattr(place_blocks, 'ST'):
+                place_blocks.ST = J('water/swimtemp.json', {}) or {}; place_blocks.SC = J('water/swimclim.json', {}) or {}
+                place_blocks.SW = [x for x in ents if x['type'] == 'SwimCity' and x['url'] in place_blocks.ST]
+            c = min(((km(e['la'], e['lo'], x['la'], x['lo']), x) for x in place_blocks.SW if x.get('wb') == e.get('wb')), default=None, key=lambda z: z[0])
+            if c and c[0] <= 20:
+                v = place_blocks.ST[c[1]['url']]; cl = place_blocks.SC.get(c[1]['url'])
+                if isinstance(v, dict) and v.get('t') is not None and v.get('d'):
+                    mo = int(v['d'][-1][0][5:7]); dd_ = v['d'][-1][0]; txt = '<b>%s °C</b> now <span class="obK">(%d %s, satellite reading %s)</span>' % (round(v['t']), int(dd_[8:10]), MN3[int(dd_[5:7]) - 1], ('%d km away' % round(c[0])) if c[0] >= 1 else 'here')
+                    if cl and cl.get('m') and len(cl['m']) == 12: txt += ' · %s average %s °C <span class="obK">(%d–%d)</span>' % (['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][mo - 1], round(cl['m'][mo - 1]), cl['y'][0], cl['y'][1])
+                    txt += ' · <a href="%s">where to swim</a> <span class="obK">· NOAA Coral Reef Watch</span>' % E(c[1]['url'])
+                    rows.append((ic('drop'), 'Sea temperature', txt))
         cc = e.get('cc') or ''
         if not cc:
             t = min(((km(e['la'], e['lo'], x['la'], x['lo']), x) for x in towns), default=None, key=lambda z: z[0])
@@ -498,6 +527,14 @@ def place_blocks(G, ents, url, pages, parent, spw):
                 rows.append((ic(icn), PLURAL.get(lab, lab) + ' on the same water', ', '.join('<a href="%s">%s</a> <span class="obK">%d km</span>' % (E(x['url']), E(x['name']), round(km(e['la'], e['lo'], x['la'], x['lo']))) for x in L)))
             sps = sorted((sp, sorted(d[wb])) for sp, d in spw.items() if wb in d and os.path.exists(P('wildlife-species-%s.html' % sp)))
             if sps: rows.append((ic('whale'), 'Wildlife on this water', ', '.join('<a href="/wildlife-species-%s">%s</a> <span class="obK">%s</span>' % (sp, E(sp.replace('-', ' ').capitalize()), ''.join(MS[m - 1] for m in ms)) for sp, ms in sps[:8])))
+        if e['type'] == 'FishingWater' and e.get('groups'):
+            parts = []
+            for g in e['groups']:
+                if g not in FGRP: continue
+                lab, sps = FGRP[g]
+                L = [x for x in sps.split() if os.path.exists(P('fish', x + '.html'))][:5]
+                parts.append('<b>%s</b> <span class="obK">guides:</span> %s' % (E(lab), ', '.join('<a href="/fish/%s">%s</a>' % (x, E(fname(x))) for x in L)))
+            if parts: rows.insert(2 if len(rows) >= 2 else len(rows), (ic('fish'), 'Known for', '<br>'.join(parts) + '<br><span class="obK">Species guides for each group – the rules and the fish of this water are on this page.</span>'))
         if not rows:
             s0 = open(path, encoding='utf8').read(); s1 = re.sub(r'<!--dmOnto-->.*?<!--/dmOnto-->', '', s0, flags=re.S)
             if s1 != s0: open(path, 'w', encoding='utf8').write(s1); n += 1
@@ -514,6 +551,25 @@ def place_blocks(G, ents, url, pages, parent, spw):
         if k < 0: continue
         s2 = s2[:k] + blk + s2[k:]
         if s2 != s: open(path, 'w', encoding='utf8').write(s2); n += 1
+    # fish species pages: the fishing waters known for its group, and the water bodies they lie on
+    fws = [e for e in ents if e['type'] == 'FishingWater']
+    for path in glob.glob(P('fish', '*.html')):
+        sl = os.path.basename(path)[:-5]
+        if sl == 'index': continue
+        gs = [g for g, (lab, sps) in FGRP.items() if sl in sps.split()]
+        if not gs: continue
+        L = [e for e in fws if set(e.get('groups', [])) & set(gs)]
+        if not L: continue
+        bywb = collections.Counter(G.B[e['wb']]['i'] for e in L if e.get('wb') is not None)
+        rows = ''.join('<li><a href="%s">%s</a>%s</li>' % (E(e['url']), E(e['name']), (' <span class="obK">%s</span>' % E(G.B[e['wb']]['n'])) if e.get('wb') is not None else '') for e in sorted(L, key=lambda e: e['name'])[:24])
+        wbl = ', '.join(('<a href="%s">%s</a>' % (url(i), E(G.B[i]['n'])) if i in pages else E(G.B[i]['n'])) + ' <span class="obK">%d</span>' % n for i, n in bywb.most_common(10))
+        blk = ('<!--dmOnto--><section class="obB" data-dm-section="Overview" aria-label="Where to fish for it"><h2>%s Fishing waters for this group</h2><p>%s – %d fishing waters on DipMapper are known for this group of fish%s.</p><ul class="obWL">%s</ul><p class="obN">From the DipMapper ontology: fishing waters are tagged by the groups of fish they are known for; whether this exact species lives there, and the local rules, are on each water\'s page.</p></section>'
+               '<style>.obB{margin:28px 0;padding:16px 18px;background:#f4faf9;border:1px solid #dcebe8;border-radius:18px 4px 18px 4px}.obB h2{display:flex;gap:8px;align-items:center;margin:0 0 10px;font-size:1.15rem}.obWL{list-style:none;margin:0;padding:0;columns:2 260px}.obWL li{padding:4px 0;break-inside:avoid}.obK{color:#64748b;font-size:.82rem}.obN{margin:10px 0 0;font-size:.82rem;color:#64748b}</style><!--/dmOnto-->') % (
+            ic('fish'), ' and '.join(E(FGRP[g][0]) for g in gs), len(L), ('; most lie on ' + wbl) if wbl else '', rows)
+        s0 = open(path, encoding='utf8').read(); s2 = re.sub(r'<!--dmOnto-->.*?<!--/dmOnto-->', '', s0, flags=re.S); k = s2.rfind('</main>')
+        if k > 0:
+            s2 = s2[:k] + blk + s2[k:]
+            if s2 != s0: open(path, 'w', encoding='utf8').write(s2); n += 1
     # species pages: the waters where the animal is seen, with months
     for path in glob.glob(P('wildlife-species-*.html')):
         sp = os.path.basename(path)[len('wildlife-species-'):-5]

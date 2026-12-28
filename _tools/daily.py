@@ -120,6 +120,10 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     try:   # 25.1: the ontology made real – water bodies, typed relations, entity registry, breadcrumbs
         import ontology_build, glob as _g2; ontology_build.run(); add('seas', 'lakes', 'rivers', 'water-bodies.html', 'water/kg', 'spot', 'waters', 'hl', 'curated', 'swim', 'atlas', *_g2.glob('town-*.html'), *_g2.glob('wildlife-species-*.html'), *_g2.glob('*.html'))
     except Exception as e: print('ontology skipped:', str(e)[:160])
+    try:
+        import photo_cache_check; photo_cache_check.run()   # 25.1: no unrelated pictures in the advance cache
+        import nav_ia; nav_ia.run()   # 25.1: the menu in five destinations on every page, new pages included
+    except Exception as e: print('menu skipped:', str(e)[:120])
     import map_clean; add('sx', '_tools/map-check.json', *map_clean.run())
     try:
         import sx_prune; sx_prune.run(); add('sx')  # 25.0: unreferenced hashed map files go, so sx/ stays under GitHub's 1,000-entry listing limit
