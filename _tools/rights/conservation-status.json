@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-29",
  "species": 110,
  "with_status": 105,
  "pages_changed": [
@@ -7,9 +7,6 @@
   "fish/bream.html",
   "fish/gilthead.html",
   "fish/zander.html",
-  "fish/steelhead.html",
-  "fish/rainbow-trout-south.html",
-  "fish/rainbow-trout.html",
   "fish/snook.html",
   "fish/yellowtail-sa.html",
   "fish/catfish.html",
@@ -43,7 +40,6 @@
   "fish/wrasse.html",
   "fish/asp.html",
   "fish/burbot.html",
-  "fish/lake-trout-na.html",
   "fish/muskellunge.html",
   "fish/striped-bass.html",
   "fish/eel.html",
@@ -71,7 +67,6 @@
   "wildlife-species-little-penguin.html",
   "wildlife-species-blue-whale.html",
   "wildlife-species-nz-sea-lion.html",
-  "wildlife-species-sooty-shearwater.html",
   "wildlife-species-olive-ridley-turtle.html",
   "wildlife-species-australian-sea-lion.html",
   "wildlife-species-smalltooth-sawfish.html",

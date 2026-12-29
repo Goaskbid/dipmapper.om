@@ -1,38 +1,52 @@
 {
  "/curated/m/albania.json": {
-  "new": "/sx/albania-c915e40975.json",
-  "before": 766,
-  "after": 766,
+  "new": "/sx/albania-655ef726e8.json",
+  "before": 564,
+  "after": 564,
   "duplicates": 0,
-  "area_positions": 17
+  "area_positions": 9
  },
  "/curated/m/algeria.json": {
-  "new": "/sx/algeria-a9e2079969.json",
-  "before": 1042,
-  "after": 1042,
+  "new": "/sx/algeria-3a0b58caf5.json",
+  "before": 863,
+  "after": 863,
   "duplicates": 0,
   "area_positions": 4
  },
+ "/curated/m/argentina.json": {
+  "new": "/sx/argentina-65383b4651.json",
+  "before": 2432,
+  "after": 2431,
+  "duplicates": 1,
+  "area_positions": 0
+ },
  "/curated/m/australia.json": {
-  "new": "/sx/australia-fac745604a.json",
-  "before": 5050,
-  "after": 5050,
+  "new": "/sx/australia-e262d1aab2.json",
+  "before": 6184,
+  "after": 6184,
   "duplicates": 0,
-  "area_positions": 60
+  "area_positions": 38
  },
  "/curated/m/austria.json": {
-  "new": "/sx/austria-a09a4eeb44.json",
-  "before": 3113,
-  "after": 3113,
+  "new": "/sx/austria-58e908c02d.json",
+  "before": 2894,
+  "after": 2894,
   "duplicates": 0,
-  "area_positions": 43
+  "area_positions": 39
  },
  "/curated/m/bangladesh.json": {
-  "new": "/sx/bangladesh-1b31e63a33.json",
-  "before": 352,
-  "after": 352,
+  "new": "/sx/bangladesh-96b93ce810.json",
+  "before": 376,
+  "after": 376,
   "duplicates": 0,
   "area_positions": 2
+ },
+ "/curated/m/barbados.json": {
+  "new": "/sx/barbados-be4c2de1df.json",
+  "before": 56,
+  "after": 56,
+  "duplicates": 0,
+  "area_positions": 4
  },
  "/curated/m/bay/micronesia-federated-states-of.json": {
   "new": "/sx/micronesia-federated-states-of-70934b34ac.json",
@@ -41,12 +55,19 @@
   "duplicates": 1,
   "area_positions": 0
  },
- "/curated/m/belgium.json": {
-  "new": "/sx/belgium-f0931c9e86.json",
-  "before": 1490,
-  "after": 1490,
+ "/curated/m/belarus.json": {
+  "new": "/sx/belarus-065264c11c.json",
+  "before": 424,
+  "after": 424,
   "duplicates": 0,
-  "area_positions": 11
+  "area_positions": 2
+ },
+ "/curated/m/belgium.json": {
+  "new": "/sx/belgium-f94f1c4116.json",
+  "before": 1405,
+  "after": 1405,
+  "duplicates": 0,
+  "area_positions": 9
  },
  "/curated/m/boat-rental/croatia.json": {
   "new": "/sx/croatia-3699f5d9c4.json",
@@ -70,9 +91,9 @@
   "area_positions": 2
  },
  "/curated/m/boat-rental/germany-7.json": {
-  "new": "/sx/germany-7-22d793dd0a.json",
-  "before": 66,
-  "after": 66,
+  "new": "/sx/germany-7-db5e51a06a.json",
+  "before": 68,
+  "after": 68,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -133,25 +154,25 @@
   "area_positions": 2
  },
  "/curated/m/bolivia.json": {
-  "new": "/sx/bolivia-60614f1c3c.json",
-  "before": 260,
-  "after": 260,
+  "new": "/sx/bolivia-cc2cb29e26.json",
+  "before": 363,
+  "after": 363,
   "duplicates": 0,
   "area_positions": 8
  },
  "/curated/m/bonaire-sint-eustatius-and-saba.json": {
-  "new": "/sx/bonaire-sint-eustatius-and-saba-68cd2da553.json",
-  "before": 100,
-  "after": 100,
+  "new": "/sx/bonaire-sint-eustatius-and-saba-ea186db908.json",
+  "before": 107,
+  "after": 107,
   "duplicates": 0,
-  "area_positions": 4
+  "area_positions": 6
  },
  "/curated/m/brazil.json": {
-  "new": "/sx/brazil-8ff590bc90.json",
-  "before": 10335,
-  "after": 10334,
+  "new": "/sx/brazil-6eeaea0c37.json",
+  "before": 10302,
+  "after": 10301,
   "duplicates": 1,
-  "area_positions": 66
+  "area_positions": 60
  },
  "/curated/m/burundi.json": {
   "new": "/sx/burundi-031e73d183.json",
@@ -161,9 +182,9 @@
   "area_positions": 4
  },
  "/curated/m/cabo-verde.json": {
-  "new": "/sx/cabo-verde-b8dfa3d944.json",
-  "before": 350,
-  "after": 350,
+  "new": "/sx/cabo-verde-b8150c3bb2.json",
+  "before": 351,
+  "after": 351,
   "duplicates": 0,
   "area_positions": 14
  },
@@ -182,25 +203,11 @@
   "area_positions": 2
  },
  "/curated/m/canada.json": {
-  "new": "/sx/canada-fbd7e65792.json",
-  "before": 25772,
-  "after": 25766,
-  "duplicates": 6,
+  "new": "/sx/canada-02112c6bbb.json",
+  "before": 23710,
+  "after": 23708,
+  "duplicates": 2,
   "area_positions": 50
- },
- "/curated/m/castle/portugal.json": {
-  "new": "/sx/portugal-7a7a974102.json",
-  "before": 54,
-  "after": 54,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/cave/italy.json": {
-  "new": "/sx/italy-708fddb594.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 4
  },
  "/curated/m/cave/netherlands.json": {
   "new": "/sx/netherlands-47ecc1cfdd.json",
@@ -209,10 +216,17 @@
   "duplicates": 0,
   "area_positions": 2
  },
+ "/curated/m/chile.json": {
+  "new": "/sx/chile-8feddbcd2e.json",
+  "before": 1886,
+  "after": 1886,
+  "duplicates": 0,
+  "area_positions": 2
+ },
  "/curated/m/china.json": {
-  "new": "/sx/china-11cb45ca79.json",
-  "before": 2919,
-  "after": 2918,
+  "new": "/sx/china-49d2033557.json",
+  "before": 3008,
+  "after": 3007,
   "duplicates": 1,
   "area_positions": 2
  },
@@ -231,53 +245,53 @@
   "area_positions": 2
  },
  "/curated/m/costa-rica.json": {
-  "new": "/sx/costa-rica-bc9e73ee9f.json",
-  "before": 593,
-  "after": 593,
+  "new": "/sx/costa-rica-90087b58e7.json",
+  "before": 720,
+  "after": 720,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/croatia.json": {
-  "new": "/sx/croatia-baafad369d.json",
-  "before": 3096,
-  "after": 3096,
+  "new": "/sx/croatia-2e0e47f49f.json",
+  "before": 2481,
+  "after": 2481,
   "duplicates": 0,
-  "area_positions": 20
+  "area_positions": 6
  },
  "/curated/m/cuba.json": {
-  "new": "/sx/cuba-14bcb23d91.json",
-  "before": 553,
-  "after": 553,
+  "new": "/sx/cuba-d79ada2afc.json",
+  "before": 768,
+  "after": 768,
   "duplicates": 0,
-  "area_positions": 2
+  "area_positions": 6
  },
  "/curated/m/cura-ao.json": {
-  "new": "/sx/cura-ao-096326e1af.json",
-  "before": 60,
-  "after": 60,
+  "new": "/sx/cura-ao-e86941707c.json",
+  "before": 96,
+  "after": 96,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/cyprus.json": {
-  "new": "/sx/cyprus-6427006d0d.json",
-  "before": 635,
-  "after": 635,
+  "new": "/sx/cyprus-8214bf2100.json",
+  "before": 637,
+  "after": 637,
   "duplicates": 0,
   "area_positions": 14
  },
  "/curated/m/czechia.json": {
-  "new": "/sx/czechia-5217bff7d6.json",
-  "before": 1770,
-  "after": 1770,
+  "new": "/sx/czechia-acf1109369.json",
+  "before": 1720,
+  "after": 1720,
   "duplicates": 0,
   "area_positions": 10
  },
  "/curated/m/denmark.json": {
-  "new": "/sx/denmark-c750af2eb7.json",
-  "before": 3477,
-  "after": 3477,
+  "new": "/sx/denmark-d376f5c007.json",
+  "before": 3099,
+  "after": 3099,
   "duplicates": 0,
-  "area_positions": 30
+  "area_positions": 23
  },
  "/curated/m/dive-centre/bonaire-sint-eustatius-and-saba.json": {
   "new": "/sx/bonaire-sint-eustatius-and-saba-7d06175edd.json",
@@ -287,7 +301,7 @@
   "area_positions": 4
  },
  "/curated/m/dive-centre/egypt.json": {
-  "new": "/sx/egypt-a2f3752953.json",
+  "new": "/sx/egypt-5aeebcb9a5.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -399,37 +413,37 @@
   "area_positions": 2
  },
  "/curated/m/dominican-republic.json": {
-  "new": "/sx/dominican-republic-7c66b9ea22.json",
-  "before": 487,
-  "after": 487,
+  "new": "/sx/dominican-republic-23e188d777.json",
+  "before": 488,
+  "after": 488,
   "duplicates": 0,
   "area_positions": 6
  },
  "/curated/m/ecuador.json": {
-  "new": "/sx/ecuador-9dafa27aca.json",
-  "before": 1605,
-  "after": 1604,
+  "new": "/sx/ecuador-380425880a.json",
+  "before": 1606,
+  "after": 1605,
   "duplicates": 1,
   "area_positions": 60
  },
  "/curated/m/egypt.json": {
-  "new": "/sx/egypt-8f722d99b7.json",
-  "before": 1264,
-  "after": 1264,
+  "new": "/sx/egypt-eeeaa77022.json",
+  "before": 1408,
+  "after": 1408,
   "duplicates": 0,
   "area_positions": 12
  },
  "/curated/m/estonia.json": {
-  "new": "/sx/estonia-7c0c8bfb4a.json",
-  "before": 1692,
-  "after": 1692,
+  "new": "/sx/estonia-5c7b055d88.json",
+  "before": 1691,
+  "after": 1691,
   "duplicates": 0,
   "area_positions": 8
  },
  "/curated/m/falkland-islands-malvinas.json": {
-  "new": "/sx/falkland-islands-malvinas-b347eb4540.json",
-  "before": 809,
-  "after": 809,
+  "new": "/sx/falkland-islands-malvinas-b914a9a4d7.json",
+  "before": 810,
+  "after": 810,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -483,14 +497,14 @@
   "area_positions": 2
  },
  "/curated/m/ferry/denmark-2.json": {
-  "new": "/sx/denmark-2-aa05b14c71.json",
-  "before": 46,
-  "after": 46,
+  "new": "/sx/denmark-2-9b72b88d03.json",
+  "before": 51,
+  "after": 51,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/ferry/egypt.json": {
-  "new": "/sx/egypt-1c1c4a4ddf.json",
+  "new": "/sx/egypt-d1e3eb13a0.json",
   "before": 35,
   "after": 35,
   "duplicates": 0,
@@ -504,7 +518,7 @@
   "area_positions": 2
  },
  "/curated/m/ferry/germany-7.json": {
-  "new": "/sx/germany-7-27fa19631f.json",
+  "new": "/sx/germany-7-385d350024.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -518,11 +532,11 @@
   "area_positions": 2
  },
  "/curated/m/ferry/italy-4.json": {
-  "new": "/sx/italy-4-16c10e5ade.json",
+  "new": "/sx/italy-4-86617219a0.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
-  "area_positions": 4
+  "area_positions": 2
  },
  "/curated/m/ferry/nigeria.json": {
   "new": "/sx/nigeria-61c4a39303.json",
@@ -581,14 +595,28 @@
   "area_positions": 2
  },
  "/curated/m/finland.json": {
-  "new": "/sx/finland-67e12ae256.json",
-  "before": 8270,
-  "after": 8270,
+  "new": "/sx/finland-4b39558b0c.json",
+  "before": 5911,
+  "after": 5911,
   "duplicates": 0,
-  "area_positions": 40
+  "area_positions": 26
+ },
+ "/curated/m/fish-food/australia-2.json": {
+  "new": "/sx/australia-2-3227c08d1e.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fish-food/belarus.json": {
+  "new": "/sx/belarus-efe45208b9.json",
+  "before": 41,
+  "after": 41,
+  "duplicates": 0,
+  "area_positions": 2
  },
  "/curated/m/fish-food/belgium-3.json": {
-  "new": "/sx/belgium-3-b1437550e6.json",
+  "new": "/sx/belgium-3-a2d2e876b2.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -602,16 +630,30 @@
   "area_positions": 2
  },
  "/curated/m/fish-food/ecuador-4.json": {
-  "new": "/sx/ecuador-4-29c7b1e91b.json",
-  "before": 57,
-  "after": 57,
+  "new": "/sx/ecuador-4-ebd06a9b10.json",
+  "before": 58,
+  "after": 58,
   "duplicates": 0,
   "area_positions": 6
  },
  "/curated/m/fish-food/france-9.json": {
-  "new": "/sx/france-9-2ebd1efb85.json",
+  "new": "/sx/france-9-1af6d4cb4e.json",
   "before": 120,
   "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fish-food/germany-8.json": {
+  "new": "/sx/germany-8-4cd7227600.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fish-food/india-3.json": {
+  "new": "/sx/india-3-2c313233f1.json",
+  "before": 63,
+  "after": 63,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -623,14 +665,21 @@
   "area_positions": 2
  },
  "/curated/m/fish-food/jamaica.json": {
-  "new": "/sx/jamaica-f84109e792.json",
-  "before": 16,
-  "after": 16,
+  "new": "/sx/jamaica-1f849d9898.json",
+  "before": 17,
+  "after": 17,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fish-food/malaysia.json": {
+  "new": "/sx/malaysia-3f4c33c9fe.json",
+  "before": 120,
+  "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/fish-food/mexico-7.json": {
-  "new": "/sx/mexico-7-61b00469ac.json",
+  "new": "/sx/mexico-7-384584ce9e.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -651,28 +700,28 @@
   "area_positions": 4
  },
  "/curated/m/fish-food/montenegro.json": {
-  "new": "/sx/montenegro-ba67d81283.json",
-  "before": 60,
-  "after": 60,
+  "new": "/sx/montenegro-262f1ec251.json",
+  "before": 61,
+  "after": 61,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/fish-food/new-zealand-5.json": {
-  "new": "/sx/new-zealand-5-14bef84bf7.json",
+  "new": "/sx/new-zealand-5-76d187084a.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/fish-food/norway-3.json": {
-  "new": "/sx/norway-3-0d8146f498.json",
-  "before": 96,
-  "after": 96,
+  "new": "/sx/norway-3-8488b66b62.json",
+  "before": 90,
+  "after": 90,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/fish-food/peru-3.json": {
-  "new": "/sx/peru-3-56b5531cd6.json",
+  "new": "/sx/peru-3-d7563e269f.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -685,17 +734,24 @@
   "duplicates": 0,
   "area_positions": 2
  },
+ "/curated/m/fish-food/philippines-2.json": {
+  "new": "/sx/philippines-2-2a17d30781.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
  "/curated/m/fish-food/poland-10.json": {
-  "new": "/sx/poland-10-fafb47efb0.json",
+  "new": "/sx/poland-10-e3c4963ba3.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/fish-food/poland-11.json": {
-  "new": "/sx/poland-11-08684a79f0.json",
-  "before": 56,
-  "after": 56,
+  "new": "/sx/poland-11-a90edc4262.json",
+  "before": 61,
+  "after": 61,
   "duplicates": 0,
   "area_positions": 4
  },
@@ -707,16 +763,30 @@
   "area_positions": 2
  },
  "/curated/m/fish-food/russia-2.json": {
-  "new": "/sx/russia-2-6f6d39cb70.json",
+  "new": "/sx/russia-2-886cf6fec6.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/fish-food/south-africa-2.json": {
+  "new": "/sx/south-africa-2-7072284302.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/fish-food/spain-8.json": {
-  "new": "/sx/spain-8-f6119ff813.json",
+  "new": "/sx/spain-8-b130e64057.json",
   "before": 120,
   "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fish-food/sri-lanka.json": {
+  "new": "/sx/sri-lanka-111f50d631.json",
+  "before": 75,
+  "after": 75,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -728,53 +798,88 @@
   "area_positions": 2
  },
  "/curated/m/fish-food/sweden-7.json": {
-  "new": "/sx/sweden-7-fdc3e111c7.json",
-  "before": 59,
-  "after": 59,
+  "new": "/sx/sweden-7-049ddc6900.json",
+  "before": 38,
+  "after": 38,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/fish-food/switzerland-2.json": {
-  "new": "/sx/switzerland-2-562dd75a22.json",
-  "before": 116,
-  "after": 115,
-  "duplicates": 1,
-  "area_positions": 0
+ "/curated/m/fish-food/thailand.json": {
+  "new": "/sx/thailand-05224c950a.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
  },
  "/curated/m/fish-food/turkey-4.json": {
-  "new": "/sx/turkey-4-8aa5029b7d.json",
-  "before": 97,
-  "after": 97,
+  "new": "/sx/turkey-4-1c4dda24f2.json",
+  "before": 100,
+  "after": 100,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/fish-food/ukraine-2.json": {
-  "new": "/sx/ukraine-2-4e2a937c44.json",
+  "new": "/sx/ukraine-2-d40094274b.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/fish-food/ukraine-4.json": {
-  "new": "/sx/ukraine-4-6b2def5762.json",
+  "new": "/sx/ukraine-4-538d0a1428.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/fish-food/united-kingdom-30.json": {
-  "new": "/sx/united-kingdom-30-4fdd719988.json",
+ "/curated/m/fish-food/united-kingdom-31.json": {
+  "new": "/sx/united-kingdom-31-46d76cd84c.json",
   "before": 120,
   "after": 119,
   "duplicates": 1,
   "area_positions": 0
  },
- "/curated/m/fish-food/united-kingdom-41.json": {
-  "new": "/sx/united-kingdom-41-324f113a8a.json",
+ "/curated/m/fish-food/united-kingdom-44.json": {
+  "new": "/sx/united-kingdom-44-7b3fa9cf7e.json",
   "before": 120,
   "after": 119,
   "duplicates": 1,
   "area_positions": 0
+ },
+ "/curated/m/fish-food/united-states-45.json": {
+  "new": "/sx/united-states-45-df7881df3b.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fish-food/united-states-55.json": {
+  "new": "/sx/united-states-55-46ab1c0362.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fish-food/united-states-76.json": {
+  "new": "/sx/united-states-76-b82845fb78.json",
+  "before": 120,
+  "after": 119,
+  "duplicates": 1,
+  "area_positions": 0
+ },
+ "/curated/m/fish-food/united-states.json": {
+  "new": "/sx/united-states-f36eb48c2c.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/fish-food/vietnam.json": {
+  "new": "/sx/vietnam-810fcf954d.json",
+  "before": 120,
+  "after": 120,
+  "duplicates": 0,
+  "area_positions": 3
  },
  "/curated/m/fish-food/xk.json": {
   "new": "/sx/xk-9c9922b95e.json",
@@ -783,19 +888,12 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/fishing/canada-3.json": {
-  "new": "/sx/canada-3-10351ffbff.json",
-  "before": 120,
-  "after": 119,
-  "duplicates": 1,
-  "area_positions": 0
- },
  "/curated/m/france.json": {
-  "new": "/sx/france-7d9f030b26.json",
-  "before": 16437,
-  "after": 16436,
+  "new": "/sx/france-221bfe64c9.json",
+  "before": 14943,
+  "after": 14942,
   "duplicates": 1,
-  "area_positions": 148
+  "area_positions": 111
  },
  "/curated/m/french-guiana.json": {
   "new": "/sx/french-guiana-7cc7e325cf.json",
@@ -805,9 +903,9 @@
   "area_positions": 2
  },
  "/curated/m/french-polynesia.json": {
-  "new": "/sx/french-polynesia-37805793c3.json",
-  "before": 144,
-  "after": 144,
+  "new": "/sx/french-polynesia-e003d8ac04.json",
+  "before": 176,
+  "after": 176,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -819,23 +917,23 @@
   "area_positions": 4
  },
  "/curated/m/germany.json": {
-  "new": "/sx/germany-a497d1a5f6.json",
-  "before": 20581,
-  "after": 20581,
+  "new": "/sx/germany-50a6763b66.json",
+  "before": 20389,
+  "after": 20389,
   "duplicates": 0,
-  "area_positions": 100
+  "area_positions": 89
  },
  "/curated/m/greece.json": {
-  "new": "/sx/greece-3c6e862b50.json",
-  "before": 6551,
-  "after": 6548,
-  "duplicates": 3,
-  "area_positions": 52
+  "new": "/sx/greece-2ef55329a8.json",
+  "before": 5332,
+  "after": 5330,
+  "duplicates": 2,
+  "area_positions": 21
  },
  "/curated/m/greenland.json": {
-  "new": "/sx/greenland-03e5d7b320.json",
-  "before": 88,
-  "after": 88,
+  "new": "/sx/greenland-a885d18d48.json",
+  "before": 91,
+  "after": 91,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -853,13 +951,6 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/guernsey.json": {
-  "new": "/sx/guernsey-80fffc27f6.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 4
- },
  "/curated/m/guyana.json": {
   "new": "/sx/guyana-6e240ecb65.json",
   "before": 116,
@@ -875,16 +966,16 @@
   "area_positions": 4
  },
  "/curated/m/hong-kong.json": {
-  "new": "/sx/hong-kong-35ec07d3ec.json",
-  "before": 434,
-  "after": 434,
+  "new": "/sx/hong-kong-6ea4e36098.json",
+  "before": 435,
+  "after": 435,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/hungary.json": {
-  "new": "/sx/hungary-4ee258dd71.json",
-  "before": 2018,
-  "after": 2018,
+  "new": "/sx/hungary-fc1a3fc7f9.json",
+  "before": 1967,
+  "after": 1967,
   "duplicates": 0,
   "area_positions": 18
  },
@@ -938,42 +1029,42 @@
   "area_positions": 14
  },
  "/curated/m/all.json": {
-  "new": "/sx/all-e528e5211c.json",
+  "new": "/sx/all-a0268eb326.json",
   "before": 60000,
   "after": 60000,
   "duplicates": 0,
   "area_positions": 50
  },
  "/curated/m/india.json": {
-  "new": "/sx/india-a4cc6c660f.json",
-  "before": 1344,
-  "after": 1344,
+  "new": "/sx/india-9de4dcd5b9.json",
+  "before": 1682,
+  "after": 1682,
   "duplicates": 0,
-  "area_positions": 10
+  "area_positions": 12
  },
  "/curated/m/indonesia.json": {
-  "new": "/sx/indonesia-4656eb47c2.json",
-  "before": 1987,
-  "after": 1985,
+  "new": "/sx/indonesia-58149bfc90.json",
+  "before": 2542,
+  "after": 2540,
   "duplicates": 2,
   "area_positions": 4
  },
  "/curated/m/iraq.json": {
-  "new": "/sx/iraq-3cc14954fa.json",
-  "before": 881,
-  "after": 881,
+  "new": "/sx/iraq-ab4e9cbe07.json",
+  "before": 946,
+  "after": 946,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/ireland.json": {
-  "new": "/sx/ireland-28f45375eb.json",
-  "before": 2875,
-  "after": 2875,
+  "new": "/sx/ireland-e4bd85c75b.json",
+  "before": 2059,
+  "after": 2059,
   "duplicates": 0,
-  "area_positions": 26
+  "area_positions": 20
  },
- "/curated/m/island/canada-35.json": {
-  "new": "/sx/canada-35-0382ccb4fb.json",
+ "/curated/m/island/canada-32.json": {
+  "new": "/sx/canada-32-3e82bd8f63.json",
   "before": 120,
   "after": 119,
   "duplicates": 1,
@@ -994,39 +1085,39 @@
   "area_positions": 2
  },
  "/curated/m/isle-of-man.json": {
-  "new": "/sx/isle-of-man-bd96af0b7c.json",
-  "before": 112,
-  "after": 112,
+  "new": "/sx/isle-of-man-8cd3c5435a.json",
+  "before": 85,
+  "after": 85,
   "duplicates": 0,
-  "area_positions": 4
+  "area_positions": 2
  },
  "/curated/m/israel.json": {
-  "new": "/sx/israel-0e3299cfa2.json",
-  "before": 167,
-  "after": 167,
+  "new": "/sx/israel-05e4b6b8ca.json",
+  "before": 221,
+  "after": 221,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/italy.json": {
-  "new": "/sx/italy-b85882aad5.json",
-  "before": 17544,
-  "after": 17544,
+  "new": "/sx/italy-059519a28a.json",
+  "before": 15144,
+  "after": 15144,
   "duplicates": 0,
-  "area_positions": 155
+  "area_positions": 88
  },
  "/curated/m/jamaica.json": {
-  "new": "/sx/jamaica-00fe4dba67.json",
-  "before": 314,
-  "after": 314,
+  "new": "/sx/jamaica-e4ac8a887a.json",
+  "before": 316,
+  "after": 316,
   "duplicates": 0,
   "area_positions": 4
  },
  "/curated/m/japan.json": {
-  "new": "/sx/japan-b66dde712f.json",
-  "before": 3471,
-  "after": 3471,
+  "new": "/sx/japan-73edb0c545.json",
+  "before": 4741,
+  "after": 4741,
   "duplicates": 0,
-  "area_positions": 12
+  "area_positions": 14
  },
  "/curated/m/kite-wind/ireland.json": {
   "new": "/sx/ireland-6474066517.json",
@@ -1036,32 +1127,25 @@
   "area_positions": 2
  },
  "/curated/m/latvia.json": {
-  "new": "/sx/latvia-91e1b278b2.json",
-  "before": 861,
-  "after": 861,
+  "new": "/sx/latvia-e819f87f3e.json",
+  "before": 669,
+  "after": 669,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/libya.json": {
-  "new": "/sx/libya-9d86f6efcf.json",
-  "before": 224,
-  "after": 220,
+  "new": "/sx/libya-d3f586a894.json",
+  "before": 232,
+  "after": 228,
   "duplicates": 4,
   "area_positions": 0
  },
  "/curated/m/lighthouse/france.json": {
-  "new": "/sx/france-fb724d6f95.json",
-  "before": 90,
-  "after": 90,
+  "new": "/sx/france-bf51f577bd.json",
+  "before": 51,
+  "after": 51,
   "duplicates": 0,
   "area_positions": 4
- },
- "/curated/m/lighthouse/germany.json": {
-  "new": "/sx/germany-1d34dd4387.json",
-  "before": 47,
-  "after": 47,
-  "duplicates": 0,
-  "area_positions": 2
  },
  "/curated/m/lighthouse/mexico.json": {
   "new": "/sx/mexico-60dd88f59b.json",
@@ -1070,26 +1154,19 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/lighthouse/portugal.json": {
-  "new": "/sx/portugal-f07f38f000.json",
-  "before": 43,
-  "after": 43,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/lighthouse/united-kingdom-2.json": {
-  "new": "/sx/united-kingdom-2-b78d2efe9b.json",
-  "before": 48,
-  "after": 48,
-  "duplicates": 0,
-  "area_positions": 2
- },
  "/curated/m/lithuania.json": {
-  "new": "/sx/lithuania-6ce75c3fa0.json",
-  "before": 738,
-  "after": 738,
+  "new": "/sx/lithuania-16ec26bd21.json",
+  "before": 569,
+  "after": 569,
   "duplicates": 0,
-  "area_positions": 6
+  "area_positions": 2
+ },
+ "/curated/m/malaysia.json": {
+  "new": "/sx/malaysia-713b421328.json",
+  "before": 809,
+  "after": 809,
+  "duplicates": 0,
+  "area_positions": 2
  },
  "/curated/m/marina/belgium.json": {
   "new": "/sx/belgium-3495da6369.json",
@@ -1099,7 +1176,7 @@
   "area_positions": 2
  },
  "/curated/m/marina/germany-16.json": {
-  "new": "/sx/germany-16-9c7a6c8d63.json",
+  "new": "/sx/germany-16-227e933b00.json",
   "before": 120,
   "after": 119,
   "duplicates": 1,
@@ -1127,9 +1204,9 @@
   "area_positions": 0
  },
  "/curated/m/mauritius.json": {
-  "new": "/sx/mauritius-563fc874f4.json",
-  "before": 103,
-  "after": 103,
+  "new": "/sx/mauritius-bb82f50dd3.json",
+  "before": 122,
+  "after": 122,
   "duplicates": 0,
   "area_positions": 6
  },
@@ -1141,9 +1218,9 @@
   "area_positions": 2
  },
  "/curated/m/mexico.json": {
-  "new": "/sx/mexico-e7ef23a985.json",
-  "before": 4907,
-  "after": 4907,
+  "new": "/sx/mexico-cfdf1d2195.json",
+  "before": 4928,
+  "after": 4928,
   "duplicates": 0,
   "area_positions": 41
  },
@@ -1162,30 +1239,30 @@
   "area_positions": 6
  },
  "/curated/m/monaco.json": {
-  "new": "/sx/monaco-c4f68eb3fa.json",
-  "before": 33,
-  "after": 33,
+  "new": "/sx/monaco-3bf685d2ff.json",
+  "before": 27,
+  "after": 27,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/montenegro.json": {
-  "new": "/sx/montenegro-4173887c47.json",
-  "before": 367,
-  "after": 367,
+  "new": "/sx/montenegro-56949586d8.json",
+  "before": 357,
+  "after": 357,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/morocco.json": {
-  "new": "/sx/morocco-91ea914508.json",
-  "before": 198,
-  "after": 198,
+  "new": "/sx/morocco-e00ef52d88.json",
+  "before": 266,
+  "after": 266,
   "duplicates": 0,
   "area_positions": 5
  },
  "/curated/m/netherlands.json": {
-  "new": "/sx/netherlands-77062c4664.json",
-  "before": 5135,
-  "after": 5135,
+  "new": "/sx/netherlands-866dd52dbc.json",
+  "before": 5224,
+  "after": 5224,
   "duplicates": 0,
   "area_positions": 14
  },
@@ -1197,9 +1274,9 @@
   "area_positions": 4
  },
  "/curated/m/new-zealand.json": {
-  "new": "/sx/new-zealand-4bffd3a8a2.json",
-  "before": 4594,
-  "after": 4594,
+  "new": "/sx/new-zealand-bc411bc605.json",
+  "before": 4624,
+  "after": 4624,
   "duplicates": 0,
   "area_positions": 12
  },
@@ -1211,18 +1288,18 @@
   "area_positions": 6
  },
  "/curated/m/nigeria.json": {
-  "new": "/sx/nigeria-189230da10.json",
-  "before": 203,
-  "after": 203,
+  "new": "/sx/nigeria-d3b713bc78.json",
+  "before": 216,
+  "after": 216,
   "duplicates": 0,
   "area_positions": 14
  },
  "/curated/m/norway.json": {
-  "new": "/sx/norway-a1100d4e80.json",
-  "before": 10220,
-  "after": 10220,
+  "new": "/sx/norway-a59cc5253c.json",
+  "before": 8479,
+  "after": 8479,
   "duplicates": 0,
-  "area_positions": 16
+  "area_positions": 14
  },
  "/curated/m/oman.json": {
   "new": "/sx/oman-31db8e320e.json",
@@ -1288,39 +1365,39 @@
   "area_positions": 2
  },
  "/curated/m/panama.json": {
-  "new": "/sx/panama-711b0f636c.json",
-  "before": 629,
-  "after": 629,
+  "new": "/sx/panama-e4c6d1b245.json",
+  "before": 632,
+  "after": 632,
   "duplicates": 0,
   "area_positions": 12
  },
  "/curated/m/peru.json": {
-  "new": "/sx/peru-70a8abd7a9.json",
-  "before": 1962,
-  "after": 1962,
+  "new": "/sx/peru-cc667e4483.json",
+  "before": 1963,
+  "after": 1963,
   "duplicates": 0,
   "area_positions": 38
  },
  "/curated/m/philippines.json": {
-  "new": "/sx/philippines-bbd9641669.json",
-  "before": 1393,
-  "after": 1392,
+  "new": "/sx/philippines-c3e2cac6be.json",
+  "before": 1757,
+  "after": 1756,
   "duplicates": 1,
-  "area_positions": 8
+  "area_positions": 10
  },
  "/curated/m/pier/united-kingdom.json": {
-  "new": "/sx/united-kingdom-6a125ea646.json",
-  "before": 55,
-  "after": 55,
+  "new": "/sx/united-kingdom-4f09bfe4fd.json",
+  "before": 27,
+  "after": 27,
   "duplicates": 0,
   "area_positions": 12
  },
  "/curated/m/poland.json": {
-  "new": "/sx/poland-70397386fd.json",
-  "before": 5393,
-  "after": 5393,
+  "new": "/sx/poland-26fa279f0d.json",
+  "before": 5185,
+  "after": 5185,
   "duplicates": 0,
-  "area_positions": 46
+  "area_positions": 44
  },
  "/curated/m/pool/bolivia.json": {
   "new": "/sx/bolivia-a39b5d4183.json",
@@ -1470,18 +1547,11 @@
   "area_positions": 2
  },
  "/curated/m/portugal.json": {
-  "new": "/sx/portugal-f3bb4a5eef.json",
-  "before": 4343,
-  "after": 4343,
+  "new": "/sx/portugal-ee21e4403d.json",
+  "before": 3682,
+  "after": 3682,
   "duplicates": 0,
-  "area_positions": 67
- },
- "/curated/m/putin/germany.json": {
-  "new": "/sx/germany-be80bebb0e.json",
-  "before": 72,
-  "after": 72,
-  "duplicates": 0,
-  "area_positions": 2
+  "area_positions": 40
  },
  "/curated/m/qatar.json": {
   "new": "/sx/qatar-8d332e0945.json",
@@ -1491,23 +1561,23 @@
   "area_positions": 2
  },
  "/curated/m/r-union.json": {
-  "new": "/sx/r-union-30c99da000.json",
-  "before": 217,
-  "after": 217,
+  "new": "/sx/r-union-22019af6b2.json",
+  "before": 164,
+  "after": 164,
   "duplicates": 0,
-  "area_positions": 11
+  "area_positions": 4
  },
  "/curated/m/romania.json": {
-  "new": "/sx/romania-bba23a79a7.json",
-  "before": 1670,
-  "after": 1670,
+  "new": "/sx/romania-7299ee0736.json",
+  "before": 1288,
+  "after": 1288,
   "duplicates": 0,
-  "area_positions": 16
+  "area_positions": 14
  },
  "/curated/m/russia.json": {
-  "new": "/sx/russia-eebab34053.json",
-  "before": 11905,
-  "after": 11905,
+  "new": "/sx/russia-9d533bb60d.json",
+  "before": 12075,
+  "after": 12075,
   "duplicates": 0,
   "area_positions": 18
  },
@@ -1540,9 +1610,9 @@
   "area_positions": 2
  },
  "/curated/m/saint-barth-lemy.json": {
-  "new": "/sx/saint-barth-lemy-f323763bf5.json",
-  "before": 7,
-  "after": 6,
+  "new": "/sx/saint-barth-lemy-917b5ea28f.json",
+  "before": 8,
+  "after": 7,
   "duplicates": 1,
   "area_positions": 0
  },
@@ -1553,31 +1623,10 @@
   "duplicates": 0,
   "area_positions": 7
  },
- "/curated/m/sauna/finland.json": {
-  "new": "/sx/finland-82f0e5e982.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/sauna/germany.json": {
-  "new": "/sx/germany-d9006a5e25.json",
-  "before": 24,
-  "after": 24,
-  "duplicates": 0,
-  "area_positions": 2
- },
  "/curated/m/sauna/russia.json": {
   "new": "/sx/russia-004c67fdfd.json",
   "before": 57,
   "after": 57,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/shop/france.json": {
-  "new": "/sx/france-9a68d500f0.json",
-  "before": 72,
-  "after": 72,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -1596,16 +1645,16 @@
   "area_positions": 2
  },
  "/curated/m/shop/united-kingdom.json": {
-  "new": "/sx/united-kingdom-867533455a.json",
-  "before": 44,
-  "after": 43,
+  "new": "/sx/united-kingdom-250da7549b.json",
+  "before": 42,
+  "after": 41,
   "duplicates": 1,
   "area_positions": 2
  },
  "/curated/m/singapore.json": {
-  "new": "/sx/singapore-693bdaebe8.json",
-  "before": 85,
-  "after": 85,
+  "new": "/sx/singapore-ace3aad88e.json",
+  "before": 214,
+  "after": 214,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -1666,25 +1715,32 @@
   "area_positions": 0
  },
  "/curated/m/slovakia.json": {
-  "new": "/sx/slovakia-8c0d3dd4a1.json",
-  "before": 962,
-  "after": 962,
+  "new": "/sx/slovakia-e9611d303f.json",
+  "before": 798,
+  "after": 798,
   "duplicates": 0,
-  "area_positions": 24
+  "area_positions": 10
  },
  "/curated/m/slovenia.json": {
-  "new": "/sx/slovenia-ea922e3bcd.json",
-  "before": 414,
-  "after": 414,
+  "new": "/sx/slovenia-2e03fb7594.json",
+  "before": 352,
+  "after": 352,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/spain.json": {
-  "new": "/sx/spain-085af46929.json",
-  "before": 14546,
-  "after": 14545,
+ "/curated/m/south-africa.json": {
+  "new": "/sx/south-africa-a544b83c16.json",
+  "before": 735,
+  "after": 734,
   "duplicates": 1,
-  "area_positions": 72
+  "area_positions": 4
+ },
+ "/curated/m/spain.json": {
+  "new": "/sx/spain-76d9a50e42.json",
+  "before": 13970,
+  "after": 13969,
+  "duplicates": 1,
+  "area_positions": 66
  },
  "/curated/m/spring/brazil.json": {
   "new": "/sx/brazil-5350bade49.json",
@@ -1707,19 +1763,19 @@
   "duplicates": 0,
   "area_positions": 8
  },
- "/curated/m/spring/portugal.json": {
-  "new": "/sx/portugal-646d51cb28.json",
-  "before": 51,
-  "after": 51,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/spring/united-states-7.json": {
-  "new": "/sx/united-states-7-60c3253a17.json",
-  "before": 120,
-  "after": 119,
+ "/curated/m/spring/united-states-6.json": {
+  "new": "/sx/united-states-6-0025c3bd56.json",
+  "before": 85,
+  "after": 84,
   "duplicates": 1,
   "area_positions": 0
+ },
+ "/curated/m/sri-lanka.json": {
+  "new": "/sx/sri-lanka-c134c51299.json",
+  "before": 201,
+  "after": 201,
+  "duplicates": 0,
+  "area_positions": 2
  },
  "/curated/m/surf/canada.json": {
   "new": "/sx/canada-12b240a05f.json",
@@ -1743,11 +1799,11 @@
   "area_positions": 0
  },
  "/curated/m/sweden.json": {
-  "new": "/sx/sweden-316322ef66.json",
-  "before": 10865,
-  "after": 10864,
+  "new": "/sx/sweden-3049e8a3f2.json",
+  "before": 7722,
+  "after": 7721,
   "duplicates": 1,
-  "area_positions": 22
+  "area_positions": 16
  },
  "/curated/m/swim/cyprus.json": {
   "new": "/sx/cyprus-36589d7331.json",
@@ -1778,7 +1834,7 @@
   "area_positions": 2
  },
  "/curated/m/swim/germany-19.json": {
-  "new": "/sx/germany-19-858896e966.json",
+  "new": "/sx/germany-19-ccfcabd622.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -1855,25 +1911,25 @@
   "area_positions": 0
  },
  "/curated/m/switzerland.json": {
-  "new": "/sx/switzerland-81e94fe0f3.json",
-  "before": 3125,
-  "after": 3124,
+  "new": "/sx/switzerland-0d47f3eea3.json",
+  "before": 3038,
+  "after": 3037,
   "duplicates": 1,
-  "area_positions": 44
+  "area_positions": 40
  },
  "/curated/m/syria.json": {
-  "new": "/sx/syria-eb5d6cbcfa.json",
-  "before": 176,
-  "after": 175,
+  "new": "/sx/syria-8a4fd54d49.json",
+  "before": 182,
+  "after": 181,
   "duplicates": 1,
   "area_positions": 0
  },
  "/curated/m/thailand.json": {
-  "new": "/sx/thailand-622b23f755.json",
-  "before": 1048,
-  "after": 1048,
+  "new": "/sx/thailand-3a8f6309c9.json",
+  "before": 1472,
+  "after": 1472,
   "duplicates": 0,
-  "area_positions": 13
+  "area_positions": 17
  },
  "/curated/m/thermal/bolivia.json": {
   "new": "/sx/bolivia-592248c6da.json",
@@ -1974,39 +2030,39 @@
   "area_positions": 2
  },
  "/curated/m/turkey.json": {
-  "new": "/sx/turkey-2167f3ab2b.json",
-  "before": 3373,
-  "after": 3370,
+  "new": "/sx/turkey-89183a11fd.json",
+  "before": 3375,
+  "after": 3372,
   "duplicates": 3,
   "area_positions": 40
  },
  "/curated/m/ukraine.json": {
-  "new": "/sx/ukraine-d94223a2ba.json",
-  "before": 2849,
-  "after": 2847,
+  "new": "/sx/ukraine-dce164271c.json",
+  "before": 2851,
+  "after": 2849,
   "duplicates": 2,
   "area_positions": 10
  },
  "/curated/m/united-arab-emirates.json": {
-  "new": "/sx/united-arab-emirates-308894329e.json",
-  "before": 538,
-  "after": 537,
+  "new": "/sx/united-arab-emirates-16e070538a.json",
+  "before": 539,
+  "after": 538,
   "duplicates": 1,
   "area_positions": 2
  },
  "/curated/m/united-kingdom.json": {
-  "new": "/sx/united-kingdom-307bf661df.json",
-  "before": 15765,
-  "after": 15762,
-  "duplicates": 3,
-  "area_positions": 68
+  "new": "/sx/united-kingdom-e323bfebf3.json",
+  "before": 14471,
+  "after": 14469,
+  "duplicates": 2,
+  "area_positions": 58
  },
  "/curated/m/united-states.json": {
-  "new": "/sx/united-states-cbba33f2c2.json",
-  "before": 28510,
-  "after": 28493,
+  "new": "/sx/united-states-b399cf9e49.json",
+  "before": 36948,
+  "after": 36931,
   "duplicates": 17,
-  "area_positions": 112
+  "area_positions": 133
  },
  "/curated/m/uruguay.json": {
   "new": "/sx/uruguay-90e8615d64.json",
@@ -2023,11 +2079,11 @@
   "area_positions": 8
  },
  "/curated/m/vietnam.json": {
-  "new": "/sx/vietnam-c953c67f06.json",
-  "before": 604,
-  "after": 604,
+  "new": "/sx/vietnam-44b2af587a.json",
+  "before": 934,
+  "after": 934,
   "duplicates": 0,
-  "area_positions": 2
+  "area_positions": 5
  },
  "/curated/m/wake/denmark.json": {
   "new": "/sx/denmark-777d49c57e.json",
@@ -2037,70 +2093,42 @@
   "area_positions": 0
  },
  "/curated/m/wallis-and-futuna.json": {
-  "new": "/sx/wallis-and-futuna-6287b4fcca.json",
-  "before": 34,
-  "after": 34,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-bar/australia-2.json": {
-  "new": "/sx/australia-2-d7f6364680.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 4
- },
- "/curated/m/water-bar/australia-3.json": {
-  "new": "/sx/australia-3-76eea20705.json",
-  "before": 50,
-  "after": 50,
-  "duplicates": 0,
-  "area_positions": 6
- },
- "/curated/m/water-bar/australia.json": {
-  "new": "/sx/australia-0c03897520.json",
-  "before": 120,
-  "after": 120,
+  "new": "/sx/wallis-and-futuna-ac0a0d7ebe.json",
+  "before": 36,
+  "after": 36,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/water-bar/brazil-2.json": {
-  "new": "/sx/brazil-2-94491e2432.json",
+  "new": "/sx/brazil-2-3a8155f662.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-bar/brazil-3.json": {
-  "new": "/sx/brazil-3-8523b5f34c.json",
-  "before": 101,
-  "after": 101,
-  "duplicates": 0,
-  "area_positions": 2
- },
  "/curated/m/water-bar/brazil.json": {
-  "new": "/sx/brazil-4e9aa9e8e8.json",
+  "new": "/sx/brazil-93c8cee9c2.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/water-bar/canada.json": {
-  "new": "/sx/canada-af289f3b99.json",
-  "before": 83,
-  "after": 83,
+  "new": "/sx/canada-c35678e401.json",
+  "before": 75,
+  "after": 75,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-bar/france-3.json": {
-  "new": "/sx/france-3-46eca8d493.json",
-  "before": 69,
-  "after": 69,
+ "/curated/m/water-bar/germany-3.json": {
+  "new": "/sx/germany-3-7fd10014a5.json",
+  "before": 120,
+  "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-bar/france.json": {
-  "new": "/sx/france-5d79010e05.json",
+ "/curated/m/water-bar/italy-3.json": {
+  "new": "/sx/italy-3-dad02c3322.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -2113,40 +2141,33 @@
   "duplicates": 0,
   "area_positions": 4
  },
- "/curated/m/water-bar/united-states-2.json": {
-  "new": "/sx/united-states-2-61f641547f.json",
-  "before": 72,
-  "after": 72,
+ "/curated/m/water-bar/united-states-3.json": {
+  "new": "/sx/united-states-3-8e8ef49cd9.json",
+  "before": 112,
+  "after": 112,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/water-eat/albania.json": {
-  "new": "/sx/albania-e85dd268f3.json",
-  "before": 117,
-  "after": 117,
-  "duplicates": 0,
-  "area_positions": 4
- },
- "/curated/m/water-eat/algeria.json": {
-  "new": "/sx/algeria-2f0c41990d.json",
+  "new": "/sx/albania-ebe790732f.json",
   "before": 51,
   "after": 51,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-eat/australia.json": {
-  "new": "/sx/australia-ad9c016936.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 12
- },
- "/curated/m/water-eat/belgium.json": {
-  "new": "/sx/belgium-3517dbaec4.json",
-  "before": 113,
-  "after": 113,
+ "/curated/m/water-eat/algeria.json": {
+  "new": "/sx/algeria-d559a0bce7.json",
+  "before": 49,
+  "after": 49,
   "duplicates": 0,
   "area_positions": 2
+ },
+ "/curated/m/water-eat/australia-2.json": {
+  "new": "/sx/australia-2-d3ee36574e.json",
+  "before": 63,
+  "after": 63,
+  "duplicates": 0,
+  "area_positions": 6
  },
  "/curated/m/water-eat/brazil-3.json": {
   "new": "/sx/brazil-3-7251253437.json",
@@ -2184,9 +2205,9 @@
   "area_positions": 4
  },
  "/curated/m/water-eat/canada-3.json": {
-  "new": "/sx/canada-3-00b4462986.json",
-  "before": 120,
-  "after": 120,
+  "new": "/sx/canada-3-f1b94133e4.json",
+  "before": 116,
+  "after": 116,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -2198,23 +2219,16 @@
   "area_positions": 6
  },
  "/curated/m/water-eat/cyprus.json": {
-  "new": "/sx/cyprus-cee987196d.json",
-  "before": 93,
-  "after": 93,
+  "new": "/sx/cyprus-c98435d52a.json",
+  "before": 94,
+  "after": 94,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-eat/denmark-2.json": {
-  "new": "/sx/denmark-2-98a61ec7df.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 4
- },
  "/curated/m/water-eat/denmark.json": {
-  "new": "/sx/denmark-457af176b9.json",
-  "before": 120,
-  "after": 120,
+  "new": "/sx/denmark-c96cbac5d9.json",
+  "before": 82,
+  "after": 82,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -2226,107 +2240,37 @@
   "area_positions": 14
  },
  "/curated/m/water-eat/finland.json": {
-  "new": "/sx/finland-c2c1c9e709.json",
+  "new": "/sx/finland-5c538a88b0.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-eat/france-11.json": {
-  "new": "/sx/france-11-066d9c0c8c.json",
+ "/curated/m/water-eat/italy-6.json": {
+  "new": "/sx/italy-6-adf08ec28b.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-eat/france-5.json": {
-  "new": "/sx/france-5-c672f45b02.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/germany-4.json": {
-  "new": "/sx/germany-4-6e49ef9b02.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/greece-3.json": {
-  "new": "/sx/greece-3-71c07dd2cb.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/greece-4.json": {
-  "new": "/sx/greece-4-c880542713.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/guernsey.json": {
-  "new": "/sx/guernsey-d53ea0c0b3.json",
-  "before": 14,
-  "after": 14,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/ireland.json": {
-  "new": "/sx/ireland-fa96891e62.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/isle-of-man.json": {
-  "new": "/sx/isle-of-man-302b15fab9.json",
-  "before": 21,
-  "after": 21,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/italy-12.json": {
-  "new": "/sx/italy-12-9b7f56a010.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/italy-14.json": {
-  "new": "/sx/italy-14-236a5855ea.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/italy-2.json": {
-  "new": "/sx/italy-2-02e43c4842.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-eat/italy-8.json": {
-  "new": "/sx/italy-8-74b351130f.json",
+ "/curated/m/water-eat/italy.json": {
+  "new": "/sx/italy-ed94cb0784.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/water-eat/japan.json": {
-  "new": "/sx/japan-a146e473d7.json",
-  "before": 115,
-  "after": 115,
+  "new": "/sx/japan-166bcff677.json",
+  "before": 120,
+  "after": 120,
   "duplicates": 0,
   "area_positions": 10
  },
  "/curated/m/water-eat/lithuania.json": {
-  "new": "/sx/lithuania-8ae72e7e14.json",
-  "before": 69,
-  "after": 69,
+  "new": "/sx/lithuania-651b877feb.json",
+  "before": 45,
+  "after": 45,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -2338,9 +2282,9 @@
   "area_positions": 2
  },
  "/curated/m/water-eat/mexico-3.json": {
-  "new": "/sx/mexico-3-c6bfa5075f.json",
-  "before": 88,
-  "after": 88,
+  "new": "/sx/mexico-3-ae018106f8.json",
+  "before": 86,
+  "after": 86,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -2358,10 +2302,10 @@
   "duplicates": 0,
   "area_positions": 4
  },
- "/curated/m/water-eat/norway-3.json": {
-  "new": "/sx/norway-3-5eda5be04e.json",
-  "before": 69,
-  "after": 69,
+ "/curated/m/water-eat/norway-2.json": {
+  "new": "/sx/norway-2-40c09107e6.json",
+  "before": 112,
+  "after": 112,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -2379,50 +2323,22 @@
   "duplicates": 0,
   "area_positions": 8
  },
- "/curated/m/water-eat/poland-2.json": {
-  "new": "/sx/poland-2-61793e8348.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
  "/curated/m/water-eat/poland-3.json": {
-  "new": "/sx/poland-3-d823a8c3e4.json",
-  "before": 120,
-  "after": 120,
+  "new": "/sx/poland-3-74469ce631.json",
+  "before": 103,
+  "after": 103,
   "duplicates": 0,
   "area_positions": 4
- },
- "/curated/m/water-eat/portugal-4.json": {
-  "new": "/sx/portugal-4-c7eb3a92e7.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 4
- },
- "/curated/m/water-eat/portugal-5.json": {
-  "new": "/sx/portugal-5-a987a5fb89.json",
-  "before": 44,
-  "after": 44,
-  "duplicates": 0,
-  "area_positions": 2
  },
  "/curated/m/water-eat/r-union.json": {
-  "new": "/sx/r-union-098994e6e4.json",
-  "before": 49,
-  "after": 49,
+  "new": "/sx/r-union-b24c9379c2.json",
+  "before": 16,
+  "after": 16,
   "duplicates": 0,
-  "area_positions": 4
- },
- "/curated/m/water-eat/slovakia.json": {
-  "new": "/sx/slovakia-5a3686affa.json",
-  "before": 113,
-  "after": 113,
-  "duplicates": 0,
-  "area_positions": 8
+  "area_positions": 2
  },
  "/curated/m/water-eat/spain-3.json": {
-  "new": "/sx/spain-3-bee8379d25.json",
+  "new": "/sx/spain-3-e3c2047339.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -2435,17 +2351,17 @@
   "duplicates": 1,
   "area_positions": 0
  },
- "/curated/m/water-eat/switzerland.json": {
-  "new": "/sx/switzerland-ad6d2583fc.json",
-  "before": 120,
-  "after": 120,
+ "/curated/m/water-eat/thailand.json": {
+  "new": "/sx/thailand-536d336c14.json",
+  "before": 64,
+  "after": 64,
   "duplicates": 0,
   "area_positions": 2
  },
  "/curated/m/water-eat/turkey-3.json": {
-  "new": "/sx/turkey-3-a76ef4a14b.json",
-  "before": 35,
-  "after": 35,
+  "new": "/sx/turkey-3-2bc301e270.json",
+  "before": 34,
+  "after": 34,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -2456,24 +2372,10 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-eat/united-kingdom-3.json": {
-  "new": "/sx/united-kingdom-3-c758ad9fe7.json",
-  "before": 120,
-  "after": 119,
-  "duplicates": 1,
-  "area_positions": 0
- },
  "/curated/m/water-eat/venezuela.json": {
   "new": "/sx/venezuela-87f0992bd8.json",
   "before": 74,
   "after": 74,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-stay/albania.json": {
-  "new": "/sx/albania-17c3d0eda6.json",
-  "before": 84,
-  "after": 84,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -2505,13 +2407,6 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-stay/croatia.json": {
-  "new": "/sx/croatia-013782201c.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 4
- },
  "/curated/m/water-stay/ecuador.json": {
   "new": "/sx/ecuador-534d739ae8.json",
   "before": 113,
@@ -2526,10 +2421,10 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-stay/france-4.json": {
-  "new": "/sx/france-4-2d42a4c4d1.json",
-  "before": 120,
-  "after": 120,
+ "/curated/m/water-stay/france-3.json": {
+  "new": "/sx/france-3-6d7d1dbed0.json",
+  "before": 59,
+  "after": 59,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -2539,6 +2434,13 @@
   "after": 6,
   "duplicates": 0,
   "area_positions": 2
+ },
+ "/curated/m/water-stay/greece-2.json": {
+  "new": "/sx/greece-2-618f00f08b.json",
+  "before": 88,
+  "after": 88,
+  "duplicates": 0,
+  "area_positions": 4
  },
  "/curated/m/water-stay/india.json": {
   "new": "/sx/india-8c5bcb652a.json",
@@ -2561,6 +2463,13 @@
   "duplicates": 0,
   "area_positions": 5
  },
+ "/curated/m/water-stay/poland-2.json": {
+  "new": "/sx/poland-2-29038db67f.json",
+  "before": 110,
+  "after": 110,
+  "duplicates": 0,
+  "area_positions": 2
+ },
  "/curated/m/water-stay/russia-2.json": {
   "new": "/sx/russia-2-8a112d4277.json",
   "before": 120,
@@ -2575,22 +2484,8 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/water-stay/slovakia.json": {
-  "new": "/sx/slovakia-649d301293.json",
-  "before": 80,
-  "after": 80,
-  "duplicates": 0,
-  "area_positions": 2
- },
  "/curated/m/water-stay/sweden.json": {
-  "new": "/sx/sweden-121e74d11f.json",
-  "before": 120,
-  "after": 120,
-  "duplicates": 0,
-  "area_positions": 2
- },
- "/curated/m/water-stay/united-kingdom.json": {
-  "new": "/sx/united-kingdom-8b42d9c207.json",
+  "new": "/sx/sweden-f5dba9cd1a.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
@@ -2624,25 +2519,39 @@
   "duplicates": 1,
   "area_positions": 0
  },
- "/curated/m/wildlife/italy.json": {
-  "new": "/sx/italy-c2da2d56c9.json",
-  "before": 115,
-  "after": 115,
+ "/curated/m/wildlife/germany-2.json": {
+  "new": "/sx/germany-2-6f0903db97.json",
+  "before": 120,
+  "after": 120,
   "duplicates": 0,
-  "area_positions": 4
+  "area_positions": 5
  },
- "/curated/m/wildlife/netherlands.json": {
-  "new": "/sx/netherlands-317a45aaf3.json",
+ "/curated/m/wildlife/germany.json": {
+  "new": "/sx/germany-d4e3373f7f.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
   "area_positions": 2
  },
- "/curated/m/wildlife/united-states.json": {
-  "new": "/sx/united-states-ed62184f5e.json",
+ "/curated/m/wildlife/italy.json": {
+  "new": "/sx/italy-08ea77f520.json",
+  "before": 119,
+  "after": 119,
+  "duplicates": 0,
+  "area_positions": 4
+ },
+ "/curated/m/wildlife/netherlands.json": {
+  "new": "/sx/netherlands-7fce5761cc.json",
   "before": 120,
   "after": 120,
   "duplicates": 0,
+  "area_positions": 2
+ },
+ "/curated/m/wildlife/south-africa.json": {
+  "new": "/sx/south-africa-0671925e02.json",
+  "before": 111,
+  "after": 110,
+  "duplicates": 1,
   "area_positions": 2
  },
  "/curated/m/wreck/falkland-islands-malvinas.json": {
@@ -2660,18 +2569,18 @@
   "area_positions": 2
  },
  "/curated/m/xk.json": {
-  "new": "/sx/xk-2c7502361b.json",
-  "before": 91,
-  "after": 91,
+  "new": "/sx/xk-c2ca45c348.json",
+  "before": 88,
+  "after": 88,
   "duplicates": 0,
   "area_positions": 2
  },
- "/sx/m-fish-6c9fc95ff9.json": {
-  "new": "/sx/m-fish-48a51c5b65.json",
-  "before": 43539,
-  "after": 43537,
+ "/sx/m-fish-057007b83d.json": {
+  "new": "/sx/m-fish-b6397c881e.json",
+  "before": 60725,
+  "after": 60723,
   "duplicates": 2,
-  "area_positions": 213
+  "area_positions": 230
  },
  "/sx/m-highlights-214d5a64f2.json": {
   "new": "/sx/m-highlights-698a9d4bb1.json",
@@ -2716,7 +2625,7 @@
   "area_positions": 5
  },
  "/sx/m-marinas.json": {
-  "new": "/sx/m-marinas-888deb97fc.json",
+  "new": "/sx/m-marinas-cf1db3eb1b.json",
   "before": 17558,
   "after": 17462,
   "duplicates": 96,
@@ -2856,9 +2765,9 @@
   "area_positions": 2
  },
  "/water/kg/wb/east-china-sea.json": {
-  "new": "/sx/east-china-sea-36d377d2ff.json",
-  "before": 132,
-  "after": 132,
+  "new": "/sx/east-china-sea-e9033ed206.json",
+  "before": 131,
+  "after": 131,
   "duplicates": 0,
   "area_positions": 3
  },
@@ -2961,9 +2870,9 @@
   "area_positions": 0
  },
  "/water/kg/wb/mediterranean-sea.json": {
-  "new": "/sx/mediterranean-sea-7830f727d7.json",
-  "before": 622,
-  "after": 622,
+  "new": "/sx/mediterranean-sea-40764711ae.json",
+  "before": 623,
+  "after": 623,
   "duplicates": 0,
   "area_positions": 4
  },
@@ -3073,9 +2982,9 @@
   "area_positions": 12
  },
  "/water/kg/wb/south-china-sea.json": {
-  "new": "/sx/south-china-sea-51f4908a6a.json",
-  "before": 461,
-  "after": 459,
+  "new": "/sx/south-china-sea-e10098af6d.json",
+  "before": 460,
+  "after": 458,
   "duplicates": 2,
   "area_positions": 6
  },
@@ -3122,7 +3031,7 @@
   "area_positions": 0
  },
  "/sx/sw/acilia-castel-fusano-ostia-antica.json": {
-  "new": "/sx/acilia-castel-fusano-ostia-antica-536e7d640f.json",
+  "new": "/sx/acilia-castel-fusano-ostia-antica-e73bf1269b.json",
   "before": 133,
   "after": 132,
   "duplicates": 1,
@@ -3143,7 +3052,7 @@
   "area_positions": 2
  },
  "/sx/sw/arhus.json": {
-  "new": "/sx/arhus-83062f90b6.json",
+  "new": "/sx/arhus-d866517447.json",
   "before": 57,
   "after": 57,
   "duplicates": 0,
@@ -3542,9 +3451,9 @@
   "area_positions": 2
  },
  "/sx/sw/piraeus-athens.json": {
-  "new": "/sx/piraeus-athens-1600fe00e0.json",
-  "before": 71,
-  "after": 71,
+  "new": "/sx/piraeus-athens-051b0c2900.json",
+  "before": 72,
+  "after": 72,
   "duplicates": 0,
   "area_positions": 2
  },
@@ -3577,7 +3486,7 @@
   "area_positions": 8
  },
  "/sx/sw/saint-tropez.json": {
-  "new": "/sx/saint-tropez-89f3c631b6.json",
+  "new": "/sx/saint-tropez-2793266fd4.json",
   "before": 131,
   "after": 131,
   "duplicates": 0,
@@ -3654,7 +3563,7 @@
   "area_positions": 2
  },
  "/sx/sw/taormina.json": {
-  "new": "/sx/taormina-49ed33bc9f.json",
+  "new": "/sx/taormina-f08ee71e4c.json",
   "before": 83,
   "after": 83,
   "duplicates": 0,
@@ -3682,7 +3591,7 @@
   "area_positions": 2
  },
  "/sx/sw/toulon.json": {
-  "new": "/sx/toulon-c356aaacd7.json",
+  "new": "/sx/toulon-9e2b4a9389.json",
   "before": 128,
   "after": 128,
   "duplicates": 0,
@@ -4038,8 +3947,8 @@
   "duplicates": 0,
   "area_positions": 2
  },
- "/sx/m-ramsar-9aab8842b1.json": {
-  "new": "/sx/m-ramsar-06ee2a9bd8.json",
+ "/sx/m-ramsar-6578230588.json": {
+  "new": "/sx/m-ramsar-b5af8b4d68.json",
   "before": 1419,
   "after": 1419,
   "duplicates": 0,

@@ -139,7 +139,7 @@
    "flag": false
   },
   "town-tropea.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Tropea"
    ],
@@ -148,7 +148,7 @@
    "flag": false
   },
   "town-alghero.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Alghero"
    ],
@@ -157,7 +157,7 @@
    "flag": false
   },
   "town-knokke.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Knokke-Heist"
    ],
@@ -166,7 +166,7 @@
    "flag": false
   },
   "town-singapore.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Singapore"
    ],
@@ -175,7 +175,7 @@
    "flag": false
   },
   "town-lagos.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Lagos_(Portugal)"
    ],
@@ -184,7 +184,7 @@
    "flag": false
   },
   "town-byron-bay.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Byron_Bay"
    ],
@@ -193,7 +193,7 @@
    "flag": false
   },
   "town-jesolo.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Jesolo"
    ],
@@ -202,7 +202,7 @@
    "flag": false
   },
   "town-zingst.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Zingst"
    ],
@@ -211,7 +211,7 @@
    "flag": false
   },
   "town-lloret.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Lloret_de_Mar"
    ],
@@ -220,14 +220,14 @@
    "flag": false
   },
   "town-heiligendamm.html": {
-   "at": "2026-12-19",
+   "at": "2026-12-29",
    "refs": [],
    "shared": 0,
    "examples": [],
    "flag": false
   },
   "town-ketchikan.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Ketchikan"
    ],
@@ -236,14 +236,14 @@
    "flag": false
   },
   "town-waikiki.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [],
    "shared": 0,
    "examples": [],
    "flag": false
   },
   "town-st-peter-ording.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Sankt_Peter-Ording"
    ],
@@ -252,7 +252,7 @@
    "flag": false
   },
   "town-railay.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Railay"
    ],
@@ -261,7 +261,7 @@
    "flag": false
   },
   "town-copenhagen.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Copenhagen"
    ],
@@ -270,7 +270,7 @@
    "flag": false
   },
   "town-saint-malo.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Saint-Malo"
    ],
@@ -279,14 +279,14 @@
    "flag": false
   },
   "town-sanur.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [],
    "shared": 0,
    "examples": [],
    "flag": false
   },
   "town-willemstad.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Curaçao"
    ],
@@ -295,23 +295,28 @@
    "flag": false
   },
   "town-kata.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [],
    "shared": 0,
    "examples": [],
    "flag": false
   },
   "town-mirissa.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
+    "https://en.wikipedia.org/wiki/Mirissa",
     "https://en.wikivoyage.org/wiki/Mirissa"
    ],
-   "shared": 0,
-   "examples": [],
-   "flag": false
+   "shared": 71,
+   "examples": [
+    "13 ft above sea level mirissa's beach and",
+    "150 kilometres 93 mi south of colombo and",
+    "4 metres 13 ft above sea level mirissa's"
+   ],
+   "flag": true
   },
   "town-venice.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Venice"
    ],
@@ -320,14 +325,14 @@
    "flag": false
   },
   "town-cascais.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [],
    "shared": 0,
    "examples": [],
    "flag": false
   },
   "town-makarska.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Makarska"
    ],
@@ -336,7 +341,7 @@
    "flag": false
   },
   "town-borkum.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Borkum"
    ],
@@ -345,7 +350,7 @@
    "flag": false
   },
   "town-tenerife.html": {
-   "at": "2026-12-22",
+   "at": "2026-12-29",
    "refs": [
     "https://en.wikivoyage.org/wiki/Santa_Cruz_de_Tenerife"
    ],
@@ -1630,6 +1635,7 @@
  "checked_pages": 185,
  "flagged": [
   "town-ipanema.html",
+  "town-mirissa.html",
   "town-myrtle-beach.html",
   "town-scheveningen.html"
  ]
