@@ -1,62 +1,62 @@
 {
- "started": "2026-12-29T11:17Z",
+ "started": "2026-12-30T10:55Z",
  "stages": {
   "explorer_data": {
    "ok": true,
    "note": "",
-   "min": 1.6
+   "min": 2.0
   },
   "explorer_enrich": {
    "ok": true,
    "note": "",
-   "min": 1.6
+   "min": 2.0
   },
   "country_points": {
    "ok": true,
    "note": "",
-   "min": 1.6
+   "min": 2.0
   },
   "alerts": {
    "ok": false,
    "note": "no usable answer: HTTP Error 400: Bad Request",
-   "min": 1.6
+   "min": 2.0
   },
   "photo-credits": {
    "ok": true,
-   "note": "12798 known, 0 to go, 0 pages credited",
-   "min": 5.4
+   "note": "15617 known, 0 to go, 0 pages credited",
+   "min": 4.1
   },
   "curated-places": {
    "ok": true,
-   "note": "315874 places on 5046 pages; graph 372358 instances, 1009502 links",
-   "min": 68.3
+   "note": "325574 places on 5131 pages; graph 382066 instances, 1040100 links",
+   "min": 55.6
   },
   "data-quality": {
    "ok": true,
-   "note": "48 metrics, 2 weak",
-   "min": 68.7
+   "note": "48 metrics, 3 weak",
+   "min": 56.0
   },
   "conservation-status": {
    "ok": true,
-   "note": "110 species, 105 with category",
-   "min": 68.9
+   "note": "checked 2026-12-29",
+   "min": 56.0
   },
   "rights-overlap": {
    "ok": true,
    "note": "185 checked, 4 flagged",
-   "min": 69.3
+   "min": 56.3
   },
   "press": {
    "ok": true,
    "note": "0 published, 0 verified",
-   "min": 69.6
+   "min": 56.7
   },
   "preload": {
    "ok": true,
    "note": "706 tile files",
-   "min": 71.6
+   "min": 58.3
   }
  },
- "finished": "2026-12-29T12:37Z",
- "minutes": 8.8
+ "finished": "2026-12-30T12:04Z",
+ "minutes": 10.2
 }

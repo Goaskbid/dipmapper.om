@@ -1,16 +1,19 @@
 {
 "standard": "real photograph (JPEG), free licence, known author; no maps, flags, logos, diagrams, scans or satellite views",
 "stats": {
-"checked": 15717,
-"passed": 15579,
+"checked": 15718,
+"passed": 15536,
 "satellite or space view": 35,
 "not a photograph (file type)": 66,
-"licence or author unknown": 28,
+"licence or author unknown": 72,
 "map or locator": 9
 },
 "removed": {
 "17-07-06-Fotoflug-Barnim RR75207.jpg": [
 "curated/swim/germany-2.html"
+],
+"18-09-25-Kassel-RalfR-DJI 0295.jpg": [
+"curated/ice/germany.html"
 ],
 "20180710 1930ut-playa aramar-asturias.png": [
 "curated/swim/spain-11.html"
@@ -23,6 +26,12 @@
 ],
 "A175, Cape Byron, New South Wales, Australia, 2007.JPG": [
 "curated/cape/australia.html"
+],
+"A559, SS United States, Pier 82, Columbus Boulevard, Philadelphia, Pennsylvania, USA, 2017.jpg": [
+"curated/wreck/united-states-2.html"
+],
+"ABJ Lultzhausen Baussen.jpg": [
+"curated/luxembourg.html"
 ],
 "AbuQirBay.png": [
 "curated/bay/egypt.html"
@@ -42,6 +51,9 @@
 "Azuero Peninsula NASA.jpg": [
 "curated/cape/panama.html"
 ],
+"Badeanstalt Unterer Letten Zürich Bild 3.JPG": [
+"curated/thermal/switzerland.html"
+],
 "BahiaHondita.PNG": [
 "curated/bay/colombia.html"
 ],
@@ -53,6 +65,9 @@
 ],
 "Bikini Atoll 2001-01-14, Landsat 7 ETM+, bands 3-2-1-8.png": [
 "curated/island/marshall-islands.html"
+],
+"Birchville Dam spillway.jpg": [
+"curated/waterfall/new-zealand.html"
 ],
 "Bluff Cove-Bahía Agradable.PNG": [
 "curated/bay/falkland-islands-malvinas.html"
@@ -69,8 +84,17 @@
 "Burgee of the Royal Prince Edward Yacht Club.svg": [
 "curated/sailing/australia.html"
 ],
+"Buyuk hamam dask.jpg": [
+"curated/thermal/cyprus.html"
+],
+"Canada quebec parcdubic02.jpg": [
+"curated/cape/canada.html"
+],
 "Canada2.A2002165.1940.250m.jpg": [
 "curated/bay/canada-3.html"
+],
+"Castelloroso-max.jpg": [
+"curated/castle/greece.html"
 ],
 "Danskoya Snow Angels.png": [
 "curated/island/svalbard-and-jan-mayen.html"
@@ -81,11 +105,17 @@
 "Elato Lamolior Landsat.jpg": [
 "curated/island/micronesia-federated-states-of.html"
 ],
+"Elliðaey (Breiðafjörður) Iceland M74A1908.jpg": [
+"curated/island/iceland.html"
+],
 "Elobeys.svg": [
 "curated/island/gabon.html"
 ],
 "Enewetak Atoll - 2014-02-10 - Landsat 8 - 15m.png": [
 "curated/island/marshall-islands.html"
+],
+"Esbjerg - Hafen1.jpg": [
+"curated/marina/denmark-2.html"
 ],
 "Espoonlahden uimahalli 2016-08-20.png": [
 "curated/swim/finland.html"
@@ -102,11 +132,17 @@
 "First Island, Passage Islands, in the Falkland Islands.svg": [
 "curated/island/falkland-islands-malvinas.html"
 ],
+"Forte da Barra.JPG": [
+"curated/lighthouse/portugal.html"
+],
 "Fourth Island, Passage Islands, in the Falkland Islands.svg": [
 "curated/island/falkland-islands-malvinas.html"
 ],
 "Fruholmen lighthouse and surrounding buildings.tif": [
 "curated/lighthouse/norway.html"
+],
+"Furesøbad 2001-7.jpg": [
+"curated/swim/denmark.html"
 ],
 "Gates of Haast.jpg": [
 "curated/waterfall/new-zealand.html"
@@ -129,6 +165,12 @@
 "Griega.png": [
 "curated/swim/spain-12.html"
 ],
+"Grosser Woog, Darmstadt, Germany.jpg": [
+"curated/swim/germany-3.html"
+],
+"Grugabad1.jpg": [
+"curated/pool/germany-3.html"
+],
 "Gypsy-Cove.jpg": [
 "curated/bay/falkland-islands-malvinas.html"
 ],
@@ -137,6 +179,9 @@
 ],
 "Hjortø, Drejø, Skarø map 1900.jpg": [
 "curated/ferry/denmark.html"
+],
+"Horshbay-ferry-dep.jpg": [
+"curated/ferry/canada.html"
 ],
 "Hump ridge track map.jpg": [
 "curated/swim/new-zealand-2.html"
@@ -153,6 +198,9 @@
 "Ilha de Brocoió, Fundo Correio da Manhã.tif": [
 "curated/island/brazil.html"
 ],
+"Ischia castello Aragonese.JPG": [
+"curated/island/italy.html"
+],
 "Isla martin garcia-timoteo dominguez 1.png": [
 "curated/island/uruguay.html"
 ],
@@ -165,14 +213,32 @@
 "JuncalNASA.png": [
 "curated/island/uruguay.html"
 ],
+"Jávea03 17-8-03.JPG": [
+"curated/swim/spain-18.html"
+],
+"Kaliningrad 05-2017 img40 Friedrichsburg Gate.jpg": [
+"curated/castle/russia.html"
+],
 "Kara sea2TG.PNG": [
 "curated/bay/russia.html"
+],
+"Karapiti 05.jpg": [
+"curated/thermal/new-zealand.html"
 ],
 "Kartena piliakalnis 2012-01.JPG": [
 "curated/viewpoint/lithuania.html"
 ],
+"Kazan Lower Qaban Lake 08-2016.jpg": [
+"curated/paddle-row/russia.html"
+],
+"Kazan view from Riviera Hotel 08-2016 img3.jpg": [
+"curated/ice/russia.html"
+],
 "Kongsøya 2021-08-09 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
 "curated/island/norway.html"
+],
+"Krokules saltinis.jpg": [
+"curated/spring/lithuania.html"
 ],
 "Krupskaya Island 2020-07-06 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
 "curated/island/russia.html"
@@ -191,6 +257,9 @@
 ],
 "Landsatisland.jpg": [
 "curated/island/canada.html"
+],
+"Langdale Ferryterminal.JPG": [
+"curated/ferry/canada.html"
 ],
 "Le-pech-de-vigne-vue-exterieure.webp": [
 "curated/dive-centre/france.html"
@@ -216,11 +285,20 @@
 "Mapa do arquipélado de San Simón.JPG": [
 "curated/island/spain.html"
 ],
+"Midnatsol TITEL.jpg": [
+"curated/ferry/norway.html"
+],
 "Mocona9.jpg": [
 "curated/waterfall/brazil.html"
 ],
+"Mousa.jpg": [
+"curated/island/united-kingdom-2.html"
+],
 "Mouths of amazon geocover 1990.png": [
 "curated/island/brazil.html"
+],
+"Munalaiu sadam (Maa-amet kaldaerofoto ID4455871 2021-05-01).jpg": [
+"curated/marina/estonia.html"
 ],
 "NASA Faraulep.png": [
 "curated/island/micronesia-federated-states-of.html"
@@ -243,8 +321,14 @@
 "Oscar II class SSGN.svg": [
 "curated/wreck/russia.html"
 ],
+"Oscarsborg.jpg": [
+"curated/viewpoint/sweden.html"
+],
 "Pakin NASA 157.80208E 7.04910N.png": [
 "curated/island/micronesia-federated-states-of.html"
+],
+"Pantin, piscine.jpg": [
+"curated/pool/france-2.html"
 ],
 "Passage Islands - Round Island.svg": [
 "curated/island/falkland-islands-malvinas.html"
@@ -257,6 +341,9 @@
 ],
 "Pinkafeld Allwetterbad.png": [
 "curated/pool/austria.html"
+],
+"Piva.River-bridge.JPG": [
+"curated/spring/montenegro.html"
 ],
 "Plan d'eau des Salettes.jpg": [
 "curated/swim/france-8.html"
@@ -272,6 +359,9 @@
 ],
 "PlayaIsla.png": [
 "curated/swim/spain-7.html"
+],
+"Pointe du Bout.JPG": [
+"curated/cape/martinique.html"
 ],
 "Pontikokastro (Beauvoir) Castle.png": [
 "curated/castle/greece.html"
@@ -300,8 +390,14 @@
 "Queen Elizabeth Islands 2009-08-27 (MODIS).jpg": [
 "curated/island/canada-8.html"
 ],
+"Republique Centrafricaine - Boali - Chutes de Boali.jpg": [
+"curated/waterfall/central-african-republic.html"
+],
 "Resim 2023-01-03 222520371.png": [
 "curated/thermal/turkey.html"
+],
+"S-leuze-mineralbad.jpg": [
+"curated/thermal/germany.html"
 ],
 "SMS Regensburg as in 1918.svg": [
 "curated/wreck/france.html"
@@ -312,11 +408,23 @@
 "Saint-Quay-Portrieux - Plage du Châtelet falaises - AD22 - 16FI5790.jpg": [
 "curated/swim/france-14.html"
 ],
+"Sakushima Island Aerial photograph.jpg": [
+"curated/island/japan.html"
+],
+"Saltery Bay Ferry Terminal.JPG": [
+"curated/ferry/canada-2.html"
+],
 "Satellite image of Mozambique in September 2002.jpg": [
 "curated/madagascar.html"
 ],
 "Sir Abu Nu’ayr ESC large ISS006 ISS006-E-32078.JPG": [
 "curated/island/united-arab-emirates.html"
+],
+"Skrea beach, Falkenberg, Halland, Sweden (33475267901).jpg": [
+"curated/swim/sweden-8.html"
+],
+"Slopepointsign.jpg": [
+"curated/cape/new-zealand-10.html"
 ],
 "Sommerbad Georgenschwaige 2014-06-13-2.png": [
 "curated/pool/germany.html"
@@ -342,6 +450,9 @@
 "Tankar lighthouse 2.jpg": [
 "curated/lighthouse/finland.html"
 ],
+"Tata - fürdő1.jpg": [
+"curated/waterpark/hungary.html"
+],
 "Tauchturm 01.png": [
 "curated/dive-site/germany.html"
 ],
@@ -366,6 +477,9 @@
 "Uyedineniya Island 2022-07-23 Sentinel-2 L2A True color.jpg": [
 "curated/island/russia.html"
 ],
+"Vanadisbadet2014a.jpg": [
+"curated/waterpark/sweden.html"
+],
 "Vatu Vara from west.png": [
 "curated/island/wallis-and-futuna.html"
 ],
@@ -374,6 +488,9 @@
 ],
 "Von Otterøya 2021-07-11 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
 "curated/island/svalbard-and-jan-mayen.html"
+],
+"Vytauto kalnas Birstone.jpg": [
+"curated/viewpoint/lithuania.html"
 ],
 "WYC Stander.png": [
 "curated/marina/germany-2.html"
@@ -384,11 +501,17 @@
 "Wan Chai Swimming Pool after relocation.jpg": [
 "curated/pool/hong-kong.html"
 ],
+"Warszawa Fort Bema 1.jpg": [
+"curated/castle/poland.html"
+],
 "Weddell-Island-Satellite-Image.jpg": [
 "curated/island/falkland-islands-malvinas.html"
 ],
 "Weston Island Canada.png": [
 "curated/island/canada-9.html"
+],
+"Wild-wadi.jpg": [
+"curated/waterpark/united-arab-emirates.html"
 ],
 "Wilhelmøya 2021-07-11 Sentinel-2 L2A Highlight Optimized Natural Color.jpg": [
 "curated/island/svalbard-and-jan-mayen.html"
@@ -401,6 +524,12 @@
 ],
 "Yap satellite map.jpg": [
 "curated/island/micronesia-federated-states-of.html"
+],
+"Ледовый дворец спорта в Набережных Челнах.jpg": [
+"curated/ice/russia.html"
+],
+"野柳海洋世界表演館外觀.jpg": [
+"curated/waterpark/taiwan.html"
 ]
 }
 }
