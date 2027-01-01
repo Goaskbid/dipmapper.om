@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19",
+ "built": "2027-01-01",
  "datasets": [
   {
    "records": 185,
@@ -272,7 +272,7 @@
   {
    "entity": "Activity spot (sail, preloaded OSM)",
    "file": "water/xs/sail.json",
-   "records": 1742,
+   "records": 31544,
    "note": "positional rows [lat, lon, category, name, …]; refreshed nightly from the preload"
   },
   {
@@ -334,7 +334,7 @@
   {
    "entity": "Activity spot (kite, preloaded OSM)",
    "file": "water/xs/kite.json",
-   "records": 50,
+   "records": 641,
    "note": "positional rows [lat, lon, category, name, …]; refreshed nightly from the preload"
   },
   {
@@ -396,7 +396,7 @@
   {
    "entity": "Activity spot (wind, preloaded OSM)",
    "file": "water/xs/wind.json",
-   "records": 50,
+   "records": 454,
    "note": "positional rows [lat, lon, category, name, …]; refreshed nightly from the preload"
   },
   {
@@ -458,7 +458,7 @@
   {
    "entity": "Activity spot (surf, preloaded OSM)",
    "file": "water/xs/surf.json",
-   "records": 173,
+   "records": 1596,
    "note": "positional rows [lat, lon, category, name, …]; refreshed nightly from the preload"
   },
   {
@@ -469,10 +469,14 @@
      "used_in_front_end": true
     },
     "wiki": {
-     "filled": 0.974,
+     "filled": 1.0,
      "used_in_front_end": true
     },
     "at": {
+     "filled": 1.0,
+     "used_in_front_end": true
+    },
+    "fac": {
      "filled": 1.0,
      "used_in_front_end": true
     }
@@ -482,7 +486,7 @@
    "note": ""
   },
   {
-   "records": 1419,
+   "records": 1427,
    "fields": {
     "qid": {
      "filled": 1.0,
@@ -509,19 +513,19 @@
      "used_in_front_end": false
     },
     "image": {
-     "filled": 0.73,
+     "filled": 0.727,
      "used_in_front_end": true
     },
     "website": {
-     "filled": 0.122,
+     "filled": 0.121,
      "used_in_front_end": true
     },
     "wikipedia": {
-     "filled": 0.694,
+     "filled": 0.692,
      "used_in_front_end": true
     },
     "area_km2": {
-     "filled": 0.672,
+     "filled": 0.674,
      "used_in_front_end": false
     }
    },
@@ -557,7 +561,7 @@
      "used_in_front_end": false
     },
     "image": {
-     "filled": 0.902,
+     "filled": 0.909,
      "used_in_front_end": true
     },
     "website": {
@@ -586,8 +590,8 @@
   {
    "entity": "Preloaded place (OSM)",
    "file": "water/pre/*",
-   "records": 18451,
-   "tiles": 34
+   "records": 429980,
+   "tiles": 706
   }
  ],
  "filled_but_unused_fields": [

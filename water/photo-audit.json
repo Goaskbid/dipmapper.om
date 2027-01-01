@@ -1,11 +1,11 @@
 {
 "standard": "real photograph (JPEG), free licence, known author; no maps, flags, logos, diagrams, scans or satellite views",
 "stats": {
-"checked": 15718,
-"passed": 15536,
-"satellite or space view": 35,
-"not a photograph (file type)": 66,
+"checked": 15717,
+"passed": 15535,
 "licence or author unknown": 72,
+"not a photograph (file type)": 66,
+"satellite or space view": 35,
 "map or locator": 9
 },
 "removed": {
