@@ -1,8 +1,8 @@
 {
 "standard": "real photograph (JPEG), free licence, known author; no maps, flags, logos, diagrams, scans or satellite views",
 "stats": {
-"checked": 15717,
-"passed": 15535,
+"checked": 15857,
+"passed": 15675,
 "licence or author unknown": 72,
 "not a photograph (file type)": 66,
 "satellite or space view": 35,
@@ -10,7 +10,7 @@
 },
 "removed": {
 "17-07-06-Fotoflug-Barnim RR75207.jpg": [
-"curated/swim/germany-2.html"
+"curated/swim/germany-3.html"
 ],
 "18-09-25-Kassel-RalfR-DJI 0295.jpg": [
 "curated/ice/germany.html"
@@ -52,7 +52,7 @@
 "curated/cape/panama.html"
 ],
 "Badeanstalt Unterer Letten Zürich Bild 3.JPG": [
-"curated/thermal/switzerland.html"
+"curated/swim/switzerland.html"
 ],
 "BahiaHondita.PNG": [
 "curated/bay/colombia.html"
@@ -61,7 +61,7 @@
 "curated/water-eat/sweden.html"
 ],
 "Beach and beach huts in Barneville-Carteret (France).jpg": [
-"curated/swim/france-4.html"
+"curated/swim/france-5.html"
 ],
 "Bikini Atoll 2001-01-14, Landsat 7 ETM+, bands 3-2-1-8.png": [
 "curated/island/marshall-islands.html"
@@ -154,13 +154,13 @@
 "curated/marina/spain.html"
 ],
 "Gijon-playa san lorenzo y Cimadevilla.JPG": [
-"curated/swim/spain-12.html"
+"curated/swim/spain-13.html"
 ],
 "Gleinkersee.jpg": [
 "curated/dive-site/austria.html"
 ],
 "Grambker See in Burg-Lesum.tif": [
-"curated/swim/germany-11.html"
+"curated/swim/germany-12.html"
 ],
 "Griega.png": [
 "curated/swim/spain-12.html"
@@ -169,7 +169,7 @@
 "curated/swim/germany-3.html"
 ],
 "Grugabad1.jpg": [
-"curated/pool/germany-3.html"
+"curated/pool/germany-4.html"
 ],
 "Gypsy-Cove.jpg": [
 "curated/bay/falkland-islands-malvinas.html"
@@ -346,7 +346,7 @@
 "curated/spring/montenegro.html"
 ],
 "Plan d'eau des Salettes.jpg": [
-"curated/swim/france-8.html"
+"curated/swim/france-9.html"
 ],
 "Playa de La Atunara (La Línea de la Concepción).jpg": [
 "curated/swim/spain-20.html"
@@ -397,7 +397,7 @@
 "curated/thermal/turkey.html"
 ],
 "S-leuze-mineralbad.jpg": [
-"curated/thermal/germany.html"
+"curated/pool/germany.html"
 ],
 "SMS Regensburg as in 1918.svg": [
 "curated/wreck/france.html"
@@ -406,7 +406,7 @@
 "curated/wreck/united-states.html"
 ],
 "Saint-Quay-Portrieux - Plage du Châtelet falaises - AD22 - 16FI5790.jpg": [
-"curated/swim/france-14.html"
+"curated/swim/france-15.html"
 ],
 "Sakushima Island Aerial photograph.jpg": [
 "curated/island/japan.html"
@@ -421,7 +421,7 @@
 "curated/island/united-arab-emirates.html"
 ],
 "Skrea beach, Falkenberg, Halland, Sweden (33475267901).jpg": [
-"curated/swim/sweden-8.html"
+"curated/swim/sweden-10.html"
 ],
 "Slopepointsign.jpg": [
 "curated/cape/new-zealand-10.html"

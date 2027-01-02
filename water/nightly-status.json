@@ -1,62 +1,62 @@
 {
- "started": "2027-01-01T11:23Z",
+ "started": "2027-01-02T10:35Z",
  "stages": {
   "explorer_data": {
    "ok": true,
    "note": "",
-   "min": 1.4
+   "min": 1.1
   },
   "explorer_enrich": {
    "ok": true,
    "note": "",
-   "min": 1.4
+   "min": 1.1
   },
   "country_points": {
    "ok": true,
    "note": "",
-   "min": 1.4
+   "min": 1.1
   },
   "alerts": {
    "ok": false,
    "note": "no usable answer: HTTP Error 400: Bad Request",
-   "min": 1.4
+   "min": 1.1
   },
   "photo-credits": {
    "ok": true,
    "note": "15618 known, 0 to go, 0 pages credited",
-   "min": 2.3
+   "min": 2.0
   },
   "curated-places": {
    "ok": true,
-   "note": "325829 places on 5137 pages; graph 382321 instances, 1040865 links",
-   "min": 45.1
+   "note": "333432 places on 5234 pages; graph 389925 instances, 1064934 links",
+   "min": 52.7
   },
   "data-quality": {
    "ok": true,
    "note": "48 metrics, 3 weak",
-   "min": 45.4
+   "min": 53.0
   },
   "conservation-status": {
    "ok": true,
    "note": "checked 2026-12-29",
-   "min": 45.4
+   "min": 53.0
   },
   "rights-overlap": {
    "ok": true,
    "note": "185 checked, 4 flagged",
-   "min": 45.8
+   "min": 53.4
   },
   "press": {
    "ok": true,
    "note": "0 published, 0 verified",
-   "min": 46.3
+   "min": 53.8
   },
   "preload": {
    "ok": true,
-   "note": "708 tile files",
-   "min": 51.3
+   "note": "712 tile files",
+   "min": 56.6
   }
  },
- "finished": "2027-01-01T12:40Z",
- "minutes": 26.6
+ "finished": "2027-01-02T11:51Z",
+ "minutes": 19.5
 }

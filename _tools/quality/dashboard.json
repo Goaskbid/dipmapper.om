@@ -1,10 +1,10 @@
 {
- "built": "2027-01-01",
+ "built": "2027-01-02",
  "metrics": [
   {
    "area": "Swim places (OSM preload)",
    "metric": "records",
-   "value": 429980,
+   "value": 430587,
    "denominator": "all preloaded places",
    "calculation": "rows in water/pre/*.json",
    "status": null
@@ -13,7 +13,7 @@
    "area": "Swim places (OSM preload)",
    "metric": "named share",
    "value": 0.51,
-   "denominator": "429980 places",
+   "denominator": "430587 places",
    "calculation": "places with a name / all places",
    "status": "ok"
   },
@@ -21,14 +21,14 @@
    "area": "Swim places (OSM preload)",
    "metric": "near-duplicate rate",
    "value": 0.0083,
-   "denominator": "429980 places",
+   "denominator": "430587 places",
    "calculation": "same name within 60 m / all places",
    "status": "ok"
   },
   {
    "area": "Swim places (OSM preload)",
    "metric": "days since refresh",
-   "value": 2.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus water/pre/index.json \"at\"",
    "status": "ok"
@@ -36,7 +36,7 @@
   {
    "area": "Swim places (OSM preload)",
    "metric": "tiles",
-   "value": 704,
+   "value": 706,
    "denominator": "-",
    "calculation": "tile files present",
    "status": null
@@ -44,7 +44,7 @@
   {
    "area": "Activity points: sail",
    "metric": "records",
-   "value": 31544,
+   "value": 31592,
    "denominator": "-",
    "calculation": "rows in water/xs/sail.json",
    "status": null
@@ -53,14 +53,14 @@
    "area": "Activity points: sail",
    "metric": "near-duplicate rate",
    "value": 0.0035,
-   "denominator": "31544 points",
+   "denominator": "31592 points",
    "calculation": "same name within 60 m / all points",
    "status": "ok"
   },
   {
    "area": "Activity points: sail",
    "metric": "days since refresh",
-   "value": 2.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -92,7 +92,7 @@
   {
    "area": "Activity points: kite",
    "metric": "days since refresh",
-   "value": 2.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
    "status": "ok"
@@ -124,10 +124,10 @@
   {
    "area": "Activity points: wind",
    "metric": "days since refresh",
-   "value": 0.0,
+   "value": 1.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "stale"
+   "status": "ok"
   },
   {
    "area": "Activity points: wind",
@@ -156,10 +156,10 @@
   {
    "area": "Activity points: surf",
    "metric": "days since refresh",
-   "value": 2.0,
+   "value": 0.0,
    "denominator": "-",
    "calculation": "today minus file \"at\"",
-   "status": "ok"
+   "status": "stale"
   },
   {
    "area": "Activity points: surf",
@@ -340,7 +340,7 @@
   {
    "area": "Photos",
    "metric": "pages with third-party photos",
-   "value": 1691,
+   "value": 1710,
    "denominator": "-",
    "calculation": "HTML pages with a Commons or Unsplash image in the static page",
    "status": null
@@ -348,16 +348,16 @@
   {
    "area": "Photos",
    "metric": "third-party images / credit elements in static pages",
-   "value": "15535 / 35332",
-   "denominator": "15535 images",
+   "value": "15675 / 35332",
+   "denominator": "15675 images",
    "calculation": "static count only; the browser guard credits each Commons photo from its file record or removes it, and the nightly bake writes credits into the pages",
    "status": "filling nightly"
   },
   {
    "area": "Curated from OpenStreetMap",
    "metric": "places",
-   "value": 325829,
-   "denominator": "244 countries",
+   "value": 333432,
+   "denominator": "245 countries",
    "calculation": "named places with enough mapped facts (website, phone, hours, operator, fee, access …)",
    "status": "ok"
   },
@@ -375,9 +375,9 @@
    "value": {
     "APPROVED_WITH_CONDITIONS": 28,
     "PROHIBITED": 7,
-    "APPROVED": 13
+    "APPROVED": 14
    },
-   "denominator": "48 sources",
+   "denominator": "49 sources",
    "calculation": "status field in _tools/rights/register.json",
    "status": null
   },
