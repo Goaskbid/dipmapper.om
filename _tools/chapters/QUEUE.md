@@ -63,9 +63,9 @@
 - [x] swim__potsdam  (verified, 25.0)
 - [x] swim__algeciras  (verified, 25.0)
 - [x] swim__oakland  (verified, 25.0)
-- [ ] swim__khimki
+- [x] swim__khimki  (verified, 25.0)
 - [x] swim__linz  (verified, 25.0)
-- [ ] swim__varna
+- [x] swim__varna  (verified, 25.0)
 - [x] swim__valletta  (verified, 25.0)
 - [ ] swim__taormina
 - [ ] swim__split
@@ -305,9 +305,9 @@
 - [x] pick-dive-sharm  (verified, 25.0)
 - [x] pick-dive-sipadan  (verified, 25.0)
 - [x] pick-kayak-kadavu  (verified)
-- [x] pick-kayak-yasawa  (verified)
+- [x] pick-kayak-yasawa  (verified, 25.0)
 - [x] pick-raft-futaleufu  (verified)
-- [x] pick-safari-nosybe  (verified)
+- [x] pick-safari-nosybe  (verified, 25.0)
 - [x] pick-snorkel-bunaken  (verified)
 - [x] pick-snorkel-cano-island  (verified)
 - [x] pick-snorkel-mafia  (verified)
