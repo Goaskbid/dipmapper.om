@@ -164,9 +164,9 @@
 - [x] pick-snorkel-dry-tortugas  (verified, 25.0)
 - [x] pick-snorkel-fitzroy  (verified, 25.0)
 - [x] pick-snorkel-heron  (verified, 25.0)
-- [x] pick-snorkel-kisite  (verified)
+- [x] pick-snorkel-kisite  (verified, 25.0)
 - [x] pick-snorkel-lady-musgrave  (verified, 25.0)
-- [x] pick-snorkel-perhentian  (verified)
+- [x] pick-snorkel-perhentian  (verified, 25.0)
 - [x] pick-snorkel-redang  (verified, 25.0)
 - [x] pick-snorkel-tioman  (verified)
 - [x] pick-snorkel-watamu  (verified, 25.0)
@@ -513,7 +513,9 @@
 - [x] water-experiences-viet-nam  (verified, 25.0)
 
 - [x] pick-beach-lopes-mendes  (verified, 25.0)
+- [x] pick-beach-lord-howe  (verified, 25.0)
 - [x] pick-beach-luskentyre  (verified, 25.0)
+- [x] pick-beach-macarella  (verified, 25.0)
 - [ ] pick-beach-myrtle-beach
 - [ ] pick-beach-myrtos
 - [ ] pick-beach-nacpan
@@ -1064,3 +1066,4 @@
 - [ ] wildlife-species-spinner-dolphin
 - [ ] pick-snorkel-utila-whale-sharks
 - [ ] pick-raft-sun-kosi
+- [ ] pick-boat-saloum-delta-toubacouta
