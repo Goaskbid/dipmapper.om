@@ -76,9 +76,9 @@
 - [x] swim__mexico-city  (verified, 25.0)
 - [x] swim__las-palmas-de-gran-canaria  (verified, 25.0)
 - [x] swim__genoa  (verified, 25.0)
-- [ ] swim__marbella
+- [x] swim__marbella  (verified, 25.0)
 - [ ] swim__bremen
-- [ ] swim__telde
+- [x] swim__telde  (verified, 25.0)
 - [ ] swim__mytishchi
 - [ ] swim__copenhagen
 - [ ] swim__almeria
@@ -312,9 +312,9 @@
 - [x] pick-snorkel-cano-island  (verified, 25.0)
 - [x] pick-snorkel-mafia  (verified, 25.0)
 - [x] pick-snorkel-moalboal  (verified, 25.0)
-- [x] pick-wildlife-sardine-run  (verified)
+- [x] pick-wildlife-sardine-run  (verified, 25.0)
 - [x] pick-beach-camps-bay  (verified, 25.0)
-- [x] pick-beach-clifton-fourth  (verified)
+- [x] pick-beach-clifton-fourth  (verified, 25.0)
 - [x] pick-beach-conchal  (verified, 25.0)
 - [x] pick-beach-temae  (verified)
 - [x] pick-canoe-riri  (verified, 25.0)
