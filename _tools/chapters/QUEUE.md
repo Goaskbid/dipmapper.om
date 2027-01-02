@@ -68,9 +68,9 @@
 - [x] swim__varna  (verified, 25.0)
 - [x] swim__valletta  (verified, 25.0)
 - [ ] swim__taormina
-- [ ] swim__split
+- [x] swim__split  (verified, 25.0)
 - [x] swim__dubrovnik  (verified, 25.0)
-- [ ] swim__dortmund
+- [x] swim__dortmund  (verified, 25.0)
 - [ ] swim__san-francisco
 - [ ] swim__monterosso-al-mare-cinque-terre
 - [ ] swim__mexico-city
@@ -304,9 +304,9 @@
 - [x] pick-dive-north-male  (verified, 25.0)
 - [x] pick-dive-sharm  (verified, 25.0)
 - [x] pick-dive-sipadan  (verified, 25.0)
-- [x] pick-kayak-kadavu  (verified)
+- [x] pick-kayak-kadavu  (verified, 25.0)
 - [x] pick-kayak-yasawa  (verified, 25.0)
-- [x] pick-raft-futaleufu  (verified)
+- [x] pick-raft-futaleufu  (verified, 25.0)
 - [x] pick-safari-nosybe  (verified, 25.0)
 - [x] pick-snorkel-bunaken  (verified)
 - [x] pick-snorkel-cano-island  (verified)
