@@ -64,9 +64,9 @@
 - [x] swim__algeciras  (verified, 25.0)
 - [x] swim__oakland  (verified, 25.0)
 - [ ] swim__khimki
-- [ ] swim__linz
+- [x] swim__linz  (verified, 25.0)
 - [ ] swim__varna
-- [ ] swim__valletta
+- [x] swim__valletta  (verified, 25.0)
 - [ ] swim__taormina
 - [ ] swim__split
 - [x] swim__dubrovnik  (verified, 25.0)
@@ -300,9 +300,9 @@
 - [x] pick-whale-san-ignacio  (verified, 25.0)
 - [x] pick-dive-addu  (verified, 25.0)
 - [x] pick-dive-aliwal  (verified, 25.0)
-- [x] pick-dive-ishigaki  (verified)
+- [x] pick-dive-ishigaki  (verified, 25.0)
 - [x] pick-dive-north-male  (verified, 25.0)
-- [x] pick-dive-sharm  (verified)
+- [x] pick-dive-sharm  (verified, 25.0)
 - [x] pick-dive-sipadan  (verified, 25.0)
 - [x] pick-kayak-kadavu  (verified)
 - [x] pick-kayak-yasawa  (verified)
