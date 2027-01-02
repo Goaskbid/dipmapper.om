@@ -104,6 +104,9 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
         import wiki_bake; wiki_bake.run(600, 14); add('water/kg/wiki.json')
     except Exception as e: print('wiki: skipped tonight -', str(e)[:80])
     import region_build; region_build.run(); add('curated', 'index.html', 'sx', *_g.glob('water-experiences-*.html'))  # 24.9.44: destination guides
+    try:  # 25.2.1: new ranked experiences from the chapter runs, and a page for each one whose Baedeker chapter is written
+        import experiences_merge, pick_pages; experiences_merge.run(); add('picks.json', *pick_pages.run())
+    except Exception as e: print('experiences: not run -', str(e)[:100])
     import dossier; dossier.run(); add('highlights.html', 'curated', 'pick', 'hl', 'spot', 'home-index.json', 'fish-restaurants.html', *(_g.glob('pick-*.html') + _g.glob('town-*.html')))  # 24.9.43: Plan-your-visit dossiers
     import story_all, rank_cards; story_all.run(); rank_cards.run(); add('fish-restaurants.html', 'atlas', 'bathing-waters', 'curated', 'waters', 'fish', 'guides', *_g.glob('*.html'))  # 24.9.46: a Baedeker of water on every page
     import list_enrich, link_fix; list_enrich.run(); link_fix.run(); add('house-reef-hotels.html', 'home-index.json')  # 24.9.45
@@ -113,7 +116,7 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import count_sync; add('rankings.html', 'counts.json', *count_sync.run(), *count_sync.facts())
     import onto_panel; add(*onto_panel.run())
     import photo_audit; add('water/photo-audit.json', *photo_audit.run())  # 24.9.63: every picture audited against the picture standard
-    for _x in ('experiences_merge.py', 'sky.py', 'encounters_build.py', 'trip_ideas.py', 'swim_hubs.py', 'swim_temps.py', 'explore_static.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'fish_map.py', 'chapters.py', 'curated_redo.py', 'curated_links.py', 'link_fix.py', 'compact_facts.py', 'links_index.py', 'today_card.py', 'species_meta.py', 'meta_sync.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
+    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'swim_hubs.py', 'swim_temps.py', 'explore_static.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'fish_map.py', 'chapters.py', 'curated_redo.py', 'curated_links.py', 'link_fix.py', 'compact_facts.py', 'links_index.py', 'today_card.py', 'species_meta.py', 'meta_sync.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
         _sp9.run([sys.executable, '_tools/' + _x, '.'], check=False)
     add('water', 'sx', 'p', 'curated', 'swim', 'llms.txt', 'explore.html', 'dm-rel.css', *_g.glob('*.js'), *_g.glob('js/*.js'), 'sailing-explorer.html', 'night-sky.html', 'wildlife-encounters.html', 'marinas.html', *_g.glob('pick-*.html'), *(_g.glob('town-*.html') + _g.glob('wildlife-species-*.html') + _g.glob('palma.html')))
     import dive_cond; add(*dive_cond.run())  # 24.9.49: dive conditions on every dive, snorkel and wreck page  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages
