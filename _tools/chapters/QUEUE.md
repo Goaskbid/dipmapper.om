@@ -52,9 +52,9 @@
 - [ ] swim__santander
 - [x] swim__copacabana-rio  (verified, 25.0)
 - [ ] swim__santa-cruz-de-tenerife
-- [ ] swim__minsk
+- [x] swim__minsk  (verified, 25.0)
 - [ ] swim__nerja
-- [ ] swim__messina
+- [x] swim__messina  (verified, 25.0)
 - [ ] swim__playa-del-carmen
 - [ ] swim__lima
 - [ ] swim__kuntsevo
@@ -288,9 +288,9 @@
 - [x] pick-kayak-southgreenland  (verified, 25.0)
 - [x] pick-snorkel-ile-cocos  (verified, 25.0)
 - [x] pick-snorkel-jellyfish-lake  (verified, 25.0)
-- [x] pick-snorkel-lady-elliot  (verified)
+- [x] pick-snorkel-lady-elliot  (verified, 25.0)
 - [x] pick-snorkel-moorea  (verified, 25.0)
-- [x] pick-snorkel-ribbon-reefs  (verified)
+- [x] pick-snorkel-ribbon-reefs  (verified, 25.0)
 - [x] pick-snorkel-sainte-anne  (verified, 25.0)
 - [x] pick-snorkel-taveuni  (verified)
 - [x] pick-snorkel-vatui  (verified)
