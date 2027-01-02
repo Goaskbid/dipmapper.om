@@ -49,9 +49,9 @@
 - [x] swim__gijon  (verified, 25.0)
 - [x] swim__durres  (verified, 25.0)
 - [x] swim__angra-dos-reis  (verified, 25.0)
-- [ ] swim__santander
+- [x] swim__santander  (verified, 25.0)
 - [x] swim__copacabana-rio  (verified, 25.0)
-- [ ] swim__santa-cruz-de-tenerife
+- [x] swim__santa-cruz-de-tenerife  (verified, 25.0)
 - [x] swim__minsk  (verified, 25.0)
 - [ ] swim__nerja
 - [x] swim__messina  (verified, 25.0)
@@ -293,9 +293,9 @@
 - [x] pick-snorkel-ribbon-reefs  (verified, 25.0)
 - [x] pick-snorkel-sainte-anne  (verified, 25.0)
 - [x] pick-snorkel-taveuni  (verified)
-- [x] pick-snorkel-vatui  (verified)
+- [x] pick-snorkel-vatui  (verified, 25.0)
 - [x] pick-whale-juneau  (verified)
-- [x] pick-whale-maui  (verified)
+- [x] pick-whale-maui  (verified, 25.0)
 - [x] pick-whale-puerto-piramides  (verified)
 - [x] pick-whale-san-ignacio  (verified)
 - [x] pick-dive-addu  (verified)
