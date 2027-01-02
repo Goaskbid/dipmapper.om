@@ -3726,7 +3726,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n2425873293 · Požičovňa člnov · boat-rental · SK · /curated/boat-rental/slovakia#o-n2425873293
 - [ ] n2718198072 · Albatros · boat-rental · IT · /curated/boat-rental/italy#o-n2718198072
 - [ ] n2727726846 · Giethoorn Village · boat-rental · NL · /curated/boat-rental/netherlands#o-n2727726846
-- [ ] n3051200141 · Paddlefish Adventures · boat-rental · US · /curated/boat-rental/united-states#o-n3051200141
+- [x] n3051200141 · Paddlefish Adventures · boat-rental · US · /curated/boat-rental/united-states#o-n3051200141
 - [ ] n3500503885 · Escape Outdoors · boat-rental · SE · /curated/boat-rental/sweden#o-n3500503885
 - [ ] n3744620630 · Baotić Charter · boat-rental · HR · /curated/boat-rental/croatia#o-n3744620630
 - [ ] n3811341859 · Le Providence · boat-rental · FR · /curated/boat-rental/france#o-n3811341859
@@ -3740,7 +3740,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4529939643 · Bull River Marina · boat-rental · US · /curated/boat-rental/united-states#o-n4529939643
 - [ ] n4679278304 · Metamorphosis Boat Charters · boat-rental · US · /curated/boat-rental/united-states#o-n4679278304
 - [ ] n4828224341 · Biuro Turystyczne Mrówka, spływy kajakowe · boat-rental · PL · /curated/boat-rental/poland#o-n4828224341
-- [ ] n4937279879 · T-N-T Hide-Away · boat-rental · US · /curated/boat-rental/united-states#o-n4937279879
+- [x] n4937279879 · T-N-T Hide-Away · boat-rental · US · /curated/boat-rental/united-states#o-n4937279879
 - [ ] n5260974384 · Cave Country Canoes · boat-rental · US · /curated/boat-rental/united-states#o-n5260974384
 - [ ] n5311615021 · Vandens pramogų nuoma · boat-rental · LT · /curated/boat-rental/lithuania#o-n5311615021
 - [ ] n5415473629 · Edelweiss Boats · boat-rental · US · /curated/boat-rental/united-states#o-n5415473629
@@ -3754,7 +3754,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6682078393 · Hausboot Niederrhein · boat-rental · DE · /curated/boat-rental/germany#o-n6682078393
 - [ ] n6955454682 · Gator Boat Rentals · boat-rental · US · /curated/boat-rental/united-states#o-n6955454682
 - [ ] n7068119885 · Jedu Vodu · boat-rental · CZ · /curated/boat-rental/czechia#o-n7068119885
-- [ ] n7775486269 · JOYTRAIL · boat-rental · SE · /curated/boat-rental/sweden#o-n7775486269
+- [x] n7775486269 · JOYTRAIL · boat-rental · SE · /curated/boat-rental/sweden#o-n7775486269
 - [ ] n7798975039 · California Republic · boat-rental · US · /curated/boat-rental/united-states#o-n7798975039
 - [ ] n7828083750 · Freedom Boat Club - Cove Cay · boat-rental · US · /curated/boat-rental/united-states#o-n7828083750
 - [ ] n7965298906 · U-Rent--Em Canoe Livery · boat-rental · US · /curated/boat-rental/united-states#o-n7965298906
@@ -3768,7 +3768,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9608402703 · Půjčovna LoděKoza · boat-rental · CZ · /curated/boat-rental/czechia#o-n9608402703
 - [ ] n9748789123 · Premier Powersports & Marine · boat-rental · US · /curated/boat-rental/united-states#o-n9748789123
 - [ ] n9855778654 · KAYAKOMAT Stockholm Gröndal · boat-rental · SE · /curated/boat-rental/sweden#o-n9855778654
-- [ ] n9910668472 · Bobby's Kayak · boat-rental · US · /curated/boat-rental/united-states#o-n9910668472
+- [x] n9910668472 · Bobby's Kayak · boat-rental · US · /curated/boat-rental/united-states#o-n9910668472
 - [ ] n9964050616 · GoBoat Birmingham · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n9964050616
 - [ ] r13610596 · Barcheria · boat-rental · IT · /curated/boat-rental/italy#o-r13610596
 - [ ] r18823492 · Optimistic Boat Charters · boat-rental · US · /curated/boat-rental/united-states#o-r18823492
@@ -3796,7 +3796,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w500068360 · Canoa Kayak Siurana · boat-rental · ES · /curated/boat-rental/spain#o-w500068360
 - [ ] w513932639 · AS-TOUR Ukta – Kajaki i Spływy Kajakowe Krutynia · boat-rental · PL · /curated/boat-rental/poland#o-w513932639
 - [ ] w564453830 · Jon Ron Toccoa River Outfitters · boat-rental · US · /curated/boat-rental/united-states#o-w564453830
-- [ ] w576914796 · Victoria Park Boat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w576914796
+- [x] w576914796 · Victoria Park Boat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w576914796
 - [ ] w582931662 · Floßstation · boat-rental · DE · /curated/boat-rental/germany#o-w582931662
 - [ ] w585706601 · EpicSUP · boat-rental · US · /curated/boat-rental/united-states#o-w585706601
 - [ ] w604065724 · Blackwater Outfitters · boat-rental · US · /curated/boat-rental/united-states#o-w604065724
@@ -3824,7 +3824,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n10769742895 · Max Shark diving · dive-centre · IT · /curated/dive-centre/italy#o-n10769742895
 - [ ] n10880079900 · Sunset Divers PADI Dive Centre · dive-centre · PH · /curated/dive-centre/philippines#o-n10880079900
 - [ ] n11048816411 · Nico Dives Cool Bali · dive-centre · ID · /curated/dive-centre/indonesia#o-n11048816411
-- [ ] n11252671933 · Manta Dive Komodo · dive-centre · ID · /curated/dive-centre/indonesia#o-n11252671933
+- [x] n11252671933 · Manta Dive Komodo · dive-centre · ID · /curated/dive-centre/indonesia#o-n11252671933
 - [ ] n11754949226 · Scuba Warehouse · dive-centre · SG · /curated/dive-centre/singapore#o-n11754949226
 - [ ] n11840585582 · The Waterhoppers · dive-centre · GR · /curated/dive-centre/greece#o-n11840585582
 - [ ] n11871903167 · Triton Tauchsport · dive-centre · DE · /curated/dive-centre/germany#o-n11871903167
@@ -3838,7 +3838,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13376476304 · Barbados Blue · dive-centre · BB · /curated/barbados#o-n13376476304
 - [ ] n13722298596 · Ocean Gate · dive-centre · JP · /curated/dive-centre/japan#o-n13722298596
 - [ ] n13819433116 · Aquatic Escapes Dive Center, LLC · dive-centre · US · /curated/dive-centre/united-states#o-n13819433116
-- [ ] n14000552894 · Dive In Essen · dive-centre · DE · /curated/dive-centre/germany#o-n14000552894
+- [x] n14000552894 · Dive In Essen · dive-centre · DE · /curated/dive-centre/germany#o-n14000552894
 - [ ] n14240515683 · Scuba Evolution · dive-centre · ZA · /curated/dive-centre/south-africa#o-n14240515683
 - [ ] n14374785140 · The Little Green Boat · dive-centre · CW · /curated/dive-centre/cura-ao#o-n14374785140
 - [ ] n14522359465 · Scuba Butler Fuvahmulah · dive-centre · MV · /curated/dive-centre/maldives#o-n14522359465
@@ -3852,7 +3852,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n3327620959 · club de plongée · dive-centre · FR · /curated/dive-centre/france#o-n3327620959
 - [ ] n3354980177 · Sub Sea · dive-centre · DE · /curated/dive-centre/germany#o-n3354980177
 - [ ] n3359854068 · Tauchcenter am Hafen · dive-centre · DE · /curated/dive-centre/germany#o-n3359854068
-- [ ] n3463984125 · Sea Safety Scandinavia · dive-centre · FI · /curated/dive-centre/finland#o-n3463984125
+- [x] n3463984125 · Sea Safety Scandinavia · dive-centre · FI · /curated/dive-centre/finland#o-n3463984125
 - [ ] n3487751756 · Wicher (szczątki wraku) · wreck · PL · /curated/wreck/poland#o-n3487751756
 - [ ] n3600017693 · Tauchbasis Kreidesee · dive-centre · DE · /curated/dive-centre/germany#o-n3600017693
 - [ ] n3753941904 · Easy Divers Bali · dive-centre · ID · /curated/dive-centre/indonesia#o-n3753941904
@@ -3964,7 +3964,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n1762442382 · Sun Sun Sushi Shop · fish-food · US · /curated/fish-food/united-states-2#o-n1762442382
 - [ ] n2131764360 · Toyo Sushi · fish-food · US · /curated/fish-food/united-states-3#o-n2131764360
 - [ ] n2321299142 · Anchor Oyster Bar · fish-food · US · /curated/fish-food/united-states#o-n2321299142
-- [ ] n2340007197 · Pacific Catch · fish-food · US · /curated/fish-food/united-states-2#o-n2340007197
+- [x] n2340007197 · Pacific Catch · fish-food · US · /curated/fish-food/united-states-2#o-n2340007197
 - [ ] n2392311612 · Pacific Catch · fish-food · US · /curated/fish-food/united-states-2#o-n2392311612
 - [ ] n2481418723 · Asya · fish-food · US · /curated/fish-food/united-states#o-n2481418723
 - [ ] n2565271178 · World Wrapps · fish-food · US · /curated/fish-food/united-states-3#o-n2565271178
@@ -3978,7 +3978,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n3771490182 · The Salty Pearl · fish-food · US · /curated/fish-food/united-states-3#o-n3771490182
 - [ ] n3789654984 · Sumo Roll · fish-food · US · /curated/fish-food/united-states-2#o-n3789654984
 - [ ] n3881440383 · Mission Street Oyster Bar · fish-food · US · /curated/fish-food/united-states-2#o-n3881440383
-- [ ] n3926051703 · Sato Japanese · fish-food · US · /curated/fish-food/united-states-2#o-n3926051703
+- [x] n3926051703 · Sato Japanese · fish-food · US · /curated/fish-food/united-states-2#o-n3926051703
 - [ ] n4008258099 · Cajun Crack'n · fish-food · US · /curated/fish-food/united-states#o-n4008258099
 - [ ] n4053643839 · Hon Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n4053643839
 - [ ] n4073823480 · Koryo · fish-food · US · /curated/fish-food/united-states-2#o-n4073823480
@@ -3992,7 +3992,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4486021601 · Sea and Sons Seafood Grill · fish-food · US · /curated/fish-food/united-states-2#o-n4486021601
 - [ ] n4593719022 · Tazaki Sushi · fish-food · US · /curated/fish-food/united-states-3#o-n4593719022
 - [ ] n4609012006 · Mizu Sushi Bar & Grill · fish-food · US · /curated/fish-food/united-states-2#o-n4609012006
-- [ ] n4645271289 · Pacific Catch · fish-food · US · /curated/fish-food/united-states-2#o-n4645271289
+- [x] n4645271289 · Pacific Catch · fish-food · US · /curated/fish-food/united-states-2#o-n4645271289
 - [ ] n4782301076 · Kansai Sushi Bar · fish-food · US · /curated/fish-food/united-states-2#o-n4782301076
 - [ ] n4876323127 · Shima Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n4876323127
 - [ ] n4972855034 · Moki's Sushi & Pacific Grill · fish-food · US · /curated/fish-food/united-states-2#o-n4972855034
@@ -4006,7 +4006,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6220542685 · Pacific Catch · fish-food · US · /curated/fish-food/united-states-2#o-n6220542685
 - [ ] n6546253290 · Sushi Cafe Bar and Grill · fish-food · US · /curated/fish-food/united-states-3#o-n6546253290
 - [ ] n6595761870 · Sushi Go Go · fish-food · US · /curated/fish-food/united-states-3#o-n6595761870
-- [ ] n6632478618 · Kitaro · fish-food · US · /curated/fish-food/united-states-2#o-n6632478618
+- [x] n6632478618 · Kitaro · fish-food · US · /curated/fish-food/united-states-2#o-n6632478618
 - [ ] n6736576875 · Hanazen · fish-food · US · /curated/fish-food/united-states-2#o-n6736576875
 - [ ] n6791643584 · Sushi Bistro @ 6th&B · fish-food · US · /curated/fish-food/united-states-2#o-n6791643584
 - [ ] n6791957531 · Kura Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n6791957531
@@ -4020,7 +4020,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n8660771080 · Okane · fish-food · US · /curated/fish-food/united-states-2#o-n8660771080
 - [ ] n8759001685 · Nori Roll · fish-food · US · /curated/fish-food/united-states-2#o-n8759001685
 - [ ] n8839408801 · Nick's Lighthouse · fish-food · US · /curated/fish-food/united-states-2#o-n8839408801
-- [ ] n9333723194 · Raw Sushi Bistro · fish-food · US · /curated/fish-food/united-states-2#o-n9333723194
+- [x] n9333723194 · Raw Sushi Bistro · fish-food · US · /curated/fish-food/united-states-2#o-n9333723194
 - [ ] n9667113769 · Roka Akor · fish-food · US · /curated/fish-food/united-states-2#o-n9667113769
 - [ ] n9673465967 · Aoba · fish-food · US · /curated/fish-food/united-states#o-n9673465967
 - [ ] n9767844859 · Blue Water Seafood And Crab · fish-food · US · /curated/fish-food/united-states#o-n9767844859
@@ -4034,7 +4034,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n10783580949 · TGI Oni Sushi · fish-food · US · /curated/fish-food/united-states-3#o-n10783580949
 - [ ] n10871825280 · The Buzz Sushi · fish-food · US · /curated/fish-food/united-states-3#o-n10871825280
 - [ ] n11079713548 · Haruki Sushi House · fish-food · US · /curated/fish-food/united-states-2#o-n11079713548
-- [ ] n11088652090 · Railroad Fish & Chips · fish-food · US · /curated/fish-food/united-states-2#o-n11088652090
+- [x] n11088652090 · Railroad Fish & Chips · fish-food · US · /curated/fish-food/united-states-2#o-n11088652090
 - [ ] n11154660923 · California Fish Grill · fish-food · US · /curated/fish-food/united-states#o-n11154660923
 - [ ] n11173299146 · Amami Sushi · fish-food · US · /curated/fish-food/united-states#o-n11173299146
 - [ ] n11177955897 · Gao's Kabob & Crab · fish-food · US · /curated/fish-food/united-states-2#o-n11177955897
@@ -4048,7 +4048,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12491892431 · PK sushi · fish-food · US · /curated/fish-food/united-states-2#o-n12491892431
 - [ ] n12550458585 · Aniki's Sushi · fish-food · US · /curated/fish-food/united-states#o-n12550458585
 - [ ] n12550777723 · MJ Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n12550777723
-- [ ] n12554618567 · Mr. Teriyaki · fish-food · US · /curated/fish-food/united-states-2#o-n12554618567
+- [x] n12554618567 · Mr. Teriyaki · fish-food · US · /curated/fish-food/united-states-2#o-n12554618567
 - [ ] n12591967352 · Shinkai Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n12591967352
 - [ ] n12613336896 · Mikuni · fish-food · US · /curated/fish-food/united-states-2#o-n12613336896
 - [ ] n12753578004 · Tiny Sushi - Oh Baby · fish-food · US · /curated/fish-food/united-states-3#o-n12753578004
@@ -4062,7 +4062,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13565702732 · Ichiban Teppanyaki & Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n13565702732
 - [ ] n13567537632 · Waka Sakura Hand Roll Factory · fish-food · US · /curated/fish-food/united-states-3#o-n13567537632
 - [ ] n13702980095 · Sushi Hana · fish-food · US · /curated/fish-food/united-states-3#o-n13702980095
-- [ ] n13798201048 · Oishi Teri Sushi Bar · fish-food · US · /curated/fish-food/united-states-2#o-n13798201048
+- [x] n13798201048 · Oishi Teri Sushi Bar · fish-food · US · /curated/fish-food/united-states-2#o-n13798201048
 - [ ] n13903042670 · Bento Box · fish-food · US · /curated/fish-food/united-states#o-n13903042670
 - [ ] n13932137754 · Dropo Sushi · fish-food · US · /curated/fish-food/united-states#o-n13932137754
 - [ ] n13969198405 · Utzutzu · fish-food · US · /curated/fish-food/united-states-3#o-n13969198405
@@ -4090,7 +4090,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w129601812 · Havana · fish-food · US · /curated/fish-food/united-states-2#o-w129601812
 - [ ] w132883503 · Sushirrito · fish-food · US · /curated/fish-food/united-states-3#o-w132883503
 - [ ] w195870853 · Keller Beach · swim · US · /curated/swim/united-states#o-w195870853
-- [ ] w200958430 · EMC Seafood & Raw Bar · fish-food · US · /curated/fish-food/united-states#o-w200958430
+- [x] w200958430 · EMC Seafood & Raw Bar · fish-food · US · /curated/fish-food/united-states#o-w200958430
 - [ ] w229326455 · Cioppino's · fish-food · US · /curated/fish-food/united-states#o-w229326455
 - [ ] w233927742 · Hinata Japanese Steakhouse, Sushi, and Bar · fish-food · US · /curated/fish-food/united-states-2#o-w233927742
 - [ ] w237960665 · Sakae Restaurant · fish-food · US · /curated/fish-food/united-states-2#o-w237960665
@@ -4104,7 +4104,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w288472567 · The Franciscan · fish-food · US · /curated/fish-food/united-states-3#o-w288472567
 - [ ] w352361901 · Chicken Ranch Beach · swim · US · /curated/swim/united-states#o-w352361901
 - [ ] w384616457 · Sozo Sushi · fish-food · US · /curated/fish-food/united-states-2#o-w384616457
-- [ ] w609011465 · Hanabi Sushi · fish-food · US · /curated/fish-food/united-states-2#o-w609011465
+- [x] w609011465 · Hanabi Sushi · fish-food · US · /curated/fish-food/united-states-2#o-w609011465
 - [ ] w622657553 · Wild Fish Restaurant · fish-food · US · /curated/fish-food/united-states-3#o-w622657553
 - [ ] w792189513 · Toll Plaza Beach · swim · US · /curated/swim/united-states#o-w792189513
 - [ ] w930041856 · Skates on the Bay · fish-food · US · /curated/fish-food/united-states-2#o-w930041856
@@ -4118,7 +4118,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1164512203 · Oishii Teriyaki · fish-food · US · /curated/fish-food/united-states-2#o-w1164512203
 - [ ] w1223142828 · Sakura Sushi · fish-food · US · /curated/fish-food/united-states-2#o-w1223142828
 - [ ] w1257304624 · Big Hot Crab · fish-food · US · /curated/fish-food/united-states#o-w1257304624
-- [ ] w1308126974 · China Cove Beach · swim · US · /curated/swim/united-states#o-w1308126974
+- [x] w1308126974 · China Cove Beach · swim · US · /curated/swim/united-states#o-w1308126974
 - [ ] w1314978354 · Sushi Burrito King · fish-food · US · /curated/fish-food/united-states-3#o-w1314978354
 - [ ] w1364623936 · Kitchen · fish-food · US · /curated/fish-food/united-states-2#o-w1364623936
 - [ ] w1386509799 · Kura Sushi · fish-food · US · /curated/fish-food/united-states-2#o-w1386509799
@@ -4132,7 +4132,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11921596311 · L'Apéritif Bistro · fish-food · US · /curated/fish-food/united-states-2#o-n11921596311
 - [ ] n11929288189 · blufin · fish-food · US · /curated/fish-food/united-states-3#o-n11929288189
 - [ ] n11932462553 · Bag O' Crab · fish-food · US · /curated/fish-food/united-states#o-n11932462553
-- [ ] n12016521960 · HAHA Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n12016521960
+- [x] n12016521960 · HAHA Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n12016521960
 - [ ] n12320032267 · Maya Sushi Lounge · fish-food · US · /curated/fish-food/united-states-2#o-n12320032267
 - [ ] n13959255366 · Umi Sushi · fish-food · US · /curated/fish-food/united-states-3#o-n13959255366
 - [ ] n13967759387 · On A Roll Sushi · fish-food · US · /curated/fish-food/united-states-2#o-n13967759387
@@ -4146,7 +4146,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w676536365 · Principotes · swim · AL · /curated/swim/albania#o-w676536365
 - [ ] w676538408 · Castle Beach · swim · AL · /curated/swim/albania#o-w676538408
 - [ ] w676538410 · Bora Bora-Beach · swim · AL · /curated/swim/albania#o-w676538410
-- [ ] w676538990 · Bora bora · swim · AL · /curated/swim/albania#o-w676538990
+- [x] w676538990 · Bora bora · swim · AL · /curated/swim/albania#o-w676538990
 - [ ] w833440089 · Plazhi Romines · swim · AL · /curated/swim/albania#o-w833440089
 - [ ] w833440146 · Gjiri i Blistë · swim · AL · /curated/swim/albania#o-w833440146
 - [ ] n4643893862 · Sirena Loca · swim · ES · /curated/swim/spain#o-n4643893862
@@ -4160,7 +4160,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w691206373 · Cala del Sombrerico · swim · ES · /curated/swim/spain#o-w691206373
 - [ ] w691208617 · Cala de la Granatilla · swim · ES · /curated/swim/spain#o-w691208617
 - [ ] w1281907797 · Cala La Invencible · swim · ES · /curated/swim/spain#o-w1281907797
-- [ ] w1459077450 · Cala Los Cocedores · swim · ES · /curated/swim/spain#o-w1459077450
+- [x] w1459077450 · Cala Los Cocedores · swim · ES · /curated/swim/spain#o-w1459077450
 - [ ] n2480522684 · El Rancho · fish-food · AR · /curated/fish-food/argentina#o-n2480522684
 - [ ] n13381950868 · Unaghi Sushi Bar · fish-food · PY · /curated/fish-food/paraguay#o-n13381950868
 - [ ] w262794723 · Playa Sur · swim · AR · /curated/swim/argentina#o-w262794723
@@ -4174,7 +4174,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7159714366 · Sushi'n'Roll · fish-food · BR · /curated/fish-food/brazil#o-n7159714366
 - [ ] n7618056490 · Restaurante Quarta Estação · fish-food · BR · /curated/fish-food/brazil#o-n7618056490
 - [ ] n8184586195 · Bahr Recanto e Petiscaria · fish-food · BR · /curated/fish-food/brazil#o-n8184586195
-- [ ] n8805349582 · Santo Kanto Restobar Floripa · fish-food · BR · /curated/fish-food/brazil#o-n8805349582
+- [~] n8805349582 · Santo Kanto Restobar Floripa · fish-food · BR · /curated/fish-food/brazil#o-n8805349582
 - [ ] n12101637362 · Parma Sushi · fish-food · BR · /curated/fish-food/brazil#o-n12101637362
 - [ ] r6437411 · Praia da Cal · swim · BR · /curated/swim/brazil#o-r6437411
 - [ ] r6455058 · Praia da Galheta · swim · BR · /curated/swim/brazil#o-r6455058
@@ -4188,7 +4188,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w600021180 · By Cuca · fish-food · BR · /curated/fish-food/brazil#o-w600021180
 - [ ] w661598345 · Restaurante Marinheiro's · fish-food · BR · /curated/fish-food/brazil#o-w661598345
 - [ ] n2361062539 · Churrasquinho do Kiche · fish-food · BR · /curated/fish-food/brazil#o-n2361062539
-- [ ] n6344119786 · Beyco Restobar · fish-food · AR · /curated/fish-food/argentina#o-n6344119786
+- [x] n6344119786 · Beyco Restobar · fish-food · AR · /curated/fish-food/argentina#o-n6344119786
 - [ ] n10309435346 · Restaurante e Lancheria Sabor da Casa · fish-food · BR · /curated/fish-food/brazil#o-n10309435346
 - [ ] w557653655 · Japesca · fish-food · BR · /curated/fish-food/brazil#o-w557653655
 - [ ] w1158078519 · Marquês · fish-food · BR · /curated/fish-food/brazil#o-w1158078519
@@ -4202,7 +4202,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n3197571163 · Es Mercat · fish-food · UY · /curated/fish-food/uruguay#o-n3197571163
 - [ ] n5683819131 · Konichi-Wa · fish-food · UY · /curated/fish-food/uruguay#o-n5683819131
 - [ ] n10238288562 · Playa vieja · swim · UY · /curated/swim/uruguay#o-n10238288562
-- [ ] n10601481005 · Sushi Time · fish-food · UY · /curated/fish-food/uruguay#o-n10601481005
+- [x] n10601481005 · Sushi Time · fish-food · UY · /curated/fish-food/uruguay#o-n10601481005
 - [ ] n12053367531 · Puerto Mulata · fish-food · UY · /curated/fish-food/uruguay#o-n12053367531
 - [ ] n12550160160 · Tsunami · fish-food · UY · /curated/fish-food/uruguay#o-n12550160160
 - [ ] n13950971001 · Nagasaki Sushi · fish-food · UY · /curated/fish-food/uruguay#o-n13950971001
@@ -4216,7 +4216,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w142495771 · Playa El Canelo · swim · CL · /curated/swim/chile#o-w142495771
 - [ ] w142495772 · Playa El Canelillo · swim · CL · /curated/swim/chile#o-w142495772
 - [ ] w142496922 · Playa Algarrobo · swim · CL · /curated/swim/chile#o-w142496922
-- [ ] w172858544 · Playa Algarrobo Norte · swim · CL · /curated/swim/chile#o-w172858544
+- [x] w172858544 · Playa Algarrobo Norte · swim · CL · /curated/swim/chile#o-w172858544
 - [ ] w380074088 · Playa Chica · swim · CL · /curated/swim/chile#o-w380074088
 - [ ] w411571265 · Playa El Socavón · swim · CL · /curated/swim/chile#o-w411571265
 - [ ] w492836830 · Playa El Tebo · swim · CL · /curated/swim/chile#o-w492836830
@@ -4230,7 +4230,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n708791036 · North Beach Kiosk · fish-food · AU · /curated/fish-food/australia#o-n708791036
 - [ ] n830997814 · McDonald's · fish-food · AU · /curated/fish-food/australia#o-n830997814
 - [ ] n2281809623 · Rattle Restaurant & Bar · fish-food · AU · /curated/fish-food/australia#o-n2281809623
-- [ ] n3506328529 · Market Sushi · fish-food · AU · /curated/fish-food/australia#o-n3506328529
+- [x] n3506328529 · Market Sushi · fish-food · AU · /curated/fish-food/australia#o-n3506328529
 - [ ] n4481613379 · Blackbutt Fish & Chips · fish-food · AU · /curated/fish-food/australia#o-n4481613379
 - [ ] n5380928421 · Pier Hotel · fish-food · AU · /curated/fish-food/australia#o-n5380928421
 - [ ] n5797280653 · Kickin'inn · fish-food · AU · /curated/fish-food/australia#o-n5797280653
@@ -4244,7 +4244,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11715934969 · Bellucci Cucina · fish-food · AU · /curated/fish-food/australia#o-n11715934969
 - [ ] n11951692126 · Hukuya Sushi Bar · fish-food · AU · /curated/fish-food/australia#o-n11951692126
 - [ ] n12452607157 · Calamari Kitchen & Bar · fish-food · AU · /curated/fish-food/australia#o-n12452607157
-- [ ] n14058433269 · Shuk By The Beach · water-bar · AU · /curated/water-bar/australia#o-n14058433269
+- [x] n14058433269 · Shuk By The Beach · water-bar · AU · /curated/water-bar/australia#o-n14058433269
 - [ ] n14295905501 · Sushi on Fire · fish-food · AU · /curated/fish-food/australia#o-n14295905501
 - [ ] r5614835 · Catherine Hill Bay Beach · swim · AU · /curated/swim/australia#o-r5614835
 - [ ] r18179623 · Kyeemagh Dog Beach · swim · AU · /curated/swim/australia#o-r18179623
@@ -4272,7 +4272,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w563753567 · Cool Sushi & Noodles · fish-food · AU · /curated/fish-food/australia#o-w563753567
 - [ ] w575707432 · North Smoky Beach · swim · AU · /curated/swim/australia#o-w575707432
 - [ ] w993893902 · Murray Rose Pool · swim · AU · /curated/swim/australia#o-w993893902
-- [ ] w998627405 · Waterfront Como Café On The Marina · water-bar · AU · /curated/water-bar/australia#o-w998627405
+- [x] w998627405 · Waterfront Como Café On The Marina · water-bar · AU · /curated/water-bar/australia#o-w998627405
 - [ ] w1336770111 · North Cronulla Beach · swim · AU · /curated/swim/australia#o-w1336770111
 - [ ] w1396131939 · Manly 16ft Skiff Sailing Club · fish-food · AU · /curated/fish-food/australia#o-w1396131939
 - [ ] w1501143823 · Bedlam Bay swim site · swim · AU · /curated/swim/australia#o-w1501143823
@@ -4286,7 +4286,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n1351960638 · Kyoto Restaurante · fish-food · BR · /curated/fish-food/brazil#o-n1351960638
 - [ ] n12091815535 · Caiçara Bar e Restaurante · fish-food · BR · /curated/fish-food/brazil#o-n12091815535
 - [ ] w61738436 · Praia de Tambaba · swim · BR · /curated/swim/brazil#o-w61738436
-- [ ] n5774008836 · Beijupira Praia dos Carneiros · fish-food · BR · /curated/fish-food/brazil#o-n5774008836
+- [x] n5774008836 · Beijupira Praia dos Carneiros · fish-food · BR · /curated/fish-food/brazil#o-n5774008836
 - [ ] w1126592298 · Praia Porto da Rua · swim · BR · /curated/swim/brazil#o-w1126592298
 - [ ] n6126923585 · Amazonika Restaurante · fish-food · PE · /curated/fish-food/peru#o-n6126923585
 - [ ] n6533291586 · Termales Don Grimaldo · thermal · PE · /curated/thermal/peru#o-n6533291586
