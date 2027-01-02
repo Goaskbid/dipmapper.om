@@ -61,8 +61,11 @@ def cat_of(t):
     if any(x in sp for x in ('canoe', 'kayak', 'rowing', 'paddle', 'raft', 'stand_up')): return 'paddle-row'
     if any(x in sp for x in ('water_ski', 'wakeboard')): return 'wake'
     if l == 'water_park': return 'waterpark'
-    if t.get('natural') == 'hot_spring' or t.get('bath:type') in ('thermal', 'onsen', 'hot_spring') or (a == 'public_bath' and re.search(r'(?i)therm|terme|termal|spa\b|onsen|hot spring|bains|bad\b|lázně|lazne|kupel|fürdő|furdo|hamam|hammam', t.get('name', ''))): return 'thermal'
-    if a == 'public_bath': return 'pool' if l == 'swimming_pool' or 'swimming' in sp else None
+    # 25.1.3: "bad"/"bains" alone mean bath, not hot spring – Strandbad, Flussbad, Frauenbad were filed as thermal baths "fed by warm water"
+    if t.get('natural') == 'hot_spring' or t.get('bath:type') in ('thermal', 'onsen', 'hot_spring') or (a == 'public_bath' and re.search(r'(?i)therm|terme|termal|spa\b|onsen|hot spring|bains? chauds?|bains thermaux|heilbad|kurbad|solbad|lázně|lazne|kupel|fürdő|furdo|hamam|hammam|آبگرم|گوگرد', t.get('name', ''))): return 'thermal'
+    if a == 'public_bath':
+        if l == 'swimming_pool' or 'swimming' in sp or re.search(r'(?i)hallenbad|schwimmbad|schwimmhalle|piscine|pool|lehrschwimm', t.get('name', '')): return 'pool'
+        return 'swim'   # lake, river and sea baths (Strandbad, Seebad, Flussbad, Badi, havsbad, lido) – kept in the directory as places to swim
     if l == 'ice_rink' or 'ice_skating' in sp: return 'ice'
     if a == 'ferry_terminal': return 'ferry'
     if l == 'slipway': return 'slipway'
