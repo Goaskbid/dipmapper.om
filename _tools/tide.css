@@ -446,3 +446,8 @@ html:root body .dmRLp{background:linear-gradient(150deg,#0f6b70 0%,#0b3b43 70%)}
 /* 25.1.2: anchors and jump links land below the sticky header, never under it */
 html{scroll-padding-top:96px}html:root body main [id]{scroll-margin-top:96px}
 html:root body .mcard>h2>span{margin-left:.45em}
+
+/* 25.1.3: monthly wind strip */
+html:root body .dmWB{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;list-style:none;margin:10px 0 6px;padding:0;height:120px;align-items:end}html:root body .dmWB li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px}html:root body .dmWB li i{display:block;width:100%;max-width:28px;height:var(--h);background:linear-gradient(#0f8a8f,#0b3b43);border-radius:6px 6px 2px 2px;order:2}html:root body .dmWB li small{order:1;font-weight:700;color:#0b3b43}html:root body .dmWB li b{order:3;font-weight:600;color:#3d5d63;margin-top:3px}
+html:root body .dmGT{width:100%;border-collapse:collapse;font-size:14px}html:root body .dmGT th,html:root body .dmGT td{padding:6px 8px;border-bottom:1px solid #dcebe8;text-align:left}html:root body .tblW{overflow-x:auto;max-width:100%}
+html:root body #dmConsent button{background:#14a39a!important;border-color:#14a39a!important;color:#fff!important;min-width:104px}

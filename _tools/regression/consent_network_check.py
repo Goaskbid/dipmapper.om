@@ -15,8 +15,10 @@ async def run(page_path,state):
             return await r.abort()
         await ctx.route('**/*',route)
         pg=await ctx.new_page()
-        if state in('reject',): await ctx.add_init_script("localStorage.setItem('dm_ad_consent','no')")
-        if state in('accept','accept-us','withdraw'): await ctx.add_init_script("if(!sessionStorage.getItem('w'))localStorage.setItem('dm_ad_consent','yes')")
+        if state in('reject',): await ctx.add_init_script("localStorage.setItem('dm_ad_consent','no');localStorage.setItem('dm_ad_consent_at',new Date().toISOString()+';v=2027-01')")
+        if state=='legacy-yes': await ctx.add_init_script("localStorage.setItem('dm_ad_consent','yes')")
+        if state=='expired': await ctx.add_init_script("localStorage.setItem('dm_ad_consent','yes');localStorage.setItem('dm_ad_consent_at',new Date(Date.now()-400*864e5).toISOString()+';v=2027-01')")
+        if state in('accept','accept-us','withdraw'): await ctx.add_init_script("if(!sessionStorage.getItem('w')){localStorage.setItem('dm_ad_consent','yes');localStorage.setItem('dm_ad_consent_at',new Date().toISOString()+';v=2027-01')}")
         await pg.goto(B+page_path,wait_until='domcontentloaded'); await pg.wait_for_timeout(2500)
         npa=await pg.evaluate("window.adsbygoogle&&window.adsbygoogle.requestNonPersonalizedAds")
         before=len(hits)
@@ -38,7 +40,7 @@ async def run(page_path,state):
 async def main():
     out=[]
     for pth in ['/spots.html','/swim.html','/privacy.html','/index.html']:
-        for s in ['no-decision','reject','accept','accept-us','withdraw','cmp-fail']:
+        for s in ['no-decision','reject','accept','accept-us','withdraw','cmp-fail','legacy-yes','expired']:
             if pth in('/privacy.html','/index.html') and s not in('accept',): continue
             out.append(await run(pth,s))
     print(json.dumps(out,indent=0))

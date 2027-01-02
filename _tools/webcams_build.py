@@ -19,7 +19,7 @@ def ask(b):
 def host(u):
     try: return urllib.parse.urlparse(u).netloc.replace('www.', '')[:60]
     except Exception: return ''
-def harvest(st, budget=20 * 60):
+def harvest(st, budget=int(os.environ.get("DM_BUDGET", 600))):
     """Works through the 30° blocks within a time budget per daily run and resumes the next day (daily job limit)."""
     part = os.path.join(OUT, 'partial.json'); os.makedirs(OUT, exist_ok=True)
     if not st.get('todo'):

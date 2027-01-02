@@ -326,7 +326,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w233511527 · Augustabad · thermal · DE · /curated/thermal/germany#o-w233511527
 - [x] w244053206 · Limes-Thermen · thermal · DE · /curated/thermal/germany#o-w244053206
 - [ ] w251047740 · Dandár Gyógyfürdő · thermal · HU · /curated/thermal/hungary#o-w251047740
-- [ ] w27841237 · Strandbad Mythenquai · thermal · CH · /curated/thermal/switzerland#o-w27841237
+- [x] w27841237 · Strandbad Mythenquai · thermal · CH · /curated/thermal/switzerland#o-w27841237
 - [x] w28985155 · Freizeitbad Stegermatt · thermal · DE · /curated/thermal/germany#o-w28985155
 - [x] w37553641 · Strandbad Ost · thermal · DE · /curated/thermal/germany#o-w37553641
 - [x] w426010178 · Gyógyfürdő · thermal · HU · /curated/thermal/hungary#o-w426010178
@@ -507,7 +507,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [~] w198652539 · Schönefelder Welle · pool · DE · /curated/pool/germany#o-w198652539
 - [ ] w1055634774 · Strandbad Plötzensee · pool · DE · /curated/pool/germany#o-w1055634774
 - [x] w1113745738 · Stadtbad Hennigsdorf · pool · DE · /curated/pool/germany#o-w1113745738
-- [ ] w1259365454 · Strandbad Wannsee · pool · DE · /curated/pool/germany#o-w1259365454
+- [x] w1259365454 · Strandbad Wannsee · pool · DE · /curated/pool/germany#o-w1259365454
 - [ ] w95046593 · Begijntjesbad · pool · BE · /curated/pool/belgium#o-w95046593
 - [ ] w346645379 · Lago Brugge Olympia · pool · BE · /curated/pool/belgium#o-w346645379
 - [~] w616557219 · Sportoase · pool · BE · /curated/pool/belgium#o-w616557219
@@ -2055,7 +2055,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w105083475 · Оздоровчий комплекс "Алігатор" · waterpark · UA · /curated/waterpark/ukraine#o-w105083475
 - [ ] w1105426976 · Hammam Univers Fitness · thermal · MA · /curated/thermal/morocco#o-w1105426976
 - [ ] w110570463 · Schwimmbad Oberwinterthur · thermal · CH · /curated/thermal/switzerland#o-w110570463
-- [ ] w117769063 · Strandbad Tiefenbrunnen · thermal · CH · /curated/thermal/switzerland#o-w117769063
+- [x] w117769063 · Strandbad Tiefenbrunnen · thermal · CH · /curated/thermal/switzerland#o-w117769063
 - [ ] w1194040309 · Bad Harzburger Sole-Therme mit Sauna-Erlebniswelt · thermal · DE · /curated/thermal/germany#o-w1194040309
 - [ ] w1236324177 · Bodensee-Therme · thermal · DE · /curated/thermal/germany#o-w1236324177
 - [ ] w1272632535 · SPA Schwanefeld · thermal · DE · /curated/thermal/germany#o-w1272632535

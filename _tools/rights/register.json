@@ -674,6 +674,25 @@
    "status": "APPROVED_WITH_CONDITIONS",
    "checked": "2026-12-26",
    "note": "Used only as the picture of a place that has no photo; s2maps.eu invites direct use of its WMTS endpoint."
+  },
+  {
+   "id": "osm-webcams",
+   "name": "Webcams and ferry routes mapped in OpenStreetMap",
+   "holder": "OpenStreetMap contributors",
+   "hosts": [
+    "overpass-api.de",
+    "overpass.kumi.systems"
+   ],
+   "type": "database",
+   "licence": "ODbL 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "commercial": true,
+   "modify": true,
+   "redistribute": true,
+   "attribution": "© OpenStreetMap contributors",
+   "share_alike": "water/webcams/*.json and water/ferries/*.json are offered under ODbL 1.0",
+   "status": "APPROVED",
+   "checked": "2027-01-02"
   }
  ],
  "aggregator_only_cap": 0

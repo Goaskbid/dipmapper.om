@@ -122,8 +122,8 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     except Exception as e: print('ontology skipped:', str(e)[:160])
     try:   # 25.1.2: F02/F04 – one hazard scope, no dated events in undated day plans
         import subprocess as _sp, sys as _sy
-        _sp.run([_sy.executable, '_tools/hazard_scope_fix.py', '.'], check=False); _sp.run([_sy.executable, '_tools/dayplan_events.py', '.'], check=False); _sp.run([_sy.executable, '_tools/legacy_now.py', '.'], check=False); _sp.run([_sy.executable, '_tools/webcams_build.py', '.'], check=False, timeout=3600)
-        add('coastal.js', 'plan-index.json', 'water/kg', 'water/webcams', 'wildlife-calendar-legacy.html', *_g.glob('town-*.html'))
+        _sp.run([_sy.executable, '_tools/hazard_scope_fix.py', '.'], check=False); _sp.run([_sy.executable, '_tools/dayplan_events.py', '.'], check=False); _sp.run([_sy.executable, '_tools/legacy_now.py', '.'], check=False); _sp.run([_sy.executable, '_tools/gauges_build.py', '.'], check=False, timeout=300)
+        add('coastal.js', 'plan-index.json', 'water/kg', 'water/webcams', 'water/ferries', 'water/gauges', 'water/wind', 'rivers', 'spot', 'wildlife-calendar-legacy.html', *_g.glob('town-*.html'))
     except Exception as e: print('hazard scope skipped:', str(e)[:120])
     try:
         import photo_cache_check; photo_cache_check.run()   # 25.1: no unrelated pictures in the advance cache
@@ -268,6 +268,15 @@ try:  # 24.9.15: the world base (water/wb) follows the latest Wikidata collectio
 except Exception as e: print('world base not rebuilt:', e)
 if os.environ.get('GITHUB_ACTIONS'):
     add('water/wb', 'water/photos', 'water/nx', 'water/og', 'water/index.json')
+# 25.1.3: webcams, ferry lines and wind climatology only with the job time left at the end (job capped at 90 min); each resumes next night
+for _t in ('webcams_build.py', 'ferries_build.py', 'wind_clim.py'):
+    _left = job_left(80)
+    if _left < 5: print('skipped for time:', _t); continue
+    try:
+        subprocess.run([sys.executable, '_tools/' + _t, '.'], check=False, timeout=int(min(_left - 1, 10) * 60), env=dict(os.environ, DM_BUDGET=str(int(min(_left - 2, 8) * 60))))
+    except Exception as e: print(_t, 'stopped:', str(e)[:80])
+if os.environ.get('GITHUB_ACTIONS'):
+    add('water/webcams', 'water/ferries', 'water/wind', 'spot', *__import__('glob').glob('town-*.html'))
 try:
     STATUS['finished'] = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()); STATUS['minutes'] = round((time.time() - T0) / 60, 1)
     json.dump(STATUS, open('water/nightly-status.json', 'w'), indent=1); add('water/nightly-status.json')
