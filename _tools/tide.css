@@ -440,3 +440,9 @@ html:root body :is(.mstrip,.hlM,.dmRpC) i,html:root body .dmRLs i{font-size:11px
 @media(max-width:1099px){.chToc:not([open]) ol{display:none}}
 @media(min-width:1100px){html body .chA.chHasToc{max-width:1120px!important;margin-left:auto;margin-right:auto}.chHasToc .chBody{max-width:760px}}
 .chToc summary{flex-wrap:wrap}.chToc summary small{flex-basis:100%;margin-left:26px!important}
+
+html:root body .dmRLp{background:linear-gradient(150deg,#0f6b70 0%,#0b3b43 70%)}html:root body .dmRLp .dmRLi{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;color:rgba(255,255,255,.55)}html:root body .dmRLp img[hidden],html:root body .dmRLp small[hidden]{display:none!important}html:root body .dmRLp img.ph{position:relative;z-index:1;animation:dmRLf .35s ease-out}@keyframes dmRLf{from{opacity:0}to{opacity:1}}
+
+/* 25.1.2: anchors and jump links land below the sticky header, never under it */
+html{scroll-padding-top:96px}html:root body main [id]{scroll-margin-top:96px}
+html:root body .mcard>h2>span{margin-left:.45em}

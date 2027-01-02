@@ -220,21 +220,27 @@ for _fn in ('sitemap.xml', 'robots.txt'):
     except Exception: continue
     for _u in re.findall(r'<loc>(.*?)</loc>', _t) + re.findall(r'(?im)^sitemap:\s*(\S.*)$', _t):
         if re.search(r'[^\x21-\x7e]', _u.strip()): fail['sitemap or robots URL with invisible or non-ASCII characters'].append('%s: %r' % (_fn, _u))
-# D4 – "official" only for verified links: public authority domain or OK in the last link check
+# D4 – "official" (F03, 2027-01-02): publisher identity and reachability are separate.
+# Identity: an authority domain, or a hand-curated "official site/page" label for the operator's own website.
+# Reachability (last link check) never grants the label and never removes a source: a failing link is only reported.
 _lc = {}
 if os.path.exists(os.path.join(ROOT, 'linkcheck.json')):
     try: _lc = {r['url']: r.get('status', 0) for r in json.load(open(os.path.join(ROOT, 'linkcheck.json'), encoding='utf8'))['all']}
     except Exception: _lc = {}
 GOV = re.compile(r'https?://([a-z0-9-]+\.)*(gov(\.[a-z]{2})?|gouv\.[a-z]{2}|gob\.[a-z]{2}|go\.[a-z]{2}|admin\.ch|gv\.at|bund\.de|europa\.eu|govt\.nz|gc\.ca|canada\.ca|gov\.uk|[a-z]{2,3}\.gov\.au|regione\.[a-z-]+\.it|[a-z]{2}\.ch|kws\.go\.ke|dnp\.go\.th|noaa\.gov|nps\.gov|fws\.gov|un\.org|unesco\.org|iucn\.org|parks\.[a-z.]+|parkscanada\.gc\.ca|doc\.govt\.nz)(/|$)')
-if _lc:
-    for f in pages:
-        body = re.sub(r'<script\b.*?</script>', ' ', P[f]['h'], flags=re.S | re.I)
-        for m in re.finditer(r'<a\b[^>]*href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', body, re.S):
-            if 'fficial' not in m.group(2): continue
-            u = html.unescape(m.group(1)); st = _lc.get(u)
-            if not ((st is not None and 200 <= st < 400) or GOV.match(u)):
-                # after deployment (--ci) a link that fails the weekly check is reported, not fatal: the next release relabels it
-                (warn if '--ci' in sys.argv else fail)['"official" label on an unverified link'].append('%s -> %s' % (f, u[:80]))
+OWN = re.compile(r'(?i)official (site|website|page|visitor page|ticket|information from the operator|destination|market|tourism)')
+for f in pages:
+    body = P[f]['h']
+    if 'fficial' not in body: continue
+    body = re.sub(r'<script\b.*?</script>', ' ', body, flags=re.S | re.I)
+    for m in re.finditer(r'<a\b[^>]*href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', body, re.S):
+        if 'fficial' not in m.group(2): continue
+        u = html.unescape(m.group(1)); txt = re.sub(r'<[^>]+>', '', m.group(2))
+        if not (GOV.match(u) or OWN.search(txt)):
+            (warn if '--ci' in sys.argv else fail)['"official" wording on a link that is neither an authority nor the operator\'s own site'].append('%s -> %s' % (f, u[:80]))
+        st = _lc.get(u)
+        if _lc and st is not None and not (200 <= st < 400):
+            warn['official link did not answer in the last link check (kept, to be reviewed)'].append('%s -> %s (%s)' % (f, u[:80], st))
 # 15 – internal files never published in the site root (rule from 23.48)
 for f_ in ('CHANGELOG.md', 'DEVELOPER_GUIDE.md', 'build.py', 'UPLOAD_GUIDE.md', 'CNAME (1)', '_delete.txt'):
     if os.path.exists(os.path.join(ROOT, f_)): fail['internal file published in the site root'].append(f_)
@@ -282,7 +288,8 @@ for f in indexable:
 for _d, _ds, _fs in os.walk(ROOT):
     _ds[:] = [x for x in _ds if x != '.git']
     _n = len([x for x in _ds + _fs if x not in ('_delete.txt',)])
-    if _n >= 1000: fail['folder over GitHub\'s 1,000-entry listing limit'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
+    if _n >= 1000 and os.path.relpath(_d, ROOT) in ('swim', 'sx/sw'): warn['page folder over the 1,000 entries GitHub\'s web view lists (display limit only; URLs stay, git and Pages unaffected)'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
+    elif _n >= 1000: fail['folder over GitHub\'s 1,000-entry listing limit'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
     elif _n >= 950: warn['folder close to GitHub\'s 1,000-entry listing limit'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
     for _f in _fs:
         try:

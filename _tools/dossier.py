@@ -392,7 +392,7 @@ def eat_block(la, lo, seed, cc):
         out.append('<ul class="dsrL">%s</ul>' % ''.join(li))
     if dish: out.append('<p>%s</p>' % pick(seed, ['A national classic by the water: %s. Ask whether today’s menu has it.', 'Look out for %s – one of the country’s classics by the water.', 'If you see %s on a board, order it; it is one of the dishes this country eats by the sea.']) % E(pick(seed, dish, 2)))
     if not v and not dish: return ''
-    if not v: out.insert(0, '<p>No waterfront restaurant or bar is mapped within 12 km yet – pack a picnic, or ask in the nearest village.</p>')
+    if not v: out.insert(0, '<p>OpenStreetMap lists no waterfront restaurant or bar within 12 km of this point yet. That is a gap in the mapped data, not proof that there is nowhere to eat – the sections on this page and the live map show what is known.</p>')
     return ''.join(out)
 
 def sky_block(la, lo, seed):
@@ -448,7 +448,7 @@ def safety_block(la, lo, kind, notes):
     hz = hz_for(la, lo); s = []
     for h in hz[:3]:
         s.append('<li><b>%s</b> – %s%s <a href="%s" target="_blank" rel="noopener nofollow">%s</a></li>' % (E(h[1]), E(h[5]), (' Season: %s.' % mlist(h[3])) if len(h[3]) < 12 else '', E(h[7]), E(h[6])))
-    body = ('<ul class="dsrL dsrH">%s</ul>' % ''.join(s)) if s else '<p>No hazard region from our register covers this spot – the usual care for water, weather and sun still applies.</p>'
+    body = ('<ul class="dsrL dsrH">%s</ul>' % ''.join(s)) if s else '<p>Our seasonal hazard register has no entry for this spot. That is not a live all-clear – check current warnings with the national weather service, and take the usual care with water, weather and sun.</p>'
     if notes: body = '<p>%s</p>' % notes + body
     return body + '<p class="dsrS"><a href="/danger-zones">All danger zones and seasons</a></p>'
 

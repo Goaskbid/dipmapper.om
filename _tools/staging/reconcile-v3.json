@@ -1,0 +1,4254 @@
+{
+"built": "2027-01-02",
+"registry_records_indexed": 23370,
+"input_records": 398,
+"states": {
+"EXISTING_ENRICHABLE": 17,
+"NEW_CANDIDATE_STAGED": 371,
+"UNRESOLVED_AMBIGUOUS": 5,
+"NEW_CANDIDATE_STAGED+COORDINATE_QUARANTINE": 5
+},
+"rows": [
+{
+"record_id": "DP-784c8fa127bcd6",
+"name": "Bahia de Todos Santos",
+"cc": "MX",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:bay-mexico.bahia-de-todos-santos",
+"name": "Bahía de Todos Santos",
+"page": "/atlas/bay-mexico#bahia-de-todos-santos",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"assertions:designation",
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f570b77ecac9d2",
+"name": "Ericeira",
+"cc": "PT",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "town:ericeira",
+"name": "Ericeira",
+"page": "/town-ericeira",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"assertions:designation",
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3b18f7584b739a",
+"name": "Gold Coast",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-b4751fbe956add",
+"name": "Guarda do Embau",
+"cc": "BR",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ef3f021f0ab7eb",
+"name": "Huanchaco",
+"cc": "PE",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1c205b3187d131",
+"name": "Malibu",
+"cc": "US",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "town:malibu",
+"name": "Malibu",
+"page": "/town-malibu",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"assertions:designation",
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-88f0e412cc8345",
+"name": "Manly Beach",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "UNRESOLVED_AMBIGUOUS",
+"matches": [
+{
+"id": "town:manly",
+"name": "Manly",
+"page": "/town-manly",
+"score": 1.0,
+"km": null
+},
+{
+"id": "atlas:beach-australia.manly-beach",
+"name": "Manly Beach",
+"page": "/atlas/beach-australia#manly-beach",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ba07a42788facd",
+"name": "Noosa",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-35524f125428eb",
+"name": "North Devon",
+"cc": "GB",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-48b5bc1663c154",
+"name": "Oriente Salvaje",
+"cc": "SV",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-77949d0b171f30",
+"name": "Playa Hermosa",
+"cc": "CR",
+"type": "surf_reserve",
+"state": "UNRESOLVED_AMBIGUOUS",
+"matches": [
+{
+"id": "atlas:beach-costa-rica.playa-hermosa",
+"name": "Playa Hermosa",
+"page": "/atlas/beach-costa-rica#playa-hermosa",
+"score": 1.0,
+"km": null
+},
+{
+"id": "atlas:beach-costa-rica.playa-hermosa-q23741933",
+"name": "Playa Hermosa",
+"page": "/atlas/beach-costa-rica#playa-hermosa-q23741933",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-0d08dd22f53184",
+"name": "Puerto Escondido",
+"cc": "MX",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "town:puerto-escondido",
+"name": "Puerto Escondido",
+"page": "/town-puerto-escondido",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"assertions:designation",
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-03521ab95aa445",
+"name": "Punta de Lobos",
+"cc": "CL",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6aaa08d501621a",
+"name": "Santa Cruz",
+"cc": "US",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:island-united-states.santa-cruz-island",
+"name": "Santa Cruz Island",
+"page": "/atlas/island-united-states#santa-cruz-island",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"assertions:designation",
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-37ff40b6b1d135",
+"name": "Adolphus Busch",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f0af47cbca7377",
+"name": "Amesbury",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-7ff4731f2c7595",
+"name": "Benwood",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-2bb2e7b751f72a",
+"name": "Bibb",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8c8b8f31f46eb6",
+"name": "Cayman Salvor",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-157d679b94f08c",
+"name": "Duane",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d3f54f901918e3",
+"name": "Eagle",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-32db65f170f259",
+"name": "Spiegel Grove",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9c5845faa9ca04",
+"name": "Thunderbolt",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-82ca420f600782",
+"name": "U.S.S. Vandenberg",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e31163bbe2c0e2",
+"name": "Adelaide Baker",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8a3527fd1a2544",
+"name": "City of Washington",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3b12005cc672d0",
+"name": "North America",
+"cc": "US",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-20ec6985805baa",
+"name": "San Pedro",
+"cc": "US",
+"type": "wreck_site",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:bay-united-states.san-pedro-bay",
+"name": "San Pedro Bay",
+"page": "/atlas/bay-united-states#san-pedro-bay",
+"score": 1.0,
+"km": null
+},
+{
+"id": "atlas:spring-united-states.san-pedro-springs",
+"name": "San Pedro Springs",
+"page": "/atlas/spring-united-states#san-pedro-springs",
+"score": 0.67,
+"km": null
+}
+],
+"enrich": [
+"activities:dive"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-47878a9a40264c",
+"name": "Alligator Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d9e552f8612dcc",
+"name": "Carysfort",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-0e4d85c42ddef4",
+"name": "Cheeca Rocks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8dda46b9cac901",
+"name": "Coffins Patch",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-7309be1b2c0ad2",
+"name": "Conch Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c2294d10883392",
+"name": "Davis Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-b55d94f8d0fdb7",
+"name": "Eastern Dry Rocks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ff4911d8125559",
+"name": "The Elbow",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-153ff83d2bbbc6",
+"name": "Hen and Chickens",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c11097ba5713ea",
+"name": "Key Largo Dry Rocks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-74562da0ac79fd",
+"name": "Grecian Rocks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-fb47480f857c65",
+"name": "Looe Key",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-b4ef79433e7265",
+"name": "Molasses Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-cf12b24bc103d8",
+"name": "Newfound Harbor",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-5c5d95b2c10a29",
+"name": "Sand Key",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-787ffaab172083",
+"name": "Sombrero Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8d7b2fcacb27b8",
+"name": "Turtle Rocks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e8dd6fe3e987ff",
+"name": "Turtle Shoal",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9d8bbc3a939e45",
+"name": "Carysfort Trench",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-88f15c25772901",
+"name": "Crocker Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-7e60f7d67df0b8",
+"name": "Horseshoe Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ccbf69cc78048c",
+"name": "Nine Foot Stake",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-62a02f23da121e",
+"name": "North Dry Rocks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-184ef1f5d67608",
+"name": "North North Dry Rocks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-372860adedb796",
+"name": "North East Patch",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d5299a1a208099",
+"name": "Pickles Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4e937de05bbb31",
+"name": "Snapper Ledge",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8020e5e8fa38e8",
+"name": "Three Sisters",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-132e91f1a834fb",
+"name": "Western Dry Rocks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3dfba2fa1a1265",
+"name": "White Banks",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-43f60051ac4f3c",
+"name": "Wolfe Reef",
+"cc": "US",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-acfe38c6323a6a",
+"name": "Western Sambo",
+"cc": "US",
+"type": "managed_water_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6aafd3211baad0",
+"name": "Cottrell Key",
+"cc": "US",
+"type": "managed_water_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-a7a5a2875a813b",
+"name": "Pelican Shoal",
+"cc": "US",
+"type": "managed_water_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d3db6cd836586d",
+"name": "Archer Key",
+"cc": "US",
+"type": "named_water_feature",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-24e8eb02dcaabc",
+"name": "Mule Key",
+"cc": "US",
+"type": "named_water_feature",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-0c7699404bd7b7",
+"name": "Sand Island",
+"cc": "US",
+"type": "named_water_feature",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f430ebe06e563e",
+"name": "Skuljetti",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-ea1d3dffea1843",
+"name": "It-Tirxa",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-f3f0aab431fe87",
+"name": "Il-Margun",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-de0927bddd9868",
+"name": "Il-Kantra",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED+COORDINATE_QUARANTINE",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-5af20b32bc6e15",
+"name": "Fungus Rock",
+"cc": "MT",
+"type": "dive_site",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:island-malta.fungus-rock",
+"name": "Fungus Rock",
+"page": "/atlas/island-malta#fungus-rock",
+"score": 1.0,
+"km": 0.1
+}
+],
+"enrich": [
+"activities:dive"
+],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-5167e3881a526b",
+"name": "Fessej Rock",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-f8c117d11fe45f",
+"name": "Crocodile Rock",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-80f7aff9133f5f",
+"name": "Calypso Tunnel",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-86dd30344ea6e1",
+"name": "MV Xlendi",
+"cc": "MT",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-2011093b1d9a8e",
+"name": "MV Karwela",
+"cc": "MT",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-86541a31aaf4f1",
+"name": "MV Cominoland",
+"cc": "MT",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-3a3277cd04120a",
+"name": "P31",
+"cc": "MT",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-2f9e5cdfe55c38",
+"name": "Ghar Qawqla",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-98988b74105c51",
+"name": "Reqqa Point",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-8d064cb0fc749f",
+"name": "Ras il-Hobz",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-3e1fad3127dba5",
+"name": "Inland Sea",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-3cfafe308345ed",
+"name": "Billinghurst Cave",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-fe7b20626ce797",
+"name": "Abyss Ocean World",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ff2752100d8e78",
+"name": "All4Diving Indonesia",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-89e2cfc5d500b4",
+"name": "Dune Bali",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-19d3b8cd466300",
+"name": "AquaMarine Diving - Bali",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-91a0ec7e910324",
+"name": "Bali Dive Resort Amed",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-2ba641c08506a6",
+"name": "Bali Dive Resort and Spa",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-70d5f179e12b80",
+"name": "Ceningan Divers",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d99e698306805e",
+"name": "Divine Divers",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-24fb07856fe5e2",
+"name": "Scuba Junkie Penida",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-fdb2c2d1079206",
+"name": "Purple Dive Penida",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4808dbeed6917f",
+"name": "Bawah Reserve dive operation",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d7a26e09403913",
+"name": "Dive Komodo",
+"cc": "ID",
+"type": "operator_branch",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:island-indonesia.komodo-island",
+"name": "Komodo Island",
+"page": "/atlas/island-indonesia#komodo-island",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"assertions:green_fins_directory_status",
+"official_website",
+"activities:dive,snorkel"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d2d979333a22e3",
+"name": "SORCE",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-51a4cdb36bcdbb",
+"name": "Bunaken Oasis dive operation",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-163b9189aeb91b",
+"name": "Lotus Divers Raja Ampat",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-61712bc5d6fa5a",
+"name": "Lotus Divers North Halmahera",
+"cc": "ID",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-aba272a3195bad",
+"name": "Blue Revival Diving College",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e18f651291809f",
+"name": "Philippine Fun Divers",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ccb35c1c46e5c5",
+"name": "Deep Blue Dive Resort diving",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-17cbad1aecbd21",
+"name": "Club Paradise Divers",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6ec7a96d97e306",
+"name": "Corto Divers",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-034416a93f6d33",
+"name": "MDI Divers",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-51b33e25de569d",
+"name": "Pirate Divers Busuanga",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-43f47c635e692e",
+"name": "Safety Stop Dive Shop",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9a30078d562cbe",
+"name": "Sangat Island dive operation",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-cd8b87e70da78d",
+"name": "Evolution",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-7aaa3dfcc2d900",
+"name": "Thresher Shark Divers",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-b4c159df35bda1",
+"name": "Atlas Divers Philippines",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6c49509611d81d",
+"name": "Big Apple Dive Resort diving",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-860f5c7ab6afb6",
+"name": "Dive Dojo",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-eb521a902f08a1",
+"name": "Tina's Reef Divers",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-91f9cb1cb0b62f",
+"name": "Go Paradise Travel & Tours",
+"cc": "PH",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-160ebbd4c87a36",
+"name": "Camel Dive Club & Hotel diving",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d54a95ef584fe0",
+"name": "Sinai Blues Luxury Diving and Water Sports",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-44c8ea286cb5a0",
+"name": "Oonas Dive Club & Hotel diving",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f03e23f2b5b772",
+"name": "Reef Oasis Dive Club",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1b48106ef9a56b",
+"name": "IDive Diving Center",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-04c1844a9793f8",
+"name": "Blue Brothers Diving",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9e3e62c827bb87",
+"name": "Dive Base Academy",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1d8b5b9b433f18",
+"name": "Diving Ocean",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ea1998dfddcdce",
+"name": "Red Sea Diving Safari - Marsa Nakari diving",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-af38cc54dacb1f",
+"name": "Red Sea Diving Safari - Marsa Shagra diving",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1133ea0eeb209d",
+"name": "Coraya Divers Alaya",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-358381fe778757",
+"name": "Circle Divers Dahab",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-bf9fc6b9793891",
+"name": "Dive Urge Dahab",
+"cc": "EG",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-18951467e4077c",
+"name": "Dive Timor Lorosae",
+"cc": "TL",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-15ea817d26ac41",
+"name": "Compass Diving",
+"cc": "TL",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ef1d41837f5e83",
+"name": "Dreamers Dive Academy Timor",
+"cc": "TL",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-5be2e99dbb3a66",
+"name": "Dari Divers",
+"cc": "PW",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-52dd6452f6c6c9",
+"name": "Fish n Fins",
+"cc": "PW",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3cf19b66ae9e84",
+"name": "Neco Marine",
+"cc": "PW",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-92f8b1cc85e88f",
+"name": "Palau Dive Adventures",
+"cc": "PW",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-58a8c438e5eda8",
+"name": "Sam's Tours",
+"cc": "PW",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9752f36f1d5b34",
+"name": "Gozo Azul Diving",
+"cc": "MZ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-af3456be88716f",
+"name": "Liquid Dive Adventures",
+"cc": "MZ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3d4597b76906bc",
+"name": "Underwater Explorer",
+"cc": "MZ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-660f0e47b69f05",
+"name": "Blue World Diving & Water Sports",
+"cc": "TZ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4dda8a39451c51",
+"name": "Dive360 Pemba",
+"cc": "TZ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3aceb70829b79b",
+"name": "Dive Academy Fiji",
+"cc": "FJ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-723c1a97763b93",
+"name": "Ocean Ventures Fiji",
+"cc": "FJ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-33981b466b84d0",
+"name": "Sau Bay dive operation",
+"cc": "FJ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d62f341268d6c9",
+"name": "Tokoriki Diving",
+"cc": "FJ",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6d3f72afb00b7d",
+"name": "Aqaba Sharks Bay Divers",
+"cc": "JO",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-addf97cb1c5470",
+"name": "Deep Blue Dive Center",
+"cc": "JO",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9d9dc9f9ada666",
+"name": "Red Sea Dive Center",
+"cc": "JO",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-037239b0b55dc7",
+"name": "Aqaba Guide",
+"cc": "JO",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-105fecd67eb060",
+"name": "TM Tours Costa Rica",
+"cc": "CR",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-0940d9c9e2e3b2",
+"name": "Almaco Tours",
+"cc": "CR",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-7fa128845a2712",
+"name": "BA Divers",
+"cc": "CR",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ba7e1db4511ae6",
+"name": "ConnectOcean",
+"cc": "CR",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-36f6f6e9fe550a",
+"name": "Deep Blue Diving",
+"cc": "CR",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-84ba8e3fc895b3",
+"name": "ANA InterContinental Manza dive operation",
+"cc": "JP",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3f4dbee6a22c01",
+"name": "Blue Ocean",
+"cc": "JP",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-239874eba868f9",
+"name": "Halekulani Okinawa / NEWS Onna branch",
+"cc": "JP",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-44e0a16debeee3",
+"name": "Okinawa Diving Center",
+"cc": "JP",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-2a3c2d9e1e2834",
+"name": "Okinawa Diving Service Lagoon",
+"cc": "JP",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ac4cee3b61d1a5",
+"name": "Seven Ocean's Club",
+"cc": "JP",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-096068d22d2fe9",
+"name": "Nabee Beach snorkel operation",
+"cc": "JP",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-55a533343499c3",
+"name": "House Reef",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-06c8170b7c8a11",
+"name": "Turkey Beach",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-73198b68a3883e",
+"name": "Conchita",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-dff048eaa422ff",
+"name": "The Zoo",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9c53699fc7dae5",
+"name": "Barracuda",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8ea8b907792b5a",
+"name": "Usuku Top",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-140ccd340cf86a",
+"name": "Usuku Selatan",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f42d0952553ba4",
+"name": "Liabale East",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-cb81ebb4273b29",
+"name": "Cornucopia",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-b53965001cd3e3",
+"name": "Batfish Wall",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-db8fa160d2e07c",
+"name": "Fan Garden",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f29ff0b75ac0e4",
+"name": "Starship",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d8009ee7b0e05d",
+"name": "Galaxy",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e9604974ea8c07",
+"name": "Pinki's Wall",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-bb55e06df19039",
+"name": "Viviens Reef",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c76e03bf0b1e4f",
+"name": "Black Forest",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6b4acbac85d699",
+"name": "Valentine's Point",
+"cc": "ID",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-5dbb8620038d17",
+"name": "Maroubra",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:beach-australia.maroubra-beach",
+"name": "Maroubra Beach",
+"page": "/atlas/beach-australia#maroubra-beach",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8ff9781371fc63",
+"name": "Angourie",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9b7b0f1859e607",
+"name": "Lennox Head",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-fb15af4af23590",
+"name": "Crescent Head",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3e11ddd5d4069e",
+"name": "Cronulla",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:beach-australia.cronulla-beach",
+"name": "Cronulla Beach",
+"page": "/atlas/beach-australia#cronulla-beach",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-76e494c19cfe48",
+"name": "Merewether",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-613311b30b14fe",
+"name": "Killalea",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f02e87f15d9495",
+"name": "North Narrabeen",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-0f907c2adc287c",
+"name": "Margaret River",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-54e1875562ef49",
+"name": "Kalbarri",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9892447a426a8b",
+"name": "Manly-Freshwater",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-69f49cdf5b58cc",
+"name": "Yallingup",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:beach-australia.yallingup-beach",
+"name": "Yallingup Beach",
+"page": "/atlas/beach-australia#yallingup-beach",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-b2e7df3aac3d72",
+"name": "Daly Head",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-832bac0eedfb11",
+"name": "Point Sinclair",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-fc6a508f648cbe",
+"name": "Phillip Island",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "UNRESOLVED_AMBIGUOUS",
+"matches": [
+{
+"id": "atlas:island-australia.phillip-island",
+"name": "Phillip Island",
+"page": "/atlas/island-australia#phillip-island",
+"score": 1.0,
+"km": null
+},
+{
+"id": "atlas:island-australia.phillip-island-q586302",
+"name": "Phillip Island",
+"page": "/atlas/island-australia#phillip-island-q586302",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-090d9bfd3cc39a",
+"name": "Bondi",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "UNRESOLVED_AMBIGUOUS",
+"matches": [
+{
+"id": "town:bondi",
+"name": "Bondi",
+"page": "/town-bondi",
+"score": 1.0,
+"km": null
+},
+{
+"id": "atlas:beach-australia.bondi-beach",
+"name": "Bondi Beach",
+"page": "/atlas/beach-australia#bondi-beach",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6e5f0ace531038",
+"name": "Norah Head",
+"cc": "AU",
+"type": "surf_reserve",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:lighthouse-australia.norah-head-light",
+"name": "Norah Head Light",
+"page": "/atlas/lighthouse-australia#norah-head-light",
+"score": 0.67,
+"km": null
+}
+],
+"enrich": [
+"activities:surf"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1b7189dde70226",
+"name": "Cape Woolamai",
+"cc": "AU",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9edb7cabe2fa66",
+"name": "Smiths Beach",
+"cc": "AU",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-054c6c0d152d87",
+"name": "Summerlands",
+"cc": "AU",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1cac2b12fc3e63",
+"name": "Cat Bay",
+"cc": "AU",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-eafcdd22c6611d",
+"name": "Goolwa",
+"cc": "AU",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f4ea487c841c3b",
+"name": "Parsons Beach",
+"cc": "AU",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-650d1e3610584a",
+"name": "Middleton",
+"cc": "AU",
+"type": "surf_area",
+"state": "UNRESOLVED_AMBIGUOUS",
+"matches": [
+{
+"id": "wd:Q6842037",
+"name": "Middleton Reef",
+"page": null,
+"score": 1.0,
+"km": null
+},
+{
+"id": "atlas:beach-australia.middleton-beach",
+"name": "Middleton Beach",
+"page": "/atlas/beach-australia#middleton-beach",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-a7321f6d83db6a",
+"name": "Knights Beach",
+"cc": "AU",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f401d61f3deca7",
+"name": "Waitpinga",
+"cc": "AU",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1300271cafb689",
+"name": "Marina Taina",
+"cc": "PF",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3fe16e49e16f53",
+"name": "Papeete Marina",
+"cc": "PF",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-972938ff4b6ece",
+"name": "Vaiare Marina",
+"cc": "PF",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-02672a542e64af",
+"name": "Uturoa Marina",
+"cc": "PF",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-5c93825028afe1",
+"name": "Marina Apooiti",
+"cc": "PF",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-a1c0c544aa08d4",
+"name": "Wakatobi Dive Resort",
+"cc": "ID",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-7d9ef5da952d1f",
+"name": "Misool",
+"cc": "ID",
+"type": "accommodation",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:island-indonesia.misool-island",
+"name": "Misool Island",
+"page": "/atlas/island-indonesia#misool-island",
+"score": 1.0,
+"km": null
+}
+],
+"enrich": [
+"assertions:access_detail,access_mode,current_reef_health,evidence_authority,explicit_access_evidence,house_reef_claim,public_access",
+"official_website",
+"activities:dive,snorkel"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e957139a5da94c",
+"name": "Papua Paradise Eco Resort",
+"cc": "ID",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-582f5532c408a5",
+"name": "Sorido Bay Resort",
+"cc": "ID",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-47846ec67855cc",
+"name": "Kri Eco Resort",
+"cc": "ID",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d609177738b752",
+"name": "The Remote Resort",
+"cc": "FJ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-53ed44ab7aaafa",
+"name": "Coconut Grove",
+"cc": "FJ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-77b621a921d36a",
+"name": "Octopus Resort",
+"cc": "FJ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-81cbf0c74ba645",
+"name": "Kanu Private Island",
+"cc": "BZ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-136a42480b3afd",
+"name": "Mantaray Island Resort",
+"cc": "FJ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-07eb8c060c580c",
+"name": "Atmosphere Resorts",
+"cc": "PH",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-28fd96ce59fd5b",
+"name": "Huracan Diving",
+"cc": "BZ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f56d9689cceaaf",
+"name": "Sau Bay Resort",
+"cc": "FJ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1420050af83a55",
+"name": "Paradise Cove Resort",
+"cc": "FJ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-46589e62347e8e",
+"name": "Sand Island Resort",
+"cc": "PH",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-56385d598aa7a9",
+"name": "Silver Reef Dive Resort",
+"cc": "PH",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8f6f4342a729a9",
+"name": "Buddy Dive Resort",
+"cc": "BQ",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-19b180504bf482",
+"name": "Marsa Shagra Village",
+"cc": "EG",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-39542a7d2a21ea",
+"name": "Marsa Nakari Village",
+"cc": "EG",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-232d7e6d3fa2a4",
+"name": "Dusit Thani Maldives",
+"cc": "MV",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-3ed63edd7e321d",
+"name": "Shangri-La Mactan Marine Sanctuary",
+"cc": "PH",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-dcbc449ff5d4c6",
+"name": "Kontiki House Reef",
+"cc": "PH",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-991e375e0a87d7",
+"name": "BE Grand house-reef excursion",
+"cc": "PH",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4b3641da81b13d",
+"name": "Cabilao House Reef",
+"cc": "PH",
+"type": "reef_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8bf78860c18cb5",
+"name": "Baros Maldives",
+"cc": "MV",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-157f3a8157ab4f",
+"name": "Vilamendhoo",
+"cc": "MV",
+"type": "accommodation",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4e8cf34b927441",
+"name": "Manu Bay",
+"cc": "NZ",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9d63fd812b99a8",
+"name": "Whale Bay",
+"cc": "NZ",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-044e24634ece3f",
+"name": "Indicators",
+"cc": "NZ",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ca61dc1f4bdea0",
+"name": "Ngarunui",
+"cc": "NZ",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c2a1c32ac19a61",
+"name": "Ruapuke",
+"cc": "NZ",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-127e804c04162f",
+"name": "Kite Beach",
+"cc": "ZA",
+"type": "launch_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e306ce8325c381",
+"name": "Dolphin Beach",
+"cc": "ZA",
+"type": "launch_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-5b4146589e0b1f",
+"name": "Blouberg Beach",
+"cc": "ZA",
+"type": "launch_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-72aaf7423a119b",
+"name": "Big Bay",
+"cc": "ZA",
+"type": "launch_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3e9585214eafd3",
+"name": "Ninjas",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d00a3b1eeae289",
+"name": "Sultans",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-faf99cf84f9c2e",
+"name": "Honkys",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-321a5522a14b07",
+"name": "Chickens",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ce0a32ff7cc6d1",
+"name": "Cokes",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6c9123d4bfbc13",
+"name": "Lohis",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-bf3b257b988086",
+"name": "Pasta Point",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-543ab7f7729022",
+"name": "Jailbreaks",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f26aa1db7c2dcf",
+"name": "Antiques",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f157f57d767ea0",
+"name": "Two Ways",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6d08f668f1dbe3",
+"name": "Twin Peaks",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3d923c451c75d1",
+"name": "Riptides",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-96d26309366f71",
+"name": "Gurus",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d36769302c40c0",
+"name": "Natives",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-50af64991a54ed",
+"name": "Mulhaku",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-fe15491ca55430",
+"name": "Veivah",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c1cfaf72920be6",
+"name": "Inside Mikado",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-a6ab271693dd93",
+"name": "Muli Inside",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-22d348914c4477",
+"name": "Muli Outside",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-451a039470d555",
+"name": "Ying Yang",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-685156c76cd911",
+"name": "Refugees Right",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-eb8a67f6b6aca0",
+"name": "Refugees Left",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f6188171961949",
+"name": "Outside Mikado",
+"cc": "MV",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-95141145e884c1",
+"name": "Safi",
+"cc": "MA",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-b34a62757e4fa1",
+"name": "Essaouira",
+"cc": "MA",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c7dc4e1fd3c0ab",
+"name": "Taghazout",
+"cc": "MA",
+"type": "surf_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-ff0c3bebb1da63",
+"name": "Peanut Farm",
+"cc": "LK",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-df569b9075ceec",
+"name": "Pottuvil Point",
+"cc": "LK",
+"type": "surf_break",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1e3991153fb8f3",
+"name": "Ilot",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-692699562debe4",
+"name": "North Point Rocks",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6b9fd6e08d6fe3",
+"name": "Chuckles",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-802db880465c81",
+"name": "Sunset Rocks",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d48f1db4f8b3a8",
+"name": "Gran Bazaar",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c29b5aefb5b996",
+"name": "Lapay Koray",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e9410feb8a72e4",
+"name": "Joker",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-93310c03c4d946",
+"name": "Coral Garden",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9870d738f96675",
+"name": "Aquarium",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-171f3a1b1390b7",
+"name": "Fishermans Cove Reef",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-445cb12733418f",
+"name": "Koray Lekol",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-5be6ddabec9e51",
+"name": "Corsair Reef",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-52838901743be8",
+"name": "Auberge Reef",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-976e035b3a539a",
+"name": "Danzille Rocks",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-378693272d5d4a",
+"name": "Horse Shoe Rocks",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-39c81aa3db3ed8",
+"name": "Whale Rock",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3a9579a247a953",
+"name": "Willies Rock",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-2d6983f4807863",
+"name": "Rays Point",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-16baf5e6a47159",
+"name": "Light House",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-a000ae0d484653",
+"name": "Cap Matoopa",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c402b1febc99c6",
+"name": "Shark Bank",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-12e06dbd24e0e5",
+"name": "Conception Arena",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d98fa65b988e42",
+"name": "Conception Rocks",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-adf1ed8596b462",
+"name": "Dan Milieu",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-48330c70ba3e9e",
+"name": "Lo Bordaz",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1850202f83956d",
+"name": "Bekin Bank",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-bef52508d0e792",
+"name": "Sit Enler",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-890740d4b82aa5",
+"name": "Therese Rocks",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-44f206483723b9",
+"name": "Escalier",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-0e0a6e58dd644e",
+"name": "Trois Dame",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c064e5b5e0c085",
+"name": "Ile au Vaches",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-a49214342d79f9",
+"name": "Trois Banc",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-661fbf7f33fb74",
+"name": "Therese Reef",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8ac44d33ef0a41",
+"name": "Takamaka Rock",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f787cd6ce546bf",
+"name": "Intendance Rocks",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1bba256e6a9091",
+"name": "Lost City",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-48cd40d3494189",
+"name": "Turtle Rock",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4671e70bf06c75",
+"name": "Manis Bank",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d1cda9e3014a30",
+"name": "Marsoin",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e6f290fc44c824",
+"name": "Harrison Rock",
+"cc": "SC",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-93b26c865f7938",
+"name": "Twin Barges Wreck",
+"cc": "SC",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-04e8cf45f3a2c6",
+"name": "Dredger Wreck",
+"cc": "SC",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-477c259c029e80",
+"name": "Aldebaran Wreck",
+"cc": "SC",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3be819dde30132",
+"name": "Ennerdale Wreck",
+"cc": "SC",
+"type": "wreck_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-75a44187941545",
+"name": "Sodwana Bay",
+"cc": "ZA",
+"type": "dive_area",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-9bd7fe395a1a6f",
+"name": "Aliwal Shoal",
+"cc": "ZA",
+"type": "dive_area",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "ws:aliwal-shoal-specialist-dive",
+"name": "Aliwal Shoal specialist dive",
+"page": "/wildlife-calendar-legacy",
+"score": 0.67,
+"km": null
+}
+],
+"enrich": [
+"activities:dive"
+],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-45b2dabe98c2c5",
+"name": "Setur Antalya Marina",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f1adee919de88f",
+"name": "Kaleici Yacht Port",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f1c05c860ffe22",
+"name": "Akdeniz Kemer Marina",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-533b0d0871579e",
+"name": "Setur Kusadasi Yacht Port",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-aec61679ab5888",
+"name": "Ayvalik Yacht Slipway Facility",
+"cc": "TR",
+"type": "slipway",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c40aa420dba771",
+"name": "Ayvalik Marina",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-8642af2e21ad7c",
+"name": "Atakoy Yacht Port",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-a8e92fbcbd1558",
+"name": "Amiral Fahri Koruturk Yacht Port",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-5987357998b334",
+"name": "Altinyunus Yacht Port",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-093f932a5d3376",
+"name": "Atabay Turizm Yacht Slipway Facility",
+"cc": "TR",
+"type": "slipway",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-fc0aa9ac577660",
+"name": "Club Marina",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-eaa74055f6c3ed",
+"name": "Albatros Yacht Slipway Facility",
+"cc": "TR",
+"type": "slipway",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-aba4aec10ace55",
+"name": "Kumlubuku Yacht Club",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-118a51356a911a",
+"name": "Marmaris Yacht Port",
+"cc": "TR",
+"type": "marina",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f192055ed2bdba",
+"name": "Sun Marina Yacht Slipway Facility",
+"cc": "TR",
+"type": "slipway",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-73bd0e06cb2309",
+"name": "Big Lagoon Paddle Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-00e22c7a538433",
+"name": "Heron Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c545a32f36f87b",
+"name": "Spoonbill Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-064267ac55c06d",
+"name": "Mountain Duck Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3e9f7a1ffe556d",
+"name": "Osprey Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-af3c6e57339404",
+"name": "Pelican Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e05047e1ea600c",
+"name": "Darter Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-dbd2dbc8d547e2",
+"name": "Great Egret Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3e218df26b4055",
+"name": "Mandurah Central Paddle Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-c0ef08c983db43",
+"name": "Honeymoon Pool Kayak Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-6e9b9539c1148c",
+"name": "Clarence Canoe and Kayak Trail",
+"cc": "AU",
+"type": "paddle_route",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f237d8167e38ca",
+"name": "Wardija Point",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-c912426d5223b3",
+"name": "Ta' Tejtu",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-66ac203674c0b1",
+"name": "Ta' Slima",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-5ac904fd4e06ce",
+"name": "Ta' Pawla",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-f5de439a948f9b",
+"name": "Coral Cave",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-226adc52fc5ac2",
+"name": "Cominotto Reef",
+"cc": "MT",
+"type": "dive_site",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:island-malta.cominotto",
+"name": "Cominotto",
+"page": "/atlas/island-malta#cominotto",
+"score": 1.0,
+"km": 0.3
+}
+],
+"enrich": [
+"activities:dive"
+],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-60bd6d269c1df7",
+"name": "Cathedral Cave-Ghasri Valley",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED+COORDINATE_QUARANTINE",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-8a132cc1d3e7ac",
+"name": "Bottleneck Cave",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-2c5390db07f671",
+"name": "Roger's Cave",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-12b25dfa6b36bb",
+"name": "Hondoq Bay",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-a3bdab0185815e",
+"name": "Xwejni Bay",
+"cc": "MT",
+"type": "dive_site",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:bay-malta.xwejni-bay",
+"name": "Xwejni Bay",
+"page": "/atlas/bay-malta#xwejni-bay",
+"score": 1.0,
+"km": 0.1
+}
+],
+"enrich": [
+"activities:dive"
+],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-b5e2f0e96abf03",
+"name": "Xlendi Cave & Reef",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-ac642646591d51",
+"name": "Xatt l-Ahmar",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-989add7519f4bd",
+"name": "Ta' Swejda",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-bd60cc7500673b",
+"name": "Santa Maria Breakwater",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-631abc33a2ceb2",
+"name": "Qbajjar Bay",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-075c39fe4b99ab",
+"name": "Mgarr ix-Xini Bay",
+"cc": "MT",
+"type": "dive_site",
+"state": "EXISTING_ENRICHABLE",
+"matches": [
+{
+"id": "atlas:bay-malta.mgarr-ix-xini",
+"name": "Mġarr ix-Xini",
+"page": "/atlas/bay-malta#mgarr-ix-xini",
+"score": 1.0,
+"km": 0.1
+}
+],
+"enrich": [
+"activities:dive"
+],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-218463431ad6bb",
+"name": "Dahlet Qorrot Bay",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-c955693f3886a2",
+"name": "Gudja Cave",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED+COORDINATE_QUARANTINE",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-485c31e991fb5c",
+"name": "Barba Cave",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-95c5c1da7deaa4",
+"name": "Hekka Point",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-d776f07ec19aa8",
+"name": "Wied ir-Raheb",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-29b6fa7e6d7ab7",
+"name": "Ta' Cenc Cliffs",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-fd6b398858d1e2",
+"name": "Ta' Camma",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-5c8c48703d5f28",
+"name": "San Dimitri Point",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-43726ed130290e",
+"name": "Newwiela Point",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED+COORDINATE_QUARANTINE",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-f6f10b219fc00d",
+"name": "Lantern Point",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-30aeb90dbbe761",
+"name": "Forna Point",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-33cb67078d2874",
+"name": "Double Arch Reef",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-a2f04436749c13",
+"name": "Halq Hamiem",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-1f6cfa55201edf",
+"name": "Wied il-Mielah",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-db4f52c524755e",
+"name": "Tac-Cawla Caves",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED+COORDINATE_QUARANTINE",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-f918ee7695c917",
+"name": "Santa Maria Caves",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-8e5ad2df8d3f02",
+"name": "Ghar Dorf Anchors",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-5db325d4f9cd66",
+"name": "Dawra tas-Sanap",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-f24f73664d662a",
+"name": "Blue Hole-Chimney & Reef",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-8f31033fc3c753",
+"name": "Anchor Reef",
+"cc": "MT",
+"type": "dive_site",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED"
+},
+{
+"record_id": "DP-5928925c0e4e3a",
+"name": "Ritual Dive",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-1495c3a844a7ed",
+"name": "Gozo Technical Diving",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-878171a317c8e4",
+"name": "Atlantis Diving Centre",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-68809c6cabec8c",
+"name": "Nautic Team Gozo",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-e5f61a87b9a858",
+"name": "Gozo Aquasport",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3fb8d5aaa9dd44",
+"name": "St. Andrew's Divers Cove",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-2eaf2fed9f5ff7",
+"name": "Scuba Kings Gozo Dive Centre",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4e4d810d97d054",
+"name": "Utina Diving College",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4923646b21469a",
+"name": "Extra Divers",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-4dc4111baaf911",
+"name": "Calypso Diving Centre",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-290879fa4e031a",
+"name": "Blue Waters Dive Cove",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-f9f14767116534",
+"name": "Bubbles in Gozo",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-441d795264a4c1",
+"name": "Dwejra Divers",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-d2676dbb52b8c4",
+"name": "Bliss Dive Centre",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-3e3148b1b79654",
+"name": "Endless Oceans",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-705377f4a1add2",
+"name": "Islands Tec Dive",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-00b4882711e5da",
+"name": "Diveworld Dive Centre",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+},
+{
+"record_id": "DP-426552e4e9e0ab",
+"name": "Family Diving Gozo",
+"cc": "MT",
+"type": "operator_branch",
+"state": "NEW_CANDIDATE_STAGED",
+"matches": [],
+"enrich": [],
+"publication": "HELD – rights REVIEW_REQUIRED; no coordinates"
+}
+]
+}

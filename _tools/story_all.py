@@ -204,7 +204,7 @@ def p_risks(O, pts, seed):
     hz = {}
     for la, lo in pts[:200]:
         for h in DS.hz_for(la, lo): hz.setdefault(h[1], h)
-    if not hz: return alt(seed, 'None of the hazard regions in our register – storm seasons, tsunami coasts, shark-incident regions, algae blooms, crocodile country – covers these places; the usual care for currents, cold water and sun still applies.', 'No storm season, tsunami coast, shark-incident region, algae zone or crocodile country from our register touches these places – which leaves the everyday risks: currents, cold water, sun and alcohol.')
+    if not hz: return alt(seed, 'Our seasonal hazard register – storm seasons, tsunami coasts, shark-incident regions, algae blooms, crocodile country – has no entry for these places. That is not a live all-clear: check the national weather service for current warnings, and take the usual care with currents, cold water and sun.', 'No seasonal hazard from our register – storm season, tsunami coast, shark-incident region, algae zone or crocodile country – is listed for these places. It is no live all-clear: current warnings come from the national weather service, and the everyday risks remain – currents, cold water, sun and alcohol.')
     out = []
     for h in list(hz.values())[:3]:
         pk = [m for m in h[4]] if len(h) > 4 else []
