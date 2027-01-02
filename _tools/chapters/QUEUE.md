@@ -53,9 +53,9 @@
 - [x] swim__copacabana-rio  (verified, 25.0)
 - [x] swim__santa-cruz-de-tenerife  (verified, 25.0)
 - [x] swim__minsk  (verified, 25.0)
-- [ ] swim__nerja
+- [x] swim__nerja  (verified, 25.0)
 - [x] swim__messina  (verified, 25.0)
-- [ ] swim__playa-del-carmen
+- [x] swim__playa-del-carmen  (verified, 25.0)
 - [x] swim__lima  (verified, 25.0)
 - [ ] swim__kuntsevo
 - [x] swim__yasenevo  (verified, 25.0)
@@ -297,9 +297,9 @@
 - [x] pick-whale-juneau  (verified, 25.0)
 - [x] pick-whale-maui  (verified, 25.0)
 - [x] pick-whale-puerto-piramides  (verified)
-- [x] pick-whale-san-ignacio  (verified)
+- [x] pick-whale-san-ignacio  (verified, 25.0)
 - [x] pick-dive-addu  (verified)
-- [x] pick-dive-aliwal  (verified)
+- [x] pick-dive-aliwal  (verified, 25.0)
 - [x] pick-dive-ishigaki  (verified)
 - [x] pick-dive-north-male  (verified)
 - [x] pick-dive-sharm  (verified)
