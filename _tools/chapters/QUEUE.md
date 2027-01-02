@@ -67,11 +67,11 @@
 - [x] swim__linz  (verified, 25.0)
 - [x] swim__varna  (verified, 25.0)
 - [x] swim__valletta  (verified, 25.0)
-- [ ] swim__taormina
+- [x] swim__taormina  (verified, 25.0)
 - [x] swim__split  (verified, 25.0)
 - [x] swim__dubrovnik  (verified, 25.0)
 - [x] swim__dortmund  (verified, 25.0)
-- [ ] swim__san-francisco
+- [x] swim__san-francisco  (verified, 25.0)
 - [ ] swim__monterosso-al-mare-cinque-terre
 - [ ] swim__mexico-city
 - [ ] swim__las-palmas-de-gran-canaria
@@ -309,11 +309,11 @@
 - [x] pick-raft-futaleufu  (verified, 25.0)
 - [x] pick-safari-nosybe  (verified, 25.0)
 - [x] pick-snorkel-bunaken  (verified)
-- [x] pick-snorkel-cano-island  (verified)
+- [x] pick-snorkel-cano-island  (verified, 25.0)
 - [x] pick-snorkel-mafia  (verified)
 - [x] pick-snorkel-moalboal  (verified, 25.0)
 - [x] pick-wildlife-sardine-run  (verified)
-- [x] pick-beach-camps-bay  (verified)
+- [x] pick-beach-camps-bay  (verified, 25.0)
 - [x] pick-beach-clifton-fourth  (verified)
 - [x] pick-beach-conchal  (verified)
 - [x] pick-beach-temae  (verified)
