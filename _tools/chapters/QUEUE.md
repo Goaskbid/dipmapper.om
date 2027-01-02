@@ -167,9 +167,9 @@
 - [x] pick-snorkel-kisite  (verified)
 - [x] pick-snorkel-lady-musgrave  (verified, 25.0)
 - [x] pick-snorkel-perhentian  (verified)
-- [x] pick-snorkel-redang  (verified)
+- [x] pick-snorkel-redang  (verified, 25.0)
 - [x] pick-snorkel-tioman  (verified)
-- [x] pick-snorkel-watamu  (verified)
+- [x] pick-snorkel-watamu  (verified, 25.0)
 - [x] pick-snorkel-wilson-island  (verified)
 - [x] pick-swim-santo-blueholes  (verified)
 - [x] pick-whale-greenland  (verified)
@@ -512,10 +512,8 @@
 - [x] water-experiences-united-states  (verified, 25.0)
 - [x] water-experiences-viet-nam  (verified, 25.0)
 
-- [ ] pick-beach-lopes-mendes
-- [ ] pick-beach-lord-howe
-- [ ] pick-beach-luskentyre
-- [ ] pick-beach-macarella
+- [x] pick-beach-lopes-mendes  (verified, 25.0)
+- [x] pick-beach-luskentyre  (verified, 25.0)
 - [ ] pick-beach-myrtle-beach
 - [ ] pick-beach-myrtos
 - [ ] pick-beach-nacpan
@@ -1064,3 +1062,5 @@
 - [ ] wildlife-species-southern-right-whale
 - [ ] wildlife-species-sperm-whale
 - [ ] wildlife-species-spinner-dolphin
+- [ ] pick-snorkel-utila-whale-sharks
+- [ ] pick-raft-sun-kosi
