@@ -54,7 +54,9 @@ def tiles_for(la, lo, temp_key, month, town=None):
     if q:
         d, p, y = q[0]; c = (p[5] or ' ')[0]; lab, tone = CLS.get(c, ('Not classified', 'mid'))
         n_ok = sum(1 for x in q if (x[1][5] or ' ')[0] in 'EG')
-        T.append(('i-shield', lab, 'Bathing water %s%s' % (E(p[2].title()[:30].rstrip() + ("…" if len(p[2]) > 30 else "")), ' · %d of %d nearby sites good or excellent' % (n_ok, len(q)) if len(q) > 1 else ''), 'European Environment Agency, season %s' % (y[0] if y else ''), tone))
+        hist = (p[5] or '')[:len(y)]; good = sum(1 for ch in hist if ch in 'EG')
+        hs = (' · good or excellent in %d of the last %d seasons' % (good, len(hist))) if len(hist) > 1 else ''
+        T.append(('i-shield', lab, 'Bathing water %s%s%s' % (E(p[2].title()[:30].rstrip() + ("…" if len(p[2]) > 30 else "")), hs, ' · %d of %d nearby sites good or excellent' % (n_ok, len(q)) if len(q) > 1 else ''), 'European Environment Agency, seasons %s–%s' % ((y[-1], y[0]) if y else ('', '')), tone))
     w = WIND.get('%.2f,%.2f' % (la, lo))
     if w: T.append(('i-wind', '%d kn' % round(w[month] * 1.944), 'Average wind in %s' % MN[month], 'NASA POWER climatology', ''))
     near = []
@@ -77,10 +79,10 @@ def tiles_for(la, lo, temp_key, month, town=None):
 def card(name, T, built):
     if len(T) < 2: return ''
     li = ''.join('<li class="tw%s"><svg aria-hidden="true"><use href="/icons.svg#%s"/></svg><b>%s</b><span>%s</span><small>%s</small></li>' % ((' tw-' + tone) if tone else '', ic, v, lab, src) for ic, v, lab, src, tone in T)
-    return ('<!--dmToday--><section class="dmToday" id="today" data-dm-section="Overview" aria-label="Today at the water in %s"><div class="twHd"><h2>How\'s the water in %s?</h2><p>Official data and our guide, as of %s. Check on the spot before you go in – the decision is yours.</p></div><ul class="twG">%s</ul></section><!--/dmToday-->') % (E(name), E(name), E(built), li)
+    return ('<!--dmHow--><section class="dmHow" id="today" data-dm-section="Overview" aria-label="Today at the water in %s"><div class="twHd"><h2>How\'s the water in %s?</h2><p>Official data and our guide, as of %s. Check on the spot before you go in – the decision is yours.</p></div><ul class="twG">%s</ul></section><!--/dmHow-->') % (E(name), E(name), E(built), li)
 def put(f, blk, after):
     h = open(f, encoding='utf8').read(); o = h
-    h = re.sub(r'<!--dmToday-->.*?<!--/dmToday-->', '', h, flags=re.S)
+    h = re.sub(r'<!--dmHow-->.*?<!--/dmHow-->', '', h, flags=re.S)
     if blk:
         m = re.search(after, h, re.S)
         if not m: return False

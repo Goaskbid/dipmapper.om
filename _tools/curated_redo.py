@@ -5,7 +5,7 @@ out; the generic template sentence ("X is a place to swim in Y") and the advice 
 the cards and shown once per page under "Good to know" – no advice is lost; facts become a compact row; context (light,
 getting there, around it, combine with) folds out. Idempotent (cards marked cu2). Also shrinks the directory to stay well
 inside GitHub Pages' 1 GB site limit."""
-import glob, html, os, re, sys
+import glob, html, json, os, re, sys, urllib.parse
 R = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 sys.path.insert(0, os.path.join(R, '_tools'))
 def pools():
@@ -22,6 +22,8 @@ def pools():
         except Exception: pass
     return P
 TIPS = pools()
+try: PH = json.load(open(os.path.join(R, 'water', 'photos', 'cards.json')))
+except Exception: PH = {}
 LEAD = re.compile(r"^(?:.{2,120}? (?:is|are|runs|hires out|offers|serves|sells|shows|stands|reaches out|guards|pushes out|opens) .{0,120}\.|You can (?:swim|skate) at .{0,160}\.|(?:Divers|Sailors|Surfers|Riders|Paddlers|Anglers|Boats|Wildlife watchers|Gear for the water|Drinks with a view|For the day|For a meal|For a bed|For the sea|Water (?:drops|rises)|The (?:wreck|light|view) of).{0,200}\.|Off .{0,80} lies .{0,80}\.|At .{0,120} you can .{0,120}\.)$")
 SENT = re.compile(r'(?<=[.!?”])\s+(?=[A-Z0-9“])')
 def split_s(t): return [x.strip() for x in SENT.split(t) if x.strip()]
@@ -30,7 +32,17 @@ def fold(body):
     h3 = re.search(r'<h3>.*?</h3>', body, re.S); pp = re.findall(r'<p(?! class="chSrc")[^>]*>.*?</p>', body, re.S); srcp = re.search(r'<p class="chSrc">.*?</p>', body, re.S)
     more = ''.join(pp[1:]) + (srcp.group(0) if srcp else '')
     return '%s%s%s' % (h3.group(0) if h3 else '', pp[0] if pp else '', ('<details class="cuRd"><summary>Read the whole story</summary>%s</details>' % more) if more else '')
+def photo(cid, name):
+    v = PH.get(cid)
+    if not v: return ''
+    f, by, lic = v
+    return ('<figure class="cuF cuPh"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=640" alt="%s" loading="lazy" decoding="async" width="640" height="400">'
+            '<figcaption class="cuCr">%s · %s · <a href="https://commons.wikimedia.org/wiki/File:%s" rel="nofollow noopener" target="_blank">Commons</a></figcaption></figure>') % (
+            urllib.parse.quote(f.replace(' ', '_')), html.escape(name, quote=True), html.escape(by[:40]), html.escape(lic), urllib.parse.quote(f.replace(' ', '_')))
 def recard(a, i, n):
+    if 'class="cuF' not in a[:400]:
+        m = re.match(r'<article class="spot cuS[^"]*" id="o-([^"]+)"[^>]*>', a); nm = re.search(r'<h2>(?:<span[^>]*>[^<]*</span>)?(.*?)</h2>', a, re.S)
+        if m: a = a[:m.end()] + photo(m.group(1), html.unescape(re.sub(r'<[^>]+>', '', nm.group(1) if nm else ''))) + a[m.end():]
     a = re.sub(r'<span class="rkN"[^>]*>[^<]*</span>', '<span class="rkN" title="Rank %d of %d on this page">#%d</span>' % (i, n, i), a, count=1)
     a = re.sub(r'<!--dmItem--><div class="cuStory">(.*?)</div><!--/dmItem-->', lambda m: '<!--dmItem--><div class="cuStory">%s</div><!--/dmItem-->' % fold(m.group(1)), a, flags=re.S)
     if '<!--dmItem-->' in a and 'cuHasS' not in a: a = a.replace('class="spot cuS cu2', 'class="spot cuS cu2 cuHasS', 1)
@@ -40,7 +52,7 @@ def card(a, i, n, got_tips):
     g = lambda p: (re.search(p, a, re.S) or [None])[0] if False else (lambda m: m.group(0) if m else '')(re.search(p, a, re.S))
     m = re.match(r'<article class="spot cuS[^"]*" id="o-([^"]+)" data-la="([^"]+)" data-lo="([^"]+)"', a)
     if not m: return a
-    fig = g(r'<figure class="cuF">.*?</figure>')
+    fig = g(r'<figure class="cuF">.*?</figure>') or photo(m.group(1), html.unescape(re.sub(r'<[^>]+>', '', (re.search(r'<h2>(?:<span class="rkN"[^>]*>[^<]*</span>)?(.*?)</h2>', a, re.S) or [None, ''])[1] if re.search(r'<h2>', a) else '')))
     nm = re.search(r'<h2>(?:<span class="rkN"[^>]*>[^<]*</span>)?(.*?)</h2>', a, re.S); nm = nm.group(1) if nm else ''
     kind = re.search(r'<div class="kind">(.*?)</div>', a, re.S); kind = kind.group(1) if kind else ''
     story = re.search(r'<!--dmItem--><div class="cuStory">(.*?)</div><!--/dmItem-->', a, re.S)
@@ -73,7 +85,6 @@ def card(a, i, n, got_tips):
         facts = '' if not items else '<ul class="cuC">' + ''.join('<li><svg class="ic" aria-hidden="true"><use href="/icons.svg#%s"/></svg><span class="v">%s</span><span class="l">%s</span></li>' % (IC.get(k, 'i-tag'), v, k) for k, v in items) + '</ul>'
     more = ''
     if dsr:
-        dsr = re.sub(r'<svg class="ic" aria-hidden="true"><use href="/icons.svg#i-[a-z]+"/></svg>', '', dsr)   # icons come from CSS (one per row type)
         more = '<details class="cuMore"><summary>Light, getting there and what is around</summary>%s</details>' % dsr
     links = links.replace('href="https://dipmapper.com/?', 'href="/?')
     sm = re.search(r'href="(https://www.openstreetmap.org/[a-z]+/\d+)"', src)

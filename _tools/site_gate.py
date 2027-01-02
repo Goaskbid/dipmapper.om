@@ -288,7 +288,7 @@ for f in indexable:
 for _d, _ds, _fs in os.walk(ROOT):
     _ds[:] = [x for x in _ds if x != '.git']
     _n = len([x for x in _ds + _fs if x not in ('_delete.txt',)])
-    if _n >= 1000 and os.path.relpath(_d, ROOT) in ('swim', 'sx/sw'): warn['page folder over the 1,000 entries GitHub\'s web view lists (display limit only; URLs stay, git and Pages unaffected)'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
+    if _n >= 1000 and os.path.relpath(_d, ROOT) in ('swim', 'sx/sw', '_tools/chapters/items'): warn['page folder over the 1,000 entries GitHub\'s web view lists (display limit only; URLs stay, git and Pages unaffected)'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
     elif _n >= 1000: fail['folder over GitHub\'s 1,000-entry listing limit'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
     elif _n >= 950: warn['folder close to GitHub\'s 1,000-entry listing limit'].append('%s (%d entries)' % (os.path.relpath(_d, ROOT), _n))
     for _f in _fs:

@@ -5,7 +5,9 @@ Bounded: three requests a week; answers carrying a 'remark' (incomplete) are ign
 import re, json, os, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'DipMapper/1.0 (+https://dipmapper.com/about; info@dipmapper.com)'
-Q = {'kite': 'nwr[sport~"kitesurfing|kiteboarding|kite"]', 'wind': 'nwr[sport~"windsurfing|wingfoil"]', 'surf': 'nwr[sport~"(^|;)surfing"]',
+Q = {'kite': 'nwr[sport~"kitesurfing|kiteboarding|kite"];nwr["kitesurfing"~"yes|designated"]', 'wind': 'nwr[sport~"windsurfing|wingfoil|wing_foil|wingsurf"];nwr["windsurfing"~"yes|designated"]',
+     # v25.2: every way OpenStreetMap marks a surf break – sport=surfing (also in lists), the surfing key on beaches, and named surf breaks
+     'surf': 'nwr[sport~"(^|;)(surfing|surf|bodyboarding)(;|$)"];nwr["surfing"~"yes|designated|surf_spot|beginner|intermediate|advanced|expert"];nwr["surf_spot"];nwr[name~"surf ?(break|spot)",i]',
      'sail': 'nwr[sport~"sailing"]',  # 24.9.31: sailing clubs/schools worldwide too (the preload only grows region by region)
      # 24.9.35: worldwide catalogues for the curated directory (named places only, kept with their facts)
      'dive': 'nwr[amenity=dive_centre][name];nwr[shop=scuba_diving][name];nwr[sport~"scuba_diving|free_diving"][name]',

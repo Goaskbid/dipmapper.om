@@ -22,7 +22,13 @@ def run():
         k = os.path.basename(f)[:-5]; u = url.get(k)
         if not u: continue
         pg = u.split('#')[0].lstrip('/') + '.html'
-        bypage.setdefault(pg, []).append((k, open(f, encoding='utf8').read().strip()))
+        body = open(f, encoding='utf8').read().strip()
+        # v25.2: a link the writer made to a page we do not have is kept as plain text, never as a broken link
+        def _ok(u):
+            u = u.split('#')[0].split('?')[0].strip('/')
+            return not u or os.path.exists(os.path.join(R, u + '.html')) or os.path.exists(os.path.join(R, u, 'index.html')) or os.path.exists(os.path.join(R, u))
+        body = re.sub(r'<a href="(/[^"]*)"[^>]*>(.*?)</a>', lambda m: m.group(0) if _ok(m.group(1)) else m.group(2), body, flags=re.S)
+        bypage.setdefault(pg, []).append((k, body))
     ch, n = [], 0
     for pg, items in bypage.items():
         p = os.path.join(R, pg)

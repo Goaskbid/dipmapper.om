@@ -113,7 +113,7 @@ try:  # 24.9.33: curated water places from the OpenStreetMap copy – grows with
     import count_sync; add('rankings.html', 'counts.json', *count_sync.run(), *count_sync.facts())
     import onto_panel; add(*onto_panel.run())
     import photo_audit; add('water/photo-audit.json', *photo_audit.run())  # 24.9.63: every picture audited against the picture standard
-    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'swim_hubs.py', 'swim_temps.py', 'explore_static.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'fish_map.py', 'chapters.py', 'curated_redo.py', 'compact_facts.py', 'links_index.py', 'today_card.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
+    for _x in ('sky.py', 'encounters_build.py', 'trip_ideas.py', 'swim_hubs.py', 'swim_temps.py', 'explore_static.py', 'marinas_build.py', 'town_story.py', 'card_prose.py', 'fish_map.py', 'chapters.py', 'curated_redo.py', 'compact_facts.py', 'links_index.py', 'today_card.py', 'meta_sync.py', 'tide.py', 'bust.py'):  # 24.9.63: night sky, in-water encounters, trip ideas, long chapters
         _sp9.run([sys.executable, '_tools/' + _x, '.'], check=False)
     add('water', 'sx', 'p', 'curated', 'swim', 'llms.txt', 'explore.html', 'dm-rel.css', *_g.glob('*.js'), *_g.glob('js/*.js'), 'sailing-explorer.html', 'night-sky.html', 'wildlife-encounters.html', 'marinas.html', *_g.glob('pick-*.html'), *(_g.glob('town-*.html') + _g.glob('wildlife-species-*.html') + _g.glob('palma.html')))
     import dive_cond; add(*dive_cond.run())  # 24.9.49: dive conditions on every dive, snorkel and wreck page  # 24.9.48: the ontology made visible on town, pick, highlight and spot pages
@@ -269,14 +269,14 @@ except Exception as e: print('world base not rebuilt:', e)
 if os.environ.get('GITHUB_ACTIONS'):
     add('water/wb', 'water/photos', 'water/nx', 'water/og', 'water/index.json')
 # 25.1.3: webcams, ferry lines and wind climatology only with the job time left at the end (job capped at 90 min); each resumes next night
-for _t in ('webcams_build.py', 'ferries_build.py', 'wind_clim.py'):
+for _t in ('photos_build.py', 'webcams_build.py', 'ferries_build.py', 'wind_clim.py'):
     _left = job_left(80)
     if _left < 5: print('skipped for time:', _t); continue
     try:
         subprocess.run([sys.executable, '_tools/' + _t, '.'], check=False, timeout=int(min(_left - 1, 10) * 60), env=dict(os.environ, DM_BUDGET=str(int(min(_left - 2, 8) * 60))))
     except Exception as e: print(_t, 'stopped:', str(e)[:80])
 if os.environ.get('GITHUB_ACTIONS'):
-    add('water/webcams', 'water/ferries', 'water/wind', 'spot', *__import__('glob').glob('town-*.html'))
+    add('water/webcams', 'water/ferries', 'water/wind', 'water/photos', 'spot', *__import__('glob').glob('town-*.html'))
 try:
     STATUS['finished'] = time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()); STATUS['minutes'] = round((time.time() - T0) / 60, 1)
     json.dump(STATUS, open('water/nightly-status.json', 'w'), indent=1); add('water/nightly-status.json')
