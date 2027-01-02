@@ -56,9 +56,9 @@
 - [ ] swim__nerja
 - [x] swim__messina  (verified, 25.0)
 - [ ] swim__playa-del-carmen
-- [ ] swim__lima
+- [x] swim__lima  (verified, 25.0)
 - [ ] swim__kuntsevo
-- [ ] swim__yasenevo
+- [x] swim__yasenevo  (verified, 25.0)
 - [ ] swim__salvador
 - [ ] swim__potsdam
 - [ ] swim__algeciras
@@ -292,9 +292,9 @@
 - [x] pick-snorkel-moorea  (verified, 25.0)
 - [x] pick-snorkel-ribbon-reefs  (verified, 25.0)
 - [x] pick-snorkel-sainte-anne  (verified, 25.0)
-- [x] pick-snorkel-taveuni  (verified)
+- [x] pick-snorkel-taveuni  (verified, 25.0)
 - [x] pick-snorkel-vatui  (verified, 25.0)
-- [x] pick-whale-juneau  (verified)
+- [x] pick-whale-juneau  (verified, 25.0)
 - [x] pick-whale-maui  (verified, 25.0)
 - [x] pick-whale-puerto-piramides  (verified)
 - [x] pick-whale-san-ignacio  (verified)
