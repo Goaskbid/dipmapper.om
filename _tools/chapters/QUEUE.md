@@ -57,9 +57,9 @@
 - [x] swim__messina  (verified, 25.0)
 - [x] swim__playa-del-carmen  (verified, 25.0)
 - [x] swim__lima  (verified, 25.0)
-- [ ] swim__kuntsevo
+- [x] swim__kuntsevo  (verified, 25.0)
 - [x] swim__yasenevo  (verified, 25.0)
-- [ ] swim__salvador
+- [x] swim__salvador  (verified, 25.0)
 - [x] swim__potsdam  (verified, 25.0)
 - [ ] swim__algeciras
 - [x] swim__oakland  (verified, 25.0)
@@ -301,9 +301,9 @@
 - [x] pick-dive-addu  (verified, 25.0)
 - [x] pick-dive-aliwal  (verified, 25.0)
 - [x] pick-dive-ishigaki  (verified)
-- [x] pick-dive-north-male  (verified)
+- [x] pick-dive-north-male  (verified, 25.0)
 - [x] pick-dive-sharm  (verified)
-- [x] pick-dive-sipadan  (verified)
+- [x] pick-dive-sipadan  (verified, 25.0)
 - [x] pick-kayak-kadavu  (verified)
 - [x] pick-kayak-yasawa  (verified)
 - [x] pick-raft-futaleufu  (verified)
