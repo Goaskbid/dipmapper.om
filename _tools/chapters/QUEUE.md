@@ -72,9 +72,9 @@
 - [x] swim__dubrovnik  (verified, 25.0)
 - [x] swim__dortmund  (verified, 25.0)
 - [x] swim__san-francisco  (verified, 25.0)
-- [ ] swim__monterosso-al-mare-cinque-terre
+- [x] swim__monterosso-al-mare-cinque-terre  (verified, 25.0)
 - [ ] swim__mexico-city
-- [ ] swim__las-palmas-de-gran-canaria
+- [x] swim__las-palmas-de-gran-canaria  (verified, 25.0)
 - [ ] swim__genoa
 - [ ] swim__marbella
 - [ ] swim__bremen
@@ -308,9 +308,9 @@
 - [x] pick-kayak-yasawa  (verified, 25.0)
 - [x] pick-raft-futaleufu  (verified, 25.0)
 - [x] pick-safari-nosybe  (verified, 25.0)
-- [x] pick-snorkel-bunaken  (verified)
+- [x] pick-snorkel-bunaken  (verified, 25.0)
 - [x] pick-snorkel-cano-island  (verified, 25.0)
-- [x] pick-snorkel-mafia  (verified)
+- [x] pick-snorkel-mafia  (verified, 25.0)
 - [x] pick-snorkel-moalboal  (verified, 25.0)
 - [x] pick-wildlife-sardine-run  (verified)
 - [x] pick-beach-camps-bay  (verified, 25.0)
