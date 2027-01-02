@@ -4328,7 +4328,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n8666131338 · Estação do Peixe · fish-food · BR · /curated/fish-food/brazil#o-n8666131338
 - [ ] n10905551275 · Brasileira Gourmet · fish-food · BR · /curated/fish-food/brazil#o-n10905551275
 - [ ] n12550411358 · Recanto Rancho do Peixe · fish-food · BR · /curated/fish-food/brazil#o-n12550411358
-- [ ] n13354378611 · Ghimper Academias · swim · BR · /curated/swim/brazil#o-n13354378611
+- [~] n13354378611 · Ghimper Academias · swim · BR · /curated/swim/brazil#o-n13354378611
 - [ ] n13605419843 · Noryo Sushi · fish-food · BR · /curated/fish-food/brazil#o-n13605419843
 - [ ] n13817955534 · Pesqueiro Takamoris · fish-food · BR · /curated/fish-food/brazil#o-n13817955534
 - [ ] r4282890 · Ponta da Praia · swim · BR · /curated/swim/brazil#o-r4282890
@@ -4356,7 +4356,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1131310507 · Fichips Tatuapé · fish-food · BR · /curated/fish-food/brazil#o-w1131310507
 - [ ] w1164081291 · Praia do Éden · swim · BR · /curated/swim/brazil#o-w1164081291
 - [ ] w1199184231 · Spor Site Natação · swim · BR · /curated/swim/brazil#o-w1199184231
-- [ ] n6641989582 · Bentô Sushi · fish-food · BR · /curated/fish-food/brazil#o-n6641989582
+- [~] n6641989582 · Bentô Sushi · fish-food · BR · /curated/fish-food/brazil#o-n6641989582
 - [ ] w1458560769 · Marina Sabores · fish-food · BR · /curated/fish-food/brazil#o-w1458560769
 - [ ] n12755559325 · La Hoyada · swim · BO · /curated/swim/bolivia#o-n12755559325
 - [ ] w114895412 · Plage des Nudistes · swim · NC · /curated/swim/new-caledonia#o-w114895412
@@ -4398,7 +4398,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7662492046 · Bonsai Sushi · fish-food · VE · /curated/fish-food/venezuela#o-n7662492046
 - [ ] n7666775055 · Bonsai Sushi · fish-food · VE · /curated/fish-food/venezuela#o-n7666775055
 - [ ] n7666775057 · Bonsai Sushi · fish-food · VE · /curated/fish-food/venezuela#o-n7666775057
-- [ ] n8526930282 · Sushi Market · fish-food · VE · /curated/fish-food/venezuela#o-n8526930282
+- [~] n8526930282 · Sushi Market · fish-food · VE · /curated/fish-food/venezuela#o-n8526930282
 - [ ] n8526930283 · Sushi Market · fish-food · VE · /curated/fish-food/venezuela#o-n8526930283
 - [ ] n10933246222 · Bonsai Sushi · fish-food · VE · /curated/fish-food/venezuela#o-n10933246222
 - [ ] n10934459121 · Beijing Asian Cuisine · fish-food · VE · /curated/fish-food/venezuela#o-n10934459121
@@ -4426,7 +4426,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6939550074 · Puerto Mariscos · fish-food · SV · /curated/fish-food/el-salvador#o-n6939550074
 - [ ] n9532502781 · The Happy Coconut · fish-food · NI · /curated/fish-food/nicaragua#o-n9532502781
 - [ ] n10965676041 · Honolulu Seafood & Market · fish-food · SV · /curated/fish-food/el-salvador#o-n10965676041
-- [ ] n11308830757 · La Placita · fish-food · SV · /curated/fish-food/el-salvador#o-n11308830757
+- [~] n11308830757 · La Placita · fish-food · SV · /curated/fish-food/el-salvador#o-n11308830757
 - [ ] n11601181473 · El Xolo Maíz · fish-food · SV · /curated/fish-food/el-salvador#o-n11601181473
 - [ ] r13872286 · Playa El Zonte (Bitcoin Beach) · swim · SV · /curated/swim/el-salvador#o-r13872286
 - [ ] r18261033 · Playa Quizala · swim · NI · /curated/swim/nicaragua#o-r18261033
@@ -4454,7 +4454,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1083807351 · Barraca Marulho · fish-food · BR · /curated/fish-food/brazil#o-w1083807351
 - [ ] w1107509352 · Chico do Caranguejo · fish-food · BR · /curated/fish-food/brazil#o-w1107509352
 - [ ] n9166186594 · El Cangrejo Loco · fish-food · EC · /curated/fish-food/ecuador#o-n9166186594
-- [ ] n11414213161 · Yobom · fish-food · BR · /curated/fish-food/brazil-2#o-n11414213161
+- [~] n11414213161 · Yobom · fish-food · BR · /curated/fish-food/brazil-2#o-n11414213161
 - [ ] n1149213848 · CAVI Restobar · fish-food · EC · /curated/fish-food/ecuador#o-n1149213848
 - [ ] n2271784081 · Cevicheria Umiña · fish-food · EC · /curated/fish-food/ecuador#o-n2271784081
 - [ ] n3764198609 · Cevichería Clavijo · fish-food · EC · /curated/fish-food/ecuador#o-n3764198609
@@ -4482,7 +4482,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4433708692 · El Encanto · fish-food · EC · /curated/fish-food/ecuador#o-n4433708692
 - [ ] n4440732090 · ALAS BIELAS Restaurante Café Bar · fish-food · EC · /curated/fish-food/ecuador#o-n4440732090
 - [ ] n4465533882 · PROA Sabores del Mar · fish-food · EC · /curated/fish-food/ecuador#o-n4465533882
-- [ ] n4565218592 · Leo's d Mariscos · fish-food · EC · /curated/fish-food/ecuador#o-n4565218592
+- [~] n4565218592 · Leo's d Mariscos · fish-food · EC · /curated/fish-food/ecuador#o-n4565218592
 - [ ] n4735372822 · Manabita Costa Norte · fish-food · EC · /curated/fish-food/ecuador#o-n4735372822
 - [ ] n4944751521 · Barlovent · fish-food · EC · /curated/fish-food/ecuador#o-n4944751521
 - [ ] n4967100721 · Encebollados Con Todo de "Felipaso" · fish-food · EC · /curated/fish-food/ecuador#o-n4967100721
@@ -4496,7 +4496,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n10737360105 · LATO PUZHIO · fish-food · EC · /curated/fish-food/ecuador#o-n10737360105
 - [ ] n10897746092 · La Oreja de Elefante · fish-food · EC · /curated/fish-food/ecuador#o-n10897746092
 - [ ] n11935937770 · Maku Sushi · fish-food · EC · /curated/fish-food/ecuador#o-n11935937770
-- [ ] n12889677415 · Luz del Mar · fish-food · EC · /curated/fish-food/ecuador#o-n12889677415
+- [~] n12889677415 · Luz del Mar · fish-food · EC · /curated/fish-food/ecuador#o-n12889677415
 - [ ] n13358298511 · Oshii Sushi Fusion · fish-food · EC · /curated/fish-food/ecuador#o-n13358298511
 - [ ] n13847350202 · Sakae sushi · fish-food · EC · /curated/fish-food/ecuador#o-n13847350202
 - [ ] n13908593443 · El Gato Manaba · fish-food · EC · /curated/fish-food/ecuador#o-n13908593443
