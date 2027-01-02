@@ -35,6 +35,14 @@ def run():
             if j < 0: continue
             card = s[i:j]
             card = re.sub(r'<!--dmItem-->.*?<!--/dmItem-->', '', card, flags=re.S)
+            if 'cuS cu2' in s[s.rfind('<article', 0, i):i]:   # v25.2 cards: the story opens with headline and first paragraph, the rest folds out
+                import curated_redo
+                blk = '<!--dmItem--><div class="cuStory">%s</div><!--/dmItem-->' % curated_redo.fold(body)
+                m = re.search(r'<div class="kind">.*?</div>', card, re.S)
+                if not m: continue
+                card = card[:m.end()] + blk + card[m.end():]
+                s = s[:i] + card + s[j:]; n += 1
+                continue
             blk = '<!--dmItem--><div class="cuStory">%s</div><!--/dmItem-->' % body
             m = re.search(r'</div>\s*<p>', card) or re.search(r'<p>', card)
             if not m: continue

@@ -58,7 +58,7 @@
   function draw(c, list, o) {
     var hv = have(c);
     if (!hv) {   // nothing to look at yet: the place from space, one designed tile, and a real map of where it is when the card has no map
-      if (!list.length) { var st = o.la ? sat(o) : null; list.push(st || art(o, 0, c)); }
+      if (!list.length) list.push(art(o, 0, c));   /* v25.2: no satellite tile as a picture stand-in – icon and logo tile, as agreed */
       if (list.length < 3 && o.la && !hasMap(c)) list.push(art(o, 1, c));
     }
     if (!list.length) return;

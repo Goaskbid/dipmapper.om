@@ -451,3 +451,37 @@ html:root body .mcard>h2>span{margin-left:.45em}
 html:root body .dmWB{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;list-style:none;margin:10px 0 6px;padding:0;height:120px;align-items:end}html:root body .dmWB li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px}html:root body .dmWB li i{display:block;width:100%;max-width:28px;height:var(--h);background:linear-gradient(#0f8a8f,#0b3b43);border-radius:6px 6px 2px 2px;order:2}html:root body .dmWB li small{order:1;font-weight:700;color:#0b3b43}html:root body .dmWB li b{order:3;font-weight:600;color:#3d5d63;margin-top:3px}
 html:root body .dmGT{width:100%;border-collapse:collapse;font-size:14px}html:root body .dmGT th,html:root body .dmGT td{padding:6px 8px;border-bottom:1px solid #dcebe8;text-align:left}html:root body .tblW{overflow-x:auto;max-width:100%}
 html:root body #dmConsent button{background:#14a39a!important;border-color:#14a39a!important;color:#fff!important;min-width:104px}
+/* v25.2 redesign stage 1: "How's the water?" card */
+html:root body .dmToday{margin:14px 0 18px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#0b3b43 0%,#0f6b70 100%);color:#eaf6f4}
+html:root body .dmToday .twHd h2{margin:0 0 4px;font-size:21px;color:#fff}
+html:root body .dmToday .twHd p{margin:0 0 12px;font-size:13px;color:#bfe3de}
+html:root body .dmToday .twG{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+html:root body .dmToday .twG li{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 12px 10px 12px;display:flex;flex-direction:column;gap:3px;min-height:96px}
+html:root body .dmToday .twG li svg{width:22px;height:22px;color:#7fe0d2}
+html:root body .dmToday .twG li b{font-size:20px;line-height:1.1;color:#fff}
+html:root body .dmToday .twG li span{font-size:13px;line-height:1.35;color:#e3f4f1}
+html:root body .dmToday .twG li small{font-size:11px;color:#9fd0c9;margin-top:auto}
+html:root body .dmToday .tw-ok{box-shadow:inset 4px 0 0 #45d19b}html:root body .dmToday .tw-mid{box-shadow:inset 4px 0 0 #f2c14e}html:root body .dmToday .tw-bad{box-shadow:inset 4px 0 0 #ff7a59}
+/* v25.2 curated redo: cards */
+html:root body .cu2{display:flex;flex-direction:column;gap:8px;padding:14px 16px 12px;border-radius:18px;background:#fff;border:1px solid #dcebe8;box-shadow:0 6px 22px rgba(7,52,59,.06)}
+html:root body .cu2 .cuF{margin:-14px -16px 4px;border-radius:18px 18px 0 0;overflow:hidden;aspect-ratio:16/9;background:#e6f2f0}
+html:root body .cu2 .cuF img{width:100%;height:100%;object-fit:cover;display:block}
+html:root body .cu2 h2 .rkN{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:10px;background:#0b3b43;color:#fff;font-size:13px;margin-right:8px;vertical-align:3px}
+html:root body .cu2 .cuStory h3{margin:4px 0 6px;font-size:16px;color:#0a7d78;line-height:1.3}
+html:root body .cu2 .cuStory p{margin:0 0 8px;font-size:15px;line-height:1.6}
+html:root body .cu2 details summary{cursor:pointer;font-weight:600;font-size:14px;color:#0a7d78;padding:6px 0;list-style:none}
+html:root body .cu2 details summary::-webkit-details-marker{display:none}
+html:root body .cu2 details summary::after{content:" ↓";font-weight:700}html:root body .cu2 details[open] summary::after{content:" ↑"}
+html:root body .cu2>p{margin:0;font-size:14px;line-height:1.55;color:#24464b}
+html:root body .cu2 .cuC{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+html:root body .cu2 .cuC li{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:10px;background:#f1f7f6;font-size:13px;max-width:100%}
+html:root body .cu2 .cuC li .l{display:none}html:root body .cu2 .cuC li .ic{width:15px;height:15px;color:#0a7d78;flex:none}
+html:root body .cu2 .cuC li .v{overflow:hidden;text-overflow:ellipsis}
+html:root body .cu2 .cuMore .dsrV dl{margin:4px 0 0;display:grid;gap:6px}
+html:root body .cu2 .cuMore .dsrV dt{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#4d6f74}
+html:root body .cu2 .cuMore .dsrV dd{margin:0;font-size:14px;line-height:1.5}
+html:root body .cu2 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+html:root body .cu2 .links a{padding:7px 12px;border-radius:12px;border:1px solid #cfe3df;font-size:13px;font-weight:600;text-decoration:none;color:#0b3b43;background:#fff}
+html:root body .cu2 .links a:first-child{background:#0b3b43;color:#fff;border-color:#0b3b43}
+html:root body .cu2 .src{font-size:11px;color:#7a9599;margin:0}
+html:root body .cuTips ul{margin:6px 0 0;padding-left:18px;columns:2 320px;column-gap:28px}html:root body .cuTips li{margin:0 0 6px;font-size:14px;line-height:1.5;break-inside:avoid}
