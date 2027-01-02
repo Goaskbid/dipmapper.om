@@ -60,9 +60,9 @@
 - [ ] swim__kuntsevo
 - [x] swim__yasenevo  (verified, 25.0)
 - [ ] swim__salvador
-- [ ] swim__potsdam
+- [x] swim__potsdam  (verified, 25.0)
 - [ ] swim__algeciras
-- [ ] swim__oakland
+- [x] swim__oakland  (verified, 25.0)
 - [ ] swim__khimki
 - [ ] swim__linz
 - [ ] swim__varna
@@ -296,9 +296,9 @@
 - [x] pick-snorkel-vatui  (verified, 25.0)
 - [x] pick-whale-juneau  (verified, 25.0)
 - [x] pick-whale-maui  (verified, 25.0)
-- [x] pick-whale-puerto-piramides  (verified)
+- [x] pick-whale-puerto-piramides  (verified, 25.0)
 - [x] pick-whale-san-ignacio  (verified, 25.0)
-- [x] pick-dive-addu  (verified)
+- [x] pick-dive-addu  (verified, 25.0)
 - [x] pick-dive-aliwal  (verified, 25.0)
 - [x] pick-dive-ishigaki  (verified)
 - [x] pick-dive-north-male  (verified)
