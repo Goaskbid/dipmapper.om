@@ -80,9 +80,9 @@
 - [x] swim__bremen  (verified, 25.0)
 - [x] swim__telde  (verified, 25.0)
 - [x] swim__mytishchi  (verified, 25.0)
-- [ ] swim__copenhagen
+- [x] swim__copenhagen  (verified, 25.0)
 - [ ] swim__almeria
-- [ ] swim__guayaquil
+- [x] swim__guayaquil  (verified, 25.0)
 - [ ] swim__a-coruna
 - [ ] swim__sevastopol
 - [ ] swim__guarapari
@@ -316,9 +316,9 @@
 - [x] pick-beach-camps-bay  (verified, 25.0)
 - [x] pick-beach-clifton-fourth  (verified, 25.0)
 - [x] pick-beach-conchal  (verified, 25.0)
-- [x] pick-beach-temae  (verified)
+- [x] pick-beach-temae  (verified, 25.0)
 - [x] pick-canoe-riri  (verified, 25.0)
-- [x] pick-cruise-brienz  (verified)
+- [x] pick-cruise-brienz  (verified, 25.0)
 - [x] pick-cruise-leman-chillon  (verified, 25.0)
 - [x] pick-cruise-thun  (verified)
 - [x] pick-dive-pescador  (verified, 25.0)
