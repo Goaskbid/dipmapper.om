@@ -92,9 +92,9 @@
 - [ ] swim__tropea
 - [x] swim__sao-paulo  (verified, 25.0)
 - [ ] swim__livorno-florence-pisa
-- [ ] swim__bordeaux
+- [x] swim__bordeaux  (verified, 25.0)
 - [ ] swim__vina-del-mar
-- [ ] swim__stockholm
+- [x] swim__stockholm  (verified, 25.0)
 - [ ] swim__bochum
 - [ ] swim__wollongong
 - [ ] swim__vila-velha
@@ -328,9 +328,9 @@
 - [x] pick-kayak-ladigue  (verified, 25.0)
 - [x] pick-kayak-stockholm  (verified, 25.0)
 - [x] pick-snorkel-coindemire  (verified, 25.0)
-- [x] pick-snorkel-daymaniyat  (verified)
+- [x] pick-snorkel-daymaniyat  (verified, 25.0)
 - [x] pick-snorkel-dry-tortugas  (verified, 25.0)
-- [x] pick-snorkel-fitzroy  (verified)
+- [x] pick-snorkel-fitzroy  (verified, 25.0)
 - [x] pick-snorkel-heron  (verified)
 - [x] pick-snorkel-kisite  (verified)
 - [x] pick-snorkel-lady-musgrave  (verified)
