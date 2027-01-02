@@ -2,6 +2,200 @@
 
 Each line is one card of the curated directory. Write `_tools/chapters/items/<id>.html` (rules in STANDARD.md, section "Card texts"), then mark the line [x]. Order: richest and most notable first.
 
+- [ ] w243778221 · The Secret Beach Bar & Kitchen · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w243778221
+- [ ] w265139457 · Lee Valley White Water Centre · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w265139457
+- [ ] n13992474583 · Canal Boat Day Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13992474583
+- [ ] n9690223948 · Henley River Boats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n9690223948
+- [ ] n13775833602 · Dewsbury and District Sea Cadets · kite-wind · GB · /curated/kite-wind/united-kingdom#o-n13775833602
+- [ ] w25168886 · Oxford Ice Rink · ice · GB · /curated/ice/united-kingdom#o-w25168886
+- [ ] w150320543 · Cowes Castle - Royal Yacht Squadron · sailing · GB · /curated/sailing/united-kingdom#o-w150320543
+- [ ] w179484796 · Weymouth and Portland National Sailing Academy · sailing · GB · /curated/sailing/united-kingdom#o-w179484796
+- [ ] w38445366 · Bedford Rowing Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w38445366
+- [ ] w376675965 · Jubilee Swimming Pool · pool · GB · /curated/pool/united-kingdom#o-w376675965
+- [ ] w23793778 · Jesus Green Lido · pool · GB · /curated/pool/united-kingdom#o-w23793778
+- [ ] n12729648427 · Water Babies · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n12729648427
+- [ ] n13708548040 · Chatham Maritime Watersports Centre · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13708548040
+- [ ] n9964050616 · GoBoat Birmingham · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n9964050616
+- [ ] w251477331 · Seals Boat trip · wildlife · GB · /curated/united-kingdom#o-w251477331
+- [ ] w720377710 · Crystal Palace Park Boats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w720377710
+- [ ] w970401683 · Cherwell Boathouse Punt Station · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w970401683
+- [ ] w1208130423 · Sheep's Green DBW · swim · GB · /curated/swim/united-kingdom#o-w1208130423
+- [ ] w112468838 · Debdale Outdoor Centre · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w112468838
+- [ ] n9913497777 · King George Sailing Club · kite-wind · GB · /curated/kite-wind/united-kingdom#o-n9913497777
+- [ ] w437130982 · Planet Ice · ice · GB · /curated/ice/united-kingdom#o-w437130982
+- [ ] w521505380 · Frouds Bridge Marina · marina · GB · /curated/marina/united-kingdom#o-w521505380
+- [ ] w798514866 · Jones Boatyard · marina · GB · /curated/marina/united-kingdom#o-w798514866
+- [ ] n13848992858 · Leeds Sailing & Activity Centre · sailing · GB · /curated/sailing/united-kingdom#o-n13848992858
+- [ ] w1475599554 · Weybridge Sailing and Recreational Boating Club · sailing · GB · /curated/sailing/united-kingdom#o-w1475599554
+- [ ] w1548486198 · Herts Young Mariners Base · sailing · GB · /curated/sailing/united-kingdom#o-w1548486198
+- [ ] w43631377 · Thames Young Mariners · sailing · GB · /curated/sailing/united-kingdom#o-w43631377
+- [ ] w1307997327 · Splash Port · waterpark · GB · /curated/waterpark/united-kingdom#o-w1307997327
+- [ ] w368988005 · Bosworth Water Park · waterpark · GB · /curated/waterpark/united-kingdom#o-w368988005
+- [ ] n1871533467 · London Corinthian Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-n1871533467
+- [ ] n2353568905 · Glide+Slide · sailing · GB · /curated/sailing/united-kingdom#o-n2353568905
+- [ ] n9244234939 · Antrim Boat Club · sailing · GB · /curated/sailing/united-kingdom#o-n9244234939
+- [ ] w1169719702 · Yealm Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w1169719702
+- [ ] w157160621 · Bognor Regis Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w157160621
+- [ ] w4343419 · Grimwith Reservoir · sailing · GB · /curated/sailing/united-kingdom#o-w4343419
+- [ ] w879832397 · Downs Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w879832397
+- [ ] w981283380 · Forth Cruising Club · sailing · GB · /curated/sailing/united-kingdom#o-w981283380
+- [ ] w65253656 · Coral Reef Waterworld · pool · GB · /curated/pool/united-kingdom#o-w65253656
+- [ ] w173587178 · Bristol South Swimming Pool · pool · GB · /curated/pool/united-kingdom#o-w173587178
+- [ ] w272949381 · Extreme Marine · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w272949381
+- [ ] n300572835 · Granta Moorings · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n300572835
+- [ ] w3986794 · Parkside Pools · pool · GB · /curated/pool/united-kingdom#o-w3986794
+- [ ] n5892977144 · Tower Hamlets Canoe Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-n5892977144
+- [ ] w608081192 · Heritage Canoes · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w608081192
+- [ ] w69071005 · Tollymore National Outdoor Centre · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w69071005
+- [ ] w720374725 · Beckenham Place Park Lake · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w720374725
+- [ ] n13013512053 · Somerset Boat Centre · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13013512053
+- [ ] n14077713814 · Tonbridge River Trips & Rowing Boat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n14077713814
+- [ ] n5408838880 · South West Herts Narrowboat Trust · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n5408838880
+- [ ] n9417547038 · GoBoat Rental · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n9417547038
+- [ ] w1333434742 · Wroxham Launch Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w1333434742
+- [ ] w223606873 · Redline Boats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w223606873
+- [ ] n12857361302 · Aquasport International · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n12857361302
+- [ ] n14355540890 · Scubaco · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n14355540890
+- [ ] n2382084685 · Dive Force Marine · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n2382084685
+- [ ] n5103611341 · Scuba Leeds · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n5103611341
+- [ ] n663869549 · UB-81 · wreck · GB · /curated/wreck/united-kingdom#o-n663869549
+- [ ] n663869624 · SMS Markgraf · wreck · GB · /curated/wreck/united-kingdom#o-n663869624
+- [ ] n663869630 · SMS Cöln · wreck · GB · /curated/wreck/united-kingdom#o-n663869630
+- [ ] n663869632 · SMS Kronprinz Wilhelm · wreck · GB · /curated/wreck/united-kingdom#o-n663869632
+- [ ] w1010355836 · Ocean View Diving · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w1010355836
+- [ ] w226319019 · Oxford Dive Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w226319019
+- [ ] w302330155 · Puffin Dive Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w302330155
+- [ ] w322931492 · Poole Diving · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w322931492
+- [ ] w352302786 · Ipswich Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w352302786
+- [ ] w367241838 · Capernwray Diving Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w367241838
+- [ ] w391877137 · Andark Lake Diving Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w391877137
+- [ ] w423437832 · Dive Dozzi · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w423437832
+- [ ] w116344675 · Twinwoods Adventure · surf · GB · /curated/united-kingdom#o-w116344675
+- [ ] w1135783213 · Deadmans Corner · swim · GB · /curated/swim/united-kingdom#o-w1135783213
+- [ ] w633949077 · Cardigan Bay Water Sports · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w633949077
+- [ ] w534132967 · Bristol Corinthian Yacht Club · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w534132967
+- [ ] w260330451 · Littleton Sailing Club · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w260330451
+- [ ] w195217941 · Burghfield Sailing Club · marina · GB · /curated/marina/united-kingdom#o-w195217941
+- [ ] w221056821 · Cookham Reach Sailing Club · marina · GB · /curated/marina/united-kingdom#o-w221056821
+- [ ] w375219096 · St. Neots Marina · marina · GB · /curated/marina/united-kingdom#o-w375219096
+- [ ] w521508310 · Thames & Kennet Marina · marina · GB · /curated/marina/united-kingdom#o-w521508310
+- [ ] n6543271483 · Royal Docks Watersports Centre · sailing · GB · /curated/sailing/united-kingdom#o-n6543271483
+- [ ] n246826137 · Splashdown Quaywest · waterpark · GB · /curated/waterpark/united-kingdom#o-n246826137
+- [ ] n5396239082 · New Forest Water Park · waterpark · GB · /curated/waterpark/united-kingdom#o-n5396239082
+- [ ] n5714232186 · Wakeboarding track · waterpark · GB · /curated/waterpark/united-kingdom#o-n5714232186
+- [ ] n7862727651 · Wet n Wild Oxford · waterpark · GB · /curated/waterpark/united-kingdom#o-n7862727651
+- [ ] n9434201310 · The Wave · waterpark · GB · /curated/waterpark/united-kingdom#o-n9434201310
+- [ ] w1311264972 · St Andrews Lakes Watersports · waterpark · GB · /curated/waterpark/united-kingdom#o-w1311264972
+- [ ] w147681660 · The Time Capsule Coatbridge · waterpark · GB · /curated/waterpark/united-kingdom#o-w147681660
+- [ ] w168970720 · Blue Lagoon · waterpark · GB · /curated/waterpark/united-kingdom#o-w168970720
+- [ ] w316691444 · Tinside Lido · waterpark · GB · /curated/waterpark/united-kingdom#o-w316691444
+- [ ] w454682440 · The Quomps Splash Park · waterpark · GB · /curated/waterpark/united-kingdom#o-w454682440
+- [ ] w49906099 · Waterworld · waterpark · GB · /curated/waterpark/united-kingdom#o-w49906099
+- [ ] w78134739 · Tropicana · waterpark · GB · /curated/waterpark/united-kingdom#o-w78134739
+- [ ] n7117348365 · Forfar Indoor Sports · ice · GB · /curated/ice/united-kingdom#o-n7117348365
+- [ ] n8258223518 · Curl Edinburgh · ice · GB · /curated/ice/united-kingdom#o-n8258223518
+- [ ] w132534502 · Alexandra Palace Ice Rink · ice · GB · /curated/ice/united-kingdom#o-w132534502
+- [ ] w24062794 · Murrayfield Ice Rink · ice · GB · /curated/ice/united-kingdom#o-w24062794
+- [ ] w39531090 · Dundee Ice Arena · ice · GB · /curated/ice/united-kingdom#o-w39531090
+- [ ] w396772409 · Fife Ice Arena · ice · GB · /curated/ice/united-kingdom#o-w396772409
+- [ ] w94454266 · Vindico Arena · ice · GB · /curated/ice/united-kingdom#o-w94454266
+- [ ] n10746920239 · Jumbles Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-n10746920239
+- [ ] n30588562 · Whitstable Sea Cadets · sailing · GB · /curated/sailing/united-kingdom#o-n30588562
+- [ ] n411009805 · Erith Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-n411009805
+- [ ] w104727552 · Cardiff Yacht Club Clubhouse · sailing · GB · /curated/sailing/united-kingdom#o-w104727552
+- [ ] w136844477 · Yarmouth Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w136844477
+- [ ] w1373081283 · Annandale Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w1373081283
+- [ ] w161865779 · Royal Corinthian Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w161865779
+- [ ] w167370290 · Tankerton Bay Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w167370290
+- [ ] w175920450 · Carsington Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w175920450
+- [ ] w193867287 · Marconi Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w193867287
+- [ ] w217162101 · Otley Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w217162101
+- [ ] w251587099 · Royal Gourock Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w251587099
+- [ ] w30854186 · Greenwich Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w30854186
+- [ ] w313299743 · Bexhill Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w313299743
+- [ ] w317408084 · Winsford Flash Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w317408084
+- [ ] w324898688 · Mumbles Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w324898688
+- [ ] w391583712 · Colne Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w391583712
+- [ ] w422405152 · Coquet Shorebase Trust · sailing · GB · /curated/sailing/united-kingdom#o-w422405152
+- [ ] w422405153 · Coquet Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w422405153
+- [ ] w498117042 · Quoile Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w498117042
+- [ ] w552469127 · Royal Windermere Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w552469127
+- [ ] w559514601 · Royal North of Ireland Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w559514601
+- [ ] w573662605 · Herne Bay Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w573662605
+- [ ] w925117238 · Up River Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w925117238
+- [ ] w92959682 · Langstone Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w92959682
+- [ ] n317265235 · The Little Green Boat Company - Marlow · ferry · GB · /curated/ferry/united-kingdom#o-n317265235
+- [ ] n973032448 · Harbour Inlet · ferry · GB · /curated/ferry/united-kingdom#o-n973032448
+- [ ] n7952518626 · The Little Green Boat Company - Staines · ferry · GB · /curated/ferry/united-kingdom#o-n7952518626
+- [ ] n11153679281 · Goodboats Day Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n11153679281
+- [ ] n12199682394 · Harbour Tours · ferry · GB · /curated/ferry/united-kingdom#o-n12199682394
+- [ ] w4575670 · Aqua Vale Swimming & Fitness Centre · pool · GB · /curated/pool/united-kingdom#o-w4575670
+- [ ] w35039418 · Wraysbury Dive Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w35039418
+- [ ] w136161988 · Reading Rowing Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w136161988
+- [ ] w139149866 · Reading Canoe Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w139149866
+- [ ] w220208977 · Adventure Dolphin Centre Pangbourne · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w220208977
+- [ ] w373884149 · Marlow Rowing Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w373884149
+- [ ] w615463055 · The Wyvern Shipping Company · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w615463055
+- [ ] w656700556 · Peterborough City Rowing Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w656700556
+- [ ] w13988443 · 1st & 3rd Trinity Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13988443
+- [ ] w13988468 · St. Catharine's College Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13988468
+- [ ] w13989043 · Goldie Boathouse (University of Cambridge Boat Club) · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13989043
+- [ ] w13989074 · Jesus College Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13989074
+- [ ] w13989400 · Trinity Hall Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13989400
+- [ ] w13989501 · Corpus Christi, Girton, Sidney Sussex and Wolfson College Boat Clubs · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13989501
+- [ ] w13990426 · Emmanuel Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13990426
+- [ ] w13990439 · Downing College Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13990439
+- [ ] w1359836567 · Newnham College Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w1359836567
+- [ ] n12831814557 · Loch Earn Wakeschool · wake · GB · /curated/wake/united-kingdom#o-n12831814557
+- [ ] n369036552 · Thorpe Lakes Watersports Resort · wake · GB · /curated/wake/united-kingdom#o-n369036552
+- [ ] r12129600 · Park Brook Amenity Lake · wake · GB · /curated/wake/united-kingdom#o-r12129600
+- [ ] w698565111 · Wakeup Docklands · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w698565111
+- [ ] n11408597079 · The River Wye Activity Centre · paddle-row · GB · /curated/paddle-row/united-kingdom#o-n11408597079
+- [ ] n2460192968 · Hunstanton Kayaks · paddle-row · GB · /curated/paddle-row/united-kingdom#o-n2460192968
+- [ ] n311181637 · Maidstone Canoe Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-n311181637
+- [ ] w185367853 · Abernethy Outdoor Centre · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w185367853
+- [ ] w379167163 · CBK's Adventure Co · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w379167163
+- [ ] w409281569 · Laburnum Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w409281569
+- [ ] w72991185 · Teesside White Water Course · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w72991185
+- [ ] n10900305948 · Kings Ransom · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n10900305948
+- [ ] n13043821282 · Weardale Watersports · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13043821282
+- [ ] n13104102949 · Roy's Hut · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13104102949
+- [ ] n13427697893 · Lancaster Canal Cruises · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13427697893
+- [ ] n2925807039 · Moo Canoes · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n2925807039
+- [ ] n2963054601 · Galleon Marine · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n2963054601
+- [ ] n3729889560 · Boat Hut · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n3729889560
+- [ ] n4246737536 · Watersports at Low Wood Bay · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n4246737536
+- [ ] n4502644483 · Faeryland Boat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n4502644483
+- [ ] n6583870049 · Road House Narrowboats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n6583870049
+- [ ] n704415277 · Magdalen Bridge Boat House · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n704415277
+- [ ] n7795199185 · Caley Cruises · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n7795199185
+- [ ] w1091727744 · Oulton Broad Day Boats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w1091727744
+- [ ] w265460894 · Hollowponds Rowboat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w265460894
+- [ ] w293240558 · Wareham Boat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w293240558
+- [ ] w48552954 · The Leam Boat Centre · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w48552954
+- [ ] w500381661 · Country Craft Narrowboats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w500381661
+- [ ] w502924374 · Lee Valley Canoe Cycle · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w502924374
+- [ ] w513617357 · Whitchurch Marina · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w513617357
+- [ ] w638512883 · Canoe Safari · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w638512883
+- [ ] n12788654943 · Surrey Dive Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n12788654943
+- [ ] n12828508914 · The Lake · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n12828508914
+- [ ] n12984346279 · Fins Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n12984346279
+- [ ] n3921975940 · County Sports Hagley · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n3921975940
+- [ ] n4373597312 · Deep Blue Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n4373597312
+- [ ] n4841208045 · Scuba Tech · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n4841208045
+- [ ] n5842194443 · DiverCity SCUBA · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n5842194443
+- [ ] n6970139138 · Simply Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n6970139138
+- [ ] w1219779272 · London School of Diving · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w1219779272
+- [ ] w132696836 · Christal Seas Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w132696836
+- [ ] w1376766483 · Diving Unlimited · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w1376766483
+- [ ] w436358207 · M.A.D. · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w436358207
+- [ ] w475500087 · Seaways Diving · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w475500087
+- [ ] w475501339 · Dive Newquay · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w475501339
+- [ ] w530569155 · Mike's Dive Store · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w530569155
+- [ ] w849037886 · Wake2o · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w849037886
+- [ ] w984855253 · Viewpoint Diving Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w984855253
+- [ ] w111954935 · Brogborough Board Sailing Club · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w111954935
+- [ ] w1355421413 · South Lake Waterpark · swim · GB · /curated/swim/united-kingdom#o-w1355421413
 - [x] n4074813888 · Swan Boats · boat-rental · US · /curated/boat-rental/united-states#o-n4074813888
 - [x] w729417201 · Playa La Punta · surf · VE · /curated/surf/venezuela#o-w729417201
 - [ ] w729417206 · Playa Punta Los Caracas · swim · VE · /curated/swim/venezuela#o-w729417206
@@ -1370,8 +1564,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11415199806 · Activité Canoë · paddle-row · FR · /curated/paddle-row/france#o-n11415199806
 - [ ] n8281714880 · Die Zugvögel - Büro · boat-rental · DE · /curated/boat-rental/germany#o-n8281714880
 - [ ] w191501673 · Kanu-Gemeinschaft List e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w191501673
-- [ ] w243778221 · The Secret Beach Bar & Kitchen · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w243778221
-- [ ] w265139457 · Lee Valley White Water Centre · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w265139457
 - [ ] w299038198 · Loire Kayak · paddle-row · FR · /curated/paddle-row/france#o-w299038198
 - [ ] w65401288 · Le Canophile · boat-rental · FR · /curated/boat-rental/france#o-w65401288
 - [x] w727278467 · DJH Lahntal-Jugendherberge · paddle-row · DE · /curated/paddle-row/germany#o-w727278467
@@ -1391,7 +1583,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] n12864742991 · Möja Outdoor · boat-rental · SE · /curated/boat-rental/sweden#o-n12864742991
 - [ ] n12869385902 · Leine-Erlebnis Kanutouristik · boat-rental · DE · /curated/boat-rental/germany#o-n12869385902
 - [ ] n13507752030 · ELJA_CZARTER_JACHTÓW · boat-rental · PL · /curated/boat-rental/poland#o-n13507752030
-- [ ] n13992474583 · Canal Boat Day Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13992474583
 - [x] n14067829420 · Green Kanu · boat-rental · DE · /curated/boat-rental/germany#o-n14067829420
 - [ ] n14499938042 · FunFloat LLC · boat-rental · US · /curated/boat-rental/united-states#o-n14499938042
 - [ ] n1671402588 · Bootsvermietung · boat-rental · DE · /curated/boat-rental/germany#o-n1671402588
@@ -1407,7 +1598,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9158753274 · Jachty Mazury · boat-rental · PL · /curated/boat-rental/poland#o-n9158753274
 - [ ] n9511206533 · Laivu noma trolli.lv · boat-rental · LV · /curated/boat-rental/latvia#o-n9511206533
 - [x] n9549250294 · Aegean Sea Cruises · boat-rental · GR · /curated/boat-rental/greece#o-n9549250294
-- [ ] n9690223948 · Henley River Boats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n9690223948
 - [ ] w128269035 · Surfschule Bodensee · boat-rental · DE · /curated/boat-rental/germany#o-w128269035
 - [ ] w1385588405 · Kayakomat Stockholms Skärgård Ornö · boat-rental · SE · /curated/boat-rental/sweden#o-w1385588405
 - [ ] w1593561275 · Blue Waves Jetski Rentals · boat-rental · US · /curated/boat-rental/united-states#o-w1593561275
@@ -2101,7 +2291,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w337879087 · Мінск-Арэна · ice · BY · /curated/ice/belarus#o-w337879087
 - [ ] w391059856 · Ледовый каток · ice · BY · /curated/ice/belarus#o-w391059856
 - [ ] w444237520 · どうぎんカーリングスタジアム · ice · JP · /curated/ice/japan#o-w444237520
-- [ ] n13775833602 · Dewsbury and District Sea Cadets · kite-wind · GB · /curated/kite-wind/united-kingdom#o-n13775833602
 - [x] n6705122813 · Wassersport Grömitz · kite-wind · DE · /curated/kite-wind/germany#o-n6705122813
 - [ ] w800294767 · 悠久山プール · pool · JP · /curated/pool/japan#o-w800294767
 - [ ] n7136786720 · Club Náutico Puente de Hierro · marina · ES · /curated/marina/spain#o-n7136786720
@@ -3020,7 +3209,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w216513059 · Calumet Colosseum · ice · US · /curated/ice/united-states#o-w216513059
 - [ ] w23790523 · Volvo sporta centrs · ice · LV · /curated/ice/latvia#o-w23790523
 - [ ] w24226862 · Viljandi Jäähall · ice · EE · /curated/ice/estonia#o-w24226862
-- [ ] w25168886 · Oxford Ice Rink · ice · GB · /curated/ice/united-kingdom#o-w25168886
 - [ ] w25486006 · Eissporthalle Essen-West · ice · DE · /curated/ice/germany#o-w25486006
 - [ ] w268414810 · Nivalan Jäähalli · ice · FI · /curated/ice/finland#o-w268414810
 - [ ] w29642892 · Emmons Horrigan O'Neil Memorial Rink · ice · US · /curated/ice/united-states#o-w29642892
@@ -3056,11 +3244,9 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4952286326 · Centre Municipal de Vela de Barcelona · sailing · ES · /curated/sailing/spain#o-n4952286326
 - [x] w1071032830 · Hannoverscher Yacht-Club · sailing · DE · /curated/sailing/germany#o-w1071032830
 - [ ] w120278520 · Club Nàutic Salou · sailing · ES · /curated/sailing/spain#o-w120278520
-- [ ] w150320543 · Cowes Castle - Royal Yacht Squadron · sailing · GB · /curated/sailing/united-kingdom#o-w150320543
 - [ ] w1554883615 · Reial Club Nàutic de Barcelona · sailing · ES · /curated/sailing/spain#o-w1554883615
 - [x] w1554883625 · Reial Club Marítim de Barcelona · sailing · ES · /curated/sailing/spain#o-w1554883625
 - [ ] w164731682 · EFKV - Essener Fahrtensegler- und Kanuverein · sailing · DE · /curated/sailing/germany#o-w164731682
-- [ ] w179484796 · Weymouth and Portland National Sailing Academy · sailing · GB · /curated/sailing/united-kingdom#o-w179484796
 - [ ] w362719188 · Segelverein Neubrandenburg e.V. · sailing · DE · /curated/sailing/germany#o-w362719188
 - [ ] w362719189 · Segeln und Rudern im PSV 90 Neubrandenburg e.V. · sailing · DE · /curated/sailing/germany#o-w362719189
 - [ ] w435515727 · Fűke Yacht · sailing · HU · /curated/sailing/hungary#o-w435515727
@@ -3245,8 +3431,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w917603445 · Piscine de Crisnée · pool · BE · /curated/pool/belgium#o-w917603445
 - [ ] w941915623 · Piscine de Haccourt · pool · BE · /curated/pool/belgium#o-w941915623
 - [ ] w968842726 · Zwembad Lago Bloesembad · pool · BE · /curated/pool/belgium#o-w968842726
-- [ ] w38445366 · Bedford Rowing Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w38445366
-- [ ] w376675965 · Jubilee Swimming Pool · pool · GB · /curated/pool/united-kingdom#o-w376675965
 - [ ] n6859300554 · Суши маке · fish-food · RU · /curated/fish-food/russia#o-n6859300554
 - [ ] n9572946306 · Суши love · fish-food · RU · /curated/fish-food/russia#o-n9572946306
 - [ ] n14221239001 · Токита · fish-food · RU · /curated/fish-food/russia#o-n14221239001
@@ -3318,7 +3502,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n8682201182 · Zwembad Brigitte Becue · pool · BE · /curated/pool/belgium#o-n8682201182
 - [ ] n8880738143 · Dive Factory · dive-centre · BE · /curated/dive-centre/belgium#o-n8880738143
 - [ ] n11086821315 · Minerva Boat Company · boat-rental · BE · /curated/boat-rental/belgium#o-n11086821315
-- [ ] w23793778 · Jesus Green Lido · pool · GB · /curated/pool/united-kingdom#o-w23793778
 - [ ] w49138144 · Zwem.com · pool · BE · /curated/pool/belgium#o-w49138144
 - [~] w83253275 · De Amfoor · pool · BE · /curated/pool/belgium#o-w83253275
 - [ ] w89488226 · Piscine Communale de Jambes · pool · BE · /curated/pool/belgium#o-w89488226
@@ -3689,7 +3872,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12360091450 · Aventure Nautique · boat-rental · FR · /curated/boat-rental/france#o-n12360091450
 - [ ] n12584698576 · BED & BOAT - Mythos  by Il Gambero Rosso · boat-rental · IT · /curated/boat-rental/italy#o-n12584698576
 - [x] n12691001542 · Weeki Wachee Airboat Rides · boat-rental · US · /curated/boat-rental/united-states#o-n12691001542
-- [ ] n12729648427 · Water Babies · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n12729648427
 - [ ] n12776313398 · Noleggio Trillocco · boat-rental · IT · /curated/boat-rental/italy#o-n12776313398
 - [ ] n12797265787 · Tolù Noleggio & Vendita Gommoni · boat-rental · IT · /curated/boat-rental/italy#o-n12797265787
 - [ ] n12810153394 · Depo-Z kajak, kenu, bicikli kölcsönző · boat-rental · HU · /curated/boat-rental/hungary#o-n12810153394
@@ -3706,7 +3888,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13377862143 · Kajaki Dłusk | Pyzdry | Spływy kajakowe Warta i Prosna · boat-rental · PL · /curated/boat-rental/poland#o-n13377862143
 - [ ] n1346009714 · Tretbootverleih · boat-rental · DE · /curated/boat-rental/germany#o-n1346009714
 - [ ] n13574448838 · Ballard Kayak and Paddleboard · boat-rental · US · /curated/boat-rental/united-states#o-n13574448838
-- [ ] n13708548040 · Chatham Maritime Watersports Centre · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13708548040
 - [ ] n13710489125 · Knot Working · boat-rental · US · /curated/boat-rental/united-states#o-n13710489125
 - [ ] n13720858684 · Peake Private Charters and Watersports · boat-rental · US · /curated/boat-rental/united-states#o-n13720858684
 - [ ] n13729116239 · Houseboat Zaindari Palace · boat-rental · IN · /curated/boat-rental/india#o-n13729116239
@@ -3769,7 +3950,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9748789123 · Premier Powersports & Marine · boat-rental · US · /curated/boat-rental/united-states#o-n9748789123
 - [ ] n9855778654 · KAYAKOMAT Stockholm Gröndal · boat-rental · SE · /curated/boat-rental/sweden#o-n9855778654
 - [x] n9910668472 · Bobby's Kayak · boat-rental · US · /curated/boat-rental/united-states#o-n9910668472
-- [ ] n9964050616 · GoBoat Birmingham · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n9964050616
 - [ ] r13610596 · Barcheria · boat-rental · IT · /curated/boat-rental/italy#o-r13610596
 - [ ] r18823492 · Optimistic Boat Charters · boat-rental · US · /curated/boat-rental/united-states#o-r18823492
 - [x] w1062353868 · Black Hill Boats · boat-rental · US · /curated/boat-rental/united-states#o-w1062353868
@@ -3783,7 +3963,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w171666144 · Campingplatz mit Wassersport und Bootsverleih / Gröninger Bode Bootsverleih · boat-rental · DE · /curated/boat-rental/germany#o-w171666144
 - [ ] w184972859 · Wingra Boats · boat-rental · US · /curated/boat-rental/united-states#o-w184972859
 - [x] w229605231 · Aktiv Skärgård Utö · boat-rental · SE · /curated/boat-rental/sweden#o-w229605231
-- [ ] w251477331 · Seals Boat trip · wildlife · GB · /curated/united-kingdom#o-w251477331
 - [ ] w274808248 · Bateau Promenade · boat-rental · FR · /curated/boat-rental/france#o-w274808248
 - [ ] w291397839 · Yarkoe Country Club · boat-rental · RU · /curated/boat-rental/russia#o-w291397839
 - [x] w294768230 · OS Kanu · boat-rental · DE · /curated/boat-rental/germany#o-w294768230
@@ -3801,12 +3980,10 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w585706601 · EpicSUP · boat-rental · US · /curated/boat-rental/united-states#o-w585706601
 - [ ] w604065724 · Blackwater Outfitters · boat-rental · US · /curated/boat-rental/united-states#o-w604065724
 - [x] w700668486 · Base canoë kayak de Ruffec Rejallant · boat-rental · FR · /curated/boat-rental/france#o-w700668486
-- [ ] w720377710 · Crystal Palace Park Boats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w720377710
 - [ ] w736476253 · Islehopping Boat Tour Island Hopping · boat-rental · PH · /curated/boat-rental/philippines#o-w736476253
 - [ ] w75725217 · Location Canoë Kayak · boat-rental · FR · /curated/boat-rental/france#o-w75725217
 - [ ] w870504162 · Der Bootsverleih · boat-rental · DE · /curated/boat-rental/germany#o-w870504162
 - [ ] w914184427 · Aloha · boat-rental · DE · /curated/boat-rental/germany#o-w914184427
-- [ ] w970401683 · Cherwell Boathouse Punt Station · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w970401683
 - [ ] w978802608 · AS-TOUR – Kajaki Czarna Hańcza i Rospuda. · boat-rental · PL · /curated/boat-rental/poland#o-w978802608
 - [ ] n2417779397 · Sukayu Onsen (酸ヶ湯) · thermal · JP · /curated/thermal/japan#o-n2417779397
 - [ ] n7776300769 · Badeanlage Steinrad · pool · CH · /curated/pool/switzerland#o-n7776300769
@@ -4803,7 +4980,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7608898825 · Freestyle Shop Waterloo · surf · BE · /curated/surf/belgium#o-n7608898825
 - [ ] n9666926535 · Beluga Swimming Club · swim · BE · /curated/swim/belgium#o-n9666926535
 - [ ] w493097391 · Zwembad Strop · swim · BE · /curated/swim/belgium#o-w493097391
-- [ ] w1208130423 · Sheep's Green DBW · swim · GB · /curated/swim/united-kingdom#o-w1208130423
 - [~] n2607430201 · Яхтклуб · marina · RU · /curated/marina/russia#o-n2607430201
 - [ ] n4096781071 · Orang pizza&rolls · fish-food · RU · /curated/fish-food/russia#o-n4096781071
 - [ ] n10697378441 · Boroda family · fish-food · RU · /curated/fish-food/russia#o-n10697378441
@@ -5372,7 +5548,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14365629764 · 100% Surf · kite-wind · DE · /curated/kite-wind/germany#o-n14365629764
 - [ ] n3921516152 · Bend Whitewater Park · surf · US · /curated/surf/united-states#o-n3921516152
 - [ ] n5547055221 · Viharsarok · surf · HU · /curated/hungary#o-n5547055221
-- [ ] w112468838 · Debdale Outdoor Centre · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w112468838
 - [ ] w1164631771 · Wasser- und Sport-Zentrum Hermannswerder · kite-wind · DE · /curated/kite-wind/germany#o-w1164631771
 - [ ] w1561055644 · Circolo Nautico di Volano (CNV) · kite-wind · IT · /curated/kite-wind/italy#o-w1561055644
 - [ ] n10125148621 · Banya Wellness Spa Center · thermal · ME · /curated/montenegro#o-n10125148621
@@ -5503,7 +5678,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14457251272 · Artu­kaisten jäähalli · ice · FI · /curated/ice/finland#o-n14457251272
 - [ ] w627937386 · ダイナックス沼ノ端アイスアリーナ · ice · JP · /curated/ice/japan#o-w627937386
 - [ ] n2874466731 · Wetwind Wassersportschule · surf · DE · /curated/surf/germany#o-n2874466731
-- [ ] n9913497777 · King George Sailing Club · kite-wind · GB · /curated/kite-wind/united-kingdom#o-n9913497777
 - [x] w1065266459 · Wassersportcenter Heiligenhafen · kite-wind · DE · /curated/kite-wind/germany#o-w1065266459
 - [ ] w188356604 · WindFoil WindSurf Meyzieu · kite-wind · FR · /curated/kite-wind/france#o-w188356604
 - [ ] w1353043560 · Sunrise royal beach · swim · EG · /curated/swim/egypt#o-w1353043560
@@ -5639,9 +5813,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w667954583 · LAGO Eupen Wetzlarbad · waterpark · BE · /curated/waterpark/belgium#o-w667954583
 - [ ] w672838932 · Der Eisschuppen · ice · DE · /curated/ice/germany#o-w672838932
 - [ ] w1263812866 · Sesekebad · waterpark · DE · /curated/waterpark/germany-6#o-w1263812866
-- [ ] w437130982 · Planet Ice · ice · GB · /curated/ice/united-kingdom#o-w437130982
-- [ ] w521505380 · Frouds Bridge Marina · marina · GB · /curated/marina/united-kingdom#o-w521505380
-- [ ] w798514866 · Jones Boatyard · marina · GB · /curated/marina/united-kingdom#o-w798514866
 - [ ] w176749452 · Merritt Curling Centre · ice · CA · /curated/ice/canada-3#o-w176749452
 - [ ] w41127196 · Бассейн Обь · pool · RU · /curated/pool/russia#o-w41127196
 - [x] n13062533501 · Bearspaw Marina · marina · CA · /curated/marina/canada#o-n13062533501
@@ -6077,11 +6248,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w446880241 · Hotel Dos Playas Faranda · water-stay · MX · /curated/water-stay/mexico#o-w446880241
 - [ ] w239708186 · Park Hyatt Abu Dhabi · water-stay · AE · /curated/water-stay/united-arab-emirates#o-w239708186
 - [ ] w747470203 · Grand Sirenis San Andrés · water-stay · CO · /curated/water-stay/colombia#o-w747470203
-- [ ] n13848992858 · Leeds Sailing & Activity Centre · sailing · GB · /curated/sailing/united-kingdom#o-n13848992858
 - [x] n6773182808 · Association de Sports de Plein Air en Guyane · sailing · GF · /curated/sailing/french-guiana#o-n6773182808
-- [ ] w1475599554 · Weybridge Sailing and Recreational Boating Club · sailing · GB · /curated/sailing/united-kingdom#o-w1475599554
-- [ ] w1548486198 · Herts Young Mariners Base · sailing · GB · /curated/sailing/united-kingdom#o-w1548486198
-- [ ] w43631377 · Thames Young Mariners · sailing · GB · /curated/sailing/united-kingdom#o-w43631377
 - [ ] w92520678 · École de voile Port Nord · sailing · FR · /curated/sailing/france#o-w92520678
 - [ ] n14184532894 · Phu Quoc Yacht -Яхты на Фукуоке · boat-rental · VN · /curated/boat-rental/vietnam#o-n14184532894
 - [ ] n2337820123 · 石神井公園ボート場 · boat-rental · JP · /curated/boat-rental/japan#o-n2337820123
@@ -6247,7 +6414,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w128732290 · Aqua Mundo · waterpark · DE · /curated/waterpark/germany-4#o-w128732290
 - [ ] w1295586017 · Splash House · waterpark · US · /curated/waterpark/united-states#o-w1295586017
 - [x] w1306395562 · Subtropical Swimming Paradise · waterpark · GB · /curated/waterpark/united-kingdom#o-w1306395562
-- [ ] w1307997327 · Splash Port · waterpark · GB · /curated/waterpark/united-kingdom#o-w1307997327
 - [ ] w1316588390 · Solebad · waterpark · DE · /curated/waterpark/germany-6#o-w1316588390
 - [ ] w1321543979 · Asheville JCC Member Pool · waterpark · US · /curated/waterpark/united-states#o-w1321543979
 - [ ] w132220560 · Freizeitbad Gemünden · waterpark · DE · /curated/waterpark/germany-5#o-w132220560
@@ -6472,7 +6638,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w36367150 · Ludwig-Bender-Bad · waterpark · DE · /curated/waterpark/germany-6#o-w36367150
 - [x] w367963448 · Weidener Thermenwelt · waterpark · DE · /curated/waterpark/germany-7#o-w367963448
 - [ ] w368060036 · Freibad Bruckmühl · waterpark · DE · /curated/waterpark/germany-5#o-w368060036
-- [ ] w368988005 · Bosworth Water Park · waterpark · GB · /curated/waterpark/united-kingdom#o-w368988005
 - [ ] w369391072 · Hallenbad · waterpark · DE · /curated/waterpark/germany-6#o-w369391072
 - [ ] w37078319 · Naturerlebnisbad Bingen · waterpark · DE · /curated/waterpark/germany-6#o-w37078319
 - [ ] w372541554 · Aquaboggan Water Park · waterpark · US · /curated/waterpark/united-states#o-w372541554
@@ -6816,8 +6981,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14132398023 · UKS Żeglarz Wrocław · sailing · PL · /curated/sailing/poland#o-n14132398023
 - [ ] n1567279753 · ASV Aachen · sailing · DE · /curated/sailing/germany#o-n1567279753
 - [ ] n1826991851 · Centre Municipal de Vela · sailing · ES · /curated/sailing/spain#o-n1826991851
-- [ ] n1871533467 · London Corinthian Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-n1871533467
-- [ ] n2353568905 · Glide+Slide · sailing · GB · /curated/sailing/united-kingdom#o-n2353568905
 - [ ] n3012966896 · Zeilvereniging De Lek · sailing · NL · /curated/sailing/netherlands#o-n3012966896
 - [ ] n451028341 · Segelschule Marx · sailing · DE · /curated/sailing/germany#o-n451028341
 - [x] n4854205568 · Exe Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-n4854205568
@@ -6827,17 +6990,14 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7858678870 · Jacht Klub Wielkopolski · sailing · PL · /curated/sailing/poland#o-n7858678870
 - [ ] n8781109349 · Pärnu Jahtklubi · sailing · EE · /curated/estonia#o-n8781109349
 - [ ] n9033447082 · Associação Náutica do Seixal · sailing · PT · /curated/sailing/portugal#o-n9033447082
-- [ ] n9244234939 · Antrim Boat Club · sailing · GB · /curated/sailing/united-kingdom#o-n9244234939
 - [ ] n9673957057 · Jenaer Ruder- und Seesportverein e.V. · sailing · DE · /curated/sailing/germany#o-n9673957057
 - [ ] w112664472 · Akademischer Seglerverein zu Greifswald · sailing · DE · /curated/sailing/germany#o-w112664472
-- [ ] w1169719702 · Yealm Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w1169719702
 - [ ] w1185671808 · Clube Marítimo de Desportos · sailing · MZ · /curated/mozambique#o-w1185671808
 - [ ] w119556716 · Segel- und Yachtschule Bergstraße · sailing · DE · /curated/sailing/germany#o-w119556716
 - [ ] w1215801381 · Club Nàutic Bétulo · sailing · ES · /curated/sailing/spain#o-w1215801381
 - [x] w1284836348 · Salomaja · sailing · FI · /curated/sailing/finland#o-w1284836348
 - [ ] w1468504374 · Cap Béar Voile - école de croisière · sailing · FR · /curated/sailing/france#o-w1468504374
 - [ ] w1528435644 · Centro Velico Città di Riccione · sailing · IT · /curated/sailing/italy#o-w1528435644
-- [ ] w157160621 · Bognor Regis Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w157160621
 - [ ] w191548222 · Centre Nautique du Cap d'Agde · sailing · FR · /curated/sailing/france#o-w191548222
 - [ ] w218624203 · Segelgemeinschaft Erlangen e.V. · sailing · DE · /curated/sailing/germany#o-w218624203
 - [ ] w236400113 · SMCÜ · sailing · DE · /curated/sailing/germany#o-w236400113
@@ -6845,13 +7005,10 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w340128216 · Cap au large · sailing · FR · /curated/sailing/france#o-w340128216
 - [ ] w35014278 · Międzyszkolny Ośrodek Sportowy nr 2 · sailing · PL · /curated/sailing/poland#o-w35014278
 - [ ] w367829423 · Segelcamp Camp 24/7 · sailing · DE · /curated/sailing/germany#o-w367829423
-- [ ] w4343419 · Grimwith Reservoir · sailing · GB · /curated/sailing/united-kingdom#o-w4343419
 - [ ] w48436583 · Bautzener Segelclub · sailing · DE · /curated/sailing/germany#o-w48436583
 - [ ] w70260539 · National Yacht Club · sailing · IE · /curated/sailing/ireland#o-w70260539
 - [x] w715882334 · Segelclub Hersbruck · sailing · DE · /curated/sailing/germany#o-w715882334
 - [ ] w87730948 · SGU Segler-Gemeinschaft Utting e.V. · sailing · DE · /curated/sailing/germany#o-w87730948
-- [ ] w879832397 · Downs Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w879832397
-- [ ] w981283380 · Forth Cruising Club · sailing · GB · /curated/sailing/united-kingdom#o-w981283380
 - [ ] w99884178 · Segelclub Hansa Münster e.V. · sailing · DE · /curated/sailing/germany#o-w99884178
 - [ ] n1791347938 · かっぱ寿司 · fish-food · JP · /curated/fish-food/japan#o-n1791347938
 - [ ] n2039129551 · スシロー · fish-food · JP · /curated/fish-food/japan#o-n2039129551
@@ -7343,9 +7500,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12032936546 · Суши сет · fish-food · RU · /curated/fish-food/russia-2#o-n12032936546
 - [ ] n12032936547 · Суши сет · fish-food · RU · /curated/fish-food/russia-2#o-n12032936547
 - [ ] n12032936548 · Суши сет · fish-food · RU · /curated/fish-food/russia-2#o-n12032936548
-- [ ] w65253656 · Coral Reef Waterworld · pool · GB · /curated/pool/united-kingdom#o-w65253656
-- [ ] w173587178 · Bristol South Swimming Pool · pool · GB · /curated/pool/united-kingdom#o-w173587178
-- [ ] w272949381 · Extreme Marine · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w272949381
 - [ ] r2476961 · Зеленый пляж · swim · RU · /curated/swim/russia#o-r2476961
 - [ ] w547697161 · Пляж · swim · BY · /curated/swim/belarus#o-w547697161
 - [ ] n12971880107 · Surfit Stand Up Paddle · boat-rental · CA · /curated/boat-rental/canada#o-n12971880107
@@ -7487,7 +7641,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w807909785 · Badeschiff · pool · DE · /curated/pool/germany#o-w807909785
 - [ ] w1286142416 · Strandbad Mellensee · pool · DE · /curated/pool/germany#o-w1286142416
 - [ ] n97483364 · De Druppelteen · pool · BE · /curated/pool/belgium#o-n97483364
-- [ ] n300572835 · Granta Moorings · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n300572835
 - [ ] n356443330 · Sportoase Putkapel · pool · BE · /curated/pool/belgium#o-n356443330
 - [ ] n2405983920 · Westeroever · ferry · BE · /curated/ferry/belgium#o-n2405983920
 - [ ] n2405993833 · Oosteroever · ferry · BE · /curated/ferry/belgium#o-n2405993833
@@ -7503,7 +7656,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12816606790 · DoXup · shop · BE · /curated/shop/belgium#o-n12816606790
 - [ ] n13119996820 · Boottochten Stael · ferry · BE · /curated/ferry/belgium#o-n13119996820
 - [ ] r6712788 · Wezenberg · pool · BE · /curated/pool/belgium#o-r6712788
-- [ ] w3986794 · Parkside Pools · pool · GB · /curated/pool/united-kingdom#o-w3986794
 - [ ] w27694837 · Nereus · pool · BE · /curated/pool/belgium#o-w27694837
 - [ ] w89749004 · Zwembad Ter Wallen · pool · BE · /curated/pool/belgium#o-w89749004
 - [~] w94347928 · Maanhoevebad · pool · BE · /curated/pool/belgium#o-w94347928
@@ -8092,7 +8244,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5039613736 · Riesaer Wassersportverein · paddle-row · DE · /curated/paddle-row/germany#o-n5039613736
 - [ ] n5048105770 · Centro Canoa e Rafting "Le Marmore" · paddle-row · IT · /curated/paddle-row/italy#o-n5048105770
 - [ ] n5206635514 · Vodácký Ráj · paddle-row · CZ · /curated/paddle-row/czechia#o-n5206635514
-- [ ] n5892977144 · Tower Hamlets Canoe Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-n5892977144
 - [ ] n6380838261 · SV Vaulx-en-Velin Canoë Kayak Pirogue · paddle-row · FR · /curated/paddle-row/france#o-n6380838261
 - [ ] n6433868086 · Vízi Vándor Táborhely · paddle-row · AT · /curated/paddle-row/austria#o-n6433868086
 - [ ] n6793749833 · Kanu-Hecht · boat-rental · DE · /curated/boat-rental/germany-2#o-n6793749833
@@ -8141,11 +8292,8 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w559425737 · Kanu-Club Klingenberg · paddle-row · DE · /curated/paddle-row/germany#o-w559425737
 - [ ] w59406689 · Celler Kanu Wanderer · paddle-row · DE · /curated/paddle-row/germany#o-w59406689
 - [ ] w598645734 · Gadermann · paddle-row · DE · /curated/paddle-row/germany#o-w598645734
-- [ ] w608081192 · Heritage Canoes · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w608081192
 - [ ] w66347557 · Washington Canoe Club · paddle-row · US · /curated/paddle-row/united-states#o-w66347557
-- [ ] w69071005 · Tollymore National Outdoor Centre · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w69071005
 - [ ] w709576649 · Kanotcentralen i Olofström · boat-rental · SE · /curated/boat-rental/sweden#o-w709576649
-- [ ] w720374725 · Beckenham Place Park Lake · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w720374725
 - [ ] w766865925 · Base de canoe-kayak · paddle-row · FR · /curated/paddle-row/france#o-w766865925
 - [ ] w85036449 · US Métro · paddle-row · FR · /curated/paddle-row/france#o-w85036449
 - [ ] w93949264 · Wassersportverein Norden e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w93949264
@@ -8220,7 +8368,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12973538315 · Pelican Adventures · boat-rental · US · /curated/boat-rental/united-states#o-n12973538315
 - [ ] n12981962355 · Kayak Napoli · boat-rental · IT · /curated/boat-rental/italy#o-n12981962355
 - [ ] n12993412432 · Gegg's Bootsverleih · boat-rental · DE · /curated/boat-rental/germany-2#o-n12993412432
-- [ ] n13013512053 · Somerset Boat Centre · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13013512053
 - [ ] n13063605246 · Key Bridge Boathouse · boat-rental · US · /curated/boat-rental/united-states#o-n13063605246
 - [ ] n13076653980 · ENIF · boat-rental · PL · /curated/boat-rental/poland#o-n13076653980
 - [ ] n13111196990 · Mountain Paddlers Kayak Rental · boat-rental · US · /curated/boat-rental/united-states#o-n13111196990
@@ -8260,7 +8407,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14058354249 · Les locations du canal · boat-rental · FR · /curated/boat-rental/france#o-n14058354249
 - [ ] n14065941101 · Sea Dream · boat-rental · IT · /curated/boat-rental/italy#o-n14065941101
 - [ ] n14070018802 · Jet Loc · boat-rental · FR · /curated/boat-rental/france#o-n14070018802
-- [ ] n14077713814 · Tonbridge River Trips & Rowing Boat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n14077713814
 - [ ] n14102568368 · Meeting Point Mare e Vento di Favignana · boat-rental · IT · /curated/boat-rental/italy#o-n14102568368
 - [ ] n14110345901 · almyrida rent a boat · boat-rental · GR · /curated/boat-rental/greece#o-n14110345901
 - [ ] n14490205666 · KAYLIW · boat-rental · PL · /curated/boat-rental/poland#o-n14490205666
@@ -8317,7 +8463,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5064398038 · Bootshouse am Tierpark im Broichtal · boat-rental · DE · /curated/boat-rental/germany#o-n5064398038
 - [ ] n5253713464 · Wet Monkey Powersport Rentals · boat-rental · US · /curated/boat-rental/united-states-2#o-n5253713464
 - [ ] n5340350322 · Evasion · boat-rental · TH · /curated/boat-rental/thailand#o-n5340350322
-- [ ] n5408838880 · South West Herts Narrowboat Trust · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n5408838880
 - [ ] n5729887763 · Szczecińskie Motorówki · boat-rental · PL · /curated/boat-rental/poland#o-n5729887763
 - [ ] n5750309687 · kanotuthyrning · boat-rental · SE · /curated/boat-rental/sweden#o-n5750309687
 - [ ] n5797941853 · Island Water Sports Rentals · boat-rental · US · /curated/boat-rental/united-states#o-n5797941853
@@ -8372,7 +8517,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9053553010 · Famar Vacanze · boat-rental · IT · /curated/boat-rental/italy#o-n9053553010
 - [ ] n9088504723 · Go Captain · boat-rental · FR · /curated/boat-rental/france#o-n9088504723
 - [ ] n9257752835 · Seudrement Kayak · boat-rental · FR · /curated/boat-rental/france#o-n9257752835
-- [ ] n9417547038 · GoBoat Rental · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n9417547038
 - [ ] n946001137 · XS & Stephanos Watersports · boat-rental · CY · /curated/boat-rental/cyprus#o-n946001137
 - [ ] n9506624330 · Sail Sand Point · boat-rental · US · /curated/boat-rental/united-states#o-n9506624330
 - [ ] n9536570501 · Bootshaus Pröbstingsee · boat-rental · DE · /curated/boat-rental/germany#o-n9536570501
@@ -8402,7 +8546,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1311603099 · Buffalo River Outfitters · boat-rental · US · /curated/boat-rental/united-states#o-w1311603099
 - [ ] w1311603100 · Silver Hill Float Service · boat-rental · US · /curated/boat-rental/united-states-2#o-w1311603100
 - [ ] w1324744608 · Clinton River Canoe & Kayak · boat-rental · US · /curated/boat-rental/united-states#o-w1324744608
-- [ ] w1333434742 · Wroxham Launch Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w1333434742
 - [ ] w1370085378 · Weeki Wachee Marina · boat-rental · US · /curated/boat-rental/united-states-2#o-w1370085378
 - [ ] w1370325209 · Weeki Wachee Kayaking · boat-rental · US · /curated/boat-rental/united-states-2#o-w1370325209
 - [ ] w137235397 · Paddleboardy Seč · boat-rental · CZ · /curated/boat-rental/czechia#o-w137235397
@@ -8413,7 +8556,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w151220622 · Aktiv Reisen · boat-rental · DE · /curated/boat-rental/germany#o-w151220622
 - [ ] w188374459 · Boat Center · boat-rental · US · /curated/boat-rental/united-states#o-w188374459
 - [ ] w188413184 · Coastal Expeditions · boat-rental · US · /curated/boat-rental/united-states#o-w188413184
-- [ ] w223606873 · Redline Boats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w223606873
 - [ ] w235088318 · Lake's End Marina · boat-rental · US · /curated/boat-rental/united-states#o-w235088318
 - [ ] w244536823 · Wypożyczalnia kajaków www.liwiec.com · boat-rental · PL · /curated/boat-rental/poland#o-w244536823
 - [ ] w258362589 · Bootshaus Bergedorf · boat-rental · DE · /curated/boat-rental/germany#o-w258362589
@@ -8491,7 +8633,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12783384115 · Simply Scuba · dive-centre · US · /curated/dive-centre/united-states#o-n12783384115
 - [ ] n12800708187 · Decathlon · dive-centre · FR · /curated/dive-centre/france#o-n12800708187
 - [ ] n12825417775 · Octopus Dive Academy GmbH · dive-centre · DE · /curated/dive-centre/germany#o-n12825417775
-- [ ] n12857361302 · Aquasport International · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n12857361302
 - [ ] n13046580313 · Intersport Albi Mall · dive-centre · XK · /curated/xk#o-n13046580313
 - [ ] n13065007201 · Sportisimo · dive-centre · CZ · /curated/dive-centre/czechia#o-n13065007201
 - [ ] n13189863282 · Santa Barbara Aquatics · dive-centre · US · /curated/dive-centre/united-states#o-n13189863282
@@ -8511,7 +8652,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14098389561 · Dive with us · dive-centre · DE · /curated/dive-centre/germany#o-n14098389561
 - [ ] n14132967048 · Buborék Búvárbázis · dive-centre · HR · /curated/dive-centre/croatia#o-n14132967048
 - [ ] n14221075873 · Dive Georgia · dive-centre · US · /curated/dive-centre/united-states#o-n14221075873
-- [ ] n14355540890 · Scubaco · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n14355540890
 - [ ] n14363417145 · Aloha Okinawa · dive-centre · JP · /curated/dive-centre/japan#o-n14363417145
 - [ ] n14376002708 · BlueQuest.OKINAWA · dive-centre · JP · /curated/dive-centre/japan#o-n14376002708
 - [ ] n14384553141 · Professional Diver Training · dive-centre · TH · /curated/dive-centre/thailand#o-n14384553141
@@ -8522,7 +8662,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n1969640700 · Sub La Rochelle · dive-centre · FR · /curated/dive-centre/france#o-n1969640700
 - [ ] n2238992808 · "Scuba Birds" PADI Diving Center · dive-centre · TH · /curated/dive-centre/thailand#o-n2238992808
 - [ ] n2288789893 · Dragorlux · dive-centre · HR · /curated/dive-centre/croatia#o-n2288789893
-- [ ] n2382084685 · Dive Force Marine · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n2382084685
 - [ ] n2525228108 · Stollis Divecenter · dive-centre · ES · /curated/dive-centre/spain#o-n2525228108
 - [ ] n2605238850 · StartDuiken Zoetermeer · dive-centre · NL · /curated/dive-centre/netherlands#o-n2605238850
 - [ ] n2661492065 · ORP Bryza K-18 (wrak) · wreck · PL · /curated/wreck/poland#o-n2661492065
@@ -8577,7 +8716,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5037261847 · Sea Voice Divers · dive-centre · MY · /curated/dive-centre/malaysia#o-n5037261847
 - [ ] n5039476721 · Aquacreed Scuba · dive-centre · LK · /curated/dive-centre/sri-lanka#o-n5039476721
 - [ ] n5091152979 · Drift Divers Nusa Lembonang · dive-centre · ID · /curated/dive-centre/indonesia#o-n5091152979
-- [ ] n5103611341 · Scuba Leeds · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n5103611341
 - [ ] n5110949120 · Dive Team Euskirchen · dive-centre · DE · /curated/dive-centre/germany#o-n5110949120
 - [ ] n5256274144 · Tauchshop Flipper · dive-centre · DE · /curated/dive-centre/germany#o-n5256274144
 - [ ] n5260117422 · DJL Diving Moyo @ Maleo Moyo seaside resort · dive-centre · ID · /curated/dive-centre/indonesia#o-n5260117422
@@ -8620,11 +8758,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n663869444 · USNS General Hoyt S. Vandenberg · wreck · US · /curated/wreck/united-states#o-n663869444
 - [ ] n663869518 · Phoenix · wreck · US · /curated/wreck/united-states#o-n663869518
 - [ ] n663869523 · Sloop Island Canal Boat · wreck · US · /curated/wreck/united-states#o-n663869523
-- [ ] n663869549 · UB-81 · wreck · GB · /curated/wreck/united-kingdom#o-n663869549
 - [ ] n663869553 · S.S. Alondra · wreck · IE · /curated/wreck/ireland#o-n663869553
-- [ ] n663869624 · SMS Markgraf · wreck · GB · /curated/wreck/united-kingdom#o-n663869624
-- [ ] n663869630 · SMS Cöln · wreck · GB · /curated/wreck/united-kingdom#o-n663869630
-- [ ] n663869632 · SMS Kronprinz Wilhelm · wreck · GB · /curated/wreck/united-kingdom#o-n663869632
 - [ ] n663870428 · Die Jura (Wrack) · wreck · CH · /curated/wreck/switzerland#o-n663870428
 - [ ] n6786424286 · Happy Divers Aruba · dive-centre · AW · /curated/dive-centre/aruba#o-n6786424286
 - [ ] n6801666155 · Let's Dive Palawan · dive-centre · PH · /curated/dive-centre/philippines#o-n6801666155
@@ -8662,7 +8796,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9898572216 · THAI OCEAN ACADEMY · dive-centre · TH · /curated/dive-centre/thailand#o-n9898572216
 - [ ] n9899467169 · THAI OCEAN ACADEMY KOH CHANG · dive-centre · TH · /curated/dive-centre/thailand#o-n9899467169
 - [ ] r2766866 · Φαρι · dive-site · GR · /curated/dive-site/greece#o-r2766866
-- [ ] w1010355836 · Ocean View Diving · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w1010355836
 - [ ] w1033686768 · Scubaworld · dive-centre · AU · /curated/dive-centre/australia#o-w1033686768
 - [ ] w1058930112 · Dive Addicts · dive-centre · US · /curated/dive-centre/united-states#o-w1058930112
 - [ ] w1066958490 · Anacortes Diving & Supply · dive-centre · US · /curated/dive-centre/united-states#o-w1066958490
@@ -8677,34 +8810,27 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w140998875 · Lake Hydra Scuba · dive-centre · US · /curated/dive-centre/united-states#o-w140998875
 - [ ] w1505835392 · Dive City Curaçao · dive-centre · CW · /curated/dive-centre/cura-ao#o-w1505835392
 - [ ] w218921416 · Tauchsport Mehrer · dive-centre · DE · /curated/dive-centre/germany#o-w218921416
-- [ ] w226319019 · Oxford Dive Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w226319019
 - [ ] w233949019 · Rancho El Sobrino · dive-centre · CW · /curated/dive-centre/cura-ao#o-w233949019
 - [ ] w238545532 · Adventure Sports Skualo Portocolom · dive-centre · ES · /curated/dive-centre/spain#o-w238545532
 - [ ] w246170599 · Southern Leyte Divers · dive-centre · PH · /curated/dive-centre/philippines#o-w246170599
 - [ ] w255014363 · Piscine des Sénarts · dive-centre · FR · /curated/dive-centre/france#o-w255014363
 - [ ] w266516330 · Bay City Scuba · dive-centre · AU · /curated/dive-centre/australia#o-w266516330
 - [ ] w297636025 · Dive-Store.ch · dive-centre · CH · /curated/dive-centre/switzerland#o-w297636025
-- [ ] w302330155 · Puffin Dive Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w302330155
 - [ ] w302556808 · Le Pech de Vigne · dive-centre · FR · /curated/dive-centre/france#o-w302556808
 - [ ] w304899265 · Catalina Divers Supply & Snorkeling · dive-centre · US · /curated/dive-centre/united-states#o-w304899265
 - [ ] w314777609 · Culebra Snorkeling & Dive Center · dive-centre · PR · /curated/dive-centre/puerto-rico#o-w314777609
 - [ ] w320914847 · Wannadive Scubadiving · dive-centre · BQ · /curated/dive-centre/bonaire-sint-eustatius-and-saba#o-w320914847
 - [ ] w321681439 · Princess Divers · dive-centre · TH · /curated/dive-centre/thailand#o-w321681439
-- [ ] w322931492 · Poole Diving · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w322931492
 - [ ] w332080321 · Hatts Diving Headquarters · dive-centre · US · /curated/dive-centre/united-states#o-w332080321
 - [ ] w343919398 · Harry's Dive Shop · dive-centre · US · /curated/dive-centre/united-states#o-w343919398
 - [ ] w344543106 · Aquatic Sports · dive-centre · US · /curated/dive-centre/united-states#o-w344543106
-- [ ] w352302786 · Ipswich Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w352302786
 - [ ] w352388464 · VIP Diving · dive-centre · BQ · /curated/dive-centre/bonaire-sint-eustatius-and-saba#o-w352388464
 - [ ] w356861877 · Lost Reef Adventures · dive-centre · US · /curated/dive-centre/united-states#o-w356861877
-- [ ] w367241838 · Capernwray Diving Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w367241838
 - [ ] w385524035 · Najada Diving · dive-centre · HR · /curated/dive-centre/croatia#o-w385524035
 - [ ] w388899423 · C.S.S. Centro Sub Salento · dive-centre · IT · /curated/dive-centre/italy#o-w388899423
-- [ ] w391877137 · Andark Lake Diving Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w391877137
 - [ ] w399811500 · WaterColors Boracay Diving Adventures - South · dive-centre · PH · /curated/dive-centre/philippines#o-w399811500
 - [ ] w404321211 · Scuba Dogs · dive-centre · PR · /curated/dive-centre/puerto-rico#o-w404321211
 - [ ] w405589758 · Beach Cities Scuba Center · dive-centre · US · /curated/dive-centre/united-states#o-w405589758
-- [ ] w423437832 · Dive Dozzi · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w423437832
 - [ ] w427051206 · Sea Rovers Dive Centre · dive-centre · ID · /curated/dive-centre/indonesia#o-w427051206
 - [ ] w461882919 · The Smiling Seahorse · dive-centre · TH · /curated/dive-centre/thailand#o-w461882919
 - [ ] w467070391 · Texas Dive Center · dive-centre · US · /curated/dive-centre/united-states#o-w467070391
@@ -10305,7 +10431,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1276230509 · Victoria Beach · swim · CA · /curated/swim/canada-2#o-w1276230509
 - [ ] w1302180447 · Saint Georges Beach · swim · CA · /curated/swim/canada#o-w1302180447
 - [ ] w1417983222 · Swim Beach · swim · CA · /curated/swim/canada#o-w1417983222
-- [ ] w116344675 · Twinwoods Adventure · surf · GB · /curated/united-kingdom#o-w116344675
 - [ ] r8335608 · Monck Park Beach · swim · CA · /curated/swim/canada#o-r8335608
 - [ ] w126184898 · Riverside Beach · swim · CA · /curated/swim/canada#o-w126184898
 - [ ] w1096859965 · Dales Antique Beach · swim · CA · /curated/swim/canada#o-w1096859965
@@ -10397,7 +10522,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w439518935 · Zwemzone 'de Plas' · swim · BE · /curated/swim/belgium#o-w439518935
 - [ ] w503722122 · Thermae Boetfort · thermal · BE · /curated/thermal/belgium#o-w503722122
 - [ ] w956408789 · VZW Inside-Outside · surf · BE · /curated/surf/belgium#o-w956408789
-- [ ] w1135783213 · Deadmans Corner · swim · GB · /curated/swim/united-kingdom#o-w1135783213
 - [ ] w1242716796 · AllWaves · surf · BE · /curated/surf/belgium#o-w1242716796
 - [ ] w1307182418 · Zwemzone Keerdok · swim · BE · /curated/swim/belgium#o-w1307182418
 - [ ] w1359167354 · Piscine Hissého · swim · BE · /curated/swim/belgium#o-w1359167354
@@ -11326,7 +11450,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9438934164 · ilkas "drinks and more" · water-bar · ES · /curated/water-bar/spain#o-n9438934164
 - [ ] n2034557394 · Svencelė - kite and wake spot · kite-wind · LT · /curated/lithuania#o-n2034557394
 - [ ] n4408348305 · California Wassersport · surf · DE · /curated/surf/germany#o-n4408348305
-- [ ] w633949077 · Cardigan Bay Water Sports · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w633949077
 - [ ] n12020513410 · Escola del Vent · kite-wind · ES · /curated/kite-wind/spain#o-n12020513410
 - [ ] n9569239542 · "Danielino" Windsurf School · kite-wind · IT · /curated/kite-wind/italy#o-n9569239542
 - [ ] r23137936 · Tulsa Wave Park · surf · US · /curated/surf/united-states#o-r23137936
@@ -11335,7 +11458,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1315310888 · Docklands Water Sports Centre · kite-wind · IE · /curated/ireland#o-w1315310888
 - [ ] w132219230 · Bootshaus der TU Clausthal · kite-wind · DE · /curated/kite-wind/germany#o-w132219230
 - [ ] w329738508 · Damnoni Watersports Center · surf · GR · /curated/greece#o-w329738508
-- [ ] w534132967 · Bristol Corinthian Yacht Club · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w534132967
 - [ ] n10827597079 · Békési Gyógyfürdő · thermal · HU · /curated/thermal/hungary#o-n10827597079
 - [ ] n10878143679 · شهر آبی سیدپور لند · waterpark · IR · /curated/waterpark/iran#o-n10878143679
 - [ ] n11003350228 · Molde sjøbad · thermal · NO · /curated/thermal/norway#o-n11003350228
@@ -11500,7 +11622,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9293380765 · Guarderia Beira Mar · kite-wind · BR · /curated/kite-wind/brazil#o-n9293380765
 - [ ] w1423316736 · Segelschule Greifswald · kite-wind · DE · /curated/kite-wind/germany#o-w1423316736
 - [ ] w242655620 · Circolo Velico Rio Pircio · kite-wind · IT · /curated/kite-wind/italy#o-w242655620
-- [ ] w260330451 · Littleton Sailing Club · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w260330451
 - [ ] w295019539 · Wassersport Kellenhusen · surf · DE · /curated/surf/germany#o-w295019539
 - [ ] w612285192 · Neptune Sail & Surf Center · kite-wind · GR · /curated/kite-wind/greece#o-w612285192
 - [ ] w1252798261 · Gibbon's Pool · swim · ZA · /curated/swim/south-africa#o-w1252798261
@@ -11765,10 +11886,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11016493472 · Север · boat-rental · RU · /curated/boat-rental/russia#o-n11016493472
 - [ ] n5487401647 · Silver Harbour Marine Resort · marina · CA · /curated/marina/canada#o-n5487401647
 - [ ] w103163730 · Gimli Recreational Centre · ice · CA · /curated/ice/canada-4#o-w103163730
-- [ ] w195217941 · Burghfield Sailing Club · marina · GB · /curated/marina/united-kingdom#o-w195217941
-- [ ] w221056821 · Cookham Reach Sailing Club · marina · GB · /curated/marina/united-kingdom#o-w221056821
-- [ ] w375219096 · St. Neots Marina · marina · GB · /curated/marina/united-kingdom#o-w375219096
-- [ ] w521508310 · Thames & Kennet Marina · marina · GB · /curated/marina/united-kingdom#o-w521508310
 - [ ] w1384937876 · Хваля · pool · BY · /curated/pool/belarus#o-w1384937876
 - [ ] w125809832 · Brocklehurst Arena · ice · CA · /curated/ice/canada-4#o-w125809832
 - [ ] w688523420 · Lillooet Memorial Curling Club · ice · CA · /curated/ice/canada-4#o-w688523420
@@ -12419,7 +12536,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w60043453 · Hotel Faro A Lopesan Collection Hotel · water-stay · ES · /curated/water-stay/spain#o-w60043453
 - [ ] n2779875785 · Dynamique Water en Buitensport · sailing · NL · /curated/sailing/netherlands#o-n2779875785
 - [ ] n6069135147 · Circolo Velico Policoro · sailing · IT · /curated/sailing/italy#o-n6069135147
-- [ ] n6543271483 · Royal Docks Watersports Centre · sailing · GB · /curated/sailing/united-kingdom#o-n6543271483
 - [ ] n7707961935 · Yacht Club of Hyderabad · sailing · IN · /curated/india#o-n7707961935
 - [ ] w269663154 · Ośrodek Sportów Wodnych "Marina" · sailing · PL · /curated/sailing/poland#o-w269663154
 - [ ] w292796380 · Centre Nautique de la Canche · sailing · FR · /curated/sailing/france#o-w292796380
@@ -12466,7 +12582,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n2111110764 · Termy Zakopiańskie · waterpark · PL · /curated/waterpark/poland#o-n2111110764
 - [ ] n2274972388 · Aquacentrum · waterpark · CZ · /curated/waterpark/czechia#o-n2274972388
 - [ ] n2395108416 · Freibad Eggenfelden · waterpark · DE · /curated/waterpark/germany-8#o-n2395108416
-- [ ] n246826137 · Splashdown Quaywest · waterpark · GB · /curated/waterpark/united-kingdom#o-n246826137
 - [ ] n2469939090 · Palmerston Water Park · waterpark · AU · /curated/waterpark/australia#o-n2469939090
 - [ ] n260473522 · Julius-Bad · waterpark · DE · /curated/waterpark/germany-9#o-n260473522
 - [ ] n2672403200 · Splash Country Indoor Waterpark · waterpark · US · /curated/waterpark/united-states-2#o-n2672403200
@@ -12511,10 +12626,8 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5041082321 · Dolu Su Park · waterpark · TR · /curated/waterpark/turkey#o-n5041082321
 - [ ] n5059536924 · Itasca Caribbean Water Park · waterpark · US · /curated/waterpark/united-states-2#o-n5059536924
 - [ ] n5360986921 · Historisches Licht-, Luft- und Schwimmbad · waterpark · DE · /curated/waterpark/germany-9#o-n5360986921
-- [ ] n5396239082 · New Forest Water Park · waterpark · GB · /curated/waterpark/united-kingdom#o-n5396239082
 - [ ] n5439293088 · Hallenbad Küps · waterpark · DE · /curated/waterpark/germany-8#o-n5439293088
 - [ ] n5459471210 · Aqua Park · waterpark · PL · /curated/waterpark/poland#o-n5459471210
-- [ ] n5714232186 · Wakeboarding track · waterpark · GB · /curated/waterpark/united-kingdom#o-n5714232186
 - [ ] n5929104108 · Schwimmbad Nordstrand · waterpark · DE · /curated/waterpark/germany-9#o-n5929104108
 - [ ] n6178538805 · Wibit · waterpark · HR · /curated/waterpark/croatia#o-n6178538805
 - [ ] n6457211282 · Naturfreibad Eystrup · waterpark · DE · /curated/waterpark/germany-9#o-n6457211282
@@ -12533,7 +12646,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7756823185 · Water Game 66 · waterpark · ES · /curated/waterpark/spain#o-n7756823185
 - [ ] n7765348505 · PP Mountain Beach Water Park · waterpark · TH · /curated/waterpark/thailand#o-n7765348505
 - [ ] n7801354053 · WaterFun - La Tranche sur Mer · waterpark · FR · /curated/waterpark/france#o-n7801354053
-- [ ] n7862727651 · Wet n Wild Oxford · waterpark · GB · /curated/waterpark/united-kingdom#o-n7862727651
 - [ ] n806409334 · Kneipp'sches Wassertretbecken · waterpark · DE · /curated/waterpark/germany-9#o-n806409334
 - [ ] n8209131662 · Aranykor Wellness és Termálfürdő · waterpark · HU · /curated/waterpark/hungary#o-n8209131662
 - [ ] n827362354 · Kneipp Wassertretstelle Wennigser Mark · waterpark · DE · /curated/waterpark/germany-9#o-n827362354
@@ -12550,7 +12662,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9115218592 · Montego Bay Resort Waterpark · waterpark · US · /curated/waterpark/united-states-2#o-n9115218592
 - [ ] n9118012609 · Waterpark at the Villages · waterpark · US · /curated/waterpark/united-states-2#o-n9118012609
 - [ ] n9278139705 · Caminhada Aquática do Rio Ceira | Trans Serrano · waterpark · PT · /curated/waterpark/portugal#o-n9278139705
-- [ ] n9434201310 · The Wave · waterpark · GB · /curated/waterpark/united-kingdom#o-n9434201310
 - [ ] n9535762777 · Goldfish Swim School - Redmond · waterpark · US · /curated/waterpark/united-states-2#o-n9535762777
 - [ ] n9799565607 · Zion Spring Private Resort · waterpark · PH · /curated/waterpark/philippines#o-n9799565607
 - [ ] n9802216181 · Wodny Plac Zabaw · waterpark · PL · /curated/waterpark/poland#o-n9802216181
@@ -12682,7 +12793,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1302280387 · Ożarowskie Baseny Letnie · waterpark · PL · /curated/waterpark/poland#o-w1302280387
 - [ ] w1304263616 · DEĞİRMENDERE AQUAPARK · waterpark · TR · /curated/waterpark/turkey#o-w1304263616
 - [ ] w130855048 · Kryta Pływalnia "DELFIN" · waterpark · PL · /curated/waterpark/poland#o-w130855048
-- [ ] w1311264972 · St Andrews Lakes Watersports · waterpark · GB · /curated/waterpark/united-kingdom#o-w1311264972
 - [ ] w1311501617 · Wodny Park · waterpark · PL · /curated/waterpark/poland#o-w1311501617
 - [ ] w1315682677 · Calicéo · waterpark · FR · /curated/waterpark/france#o-w1315682677
 - [ ] w132078789 · Freibad Holungen · waterpark · DE · /curated/waterpark/germany-8#o-w132078789
@@ -12722,7 +12832,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1459792931 · Lordsburg Municipal Swimming Pool · waterpark · US · /curated/waterpark/united-states-2#o-w1459792931
 - [ ] w146176349 · Haapsalu Veekeskus · waterpark · EE · /curated/waterpark/estonia#o-w146176349
 - [ ] w147122204 · Freibad Fürstenzell · waterpark · DE · /curated/waterpark/germany-8#o-w147122204
-- [ ] w147681660 · The Time Capsule Coatbridge · waterpark · GB · /curated/waterpark/united-kingdom#o-w147681660
 - [ ] w1488807402 · Water & Wellness Randers · waterpark · DK · /curated/waterpark/denmark#o-w1488807402
 - [ ] w1498941173 · The Lagoon · waterpark · US · /curated/waterpark/united-states-2#o-w1498941173
 - [ ] w150543784 · Naturerlebnisbad Büdelsdorf · waterpark · DE · /curated/waterpark/germany-9#o-w150543784
@@ -12755,7 +12864,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w164071759 · Melbbad · waterpark · DE · /curated/waterpark/germany-9#o-w164071759
 - [ ] w165550237 · Clubbad · waterpark · DE · /curated/waterpark/germany-7#o-w165550237
 - [ ] w168118851 · Dreienbrunnenbad · waterpark · DE · /curated/waterpark/germany-7#o-w168118851
-- [ ] w168970720 · Blue Lagoon · waterpark · GB · /curated/waterpark/united-kingdom#o-w168970720
 - [ ] w169020890 · Jászberényi Strand- és Termálfürdő · waterpark · HU · /curated/waterpark/hungary#o-w169020890
 - [ ] w169202797 · Hallenbad Süd · waterpark · DE · /curated/waterpark/germany-8#o-w169202797
 - [ ] w169704738 · Aquaparc Isis · waterpark · FR · /curated/waterpark/france#o-w169704738
@@ -12921,7 +13029,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w311208580 · Kolam Renang Tirta Pandawa · waterpark · ID · /curated/waterpark/indonesia#o-w311208580
 - [ ] w315043305 · Freizeitbad Hoya · waterpark · DE · /curated/waterpark/germany-8#o-w315043305
 - [ ] w31623238 · Weserangerbad · waterpark · DE · /curated/waterpark/germany-10#o-w31623238
-- [ ] w316691444 · Tinside Lido · waterpark · GB · /curated/waterpark/united-kingdom#o-w316691444
 - [ ] w317452334 · Schutterbad · waterpark · DE · /curated/waterpark/germany-9#o-w317452334
 - [ ] w318219416 · Kreisbad 'Heidespaß' Maxdorf-Lambsheim · waterpark · DE · /curated/waterpark/germany-9#o-w318219416
 - [ ] w32027751 · Piscina comunale Palazzolo Sull'Oglio · waterpark · IT · /curated/waterpark/italy#o-w32027751
@@ -13013,7 +13120,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w44681676 · Freibad Ensdorf · waterpark · DE · /curated/waterpark/germany-8#o-w44681676
 - [ ] w45105374 · Illa Fantasía · waterpark · ES · /curated/waterpark/spain#o-w45105374
 - [ ] w45355390 · Freibad Falkenau · waterpark · DE · /curated/waterpark/germany-8#o-w45355390
-- [ ] w454682440 · The Quomps Splash Park · waterpark · GB · /curated/waterpark/united-kingdom#o-w454682440
 - [ ] w460246377 · Sleepy Eye Family Aquatic Center · waterpark · US · /curated/waterpark/united-states-2#o-w460246377
 - [ ] w461687831 · Wasserwelt · waterpark · DE · /curated/waterpark/germany-10#o-w461687831
 - [ ] w46342789 · Freibad Obergrombach · waterpark · DE · /curated/waterpark/germany-8#o-w46342789
@@ -13040,7 +13146,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w492579799 · Sun 'n Fun Water Park · waterpark · US · /curated/waterpark/united-states-2#o-w492579799
 - [ ] w49615834 · Waldbad Mosbach · waterpark · DE · /curated/waterpark/germany-10#o-w49615834
 - [ ] w497485415 · Hallen- und Freibad Gitterli · waterpark · CH · /curated/waterpark/switzerland#o-w497485415
-- [ ] w49906099 · Waterworld · waterpark · GB · /curated/waterpark/united-kingdom#o-w49906099
 - [ ] w49939559 · Naturfreibad Vingst · waterpark · DE · /curated/waterpark/germany-9#o-w49939559
 - [ ] w500176814 · Lentpark · waterpark · DE · /curated/waterpark/germany-9#o-w500176814
 - [ ] w513087167 · Letní koupaliště · waterpark · CZ · /curated/waterpark/czechia#o-w513087167
@@ -13122,7 +13227,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w751176393 · Neustädter Waldbad · waterpark · DE · /curated/waterpark/germany-9#o-w751176393
 - [ ] w75844967 · Naturbadebiotop · waterpark · DE · /curated/waterpark/germany-9#o-w75844967
 - [ ] w771910324 · Das Blau · waterpark · DE · /curated/waterpark/germany-7#o-w771910324
-- [ ] w78134739 · Tropicana · waterpark · GB · /curated/waterpark/united-kingdom#o-w78134739
 - [ ] w78192396 · Hallenfreibad Lienen · waterpark · DE · /curated/waterpark/germany-9#o-w78192396
 - [ ] w782122433 · Bio kúpalisko Levočská Dolina · waterpark · SK · /curated/waterpark/slovakia#o-w782122433
 - [ ] w79293229 · Las Cascadas Water Park · waterpark · PR · /curated/waterpark/puerto-rico#o-w79293229
@@ -13241,10 +13345,8 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6364005342 · Evergreen Curling Club · ice · US · /curated/ice/united-states-2#o-n6364005342
 - [ ] n6628677370 · Edward J. Murray Memorial Skating Center · ice · US · /curated/ice/united-states-2#o-n6628677370
 - [ ] n6985842179 · HC Slavoj Český Krumlov · ice · CZ · /curated/ice/czechia#o-n6985842179
-- [ ] n7117348365 · Forfar Indoor Sports · ice · GB · /curated/ice/united-kingdom#o-n7117348365
 - [ ] n7282418002 · La boite à patins · ice · FR · /curated/ice/france#o-n7282418002
 - [ ] n7985533936 · Mercyhurst Ice Center · ice · US · /curated/ice/united-states-3#o-n7985533936
-- [ ] n8258223518 · Curl Edinburgh · ice · GB · /curated/ice/united-kingdom#o-n8258223518
 - [ ] n8604262854 · Buffalo Curling Club · ice · US · /curated/ice/united-states-2#o-n8604262854
 - [ ] n8623214186 · Coyotes Curling Club · ice · US · /curated/ice/united-states-2#o-n8623214186
 - [ ] n8623297509 · Lake Tahoe Epic Curling · ice · US · /curated/ice/united-states-2#o-n8623297509
@@ -13294,7 +13396,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w129383637 · Two Harbors Curling Club · ice · US · /curated/ice/united-states-3#o-w129383637
 - [ ] w1311042033 · Szentes jégpálya · ice · HU · /curated/ice/hungary#o-w1311042033
 - [ ] w1319614199 · Cotroceni on Ice · ice · RO · /curated/ice/romania#o-w1319614199
-- [ ] w132534502 · Alexandra Palace Ice Rink · ice · GB · /curated/ice/united-kingdom#o-w132534502
 - [ ] w1347849924 · Veolia Aréna Draždiak · ice · SK · /curated/ice/slovakia#o-w1347849924
 - [ ] w1349641563 · Urheilukentän jääkiekkokaukalo · ice · FI · /curated/ice/finland#o-w1349641563
 - [ ] w1351669477 · The Colisée · ice · US · /curated/ice/united-states-3#o-w1351669477
@@ -13358,7 +13459,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w230002585 · The Cube Sports Complex · ice · US · /curated/ice/united-states-3#o-w230002585
 - [ ] w238135166 · Eddie Edgar Arena · ice · US · /curated/ice/united-states-2#o-w238135166
 - [ ] w23841224 · Wemasto Areena · ice · FI · /curated/ice/finland#o-w23841224
-- [ ] w24062794 · Murrayfield Ice Rink · ice · GB · /curated/ice/united-kingdom#o-w24062794
 - [ ] w244791112 · Printscape Arena at Southpointe · ice · US · /curated/ice/united-states-3#o-w244791112
 - [ ] w244806221 · Patinoar Poiana Brașov · ice · RO · /curated/ice/romania#o-w244806221
 - [ ] w246719458 · Bruksvallens ishall · ice · SE · /curated/ice/sweden#o-w246719458
@@ -13418,8 +13518,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w388019510 · Lodowisko zadaszone, sztucznie mrożone · ice · PL · /curated/ice/poland#o-w388019510
 - [ ] w393660275 · Bellerive Ice Center · ice · US · /curated/ice/united-states-2#o-w393660275
 - [ ] w393693403 · Ice Skate USA · ice · US · /curated/ice/united-states-2#o-w393693403
-- [ ] w39531090 · Dundee Ice Arena · ice · GB · /curated/ice/united-kingdom#o-w39531090
-- [ ] w396772409 · Fife Ice Arena · ice · GB · /curated/ice/united-kingdom#o-w396772409
 - [ ] w402431401 · Lexington Ice Center · ice · US · /curated/ice/united-states-2#o-w402431401
 - [ ] w412783612 · Canton Recreational Pavilion · ice · US · /curated/ice/united-states-2#o-w412783612
 - [ ] w417126413 · Planet Ice Maple Ridge · ice · CA · /curated/ice/canada-4#o-w417126413
@@ -13521,7 +13619,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w934496468 · Clintonville Curling Club · ice · US · /curated/ice/united-states-2#o-w934496468
 - [ ] w93749395 · IJsbaan Termunten · ice · NL · /curated/ice/netherlands#o-w93749395
 - [ ] w93974633 · Centre Jeunesse d'Aylmer · ice · CA · /curated/ice/canada-4#o-w93974633
-- [ ] w94454266 · Vindico Arena · ice · GB · /curated/ice/united-kingdom#o-w94454266
 - [ ] w95060799 · IJsbaan Noordbroek · ice · NL · /curated/ice/netherlands#o-w95060799
 - [ ] w95635910 · Eissportzentrum Herzogenried · ice · DE · /curated/ice/germany#o-w95635910
 - [ ] w962631608 · IJsbaan Eigen Kracht · ice · NL · /curated/ice/netherlands#o-w962631608
@@ -13530,7 +13627,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w98315661 · Line Creek Community Center and Ice Arena · ice · US · /curated/ice/united-states-2#o-w98315661
 - [ ] w989558200 · IJsbaan Vooruit · ice · NL · /curated/ice/netherlands#o-w989558200
 - [ ] w992852964 · Atlanta Ice House · ice · US · /curated/ice/united-states-2#o-w992852964
-- [ ] n10746920239 · Jumbles Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-n10746920239
 - [ ] n10816702781 · TML Voile · sailing · FR · /curated/sailing/france#o-n10816702781
 - [ ] n11694888792 · Centre Nautique Paul Vatine · sailing · FR · /curated/sailing/france#o-n11694888792
 - [ ] n11834631428 · BCM Brühler Club für Motorsport, Abt. Segelsport · sailing · DE · /curated/sailing/germany#o-n11834631428
@@ -13553,10 +13649,8 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n281871816 · Club maritim Erfurt · sailing · DE · /curated/sailing/germany#o-n281871816
 - [ ] n2832677907 · Zeilschool het Veerse Gat · sailing · NL · /curated/sailing/netherlands#o-n2832677907
 - [ ] n2857471616 · Bij Ceulemans · sailing · NL · /curated/sailing/netherlands#o-n2857471616
-- [ ] n30588562 · Whitstable Sea Cadets · sailing · GB · /curated/sailing/united-kingdom#o-n30588562
 - [ ] n3364212294 · Jacht Klub Morski Kołobrzeg · sailing · PL · /curated/sailing/poland#o-n3364212294
 - [ ] n3630184689 · Ostwind Segelsport GmbH · sailing · DE · /curated/sailing/germany#o-n3630184689
-- [ ] n411009805 · Erith Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-n411009805
 - [ ] n4715313895 · I 40 Ruggenti · sailing · IT · /curated/sailing/italy#o-n4715313895
 - [ ] n4840483441 · Watersportcentrum Sloterplas · sailing · NL · /curated/sailing/netherlands#o-n4840483441
 - [ ] n4868177047 · Y-Voile · sailing · CH · /curated/sailing/switzerland#o-n4868177047
@@ -13577,29 +13671,20 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9822757841 · Schwimmclub Niederrad 04 e.V. · sailing · DE · /curated/sailing/germany#o-n9822757841
 - [ ] r21786668 · Club de Voile des Vieilles Forges de Charleville-Mézières · sailing · FR · /curated/sailing/france#o-r21786668
 - [ ] r9773875 · Yacht-Club Niedersachsen e.V. · sailing · DE · /curated/sailing/germany#o-r9773875
-- [ ] w104727552 · Cardiff Yacht Club Clubhouse · sailing · GB · /curated/sailing/united-kingdom#o-w104727552
 - [ ] w1102958043 · Lohjan Purjehtijat ry:n tukikohta · sailing · FI · /curated/sailing/finland#o-w1102958043
 - [ ] w1125165967 · Wind Oléron Club · sailing · FR · /curated/sailing/france#o-w1125165967
 - [ ] w1128319146 · Base Nautique Municipale - Meyzieu · sailing · FR · /curated/sailing/france#o-w1128319146
 - [ ] w118925111 · Deutscher Segler-Verband · sailing · DE · /curated/sailing/germany#o-w118925111
 - [ ] w128137536 · Segel- und Kanugemeinschaft Brucher Talsperre e. V. SKGB · sailing · DE · /curated/sailing/germany#o-w128137536
 - [ ] w129848661 · Vereinsheim Husumer Segler-Verein · sailing · DE · /curated/sailing/germany#o-w129848661
-- [ ] w136844477 · Yarmouth Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w136844477
-- [ ] w1373081283 · Annandale Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w1373081283
 - [ ] w1417754966 · Segelclub Linkenheim · sailing · DE · /curated/sailing/germany#o-w1417754966
 - [ ] w149082110 · Pôle nautique Gruissan · sailing · FR · /curated/sailing/france#o-w149082110
 - [ ] w149879542 · SVS-Vereinsheim · sailing · DE · /curated/sailing/germany#o-w149879542
 - [ ] w151773087 · Øresunds Sejlklub Frem · sailing · DK · /curated/sailing/denmark#o-w151773087
 - [ ] w1576444818 · Duisburger Segel-Club · sailing · DE · /curated/sailing/germany#o-w1576444818
 - [ ] w157834001 · Segelschule Mövenstein · sailing · DE · /curated/sailing/germany#o-w157834001
-- [ ] w161865779 · Royal Corinthian Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w161865779
 - [ ] w162978734 · Circolo Nautico Cervia · sailing · IT · /curated/sailing/italy#o-w162978734
-- [ ] w167370290 · Tankerton Bay Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w167370290
-- [ ] w175920450 · Carsington Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w175920450
-- [ ] w193867287 · Marconi Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w193867287
 - [ ] w198067017 · Segelclub Inheiden · sailing · DE · /curated/sailing/germany#o-w198067017
-- [ ] w217162101 · Otley Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w217162101
-- [ ] w251587099 · Royal Gourock Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w251587099
 - [ ] w256807830 · Segelclub Vierlande SC4 · sailing · DE · /curated/sailing/germany#o-w256807830
 - [ ] w264959715 · Segler-Verein Paderborn e.V. · sailing · DE · /curated/sailing/germany#o-w264959715
 - [ ] w26741400 · SFS Vereinsheim · sailing · DE · /curated/sailing/germany#o-w26741400
@@ -13608,32 +13693,21 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w299376314 · Skerries Sailing Club · sailing · IE · /curated/sailing/ireland#o-w299376314
 - [ ] w300625027 · Marine-Jugend Münster e.V. 1964 · sailing · DE · /curated/sailing/germany#o-w300625027
 - [ ] w30808674 · Vereinshaus Düsseldorfer Segler-Verein e.V. Seit 1920 · sailing · DE · /curated/sailing/germany#o-w30808674
-- [ ] w30854186 · Greenwich Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w30854186
 - [ ] w312627032 · Jadralni klub Burja Izola · sailing · SI · /curated/sailing/slovenia#o-w312627032
-- [ ] w313299743 · Bexhill Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w313299743
-- [ ] w317408084 · Winsford Flash Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w317408084
-- [ ] w324898688 · Mumbles Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w324898688
 - [ ] w327423588 · Baltische Segler-Vereinigung e.V. · sailing · DE · /curated/sailing/germany#o-w327423588
 - [ ] w33088635 · Seesportclub Dresden e.V. · sailing · DE · /curated/sailing/germany#o-w33088635
 - [ ] w340128215 · Société nautique de Sète · sailing · FR · /curated/sailing/france#o-w340128215
 - [ ] w345913660 · École de char à voile Ozone · sailing · FR · /curated/sailing/france#o-w345913660
 - [ ] w369408315 · Bootshaus des Boots-Sport-Club Weyhe e.V. · sailing · DE · /curated/sailing/germany#o-w369408315
-- [ ] w391583712 · Colne Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w391583712
 - [ ] w40193159 · Hamburg Segel-Club · sailing · DE · /curated/sailing/germany#o-w40193159
-- [ ] w422405152 · Coquet Shorebase Trust · sailing · GB · /curated/sailing/united-kingdom#o-w422405152
-- [ ] w422405153 · Coquet Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w422405153
 - [ ] w42563962 · Brändö Seglare · sailing · FI · /curated/sailing/finland#o-w42563962
 - [ ] w436697581 · Segler-Verein Wakenitz · sailing · DE · /curated/sailing/germany#o-w436697581
 - [ ] w449206298 · Club de voile · sailing · FR · /curated/sailing/france#o-w449206298
 - [ ] w458965736 · Seuramaja · sailing · FI · /curated/sailing/finland#o-w458965736
 - [ ] w47205880 · Base de voile du Grand Large · sailing · FR · /curated/sailing/france#o-w47205880
 - [ ] w47806389 · Schweriner Yachtclub · sailing · DE · /curated/sailing/germany#o-w47806389
-- [ ] w498117042 · Quoile Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w498117042
 - [ ] w50250788 · Segelclub Dresden-Wachwitz e.V · sailing · DE · /curated/sailing/germany#o-w50250788
 - [ ] w53122532 · Wasser-Sportverein-Elmshorn e. V. · sailing · DE · /curated/sailing/germany#o-w53122532
-- [ ] w552469127 · Royal Windermere Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w552469127
-- [ ] w559514601 · Royal North of Ireland Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w559514601
-- [ ] w573662605 · Herne Bay Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w573662605
 - [ ] w647088217 · Clube do Mar de Coimbra · sailing · PT · /curated/sailing/portugal#o-w647088217
 - [ ] w686970154 · Marine Club Gotha e.V. · sailing · DE · /curated/sailing/germany#o-w686970154
 - [ ] w696232920 · Club Nautico Follonica · sailing · IT · /curated/sailing/italy#o-w696232920
@@ -13641,8 +13715,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w746051606 · Segler-Club Hansa · sailing · DE · /curated/sailing/germany#o-w746051606
 - [ ] w77045566 · Segel Club Würmsee · sailing · DE · /curated/sailing/germany#o-w77045566
 - [ ] w772542244 · CYCM · sailing · DE · /curated/sailing/germany#o-w772542244
-- [ ] w925117238 · Up River Yacht Club · sailing · GB · /curated/sailing/united-kingdom#o-w925117238
-- [ ] w92959682 · Langstone Sailing Club · sailing · GB · /curated/sailing/united-kingdom#o-w92959682
 - [ ] n1792579547 · かっぱ寿司 · fish-food · JP · /curated/fish-food/japan#o-n1792579547
 - [ ] n1793784760 · くら寿司 · fish-food · JP · /curated/fish-food/japan#o-n1793784760
 - [ ] n1794917053 · 元気寿司 · fish-food · JP · /curated/fish-food/japan#o-n1794917053
@@ -14479,19 +14551,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9132637158 · Osprey Boat Launch · slipway · CA · /curated/slipway/canada#o-n9132637158
 - [ ] n9135852613 · Sunset Beach Boat Launch · slipway · CA · /curated/slipway/canada#o-n9135852613
 - [ ] n9548325295 · Harry Craig Road Boat Launch · slipway · CA · /curated/slipway/canada#o-n9548325295
-- [ ] n317265235 · The Little Green Boat Company - Marlow · ferry · GB · /curated/ferry/united-kingdom#o-n317265235
-- [ ] n973032448 · Harbour Inlet · ferry · GB · /curated/ferry/united-kingdom#o-n973032448
-- [ ] n7952518626 · The Little Green Boat Company - Staines · ferry · GB · /curated/ferry/united-kingdom#o-n7952518626
-- [ ] n11153679281 · Goodboats Day Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n11153679281
-- [ ] n12199682394 · Harbour Tours · ferry · GB · /curated/ferry/united-kingdom#o-n12199682394
-- [ ] w4575670 · Aqua Vale Swimming & Fitness Centre · pool · GB · /curated/pool/united-kingdom#o-w4575670
-- [ ] w35039418 · Wraysbury Dive Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w35039418
-- [ ] w136161988 · Reading Rowing Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w136161988
-- [ ] w139149866 · Reading Canoe Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w139149866
-- [ ] w220208977 · Adventure Dolphin Centre Pangbourne · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w220208977
-- [ ] w373884149 · Marlow Rowing Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w373884149
-- [ ] w615463055 · The Wyvern Shipping Company · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w615463055
-- [ ] w656700556 · Peterborough City Rowing Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w656700556
 - [ ] n14180674247 · Пляж · swim · RU · /curated/swim/russia#o-n14180674247
 - [ ] n14180674274 · Пляж · swim · RU · /curated/swim/russia#o-n14180674274
 - [ ] n14240391659 · Пляж · swim · RU · /curated/swim/russia#o-n14240391659
@@ -14688,14 +14747,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13065012278 · Sint-Anna · ferry · BE · /curated/ferry/belgium#o-n13065012278
 - [ ] n13348581730 · Piscine de Laeken - Zwembad van Laken · pool · BE · /curated/pool/belgium#o-n13348581730
 - [ ] r16736748 · Zwembad Durmehal · pool · BE · /curated/pool/belgium#o-r16736748
-- [ ] w13988443 · 1st & 3rd Trinity Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13988443
-- [ ] w13988468 · St. Catharine's College Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13988468
-- [ ] w13989043 · Goldie Boathouse (University of Cambridge Boat Club) · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13989043
-- [ ] w13989074 · Jesus College Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13989074
-- [ ] w13989400 · Trinity Hall Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13989400
-- [ ] w13989501 · Corpus Christi, Girton, Sidney Sussex and Wolfson College Boat Clubs · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13989501
-- [ ] w13990426 · Emmanuel Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13990426
-- [ ] w13990439 · Downing College Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w13990439
 - [ ] w38807210 · Nausicaa · pool · BE · /curated/pool/belgium#o-w38807210
 - [ ] w103742707 · Aquatopia · pool · BE · /curated/pool/belgium#o-w103742707
 - [ ] w143866156 · Piscine Longchamp - Longchamp Zwembad · pool · BE · /curated/pool/belgium#o-w143866156
@@ -14716,7 +14767,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w932762689 · De Zwemkom · pool · BE · /curated/pool/belgium#o-w932762689
 - [ ] w1032717940 · Namur Kayak Canoë Club (NKCC) · paddle-row · BE · /curated/paddle-row/belgium#o-w1032717940
 - [ ] w1307182411 · Dobber Mechelen · boat-rental · BE · /curated/boat-rental/belgium#o-w1307182411
-- [ ] w1359836567 · Newnham College Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w1359836567
 - [ ] w1455210374 · Lago Kortrijk Weide · pool · BE · /curated/pool/belgium#o-w1455210374
 - [ ] w1500720505 · kajakgent · boat-rental · BE · /curated/boat-rental/belgium#o-w1500720505
 - [ ] n2987874625 · Love суши · fish-food · RU · /curated/fish-food/russia-3#o-n2987874625
@@ -15657,7 +15707,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11877328939 · Aloha Wakepark · wake · FR · /curated/wake/france#o-n11877328939
 - [ ] n12040044579 · Cajun X Cables (Louisiana Wake Sports) · wake · US · /curated/wake/united-states#o-n12040044579
 - [ ] n12104191545 · Põlva Wakepark · wake · EE · /curated/wake/estonia#o-n12104191545
-- [ ] n12831814557 · Loch Earn Wakeschool · wake · GB · /curated/wake/united-kingdom#o-n12831814557
 - [ ] n12969154377 · JoHo Park am Bernsteinsee · wake · DE · /curated/wake/germany#o-n12969154377
 - [ ] n13681589805 · Wake Point Holoubkov · paddle-row · CZ · /curated/paddle-row/czechia#o-n13681589805
 - [ ] n14177301802 · باشگاه ورزش های آبی کایرو · kite-wind · IR · /curated/iran#o-n14177301802
@@ -15666,7 +15715,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n273218241 · Wakepark · wake · DE · /curated/wake/germany#o-n273218241
 - [ ] n2966132033 · Vízisí és Wakeboard Fun Park · wake · HU · /curated/wake/hungary#o-n2966132033
 - [ ] n2967309461 · Zumbaala Wake Park · wake · RO · /curated/wake/romania#o-n2967309461
-- [ ] n369036552 · Thorpe Lakes Watersports Resort · wake · GB · /curated/wake/united-kingdom#o-n369036552
 - [ ] n411508137 · wakeboard.ch · wake · CH · /curated/wake/switzerland#o-n411508137
 - [ ] n4162740754 · Μoraitis beach · kite-wind · GR · /curated/kite-wind/greece#o-n4162740754
 - [ ] n5222824186 · Aukštatyris, vandenlenčių parkas · wake · LT · /curated/wake/lithuania#o-n5222824186
@@ -15675,7 +15723,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7126263422 · South Beach Wake · paddle-row · FI · /curated/paddle-row/finland#o-n7126263422
 - [ ] n8952525142 · Spotz Norderstedt · wake · DE · /curated/wake/germany#o-n8952525142
 - [ ] n9953254417 · Olimpic Cable Park · wake · ES · /curated/wake/spain#o-n9953254417
-- [ ] r12129600 · Park Brook Amenity Lake · wake · GB · /curated/wake/united-kingdom#o-r12129600
 - [ ] w1035747703 · Ski lift Poreč · wake · HR · /curated/wake/croatia#o-w1035747703
 - [ ] w107171425 · Wasserski Paderborn · wake · DE · /curated/wake/germany#o-w107171425
 - [ ] w1234898878 · Urban Wake Park · wake · FR · /curated/wake/france#o-w1234898878
@@ -15693,7 +15740,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w494951173 · Wake Zone Cable Wakeboard Park · wake · US · /curated/wake/united-states#o-w494951173
 - [ ] w609982316 · Wasserski Langenfeld · wake · DE · /curated/wake/germany#o-w609982316
 - [ ] w616400092 · Strobl · boat-rental · AT · /curated/boat-rental/austria#o-w616400092
-- [ ] w698565111 · Wakeup Docklands · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w698565111
 - [ ] w83045149 · Wasserski- und Motorbootclub Wetzlar · wake · DE · /curated/wake/germany#o-w83045149
 - [ ] w832985420 · Wake Lake · wake · SK · /curated/slovakia#o-w832985420
 - [ ] w911116383 · Orlando Watersports Complex · wake · US · /curated/wake/united-states#o-w911116383
@@ -15701,7 +15747,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n10839909943 · Melan Vääntäjät ry:n vaja · paddle-row · FI · /curated/paddle-row/finland#o-n10839909943
 - [ ] n11232713439 · BUA Meldal · paddle-row · NO · /curated/paddle-row/norway#o-n11232713439
 - [ ] n11329800654 · Sportverein Groitzsch 1861 · paddle-row · DE · /curated/paddle-row/germany-2#o-n11329800654
-- [ ] n11408597079 · The River Wye Activity Centre · paddle-row · GB · /curated/paddle-row/united-kingdom#o-n11408597079
 - [ ] n11518476890 · Kanu-Club Sömmerda · paddle-row · DE · /curated/paddle-row/germany-2#o-n11518476890
 - [ ] n1171968150 · Jerisjoen melontareittien lähtö- ja päätepiste · paddle-row · FI · /curated/paddle-row/finland#o-n1171968150
 - [ ] n11818263768 · BKV Sportcentrum · paddle-row · HU · /curated/paddle-row/hungary#o-n11818263768
@@ -15728,7 +15773,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n2331562120 · Augsburger Kajak Verein e.V. · paddle-row · DE · /curated/paddle-row/germany#o-n2331562120
 - [ ] n2331562130 · Kanu-Schwaben-Augsburg · paddle-row · DE · /curated/paddle-row/germany-2#o-n2331562130
 - [ ] n2397294892 · Kanu Club Lübeck e.V. · paddle-row · DE · /curated/paddle-row/germany#o-n2397294892
-- [ ] n2460192968 · Hunstanton Kayaks · paddle-row · GB · /curated/paddle-row/united-kingdom#o-n2460192968
 - [ ] n2470588511 · Shenandoah River Outfitters · paddle-row · US · /curated/paddle-row/united-states#o-n2470588511
 - [ ] n2478145021 · Kanu-Vereinigung Esslingen e.V. · paddle-row · DE · /curated/paddle-row/germany-2#o-n2478145021
 - [ ] n2613162274 · Canoe Outfitters · paddle-row · US · /curated/paddle-row/united-states#o-n2613162274
@@ -15739,7 +15783,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n2853315867 · Kanovereniging dorestad · paddle-row · NL · /curated/paddle-row/netherlands#o-n2853315867
 - [ ] n2881321585 · Kanovereniging de Zwetplassers · paddle-row · NL · /curated/paddle-row/netherlands#o-n2881321585
 - [ ] n2909220208 · Wilderness Canoe Trips · boat-rental · US · /curated/boat-rental/united-states-3#o-n2909220208
-- [ ] n311181637 · Maidstone Canoe Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-n311181637
 - [ ] n3205787317 · Kanutours Gießen · boat-rental · DE · /curated/boat-rental/germany-3#o-n3205787317
 - [ ] n3588107271 · Rafting Pieniny · boat-rental · PL · /curated/boat-rental/poland#o-n3588107271
 - [ ] n3633911789 · Società Triestina Canottieri Adria 1877 · paddle-row · IT · /curated/paddle-row/italy#o-n3633911789
@@ -15823,7 +15866,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w174824580 · Vereinsheim des Paddel-Klub Niedersachsen · paddle-row · DE · /curated/paddle-row/germany-2#o-w174824580
 - [ ] w179271273 · Kajak Mietservice · boat-rental · DE · /curated/boat-rental/germany-3#o-w179271273
 - [ ] w183715620 · Kanu-Gruppe-Wilster e.V. · paddle-row · DE · /curated/paddle-row/germany-2#o-w183715620
-- [ ] w185367853 · Abernethy Outdoor Centre · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w185367853
 - [ ] w192992481 · Jenaer Kanu- und Ruderverein e. V. · paddle-row · DE · /curated/paddle-row/germany#o-w192992481
 - [ ] w200800722 · Cambrai Canoë-Kayak Club · paddle-row · FR · /curated/paddle-row/france#o-w200800722
 - [ ] w219293393 · Deutscher Touring-Kajak-Club e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w219293393
@@ -15848,9 +15890,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w366821266 · Ośrodek Wypoczynkowy Gutwin · paddle-row · PL · /curated/paddle-row/poland#o-w366821266
 - [ ] w369365188 · Kanustation Anklam · boat-rental · DE · /curated/boat-rental/germany-3#o-w369365188
 - [ ] w37191644 · RSV Bootshaus/ Kanu · paddle-row · DE · /curated/paddle-row/germany-2#o-w37191644
-- [ ] w379167163 · CBK's Adventure Co · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w379167163
 - [ ] w40678762 · RdE · paddle-row · DE · /curated/paddle-row/germany-2#o-w40678762
-- [ ] w409281569 · Laburnum Boat Club · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w409281569
 - [ ] w522653867 · Kanuverleih und Surfschule Eastside · boat-rental · DE · /curated/boat-rental/germany-3#o-w522653867
 - [ ] w52382818 · Kanocentrum Arjan Bloem · paddle-row · NL · /curated/paddle-row/netherlands#o-w52382818
 - [ ] w525124622 · FREY · paddle-row · DE · /curated/paddle-row/germany#o-w525124622
@@ -15864,7 +15904,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w702159870 · Sport Thoma · paddle-row · US · /curated/paddle-row/united-states#o-w702159870
 - [ ] w708920389 · Otsolahden Melontakeskus · boat-rental · FI · /curated/boat-rental/finland#o-w708920389
 - [ ] w709209237 · Kanu-Club Budenheim 1930 e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w709209237
-- [ ] w72991185 · Teesside White Water Course · paddle-row · GB · /curated/paddle-row/united-kingdom#o-w72991185
 - [ ] w768597069 · Club Nàutic Cornudella · paddle-row · ES · /curated/paddle-row/spain#o-w768597069
 - [ ] w77045545 · Bonner Ruder-Gesellschaft e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w77045545
 - [ ] w81755002 · Helsingin Melojat Mustikkamaan vaja · paddle-row · FI · /curated/paddle-row/finland#o-w81755002
@@ -15899,7 +15938,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n10719047222 · Ågabet Outdoor Center · boat-rental · DK · /curated/boat-rental/denmark#o-n10719047222
 - [ ] n10765312314 · Kayakomat · boat-rental · DK · /curated/boat-rental/denmark#o-n10765312314
 - [ ] n10853001268 · Stand-Up-Paddling (SUP) Verleih · boat-rental · DE · /curated/boat-rental/germany-3#o-n10853001268
-- [ ] n10900305948 · Kings Ransom · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n10900305948
 - [ ] n10940584535 · Kayakomat · boat-rental · SE · /curated/boat-rental/sweden#o-n10940584535
 - [ ] n10942906325 · Good Time Tours · boat-rental · US · /curated/boat-rental/united-states-2#o-n10942906325
 - [ ] n10951182277 · Kayaking @ Uddo Beach · boat-rental · IN · /curated/boat-rental/india#o-n10951182277
@@ -15982,16 +16020,13 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13008660620 · Lokal Flyt · boat-rental · NO · /curated/boat-rental/norway#o-n13008660620
 - [ ] n13036660023 · Bog Lake Outfitters · boat-rental · US · /curated/boat-rental/united-states-2#o-n13036660023
 - [ ] n13039086602 · Kanu-Center Lübeck · boat-rental · DE · /curated/boat-rental/germany-3#o-n13039086602
-- [ ] n13043821282 · Weardale Watersports · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13043821282
 - [ ] n13071583845 · Wakerack Kiosk · boat-rental · US · /curated/boat-rental/united-states-3#o-n13071583845
 - [ ] n13077998407 · Zajícův převis · boat-rental · CZ · /curated/boat-rental/czechia#o-n13077998407
 - [ ] n13084428341 · Giethoorn Boatrental Centre · boat-rental · NL · /curated/boat-rental/netherlands#o-n13084428341
-- [ ] n13104102949 · Roy's Hut · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13104102949
 - [ ] n13141297254 · Kanuverleih · boat-rental · DE · /curated/boat-rental/germany-3#o-n13141297254
 - [ ] n13197235374 · Gallträskin soutuveneet · boat-rental · FI · /curated/boat-rental/finland#o-n13197235374
 - [ ] n13227983608 · Les barques de Sceaux · boat-rental · FR · /curated/boat-rental/france-2#o-n13227983608
 - [ ] n13318039599 · Coral Boats Mallorca · boat-rental · ES · /curated/boat-rental/spain#o-n13318039599
-- [ ] n13427697893 · Lancaster Canal Cruises · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n13427697893
 - [ ] n13471053969 · Wanderlust Rentals · boat-rental · US · /curated/boat-rental/united-states-3#o-n13471053969
 - [ ] n13471066704 · Wanderlust Rentals · boat-rental · US · /curated/boat-rental/united-states-3#o-n13471066704
 - [ ] n13665538768 · Lake Needwood Boats · boat-rental · US · /curated/boat-rental/united-states-2#o-n13665538768
@@ -16055,13 +16090,11 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n2851382492 · Drima Botenverhuur · boat-rental · NL · /curated/boat-rental/netherlands#o-n2851382492
 - [ ] n2886688912 · Zeilschool De Viking · boat-rental · NL · /curated/boat-rental/netherlands#o-n2886688912
 - [ ] n2921807459 · Noleggio barche · boat-rental · IT · /curated/boat-rental/italy#o-n2921807459
-- [ ] n2925807039 · Moo Canoes · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n2925807039
 - [ ] n2945674911 · De Hoek Watersport Langweer · boat-rental · NL · /curated/boat-rental/netherlands#o-n2945674911
 - [ ] n2946300184 · Bootverhuur Hollema · boat-rental · NL · /curated/boat-rental/netherlands#o-n2946300184
 - [ ] n2951069213 · Yachtcharter De Drait · boat-rental · NL · /curated/boat-rental/netherlands#o-n2951069213
 - [ ] n295302676 · Bootshaus Silwar · boat-rental · DE · /curated/boat-rental/germany-2#o-n295302676
 - [ ] n2962750228 · Kanuverleih Rudolstadt "Saale-Paddeln" · boat-rental · DE · /curated/boat-rental/germany-3#o-n2962750228
-- [ ] n2963054601 · Galleon Marine · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n2963054601
 - [ ] n2965640261 · Vilanova Grand Marina · boat-rental · ES · /curated/boat-rental/spain#o-n2965640261
 - [ ] n2966099539 · Ottenhome · boat-rental · NL · /curated/boat-rental/netherlands#o-n2966099539
 - [ ] n2966099583 · Centerpoint Charters · boat-rental · NL · /curated/boat-rental/netherlands#o-n2966099583
@@ -16083,7 +16116,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n3626495586 · CAP Rotach / La Canoa · boat-rental · DE · /curated/boat-rental/germany-3#o-n3626495586
 - [ ] n3671084313 · Jerry's Marina · boat-rental · US · /curated/boat-rental/united-states-2#o-n3671084313
 - [ ] n368977772 · Bootsverleih · boat-rental · DE · /curated/boat-rental/germany-2#o-n368977772
-- [ ] n3729889560 · Boat Hut · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n3729889560
 - [ ] n373287890 · Dalarö Kajak · boat-rental · SE · /curated/boat-rental/sweden#o-n373287890
 - [ ] n3767153656 · Cayman Islands Yacht Club · boat-rental · KY · /curated/cayman-islands#o-n3767153656
 - [ ] n3792162962 · Susquehanna Outfitters · boat-rental · US · /curated/boat-rental/united-states-3#o-n3792162962
@@ -16097,7 +16129,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4222179397 · SUP Club Hamburg · boat-rental · DE · /curated/boat-rental/germany-3#o-n4222179397
 - [ ] n4223447830 · Kayak Cedar Keys · boat-rental · US · /curated/boat-rental/united-states-2#o-n4223447830
 - [ ] n4230090205 · SUPco Alster · boat-rental · DE · /curated/boat-rental/germany-3#o-n4230090205
-- [ ] n4246737536 · Watersports at Low Wood Bay · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n4246737536
 - [ ] n4286310977 · Dragolago · boat-rental · IT · /curated/boat-rental/italy#o-n4286310977
 - [ ] n4306408077 · Kanu-Verleih (Naturfreundehaus Bodensee) · boat-rental · DE · /curated/boat-rental/germany-3#o-n4306408077
 - [ ] n4314044867 · Canoëvasion · boat-rental · FR · /curated/boat-rental/france-2#o-n4314044867
@@ -16106,7 +16137,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4381030171 · Beaufort Paddle · boat-rental · US · /curated/boat-rental/united-states-2#o-n4381030171
 - [ ] n4459811132 · Northshore WaterSport Rentals · boat-rental · US · /curated/boat-rental/united-states-2#o-n4459811132
 - [ ] n4489977825 · OffshoreMallorca · boat-rental · ES · /curated/boat-rental/spain#o-n4489977825
-- [ ] n4502644483 · Faeryland Boat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n4502644483
 - [ ] n4590769190 · Půjčovna lodí Lodní servis Strakonice - výdejní místo Sušice · boat-rental · CZ · /curated/boat-rental/czechia#o-n4590769190
 - [ ] n4625375490 · SeaBreeze Water Sports · boat-rental · SG · /curated/singapore#o-n4625375490
 - [ ] n4652816079 · O Marais · boat-rental · FR · /curated/boat-rental/france-2#o-n4652816079
@@ -16157,7 +16187,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6557453328 · Kotor Bay Tours · boat-rental · ME · /curated/boat-rental/montenegro#o-n6557453328
 - [ ] n6566242772 · Base nautique de Villersexel · boat-rental · FR · /curated/boat-rental/france#o-n6566242772
 - [ ] n6580186904 · Canal Fulton Canoe Livery · boat-rental · US · /curated/boat-rental/united-states-2#o-n6580186904
-- [ ] n6583870049 · Road House Narrowboats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n6583870049
 - [ ] n6587729505 · Vancouver Water Adventures · boat-rental · CA · /curated/boat-rental/canada#o-n6587729505
 - [ ] n6641951586 · Key Skis and Adventures · boat-rental · US · /curated/boat-rental/united-states-2#o-n6641951586
 - [ ] n6682558297 · Barkassenbetrieb Bülow · boat-rental · DE · /curated/boat-rental/germany-2#o-n6682558297
@@ -16168,7 +16197,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6750025222 · Bootsstation Dorfmark · boat-rental · DE · /curated/boat-rental/germany-2#o-n6750025222
 - [ ] n6753846330 · kajaki2.pl · boat-rental · PL · /curated/boat-rental/poland#o-n6753846330
 - [ ] n6801382502 · SUP Surf School KHM · boat-rental · UA · /curated/boat-rental/ukraine#o-n6801382502
-- [ ] n704415277 · Magdalen Bridge Boat House · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n704415277
 - [ ] n7062338355 · Hooksieler Skiterrassen · boat-rental · DE · /curated/boat-rental/germany-3#o-n7062338355
 - [ ] n7108038221 · B&B and Boat rental Mol/Groenewegen · boat-rental · NL · /curated/boat-rental/netherlands#o-n7108038221
 - [ ] n7157852581 · Polly's Dock · boat-rental · US · /curated/boat-rental/united-states-2#o-n7157852581
@@ -16179,7 +16207,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7575127472 · Tretboot Verleih · boat-rental · DE · /curated/boat-rental/germany-3#o-n7575127472
 - [ ] n7710743162 · Canals i mar · boat-rental · ES · /curated/boat-rental/spain#o-n7710743162
 - [ ] n7787613613 · BergoFjellFlyt · boat-rental · NO · /curated/boat-rental/norway#o-n7787613613
-- [ ] n7795199185 · Caley Cruises · boat-rental · GB · /curated/boat-rental/united-kingdom#o-n7795199185
 - [ ] n7828159341 · Freedom Boat Club - Lake Tarpon · boat-rental · US · /curated/boat-rental/united-states-2#o-n7828159341
 - [ ] n7833632515 · MÜLLERS · boat-rental · DE · /curated/boat-rental/germany-3#o-n7833632515
 - [ ] n7833632516 · MÜLLERS · boat-rental · DE · /curated/boat-rental/germany-3#o-n7833632516
@@ -16241,7 +16268,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1080811343 · Paddleboardy, Aqua zorbing, plážové športy · boat-rental · SK · /curated/boat-rental/slovakia#o-w1080811343
 - [ ] w1085351323 · ekajaki.pl · boat-rental · PL · /curated/boat-rental/poland#o-w1085351323
 - [ ] w1091055279 · Pine Lake Marina · boat-rental · US · /curated/boat-rental/united-states-2#o-w1091055279
-- [ ] w1091727744 · Oulton Broad Day Boats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w1091727744
 - [ ] w111190581 · Point location FFV · boat-rental · FR · /curated/boat-rental/france-2#o-w111190581
 - [ ] w111444136 · Fjord en Kayak · boat-rental · CA · /curated/boat-rental/canada#o-w111444136
 - [ ] w1116183477 · Dock of the Bay Marina · boat-rental · US · /curated/boat-rental/united-states-2#o-w1116183477
@@ -16280,10 +16306,8 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w256644846 · Brittingham Boats · boat-rental · US · /curated/boat-rental/united-states-2#o-w256644846
 - [ ] w264709539 · Beanie's Marina · boat-rental · US · /curated/boat-rental/united-states-2#o-w264709539
 - [ ] w265356026 · Manhattan Community Boathouse · boat-rental · US · /curated/boat-rental/united-states-2#o-w265356026
-- [ ] w265460894 · Hollowponds Rowboat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w265460894
 - [ ] w285970463 · Rock the River Kanuschule, Kanuvermietung, Kanutouren + Shop · boat-rental · DE · /curated/boat-rental/germany-3#o-w285970463
 - [ ] w292082933 · Wilsterau Kanu · boat-rental · DE · /curated/boat-rental/germany-3#o-w292082933
-- [ ] w293240558 · Wareham Boat Hire · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w293240558
 - [ ] w297775313 · Canots Légaré · boat-rental · CA · /curated/boat-rental/canada#o-w297775313
 - [ ] w33842735 · Kanuservice und Bootsverleih Lindstädt · boat-rental · DE · /curated/boat-rental/germany-3#o-w33842735
 - [ ] w34314446 · Bootsvermietung am Alten Strom · boat-rental · DE · /curated/boat-rental/germany-3#o-w34314446
@@ -16298,14 +16322,10 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w432947327 · Kikis Bootsverleih · boat-rental · DE · /curated/boat-rental/germany-3#o-w432947327
 - [ ] w445910023 · Sagittarius · boat-rental · SC · /curated/boat-rental/seychelles#o-w445910023
 - [ ] w471986194 · Trinity River Kayak Co. · boat-rental · US · /curated/boat-rental/united-states-3#o-w471986194
-- [ ] w48552954 · The Leam Boat Centre · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w48552954
 - [ ] w486384019 · NaturFreunde Vereinsheim Hof · boat-rental · DE · /curated/boat-rental/germany-3#o-w486384019
 - [ ] w493153536 · Floating · boat-rental · FR · /curated/boat-rental/france-2#o-w493153536
 - [ ] w49747360 · Rowboat Rentals · boat-rental · US · /curated/boat-rental/united-states-2#o-w49747360
-- [ ] w500381661 · Country Craft Narrowboats · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w500381661
-- [ ] w502924374 · Lee Valley Canoe Cycle · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w502924374
 - [ ] w513160513 · Bavarian Waters · boat-rental · DE · /curated/boat-rental/germany-2#o-w513160513
-- [ ] w513617357 · Whitchurch Marina · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w513617357
 - [ ] w514024976 · Sportsman's Marine · boat-rental · US · /curated/boat-rental/united-states-2#o-w514024976
 - [ ] w516470821 · Le Spot du lac Saint-Point · boat-rental · FR · /curated/boat-rental/france-2#o-w516470821
 - [ ] w555466192 · Ukmergės baidarių nuoma · boat-rental · LT · /curated/boat-rental/lithuania#o-w555466192
@@ -16313,7 +16333,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w606482414 · Boathouse · boat-rental · US · /curated/boat-rental/united-states-2#o-w606482414
 - [ ] w62363745 · Wypożyczalnia sprzętu wodnego - rowery, kajaki · boat-rental · PL · /curated/boat-rental/poland#o-w62363745
 - [ ] w627061466 · Club nautique Lac Saint-Charles · boat-rental · CA · /curated/boat-rental/canada#o-w627061466
-- [ ] w638512883 · Canoe Safari · boat-rental · GB · /curated/boat-rental/united-kingdom#o-w638512883
 - [ ] w669032724 · Base nautique de Bures - Centre de pleine nature · boat-rental · FR · /curated/boat-rental/france#o-w669032724
 - [ ] w677546361 · Marshall Boats · boat-rental · US · /curated/boat-rental/united-states-2#o-w677546361
 - [ ] w708290730 · Kajakiem po Gdańsku · boat-rental · PL · /curated/boat-rental/poland#o-w708290730
@@ -16407,13 +16426,10 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12511883301 · Reef Nomads · dive-centre · PH · /curated/dive-centre/philippines#o-n12511883301
 - [ ] n12573942498 · Panorama Divers · dive-centre · MU · /curated/dive-centre/mauritius#o-n12573942498
 - [ ] n12765632369 · reconnect dive centre · dive-centre · ID · /curated/dive-centre/indonesia#o-n12765632369
-- [ ] n12788654943 · Surrey Dive Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n12788654943
-- [ ] n12828508914 · The Lake · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n12828508914
 - [ ] n12862472160 · Plongée - Lyon Sport Métropole · dive-centre · FR · /curated/dive-centre/france#o-n12862472160
 - [ ] n12908855973 · CAVE LOVER · dive-centre · JP · /curated/dive-centre/japan#o-n12908855973
 - [ ] n12918958229 · Cipreia Dive Club Madeira · dive-centre · PT · /curated/dive-centre/portugal#o-n12918958229
 - [ ] n12961428947 · scubalu · dive-centre · DE · /curated/dive-centre/germany-2#o-n12961428947
-- [ ] n12984346279 · Fins Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n12984346279
 - [ ] n13004904941 · No Limits Scuba · dive-centre · US · /curated/dive-centre/united-states#o-n13004904941
 - [ ] n13008889674 · Stockholms Dykcenter · dive-centre · SE · /curated/dive-centre/sweden#o-n13008889674
 - [ ] n13203359032 · Maldivian Academy of Diving · dive-centre · MV · /curated/dive-centre/maldives#o-n13203359032
@@ -16509,7 +16525,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n3719471423 · Tauchsport Märkl · dive-centre · DE · /curated/dive-centre/germany-2#o-n3719471423
 - [ ] n3796766500 · Aegean Divers · dive-centre · GR · /curated/dive-centre/greece#o-n3796766500
 - [ ] n3889136629 · Rumblefish Adventure · dive-centre · TH · /curated/dive-centre/thailand#o-n3889136629
-- [ ] n3921975940 · County Sports Hagley · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n3921975940
 - [ ] n3956359312 · Rainbow Fish Divers · dive-centre · TH · /curated/dive-centre/thailand#o-n3956359312
 - [ ] n3989752192 · Sub Odyssée · dive-centre · FR · /curated/dive-centre/france#o-n3989752192
 - [ ] n3993458298 · Shark Alley Divers · dive-centre · ZA · /curated/dive-centre/south-africa#o-n3993458298
@@ -16531,7 +16546,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n432864080 · Fuldas Tauchertreff · dive-centre · DE · /curated/dive-centre/germany#o-n432864080
 - [ ] n4337124482 · Öz Marine · dive-centre · CY · /curated/dive-centre/cyprus#o-n4337124482
 - [ ] n4361984075 · Dive Concept · dive-centre · ID · /curated/dive-centre/indonesia#o-n4361984075
-- [ ] n4373597312 · Deep Blue Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n4373597312
 - [ ] n4413339781 · Plongée Forillon · dive-centre · CA · /curated/dive-centre/canada#o-n4413339781
 - [ ] n4422126024 · DIVE.IS - PADI 5 Star Dive Center Iceland · dive-centre · IS · /curated/iceland#o-n4422126024
 - [ ] n4464366896 · Equation Panglao · dive-centre · PH · /curated/dive-centre/philippines#o-n4464366896
@@ -16546,7 +16560,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4715054389 · Bonaire Scuba School · dive-centre · BQ · /curated/dive-centre/bonaire-sint-eustatius-and-saba#o-n4715054389
 - [ ] n4784929625 · Herbie's Diving Paradise · dive-centre · CY · /curated/dive-centre/cyprus#o-n4784929625
 - [ ] n4840535893 · Toms Tauchshop · dive-centre · DE · /curated/dive-centre/germany-2#o-n4840535893
-- [ ] n4841208045 · Scuba Tech · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n4841208045
 - [ ] n4851958522 · Pacific Blue dive center · dive-centre · PH · /curated/dive-centre/philippines#o-n4851958522
 - [ ] n4896820580 · Diving Centro Sub Cecina · dive-centre · IT · /curated/dive-centre/italy#o-n4896820580
 - [ ] n494223352 · Dive & Fun Font de sa Cala · dive-centre · ES · /curated/dive-centre/spain#o-n494223352
@@ -16588,7 +16601,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5767275153 · U&I Diving · dive-centre · TH · /curated/dive-centre/thailand#o-n5767275153
 - [ ] n5777405496 · Clubhaus Tauchverein Pulchra Amphora · dive-centre · DE · /curated/dive-centre/germany#o-n5777405496
 - [ ] n5786424620 · Scuba Force · dive-centre · DE · /curated/dive-centre/germany#o-n5786424620
-- [ ] n5842194443 · DiverCity SCUBA · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n5842194443
 - [ ] n5851333115 · DiveTours · dive-centre · PL · /curated/dive-centre/poland#o-n5851333115
 - [ ] n5855867451 · Pearl Diving · dive-centre · TH · /curated/dive-centre/thailand#o-n5855867451
 - [ ] n5867474948 · Neptune Scuba Diving · dive-centre · ID · /curated/dive-centre/indonesia#o-n5867474948
@@ -16641,7 +16653,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6893978923 · Archeo Diving · dive-centre · IT · /curated/dive-centre/italy#o-n6893978923
 - [ ] n691614994 · Druckausgleich · dive-centre · DE · /curated/dive-centre/germany#o-n691614994
 - [ ] n6957958322 · Tauchershop MIARU GmbH · dive-centre · CH · /curated/dive-centre/switzerland#o-n6957958322
-- [ ] n6970139138 · Simply Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-n6970139138
 - [ ] n6988699253 · Moorea Blue Diving · dive-centre · PF · /curated/dive-centre/french-polynesia#o-n6988699253
 - [ ] n7028008517 · Dykkercentret · dive-centre · DK · /curated/dive-centre/denmark#o-n7028008517
 - [ ] n7090005017 · Mada Scuba · dive-centre · MG · /curated/dive-centre/madagascar#o-n7090005017
@@ -16711,13 +16722,10 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1151952113 · Diving with Mewan · dive-centre · LK · /curated/dive-centre/sri-lanka#o-w1151952113
 - [ ] w120215398 · Le Nautilus · dive-centre · GP · /curated/dive-centre/guadeloupe#o-w120215398
 - [ ] w120217275 · Centre de plongée des Ilets · dive-centre · GP · /curated/dive-centre/guadeloupe#o-w120217275
-- [ ] w1219779272 · London School of Diving · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w1219779272
 - [ ] w1266671597 · Freediving Saigon · dive-centre · VN · /curated/dive-centre/vietnam#o-w1266671597
 - [ ] w1280517547 · Freediving Coaches Of Asia / Dive House · dive-centre · PH · /curated/dive-centre/philippines#o-w1280517547
 - [ ] w1307928268 · Beyond the Corals · dive-centre · BQ · /curated/dive-centre/bonaire-sint-eustatius-and-saba#o-w1307928268
-- [ ] w132696836 · Christal Seas Scuba · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w132696836
 - [ ] w1376021700 · PADI Dive Center NICEDIVE4U · dive-centre · GR · /curated/dive-centre/greece#o-w1376021700
-- [ ] w1376766483 · Diving Unlimited · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w1376766483
 - [ ] w141509682 · Tauchbasis Hitdorfer See · dive-centre · DE · /curated/dive-centre/germany#o-w141509682
 - [ ] w1431582541 · Aquanautic Elba · dive-centre · IT · /curated/dive-centre/italy#o-w1431582541
 - [ ] w147509807 · Flatirons Scuba & Travel · dive-centre · US · /curated/dive-centre/united-states#o-w147509807
@@ -16747,14 +16755,10 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w390648879 · Key Dives · dive-centre · US · /curated/dive-centre/united-states#o-w390648879
 - [ ] w408034914 · Ambon Dive Explore · dive-centre · ID · /curated/dive-centre/indonesia#o-w408034914
 - [ ] w427677605 · Culebra Divers · dive-centre · PR · /curated/dive-centre/puerto-rico#o-w427677605
-- [ ] w436358207 · M.A.D. · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w436358207
 - [ ] w457508621 · Playa Grandi · dive-centre · CW · /curated/dive-centre/cura-ao#o-w457508621
 - [ ] w464115304 · Buceo Galicia · dive-centre · ES · /curated/dive-centre/spain#o-w464115304
-- [ ] w475500087 · Seaways Diving · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w475500087
-- [ ] w475501339 · Dive Newquay · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w475501339
 - [ ] w497072574 · Dive centerPolhena Dive Center · dive-centre · LK · /curated/dive-centre/sri-lanka#o-w497072574
 - [ ] w524485579 · Scubaqua Dive Center · dive-centre · BQ · /curated/dive-centre/bonaire-sint-eustatius-and-saba#o-w524485579
-- [ ] w530569155 · Mike's Dive Store · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w530569155
 - [ ] w535337210 · Aqua Dream Scuba Academy · dive-centre · CY · /curated/dive-centre/cyprus#o-w535337210
 - [ ] w544430836 · Great Lakes Divers · dive-centre · US · /curated/dive-centre/united-states#o-w544430836
 - [ ] w549369112 · Diving Center Puntizela · dive-centre · HR · /curated/dive-centre/croatia#o-w549369112
@@ -16779,13 +16783,11 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w824227244 · Sentier sous-marin de Banyuls-Cerbère · dive-centre · FR · /curated/dive-centre/france#o-w824227244
 - [ ] w833399450 · Nava Scuba Diving · dive-centre · TH · /curated/dive-centre/thailand#o-w833399450
 - [ ] w846921418 · MBT Divers · dive-centre · US · /curated/dive-centre/united-states#o-w846921418
-- [ ] w849037886 · Wake2o · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w849037886
 - [ ] w86382309 · Dive and Sea Sports · dive-centre · CA · /curated/dive-centre/canada#o-w86382309
 - [ ] w867881921 · Open Water Adventures (OWA) · dive-centre · US · /curated/dive-centre/united-states#o-w867881921
 - [ ] w925497370 · Sail Fish Scuba · dive-centre · US · /curated/dive-centre/united-states#o-w925497370
 - [ ] w967414964 · Southern Skin Divers Supply · dive-centre · US · /curated/dive-centre/united-states#o-w967414964
 - [ ] w975492434 · Below H2O · dive-centre · US · /curated/dive-centre/united-states#o-w975492434
-- [ ] w984855253 · Viewpoint Diving Centre · dive-centre · GB · /curated/dive-centre/united-kingdom#o-w984855253
 - [ ] w990579218 · 1. Tauchclub Freiburg e.V. · dive-centre · DE · /curated/dive-centre/germany#o-w990579218
 - [ ] n3695075018 · Spa GALA · thermal · JP · /curated/thermal/japan#o-n3695075018
 - [ ] n6397511185 · Sushiten · fish-food · JP · /curated/fish-food/japan#o-n6397511185
@@ -18915,8 +18917,6 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4278627294 · FreeWay · fish-food · RU · /curated/fish-food/russia-6#o-n4278627294
 - [ ] w205633856 · Салават · ice · RU · /curated/ice/russia#o-w205633856
 - [ ] n10600223105 · Ezzy Lazy · fish-food · RU · /curated/fish-food/russia-6#o-n10600223105
-- [ ] w111954935 · Brogborough Board Sailing Club · kite-wind · GB · /curated/kite-wind/united-kingdom#o-w111954935
-- [ ] w1355421413 · South Lake Waterpark · swim · GB · /curated/swim/united-kingdom#o-w1355421413
 - [ ] w461936287 · Bora-Bora · swim · BY · /curated/swim/belarus#o-w461936287
 - [ ] w760738469 · Гарадскі лядовы каток · ice · BY · /curated/ice/belarus#o-w760738469
 - [ ] n2146910445 · Work BC · swim · CA · /curated/swim/canada-2#o-n2146910445
