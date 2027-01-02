@@ -73,9 +73,9 @@
 - [x] swim__dortmund  (verified, 25.0)
 - [x] swim__san-francisco  (verified, 25.0)
 - [x] swim__monterosso-al-mare-cinque-terre  (verified, 25.0)
-- [ ] swim__mexico-city
+- [x] swim__mexico-city  (verified, 25.0)
 - [x] swim__las-palmas-de-gran-canaria  (verified, 25.0)
-- [ ] swim__genoa
+- [x] swim__genoa  (verified, 25.0)
 - [ ] swim__marbella
 - [ ] swim__bremen
 - [ ] swim__telde
@@ -315,9 +315,9 @@
 - [x] pick-wildlife-sardine-run  (verified)
 - [x] pick-beach-camps-bay  (verified, 25.0)
 - [x] pick-beach-clifton-fourth  (verified)
-- [x] pick-beach-conchal  (verified)
+- [x] pick-beach-conchal  (verified, 25.0)
 - [x] pick-beach-temae  (verified)
-- [x] pick-canoe-riri  (verified)
+- [x] pick-canoe-riri  (verified, 25.0)
 - [x] pick-cruise-brienz  (verified)
 - [x] pick-cruise-leman-chillon  (verified)
 - [x] pick-cruise-thun  (verified)
