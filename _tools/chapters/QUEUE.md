@@ -89,9 +89,9 @@
 - [x] swim__medellin  (verified, 25.0)
 - [x] swim__reggio-calabria  (verified, 25.0)
 - [x] swim__nassau  (verified, 25.0)
-- [ ] swim__tropea
+- [x] swim__tropea  (verified, 25.0)
 - [x] swim__sao-paulo  (verified, 25.0)
-- [ ] swim__livorno-florence-pisa
+- [x] swim__livorno-florence-pisa  (verified, 25.0)
 - [x] swim__bordeaux  (verified, 25.0)
 - [ ] swim__vina-del-mar
 - [x] swim__stockholm  (verified, 25.0)
@@ -331,9 +331,9 @@
 - [x] pick-snorkel-daymaniyat  (verified, 25.0)
 - [x] pick-snorkel-dry-tortugas  (verified, 25.0)
 - [x] pick-snorkel-fitzroy  (verified, 25.0)
-- [x] pick-snorkel-heron  (verified)
+- [x] pick-snorkel-heron  (verified, 25.0)
 - [x] pick-snorkel-kisite  (verified)
-- [x] pick-snorkel-lady-musgrave  (verified)
+- [x] pick-snorkel-lady-musgrave  (verified, 25.0)
 - [x] pick-snorkel-perhentian  (verified)
 - [x] pick-snorkel-redang  (verified)
 - [x] pick-snorkel-tioman  (verified)
