@@ -77,9 +77,9 @@
 - [x] swim__las-palmas-de-gran-canaria  (verified, 25.0)
 - [x] swim__genoa  (verified, 25.0)
 - [x] swim__marbella  (verified, 25.0)
-- [ ] swim__bremen
+- [x] swim__bremen  (verified, 25.0)
 - [x] swim__telde  (verified, 25.0)
-- [ ] swim__mytishchi
+- [x] swim__mytishchi  (verified, 25.0)
 - [ ] swim__copenhagen
 - [ ] swim__almeria
 - [ ] swim__guayaquil
@@ -319,9 +319,9 @@
 - [x] pick-beach-temae  (verified)
 - [x] pick-canoe-riri  (verified, 25.0)
 - [x] pick-cruise-brienz  (verified)
-- [x] pick-cruise-leman-chillon  (verified)
+- [x] pick-cruise-leman-chillon  (verified, 25.0)
 - [x] pick-cruise-thun  (verified)
-- [x] pick-dive-pescador  (verified)
+- [x] pick-dive-pescador  (verified, 25.0)
 - [x] pick-kayak-gothenburg  (verified)
 - [x] pick-kayak-grebbestad  (verified)
 - [x] pick-kayak-highcoast  (verified)
