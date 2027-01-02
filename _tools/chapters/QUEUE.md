@@ -81,10 +81,8 @@
 - [x] swim__telde  (verified, 25.0)
 - [x] swim__mytishchi  (verified, 25.0)
 - [x] swim__copenhagen  (verified, 25.0)
-- [ ] swim__almeria
-- [x] swim__guayaquil  (verified, 25.0)
-- [ ] swim__a-coruna
-- [ ] swim__sevastopol
+- [x] swim__almeria  (verified, 25.0)
+- [x] swim__a-coruna  (verified, 25.0)
 - [ ] swim__guarapari
 - [ ] swim__medellin
 - [ ] swim__reggio-calabria
@@ -323,9 +321,9 @@
 - [x] pick-cruise-thun  (verified)
 - [x] pick-dive-pescador  (verified, 25.0)
 - [x] pick-kayak-gothenburg  (verified)
-- [x] pick-kayak-grebbestad  (verified)
+- [x] pick-kayak-grebbestad  (verified, 25.0)
 - [x] pick-kayak-highcoast  (verified)
-- [x] pick-kayak-ladigue  (verified)
+- [x] pick-kayak-ladigue  (verified, 25.0)
 - [x] pick-kayak-stockholm  (verified)
 - [x] pick-snorkel-coindemire  (verified)
 - [x] pick-snorkel-daymaniyat  (verified)
