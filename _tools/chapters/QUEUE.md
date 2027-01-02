@@ -61,7 +61,7 @@
 - [x] swim__yasenevo  (verified, 25.0)
 - [x] swim__salvador  (verified, 25.0)
 - [x] swim__potsdam  (verified, 25.0)
-- [ ] swim__algeciras
+- [x] swim__algeciras  (verified, 25.0)
 - [x] swim__oakland  (verified, 25.0)
 - [ ] swim__khimki
 - [ ] swim__linz
@@ -69,7 +69,7 @@
 - [ ] swim__valletta
 - [ ] swim__taormina
 - [ ] swim__split
-- [ ] swim__dubrovnik
+- [x] swim__dubrovnik  (verified, 25.0)
 - [ ] swim__dortmund
 - [ ] swim__san-francisco
 - [ ] swim__monterosso-al-mare-cinque-terre
@@ -311,7 +311,7 @@
 - [x] pick-snorkel-bunaken  (verified)
 - [x] pick-snorkel-cano-island  (verified)
 - [x] pick-snorkel-mafia  (verified)
-- [x] pick-snorkel-moalboal  (verified)
+- [x] pick-snorkel-moalboal  (verified, 25.0)
 - [x] pick-wildlife-sardine-run  (verified)
 - [x] pick-beach-camps-bay  (verified)
 - [x] pick-beach-clifton-fourth  (verified)
