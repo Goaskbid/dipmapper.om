@@ -1,0 +1,35 @@
+name: Serve from Cloudflare
+# Publishes the site to three free Cloudflare Workers (static files only) after every change on main.
+# Without the two secrets it does nothing and stays green, so GitHub keeps working exactly as before.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Deploy any uploaded DipMapper zip', 'Deploy DipMapper upload', 'Daily refresh', 'Sitemap', 'Data collector', 'Data collector 2', 'Water quality (EEA, self-reporting)', 'Tides v2 (EOT20, self-reporting)', 'Visa rules refresh (weekly)', 'World map catch-up', 'Remove files that a release moved']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: cloudflare, cancel-in-progress: true }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Secrets present?
+        id: s
+        env: { T: '${{ secrets.CLOUDFLARE_API_TOKEN }}', A: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' }
+        run: if [ -n "$T" ] && [ -n "$A" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Cloudflare secrets not set – nothing published, GitHub Pages serves the site"; fi
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.ok == '1'
+        with: { ref: main, fetch-depth: 1 }
+      - name: Split into three Workers (20,000 files each at most)
+        if: steps.s.outputs.ok == '1'
+        run: python3 _tools/cf/split.py . _cf_out
+      - name: Publish
+        if: steps.s.outputs.ok == '1'
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' }
+        run: |
+          set -e
+          cd _tools/cf
+          for p in water curated site; do npx --yes wrangler@4 deploy -c wrangler-$p.jsonc; done
