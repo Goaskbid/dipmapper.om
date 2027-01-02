@@ -450,7 +450,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w41230590 · Pfeiffer Beach · swim · US · /curated/swim/united-states#o-w41230590
 - [~] n2954728907 · Sushi Box · fish-food · BR · /curated/fish-food/brazil#o-n2954728907
 - [x] w1134197348 · Balneario Camping San José · swim · AR · /curated/swim/argentina#o-w1134197348
-- [ ] w257213016 · Playa Las Cadenas · swim · CL · /curated/swim/chile#o-w257213016
+- [x] w257213016 · Playa Las Cadenas · swim · CL · /curated/swim/chile#o-w257213016
 - [x] r17379719 · Marrinawi Cove · swim · AU · /curated/swim/australia#o-r17379719
 - [~] n6761337719 · Wakechance · surf · RU · /curated/surf/russia#o-n6761337719
 - [x] w180894118 · Balneário Municipal Frederico Platzeck · swim · BR · /curated/swim/brazil#o-w180894118
@@ -464,7 +464,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [~] w365174170 · Playa Mallorquina · swim · VE · /curated/swim/venezuela#o-w365174170
 - [x] w365174172 · Playa Los Alemanes · swim · VE · /curated/swim/venezuela#o-w365174172
 - [x] w374341502 · Playa Cayo Sal · swim · VE · /curated/swim/venezuela#o-w374341502
-- [ ] w1150933631 · Playa Pescado · swim · VE · /curated/swim/venezuela#o-w1150933631
+- [x] w1150933631 · Playa Pescado · swim · VE · /curated/swim/venezuela#o-w1150933631
 - [~] w1283497981 · Arepera Restaurant Blue Ocean · fish-food · VE · /curated/fish-food/venezuela#o-w1283497981
 - [~] n7173168604 · Cabo Kite Center - Beach Bar, Restaurant & Hostal · water-bar · CO · /curated/water-bar/colombia#o-n7173168604
 - [~] n12376481362 · La Preferida · fish-food · CO · /curated/fish-food/colombia#o-n12376481362
@@ -478,7 +478,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w1154140709 · Playa Caracol · swim · MX · /curated/swim/mexico#o-w1154140709
 - [x] n1679001076 · Relax Spa · thermal · DE · /curated/thermal/germany#o-n1679001076
 - [x] w1385357871 · Freizeitklinik · swim · DE · /curated/swim/germany#o-w1385357871
-- [ ] w683640703 · Brookfield Residential YMCA at Seton · surf · CA · /curated/surf/canada#o-w683640703
+- [x] w683640703 · Brookfield Residential YMCA at Seton · surf · CA · /curated/surf/canada#o-w683640703
 - [x] n2465914053 · Sultan Hamam · thermal · DE · /curated/thermal/germany#o-n2465914053
 - [x] w39772366 · Kristall Wohlfühltherme Ludwigsfelde · thermal · DE · /curated/thermal/germany#o-w39772366
 - [x] w94113554 · SaarowTherme · thermal · DE · /curated/thermal/germany#o-w94113554
@@ -492,7 +492,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w993983268 · Silvretta Therme Ischgl · thermal · AT · /curated/thermal/austria#o-w993983268
 - [x] w27057955 · Bundesbad Alte Donau · thermal · AT · /curated/thermal/austria#o-w27057955
 - [x] w49151736 · Familienbad Reinlgasse · thermal · AT · /curated/thermal/austria#o-w49151736
-- [ ] w234118635 · Kiteschule kite2fly · kite-wind · AT · /curated/kite-wind/austria#o-w234118635
+- [x] w234118635 · Kiteschule kite2fly · kite-wind · AT · /curated/kite-wind/austria#o-w234118635
 - [x] w334217981 · Rognerbad Bad Blumau · thermal · AT · /curated/thermal/austria#o-w334217981
 - [x] w132343595 · Plage de Port-Choiseul · swim · CH · /curated/swim/switzerland#o-w132343595
 - [x] w554079426 · Anzère Spa & Wellness · thermal · CH · /curated/thermal/switzerland#o-w554079426
@@ -506,7 +506,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w1014060181 · Wakeboard Park Norderstedt · surf · DE · /curated/surf/germany#o-w1014060181
 - [x] n3522447232 · Centro Velico Lago di Suviana · kite-wind · IT · /curated/kite-wind/italy#o-n3522447232
 - [x] n13916533770 · Salinarium - Freizeitbad · thermal · DE · /curated/thermal/germany#o-n13916533770
-- [ ] n13916533771 · Salinarium - Thermalbad · thermal · DE · /curated/thermal/germany#o-n13916533771
+- [x] n13916533771 · Salinarium - Thermalbad · thermal · DE · /curated/thermal/germany#o-n13916533771
 - [x] n14354610001 · Azur Art & Spa · thermal · MA · /curated/thermal/morocco#o-n14354610001
 - [x] r165810 · Szent Lukács Gyógyfürdő és Uszoda · thermal · HU · /curated/thermal/hungary#o-r165810
 - [x] r8425452 · Seebad Utoquai · thermal · CH · /curated/thermal/switzerland#o-r8425452
@@ -534,7 +534,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] n7467155578 · Parque de Agua · waterpark · AR · /curated/waterpark/argentina#o-n7467155578
 - [x] w26828533 · Hanmer Springs Thermal Pools & Spa · waterpark · NZ · /curated/waterpark/new-zealand#o-w26828533
 - [x] n1647382171 · Marina Rünthe · marina · DE · /curated/marina/germany#o-n1647382171
-- [ ] w26700535 · Freibad Froschloch · waterpark · DE · /curated/waterpark/germany#o-w26700535
+- [x] w26700535 · Freibad Froschloch · waterpark · DE · /curated/waterpark/germany#o-w26700535
 - [x] w27261761 · Südbad · waterpark · DE · /curated/waterpark/germany#o-w27261761
 - [~] w323619159 · Harkortsee-Naturbad Wetter/Ruhr · waterpark · DE · /curated/waterpark/germany#o-w323619159
 - [x] w60616266 · Calgary Curling Club · ice · CA · /curated/ice/canada#o-w60616266
@@ -548,7 +548,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w1512100877 · Stern und Kreisschifffahrt GmbH, Tegel/Greenwichpromenade · marina · DE · /curated/marina/germany#o-w1512100877
 - [x] r7360670 · Complejo Recreacional Coña Coña · waterpark · BO · /curated/waterpark/bolivia#o-r7360670
 - [x] w1297316739 · Piscina Parque De La Integración · waterpark · BO · /curated/waterpark/bolivia#o-w1297316739
-- [ ] n3048991609 · Emera Oval Facility · ice · CA · /curated/ice/canada#o-n3048991609
+- [x] n3048991609 · Emera Oval Facility · ice · CA · /curated/ice/canada#o-n3048991609
 - [x] w124452683 · Parc aquatique Nyonsoleïado · waterpark · FR · /curated/waterpark/france#o-w124452683
 - [x] w178039742 · Aquasplash · waterpark · FR · /curated/waterpark/france#o-w178039742
 - [~] w1018408576 · Lee Boltwood Park Outdoor Rink · ice · CA · /curated/ice/canada#o-w1018408576
@@ -562,7 +562,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w24287622 · Krapfenwaldlbad · waterpark · AT · /curated/waterpark/austria#o-w24287622
 - [x] w26405754 · Höpflerbad · waterpark · AT · /curated/waterpark/austria#o-w26405754
 - [x] w117913964 · Lőver Fürdő · waterpark · HU · /curated/waterpark/hungary#o-w117913964
-- [ ] w151258009 · Therme Loipersdorf · waterpark · AT · /curated/waterpark/austria#o-w151258009
+- [x] w151258009 · Therme Loipersdorf · waterpark · AT · /curated/waterpark/austria#o-w151258009
 - [x] w993213104 · Familienbad Gudrunstraße · waterpark · AT · /curated/waterpark/austria#o-w993213104
 - [x] r1232070 · Port du Vieux-Stand · marina · CH · /curated/marina/switzerland#o-r1232070
 - [x] r2194474 · Port de la Pichette-Est · marina · CH · /curated/marina/switzerland#o-r2194474
@@ -576,7 +576,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w375735260 · Port des Aberiaux · marina · CH · /curated/marina/switzerland#o-w375735260
 - [x] w1080912335 · Port des Mouches · marina · CH · /curated/marina/switzerland#o-w1080912335
 - [x] w1081150642 · Port de Coppet · marina · CH · /curated/marina/switzerland#o-w1081150642
-- [ ] r1216370 · Parque Marítimo César Manrique · waterpark · ES · /curated/waterpark/spain#o-r1216370
+- [x] r1216370 · Parque Marítimo César Manrique · waterpark · ES · /curated/waterpark/spain#o-r1216370
 - [x] n10271206287 · Valmieras Peldbaseina Atpūtas Zona · waterpark · LV · /curated/waterpark/latvia#o-n10271206287
 - [x] n266701475 · Strandbad Dorfmark · waterpark · DE · /curated/waterpark/germany#o-n266701475
 - [x] n5651849045 · Pinta Beach · waterpark · DE · /curated/waterpark/germany#o-n5651849045
@@ -590,7 +590,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] r7393609 · Fackelmann-Therme Hersbruck · waterpark · DE · /curated/waterpark/germany#o-r7393609
 - [x] w102464025 · Friesentherme · waterpark · DE · /curated/waterpark/germany#o-w102464025
 - [x] w1252150801 · Rulantica · waterpark · DE · /curated/waterpark/germany#o-w1252150801
-- [ ] w126773678 · Naturbad Langsee · waterpark · DE · /curated/waterpark/germany#o-w126773678
+- [x] w126773678 · Naturbad Langsee · waterpark · DE · /curated/waterpark/germany#o-w126773678
 - [x] w1288612202 · Bellamar Freizeitbad · waterpark · DE · /curated/waterpark/germany#o-w1288612202
 - [x] w131764985 · Schinkelbad · waterpark · DE · /curated/waterpark/germany#o-w131764985
 - [x] w142243312 · Schwaben Therme · waterpark · DE · /curated/waterpark/germany#o-w142243312
@@ -604,7 +604,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w24950799 · Badeland Wolfsburg · waterpark · DE · /curated/waterpark/germany#o-w24950799
 - [x] w256315682 · Freibad Brauweg · waterpark · DE · /curated/waterpark/germany#o-w256315682
 - [x] w256322066 · Parkbad Weende · waterpark · DE · /curated/waterpark/germany#o-w256322066
-- [ ] w262978973 · Wild Wild Wet · waterpark · MY · /curated/waterpark/malaysia#o-w262978973
+- [x] w262978973 · Wild Wild Wet · waterpark · MY · /curated/waterpark/malaysia#o-w262978973
 - [x] w28237575 · Hainbad · waterpark · DE · /curated/waterpark/germany#o-w28237575
 - [x] w299857186 · Höhenbergbad · waterpark · DE · /curated/waterpark/germany#o-w299857186
 - [x] w303607004 · Altmühltherme · waterpark · DE · /curated/waterpark/germany#o-w303607004
@@ -618,7 +618,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w384646665 · Park Wodny · waterpark · PL · /curated/waterpark/poland#o-w384646665
 - [x] w43598847 · Wet 'n' Wild Gold Coast · waterpark · AU · /curated/waterpark/australia#o-w43598847
 - [x] w4722483 · Freibad Eschersheim · waterpark · DE · /curated/waterpark/germany#o-w4722483
-- [ ] w51428753 · FehMare Erlebnisbad · waterpark · DE · /curated/waterpark/germany#o-w51428753
+- [x] w51428753 · FehMare Erlebnisbad · waterpark · DE · /curated/waterpark/germany#o-w51428753
 - [x] w519982488 · Termy Maltańskie · waterpark · PL · /curated/waterpark/poland#o-w519982488
 - [x] w54176617 · Freizeit- und Erlebnisbad · waterpark · DE · /curated/waterpark/germany#o-w54176617
 - [x] w591552207 · Ondaland · waterpark · IT · /curated/waterpark/italy#o-w591552207
@@ -632,7 +632,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w88582900 · Freibad Dudweiler · waterpark · DE · /curated/waterpark/germany#o-w88582900
 - [x] w90901227 · Wellenfreibad Ailingen · waterpark · DE · /curated/waterpark/germany#o-w90901227
 - [x] w936708753 · Mombacher Schwimmbad · waterpark · DE · /curated/waterpark/germany#o-w936708753
-- [ ] w955127613 · Aquader · waterpark · FR · /curated/waterpark/france#o-w955127613
+- [x] w955127613 · Aquader · waterpark · FR · /curated/waterpark/france#o-w955127613
 - [x] w1263187196 · Patinoire Municipale de Tours · ice · FR · /curated/ice/france#o-w1263187196
 - [x] w1396470121 · enteria arena · ice · CZ · /curated/ice/czechia#o-w1396470121
 - [x] w142954613 · EisArena Hamburg · ice · DE · /curated/ice/germany#o-w142954613
@@ -646,7 +646,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w238384215 · Seglergemeinschaft Überlingen · sailing · DE · /curated/sailing/germany#o-w238384215
 - [x] r1504160 · Complejo Polideportivo Las Malvinas · pool · AR · /curated/pool/argentina#o-r1504160
 - [x] w48548960 · Piscina Tupahue · pool · CL · /curated/pool/chile#o-w48548960
-- [ ] n247297421 · Rowland Reserve Boat Ramp - Lane 2 · slipway · AU · /curated/slipway/australia#o-n247297421
+- [x] n247297421 · Rowland Reserve Boat Ramp - Lane 2 · slipway · AU · /curated/slipway/australia#o-n247297421
 - [x] n247297422 · Bayview Boat Ramp · slipway · AU · /curated/slipway/australia#o-n247297422
 - [x] n427591826 · Deerubbin Reserve Boat Ramp - Lane 2 · slipway · AU · /curated/slipway/australia#o-n427591826
 - [x] n11422372950 · Deerubbin Reserve Boat Ramp - Lane 1 · slipway · AU · /curated/slipway/australia#o-n11422372950
@@ -660,7 +660,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [~] n7385177089 · Суши маке · fish-food · RU · /curated/fish-food/russia#o-n7385177089
 - [~] w125450922 · Círculo Militar de São Paulo · dive-centre · BR · /curated/dive-centre/brazil#o-w125450922
 - [x] w396995644 · Piscina Pública do Cambuci · pool · BR · /curated/pool/brazil#o-w396995644
-- [ ] w614277926 · Piscina Pública Infantil da Vila Guarani · pool · BR · /curated/pool/brazil#o-w614277926
+- [x] w614277926 · Piscina Pública Infantil da Vila Guarani · pool · BR · /curated/pool/brazil#o-w614277926
 - [x] w614277927 · Piscina Pública da Vila Guarani · pool · BR · /curated/pool/brazil#o-w614277927
 - [~] w680320724 · Piscina Pública da Vila Santa Catarina · pool · BR · /curated/pool/brazil#o-w680320724
 - [~] w680320726 · Piscina Pública Infantil da Vila Santa Catarina · pool · BR · /curated/pool/brazil#o-w680320726
@@ -674,7 +674,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] n5044841573 · Tauchertreff Dekostop · dive-centre · DE · /curated/dive-centre/germany#o-n5044841573
 - [x] w26391450 · Südbad · pool · DE · /curated/pool/germany#o-w26391450
 - [x] w95680421 · Der Wassersportladen · shop · DE · /curated/shop/germany#o-w95680421
-- [ ] w198732313 · Ruder-Club Witten · paddle-row · DE · /curated/paddle-row/germany#o-w198732313
+- [x] w198732313 · Ruder-Club Witten · paddle-row · DE · /curated/paddle-row/germany#o-w198732313
 - [x] w264740749 · Galmeibad (Hallen~) Kelmis · pool · BE · /curated/pool/belgium#o-w264740749
 - [x] w285765995 · Esselbad Eslohe · pool · DE · /curated/pool/germany#o-w285765995
 - [x] w160730220 · Tony Edge National Centre · wake · GB · /curated/wake/united-kingdom#o-w160730220
@@ -688,7 +688,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w13454276 · Schwimmhalle Buch · pool · DE · /curated/pool/germany#o-w13454276
 - [x] w14460222 · Sommerbad Staaken-West · pool · DE · /curated/pool/germany#o-w14460222
 - [x] w16777112 · Strandbad Tegelsee · pool · DE · /curated/pool/germany#o-w16777112
-- [ ] w24634435 · Schwimmhalle Ernst-Thälmann-Park · pool · DE · /curated/pool/germany#o-w24634435
+- [x] w24634435 · Schwimmhalle Ernst-Thälmann-Park · pool · DE · /curated/pool/germany#o-w24634435
 - [x] w24834015 · Kiezbad Am Stern · pool · DE · /curated/pool/germany#o-w24834015
 - [x] w33071226 · Sommerbad Humboldthain · pool · DE · /curated/pool/germany#o-w33071226
 - [x] w35272758 · Schwimmhalle Finckensteinallee · pool · DE · /curated/pool/germany#o-w35272758
@@ -702,7 +702,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [x] w1055634774 · Strandbad Plötzensee · pool · DE · /curated/pool/germany#o-w1055634774
 - [x] w1113745738 · Stadtbad Hennigsdorf · pool · DE · /curated/pool/germany#o-w1113745738
 - [x] w1259365454 · Strandbad Wannsee · pool · DE · /curated/pool/germany#o-w1259365454
-- [ ] w95046593 · Begijntjesbad · pool · BE · /curated/pool/belgium#o-w95046593
+- [x] w95046593 · Begijntjesbad · pool · BE · /curated/pool/belgium#o-w95046593
 - [x] w346645379 · Lago Brugge Olympia · pool · BE · /curated/pool/belgium#o-w346645379
 - [~] w616557219 · Sportoase · pool · BE · /curated/pool/belgium#o-w616557219
 - [x] w1155806702 · Stedelijk Zwembad Veurne · pool · BE · /curated/pool/belgium#o-w1155806702
@@ -716,7 +716,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [~] n13996804093 · L'Echo Nautique · boat-rental · FR · /curated/boat-rental/france#o-n13996804093
 - [x] w156558201 · Les Grands Bains · pool · FR · /curated/pool/france#o-w156558201
 - [x] w1041071132 · Atoll Plongée · dive-centre · FR · /curated/dive-centre/france#o-w1041071132
-- [ ] w128551067 · Супер Аква · swim · UA · /curated/swim/ukraine#o-w128551067
+- [x] w128551067 · Супер Аква · swim · UA · /curated/swim/ukraine#o-w128551067
 - [x] n444618476 · campingbeach | Ossiacher See · pool · AT · /curated/pool/austria#o-n444618476
 - [~] n996376390 · Bootsverleih Schraml · boat-rental · DE · /curated/boat-rental/germany#o-n996376390
 - [x] n5866472295 · Surf und Segelschule · boat-rental · AT · /curated/boat-rental/austria#o-n5866472295
@@ -730,7 +730,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n276184676 · Stadthallenbad · pool · AT · /curated/pool/austria#o-n276184676
 - [~] n1439072568 · RegDoc · dive-centre · AT · /curated/dive-centre/austria#o-n1439072568
 - [ ] n5031100779 · Flotus · boat-rental · AT · /curated/boat-rental/austria#o-n5031100779
-- [ ] n5457392672 · Surfnow.eu Webshop · shop · SI · /curated/slovenia#o-n5457392672
+- [x] n5457392672 · Surfnow.eu Webshop · shop · SI · /curated/slovenia#o-n5457392672
 - [ ] w734226260 · Regionalbad Gänserndorf · pool · AT · /curated/pool/austria#o-w734226260
 - [~] n6283658738 · Ресторан загородного клуба "Golden Horse" · fish-food · RU · /curated/fish-food/russia#o-n6283658738
 - [ ] n1234576276 · Piscine intercommunale · pool · FR · /curated/pool/france#o-n1234576276
@@ -744,7 +744,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w79086373 · Piscine intercommunale Arc-en-Ciel · pool · FR · /curated/pool/france#o-w79086373
 - [x] w194191853 · Hallenbad Appenzell · pool · CH · /curated/pool/switzerland#o-w194191853
 - [ ] w425417465 · Piscine Le Giffre · pool · FR · /curated/pool/france#o-w425417465
-- [ ] w566231679 · Strandbad Beckenried · pool · CH · /curated/pool/switzerland#o-w566231679
+- [x] w566231679 · Strandbad Beckenried · pool · CH · /curated/pool/switzerland#o-w566231679
 - [ ] w625232295 · Centre Nautique Jean Combet · pool · FR · /curated/pool/france#o-w625232295
 - [x] w675055990 · Centre Nautique Guy Chatel · pool · FR · /curated/pool/france#o-w675055990
 - [ ] w735408384 · Piscine intercommunale du Néron · pool · FR · /curated/pool/france#o-w735408384
@@ -758,7 +758,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w292066180 · Gallup Park Canoe Livery · boat-rental · US · /curated/boat-rental/united-states#o-w292066180
 - [x] n10776263152 · Aegean Sea Cruises · boat-rental · GR · /curated/boat-rental/greece#o-n10776263152
 - [ ] n10866033260 · Island Connection · boat-rental · US · /curated/boat-rental/united-states#o-n10866033260
-- [ ] n11003349952 · RENT A BOAT POREČ · boat-rental · HR · /curated/boat-rental/croatia#o-n11003349952
+- [x] n11003349952 · RENT A BOAT POREČ · boat-rental · HR · /curated/boat-rental/croatia#o-n11003349952
 - [ ] n13678952569 · NeckarSUP · boat-rental · DE · /curated/boat-rental/germany#o-n13678952569
 - [x] n3381250633 · Dingle Boat Tours · boat-rental · IE · /curated/boat-rental/ireland#o-n3381250633
 - [ ] n4936442921 · Pirita Paadilaenutus · boat-rental · EE · /curated/boat-rental/estonia#o-n4936442921
@@ -772,7 +772,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w233511522 · Brodaer Strand · pool · DE · /curated/pool/germany#o-w233511522
 - [x] w481052007 · Fortyseven Baden · pool · CH · /curated/pool/switzerland#o-w481052007
 - [ ] w58811665 · Bondenwald · pool · DE · /curated/pool/germany#o-w58811665
-- [ ] n663869519 · Burlington Bay Horse Ferry · wreck · US · /curated/wreck/united-states#o-n663869519
+- [x] n663869519 · Burlington Bay Horse Ferry · wreck · US · /curated/wreck/united-states#o-n663869519
 - [x] n663869521 · O.J. Walker · wreck · US · /curated/wreck/united-states#o-n663869521
 - [x] w1230630275 · Poseidon Dive Center · dive-centre · TH · /curated/dive-centre/thailand#o-w1230630275
 - [ ] w1247143458 · Aquacité · dive-centre · FR · /curated/dive-centre/france#o-w1247143458
@@ -786,7 +786,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n5072636672 · Musashi · fish-food · US · /curated/fish-food/united-states#o-n5072636672
 - [~] n6515610986 · Shark Boy Fish and Chips · fish-food · US · /curated/fish-food/united-states#o-n6515610986
 - [ ] n9194418332 · Oma Sushi · fish-food · US · /curated/fish-food/united-states#o-n9194418332
-- [ ] n9224837169 · Cevichito · fish-food · US · /curated/fish-food/united-states#o-n9224837169
+- [~] n9224837169 · Cevichito · fish-food · US · /curated/fish-food/united-states#o-n9224837169
 - [ ] n9771155020 · Kuma Sushi + Sake · fish-food · US · /curated/fish-food/united-states#o-n9771155020
 - [~] n10254811575 · iKU Sushi · fish-food · US · /curated/fish-food/united-states#o-n10254811575
 - [ ] n10810580540 · Bluefin Sushi & Thai · fish-food · US · /curated/fish-food/united-states#o-n10810580540
@@ -800,7 +800,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w467281255 · Baños Termales de Sierra Elvira · thermal · ES · /curated/thermal/spain#o-w467281255
 - [~] n4234071489 · Hard Rock Cafe Asuncion · fish-food · PY · /curated/fish-food/paraguay#o-n4234071489
 - [ ] n6358138667 · Rancho do Joaninha · fish-food · BR · /curated/fish-food/brazil#o-n6358138667
-- [ ] w419350089 · Temakeria Japesca Moinhos · fish-food · BR · /curated/fish-food/brazil#o-w419350089
+- [x] w419350089 · Temakeria Japesca Moinhos · fish-food · BR · /curated/fish-food/brazil#o-w419350089
 - [ ] n6332613852 · ANCHOR Cafe & Restaurant · fish-food · AU · /curated/fish-food/australia#o-n6332613852
 - [~] n11949132254 · Sakae Japanese Dining Bar · fish-food · AU · /curated/fish-food/australia#o-n11949132254
 - [ ] n13935368140 · Gyuniku · fish-food · AU · /curated/fish-food/australia#o-n13935368140
@@ -814,7 +814,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w32749209 · Ледовый дворец «Уральская молния» · ice · RU · /curated/ice/russia#o-w32749209
 - [~] n10891741783 · Mybox · fish-food · RU · /curated/fish-food/russia#o-n10891741783
 - [ ] r14112186 · Mybox · fish-food · RU · /curated/fish-food/russia#o-r14112186
-- [ ] r16748946 · Татнефть арена · ice · RU · /curated/ice/russia#o-r16748946
+- [x] r16748946 · Татнефть арена · ice · RU · /curated/ice/russia#o-r16748946
 - [ ] n5049076692 · Poke Garden · fish-food · BR · /curated/fish-food/brazil#o-n5049076692
 - [~] n5329144977 · Graal Japonês · fish-food · BR · /curated/fish-food/brazil#o-n5329144977
 - [ ] w385131017 · Restaurante Estrela do Mar · fish-food · BR · /curated/fish-food/brazil#o-w385131017
@@ -828,7 +828,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w365170836 · Playa Tucupido · swim · VE · /curated/swim/venezuela#o-w365170836
 - [~] n13730870549 · La Paila Del Río · fish-food · CO · /curated/fish-food/colombia#o-n13730870549
 - [ ] n4692442467 · The Barrel Hostel, Bar and Restaurant · fish-food · NI · /curated/fish-food/nicaragua#o-n4692442467
-- [ ] n13071098223 · Bastión Bistró · fish-food · CO · /curated/fish-food/colombia#o-n13071098223
+- [x] n13071098223 · Bastión Bistró · fish-food · CO · /curated/fish-food/colombia#o-n13071098223
 - [ ] n4229081988 · NOE Sushi Bar · fish-food · EC · /curated/fish-food/ecuador#o-n4229081988
 - [~] n4322776789 · Restaurante Pimentón Rojo · fish-food · EC · /curated/fish-food/ecuador#o-n4322776789
 - [ ] n5351193721 · Picantería Amparito · fish-food · EC · /curated/fish-food/ecuador#o-n5351193721
@@ -842,7 +842,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6160395913 · Pikarón Cocina de Mar · fish-food · MX · /curated/fish-food/mexico#o-n6160395913
 - [~] n7158925031 · Restaurante The View · fish-food · PA · /curated/fish-food/panama#o-n7158925031
 - [ ] w383084055 · Restaurante Colibrí · fish-food · PA · /curated/fish-food/panama#o-w383084055
-- [ ] n5047019832 · Soy & Ginger · fish-food · NZ · /curated/fish-food/new-zealand#o-n5047019832
+- [x] n5047019832 · Soy & Ginger · fish-food · NZ · /curated/fish-food/new-zealand#o-n5047019832
 - [ ] n5610439959 · Bella Vita Restaurant · fish-food · NZ · /curated/fish-food/new-zealand#o-n5610439959
 - [~] n7148866338 · Charcoal Rooster · fish-food · AU · /curated/fish-food/australia#o-n7148866338
 - [ ] n10023374858 · Burger Hero · fish-food · AU · /curated/fish-food/australia#o-n10023374858
@@ -856,7 +856,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6050139958 · La Locanda by Swissôtel · fish-food · PE · /curated/fish-food/peru#o-n6050139958
 - [x] n6051672147 · JW Sushi Ceviche Lounge · fish-food · PE · /curated/fish-food/peru#o-n6051672147
 - [ ] n6677535785 · Awicha · fish-food · PE · /curated/fish-food/peru#o-n6677535785
-- [ ] w368855108 · La Mar · fish-food · PE · /curated/fish-food/peru#o-w368855108
+- [x] w368855108 · La Mar · fish-food · PE · /curated/fish-food/peru#o-w368855108
 - [ ] w435196861 · Pescados Capitales · fish-food · PE · /curated/fish-food/peru#o-w435196861
 - [x] w437328680 · El Pez On · fish-food · PE · /curated/fish-food/peru#o-w437328680
 - [ ] n4263173889 · Indio Feliz · fish-food · PE · /curated/fish-food/peru#o-n4263173889
@@ -870,7 +870,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] r13748093 · Grand Solmar Land’s End Resort & Spa · swim · MX · /curated/swim/mexico#o-r13748093
 - [x] n14374427170 · TACOS Y CEVICHE PUERTO DE ILUSION · fish-food · MX · /curated/fish-food/mexico#o-n14374427170
 - [ ] w1330347806 · Grand Solmar Pacific Dunes Golf & Spa · swim · MX · /curated/swim/mexico#o-w1330347806
-- [ ] n2611777999 · Playa Delfines · swim · MX · /curated/swim/mexico#o-n2611777999
+- [x] n2611777999 · Playa Delfines · swim · MX · /curated/swim/mexico#o-n2611777999
 - [ ] n4970846621 · Asia Caribe · fish-food · MX · /curated/fish-food/mexico#o-n4970846621
 - [~] n4972127625 · Sushi Asia Caribe · fish-food · MX · /curated/fish-food/mexico#o-n4972127625
 - [ ] n13446725845 · Buzo's · fish-food · MX · /curated/fish-food/mexico#o-n13446725845
