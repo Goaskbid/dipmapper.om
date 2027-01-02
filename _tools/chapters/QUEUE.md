@@ -88,9 +88,9 @@
 - [x] swim__guarapari  (verified, 25.0)
 - [x] swim__medellin  (verified, 25.0)
 - [x] swim__reggio-calabria  (verified, 25.0)
-- [ ] swim__nassau
+- [x] swim__nassau  (verified, 25.0)
 - [ ] swim__tropea
-- [ ] swim__sao-paulo
+- [x] swim__sao-paulo  (verified, 25.0)
 - [ ] swim__livorno-florence-pisa
 - [ ] swim__bordeaux
 - [ ] swim__vina-del-mar
@@ -324,9 +324,9 @@
 - [x] pick-dive-pescador  (verified, 25.0)
 - [x] pick-kayak-gothenburg  (verified, 25.0)
 - [x] pick-kayak-grebbestad  (verified, 25.0)
-- [x] pick-kayak-highcoast  (verified)
+- [x] pick-kayak-highcoast  (verified, 25.0)
 - [x] pick-kayak-ladigue  (verified, 25.0)
-- [x] pick-kayak-stockholm  (verified)
+- [x] pick-kayak-stockholm  (verified, 25.0)
 - [x] pick-snorkel-coindemire  (verified, 25.0)
 - [x] pick-snorkel-daymaniyat  (verified)
 - [x] pick-snorkel-dry-tortugas  (verified, 25.0)
