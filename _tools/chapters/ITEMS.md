@@ -471,67 +471,67 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [~] w680320724 · Piscina Pública da Vila Santa Catarina · pool · BR · /curated/pool/brazil#o-w680320724
 - [~] w680320726 · Piscina Pública Infantil da Vila Santa Catarina · pool · BR · /curated/pool/brazil#o-w680320726
 - [ ] w1494475483 · Piscina Municipal · pool · BR · /curated/pool/brazil#o-w1494475483
-- [ ] w23919560 · Tepid Baths · pool · NZ · /curated/pool/new-zealand#o-w23919560
+- [x] w23919560 · Tepid Baths · pool · NZ · /curated/pool/new-zealand#o-w23919560
 - [ ] n6344503389 · Abel Tasman Kayaks · boat-rental · NZ · /curated/boat-rental/new-zealand#o-n6344503389
-- [ ] w1487884157 · Sumner Boating & Fishing Club Boatramp · slipway · NZ · /curated/slipway/new-zealand#o-w1487884157
+- [x] w1487884157 · Sumner Boating & Fishing Club Boatramp · slipway · NZ · /curated/slipway/new-zealand#o-w1487884157
 - [~] n7024798886 · Centro de Buceo Cuba Ocean Diving - La Habana · dive-centre · CU · /curated/dive-centre/cuba#o-n7024798886
-- [ ] n6071059473 · Kukulkite Kitesurfing Center · shop · MX · /curated/shop/mexico#o-n6071059473
+- [x] n6071059473 · Kukulkite Kitesurfing Center · shop · MX · /curated/shop/mexico#o-n6071059473
 - [x] n11027003202 · Scuba XOC Dive Center Cozumel · dive-centre · MX · /curated/dive-centre/mexico#o-n11027003202
-- [ ] n5044841573 · Tauchertreff Dekostop · dive-centre · DE · /curated/dive-centre/germany#o-n5044841573
+- [x] n5044841573 · Tauchertreff Dekostop · dive-centre · DE · /curated/dive-centre/germany#o-n5044841573
 - [x] w26391450 · Südbad · pool · DE · /curated/pool/germany#o-w26391450
-- [ ] w95680421 · Der Wassersportladen · shop · DE · /curated/shop/germany#o-w95680421
+- [x] w95680421 · Der Wassersportladen · shop · DE · /curated/shop/germany#o-w95680421
 - [ ] w198732313 · Ruder-Club Witten · paddle-row · DE · /curated/paddle-row/germany#o-w198732313
-- [ ] w264740749 · Galmeibad (Hallen~) Kelmis · pool · BE · /curated/pool/belgium#o-w264740749
+- [x] w264740749 · Galmeibad (Hallen~) Kelmis · pool · BE · /curated/pool/belgium#o-w264740749
 - [x] w285765995 · Esselbad Eslohe · pool · DE · /curated/pool/germany#o-w285765995
-- [ ] w160730220 · Tony Edge National Centre · wake · GB · /curated/wake/united-kingdom#o-w160730220
+- [x] w160730220 · Tony Edge National Centre · wake · GB · /curated/wake/united-kingdom#o-w160730220
 - [ ] w57294436 · Kinsmen Leisure Centre · pool · CA · /curated/pool/canada#o-w57294436
-- [ ] w480449893 · Emerald Hills Leisure Centre · pool · CA · /curated/pool/canada#o-w480449893
+- [x] w480449893 · Emerald Hills Leisure Centre · pool · CA · /curated/pool/canada#o-w480449893
 - [ ] w543576918 · Bioclean Aquatic Centre · pool · CA · /curated/pool/canada#o-w543576918
-- [ ] n1810294252 · Huckleberry Tours Floßstation Potsdam · boat-rental · DE · /curated/boat-rental/germany#o-n1810294252
+- [x] n1810294252 · Huckleberry Tours Floßstation Potsdam · boat-rental · DE · /curated/boat-rental/germany#o-n1810294252
 - [x] n14081691059 · Kajakverleih am Glindower See · boat-rental · DE · /curated/boat-rental/germany#o-n14081691059
-- [ ] r4716504 · Kombibad Seestraße · pool · DE · /curated/pool/germany#o-r4716504
+- [x] r4716504 · Kombibad Seestraße · pool · DE · /curated/pool/germany#o-r4716504
 - [~] w7997204 · Schwimmhalle Thomas-Mann-Straße · pool · DE · /curated/pool/germany#o-w7997204
-- [ ] w13454276 · Schwimmhalle Buch · pool · DE · /curated/pool/germany#o-w13454276
+- [x] w13454276 · Schwimmhalle Buch · pool · DE · /curated/pool/germany#o-w13454276
 - [x] w14460222 · Sommerbad Staaken-West · pool · DE · /curated/pool/germany#o-w14460222
-- [ ] w16777112 · Strandbad Tegelsee · pool · DE · /curated/pool/germany#o-w16777112
+- [x] w16777112 · Strandbad Tegelsee · pool · DE · /curated/pool/germany#o-w16777112
 - [ ] w24634435 · Schwimmhalle Ernst-Thälmann-Park · pool · DE · /curated/pool/germany#o-w24634435
-- [ ] w24834015 · Kiezbad Am Stern · pool · DE · /curated/pool/germany#o-w24834015
+- [x] w24834015 · Kiezbad Am Stern · pool · DE · /curated/pool/germany#o-w24834015
 - [x] w33071226 · Sommerbad Humboldthain · pool · DE · /curated/pool/germany#o-w33071226
-- [ ] w35272758 · Schwimmhalle Finckensteinallee · pool · DE · /curated/pool/germany#o-w35272758
+- [x] w35272758 · Schwimmhalle Finckensteinallee · pool · DE · /curated/pool/germany#o-w35272758
 - [ ] w37674404 · Sommerbad Am Insulaner · pool · DE · /curated/pool/germany#o-w37674404
-- [ ] w87502602 · Sportbad - 50 m Schwimmhalle · pool · DE · /curated/pool/germany#o-w87502602
+- [x] w87502602 · Sportbad - 50 m Schwimmhalle · pool · DE · /curated/pool/germany#o-w87502602
 - [ ] w99146928 · Sommerbad Pankow · pool · DE · /curated/pool/germany#o-w99146928
-- [ ] w121120902 · Ruderklub am Wannsee e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w121120902
+- [x] w121120902 · Ruderklub am Wannsee e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w121120902
 - [x] w174149974 · Kanuverleih Oderberg · boat-rental · DE · /curated/boat-rental/germany#o-w174149974
-- [ ] w178851831 · Ruder-Club Tegel 1886 e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w178851831
+- [x] w178851831 · Ruder-Club Tegel 1886 e.V. · paddle-row · DE · /curated/paddle-row/germany#o-w178851831
 - [~] w198652539 · Schönefelder Welle · pool · DE · /curated/pool/germany#o-w198652539
-- [ ] w1055634774 · Strandbad Plötzensee · pool · DE · /curated/pool/germany#o-w1055634774
+- [x] w1055634774 · Strandbad Plötzensee · pool · DE · /curated/pool/germany#o-w1055634774
 - [x] w1113745738 · Stadtbad Hennigsdorf · pool · DE · /curated/pool/germany#o-w1113745738
 - [x] w1259365454 · Strandbad Wannsee · pool · DE · /curated/pool/germany#o-w1259365454
 - [ ] w95046593 · Begijntjesbad · pool · BE · /curated/pool/belgium#o-w95046593
-- [ ] w346645379 · Lago Brugge Olympia · pool · BE · /curated/pool/belgium#o-w346645379
+- [x] w346645379 · Lago Brugge Olympia · pool · BE · /curated/pool/belgium#o-w346645379
 - [~] w616557219 · Sportoase · pool · BE · /curated/pool/belgium#o-w616557219
-- [ ] w1155806702 · Stedelijk Zwembad Veurne · pool · BE · /curated/pool/belgium#o-w1155806702
+- [x] w1155806702 · Stedelijk Zwembad Veurne · pool · BE · /curated/pool/belgium#o-w1155806702
 - [ ] n10202361453 · CanoéKayakSportLibourne (C.K.S.L.) · paddle-row · FR · /curated/paddle-row/france#o-n10202361453
-- [ ] w1385717728 · Centre Aquatique El Hogar · pool · FR · /curated/pool/france#o-w1385717728
+- [x] w1385717728 · Centre Aquatique El Hogar · pool · FR · /curated/pool/france#o-w1385717728
 - [ ] w376940422 · Piscine Aquasud · pool · FR · /curated/pool/france#o-w376940422
-- [ ] n10845587831 · Aquatoria · pool · RU · /curated/pool/russia#o-n10845587831
+- [x] n10845587831 · Aquatoria · pool · RU · /curated/pool/russia#o-n10845587831
 - [x] w1052032905 · Naturaller - Las Caldas Go! Descenso del río Nalón · paddle-row · ES · /curated/paddle-row/spain#o-w1052032905
-- [ ] w1192457606 · Halifax Common Pool · pool · CA · /curated/pool/canada#o-w1192457606
+- [x] w1192457606 · Halifax Common Pool · pool · CA · /curated/pool/canada#o-w1192457606
 - [x] n13927883568 · BEAULIEU MARINE · boat-rental · FR · /curated/boat-rental/france#o-n13927883568
-- [ ] n13996804093 · L'Echo Nautique · boat-rental · FR · /curated/boat-rental/france#o-n13996804093
+- [~] n13996804093 · L'Echo Nautique · boat-rental · FR · /curated/boat-rental/france#o-n13996804093
 - [x] w156558201 · Les Grands Bains · pool · FR · /curated/pool/france#o-w156558201
-- [ ] w1041071132 · Atoll Plongée · dive-centre · FR · /curated/dive-centre/france#o-w1041071132
+- [x] w1041071132 · Atoll Plongée · dive-centre · FR · /curated/dive-centre/france#o-w1041071132
 - [ ] w128551067 · Супер Аква · swim · UA · /curated/swim/ukraine#o-w128551067
-- [ ] n444618476 · campingbeach | Ossiacher See · pool · AT · /curated/pool/austria#o-n444618476
+- [x] n444618476 · campingbeach | Ossiacher See · pool · AT · /curated/pool/austria#o-n444618476
 - [~] n996376390 · Bootsverleih Schraml · boat-rental · DE · /curated/boat-rental/germany#o-n996376390
-- [ ] n5866472295 · Surf und Segelschule · boat-rental · AT · /curated/boat-rental/austria#o-n5866472295
+- [x] n5866472295 · Surf und Segelschule · boat-rental · AT · /curated/boat-rental/austria#o-n5866472295
 - [ ] w26931955 · Stadtbad Amstetten · pool · AT · /curated/pool/austria#o-w26931955
-- [ ] w138595322 · bikebeach Seebad St. Andrä | Ossiacher See · pool · AT · /curated/pool/austria#o-w138595322
+- [x] w138595322 · bikebeach Seebad St. Andrä | Ossiacher See · pool · AT · /curated/pool/austria#o-w138595322
 - [ ] w211246658 · KärntenTherme Warmbad-Villach · pool · AT · /curated/pool/austria#o-w211246658
-- [ ] w299424068 · Volksgartenbad · pool · AT · /curated/pool/austria#o-w299424068
+- [x] w299424068 · Volksgartenbad · pool · AT · /curated/pool/austria#o-w299424068
 - [x] w346981345 · Hallenbad Braunau · pool · AT · /curated/pool/austria#o-w346981345
-- [ ] w772881803 · Interkommunales Hallenbad Geretsried · pool · DE · /curated/pool/germany#o-w772881803
+- [x] w772881803 · Interkommunales Hallenbad Geretsried · pool · DE · /curated/pool/germany#o-w772881803
 - [x] w781993068 · Therme Bad Aibling · pool · DE · /curated/pool/germany#o-w781993068
 - [ ] n276184676 · Stadthallenbad · pool · AT · /curated/pool/austria#o-n276184676
 - [~] n1439072568 · RegDoc · dive-centre · AT · /curated/dive-centre/austria#o-n1439072568
