@@ -1,0 +1,9 @@
+// 25.2.1: Cloudflare Worker for DipMapper (water part) – static files only, no code runs, free plan.
+{
+  "name": "dipmapper-water",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../../_cf_out/water", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "routes": [{"pattern":"dipmapper.com/water/*","zone_name":"dipmapper.com"},{"pattern":"www.dipmapper.com/water/*","zone_name":"dipmapper.com"}],
+  "workers_dev": false,
+  "preview_urls": false
+}

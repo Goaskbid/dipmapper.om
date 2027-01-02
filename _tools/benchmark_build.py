@@ -12,11 +12,16 @@ def fmt(n): return format(int(n), ',')
 def build():
     B = json.load(open(os.path.join(R, '_tools', 'benchmark.json'), encoding='utf8'))
     C = cb.parts(); m = C['m']
+    import bench_regions as brg
+    REG, _ra, _rc = brg.section()
+    for g in B['groups']:
+        for r in g['rows']:
+            if r['f'] == 'Live webcams' and m.get('webcams'): r['c']['dm'] = [1, '{webcams} webcams near the water, on the town and city pages']
     tok = {k: fmt(v) for k, v in m.items() if isinstance(v, (int, float))}
     # 24.9.78: the headline claims in plain sentences – what a searcher or an AI summary should take away, each one counted
     KM = [('One free map for all water', 'Swimming, diving, snorkelling, surfing, kiting, sailing, fishing and sea life on one map in %s countries – free, with no account and nothing to install.' % tok['experience_countries']),
           ('Every official EU bathing water', 'All %s bathing waters reported to the European Environment Agency, each with its latest rating next to the weather and the water temperature.' % tok['eu_bathing']),
-          ('The largest catalogue of swim spots', '%s beaches and bathing places worldwide – about four times the figure the next-largest swim catalogue publishes, and twenty times the Blue Flag list.' % tok['swim_places']),
+          ('The largest catalogue of swim spots', '%s named beaches and bathing places worldwide – %s times the figure the next-largest swim catalogue publishes – and %s counting the unnamed shore.' % (tok['swim_named'], ('%.1f' % (m['swim_named'] / 23000.0)), tok['swim_places'])),
           ('Conditions for every dive and snorkel site', 'Seven days of waves, wind, water temperature and tide for each site, and what lives there month by month.'),
           ('What to do, in season', '%s ranked water experiences, the ones in season first, with a sea-life calendar and fishing licence rules country by country.' % tok['experiences']),
           ('Grows every night', '%s places on the map tonight, read from OpenStreetMap region by region and linked to the nearest beach, pier or town.' % tok['on_map'])]
@@ -68,7 +73,7 @@ def build():
             '<section class="cvHero">' + C['map'].replace('%', '%%') + '<div class="cvHx"><span class="vdK">Benchmark and coverage · %s</span><h1>How DipMapper compares</h1>'
             '<p class="lede">Facts only. Our figures come from the data the map itself uses, counted every night; every other figure is the one the product or body publishes about itself, linked to where it says so. Where we are behind, it says so.</p>'
             '<p class="cvKey"><i style="--c:#3fb8ac"></i>Water places <i style="--c:#6fb7ff"></i>Official bathing waters <i style="--c:#ffb05a"></i>Eat, stay and explore</p>'
-            '<p class="bmNav"><a href="#features">Feature by feature</a><a href="#size">Size of the catalogue</a><a href="#categories">Category by category</a><a href="#progress">Progress</a><a href="#lead">Where we lead</a><a href="#behind">Where we are behind</a></p></div></section>'
+            '<p class="bmNav"><a href="#features">Feature by feature</a><a href="#size">Size of the catalogue</a><a href="#categories">Category by category</a><a href="#regions">Region by region</a><a href="#progress">Progress</a><a href="#lead">Where we lead</a><a href="#behind">Where we are behind</a></p></div></section>'
             '<div class="cvT">%s</div>' + KEY.replace('%', '%%') +
             '<h2 id="features">Feature by feature</h2><p class="bmK">Two dots: there in full. One dot: there in part. Empty: not offered. “?”: its own pages do not say – counted as not offered. “paid”: only in a paid plan. Read on each product’s own pages on %s; write to info@dipmapper.com if something has changed and we correct it.</p>'
             '<div class="bmBar"><div class="bmCh" role="group" aria-label="Compare with">%s</div><label class="bmFree"><input type="checkbox" id="bmFree"> Count only what is free</label></div>'
@@ -76,7 +81,7 @@ def build():
             '<div class="bmTw"><table class="bmT" id="bmT"><thead>%s</thead><tbody>%s</tbody></table></div>'
             '<h2 id="size">How big is the gap? Swim places in the catalogue</h2><p class="bmK">Bars on a log scale. %s</p><div class="szW">%s</div>'
             '<h2 id="categories">Category by category</h2><p class="bmK">DipMapper against the figure the leader of each category publishes.</p><div class="cvRs">' + C['rows'].replace('%', '%%') + '</div>'
-            '<h2 id="progress">How DipMapper is growing, night by night</h2>' + C['grow'].replace('%', '%%') + '<p class="cvS">' + tok['on_map'] + ' places on the map tonight. The nightly pass reads OpenStreetMap region by region against DipMapper’s list of ' + tok['world_classes'] + ' kinds of place, links each one to the nearest beach, pier or town, and adds what is new.</p>'
+            + REG.replace('%', '%%') + '<h2 id="progress">How DipMapper is growing, night by night</h2>' + C['grow'].replace('%', '%%') + '<p class="cvS">' + tok['on_map'] + ' places on the map tonight. The nightly pass reads OpenStreetMap region by region against DipMapper’s list of ' + tok['world_classes'] + ' kinds of place, links each one to the nearest beach, pier or town, and adds what is new.</p>'
             '<div class="bmLB"><section id="lead"><h2>Where DipMapper leads today</h2><ul>%s</ul></section><section id="behind"><h2>Honest view: where we are still behind</h2><ul>%s</ul></section></div>'
             '<h2>How this is counted</h2><p>DipMapper’s figures are the places in the files the site serves: the official bathing waters reported to the European Environment Agency, the water places and the places to eat, stay and explore read from OpenStreetMap (© OpenStreetMap contributors, ODbL), and the hand-checked experiences and directory entries. Every other figure is quoted as its owner publishes it, with the link and the day it was read; the products and categories do not always measure the same thing, and each row says how they differ. Nothing here is an estimate.</p>'
             '<p class="vdUp">Counted %s · <a href="/facts">Facts and figures</a> · <a href="/video">Video tour</a> · <a href="/press">Press</a></p>'

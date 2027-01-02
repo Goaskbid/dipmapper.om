@@ -81,7 +81,7 @@
      "c": {
       "dm": [
        2,
-       "{swim_places} beaches and bathing places, lakes, pools and river spots"
+       "{swim_named} named beaches and bathing places; {swim_places} counting unnamed shore"
       ],
       "wow": [
        2,
@@ -122,7 +122,7 @@
      "c": {
       "dm": [
        2,
-       "all {eu_bathing} EU bathing waters with their rating"
+       "all {eu_bathing} EU bathing waters, rating and the last four seasons"
       ],
       "wow": [
        2,
@@ -204,7 +204,7 @@
      "c": {
       "dm": [
        2,
-       "waves, wind and rain for 7 days"
+       "waves, wind and rain for 7 days; best beach day of the week marked"
       ],
       "wow": [
        "?",
@@ -752,11 +752,11 @@
  ],
  "size": {
   "label": "Swim places in the catalogue",
-  "note": "DipMapper counts every mapped beach, bathing place, lake and river bath; the others count the spots they list. The units are close but not the same.",
+  "note": "Like for like: DipMapper counts only named beaches, bathing places and swim spots, the same unit the others list. Unnamed stretches of shore on the map are left out here.",
   "ours": {
-   "key": "swim_places",
-   "label": "beaches and bathing places on the map, plus all {eu_bathing} official EU bathing waters",
-   "url": "#categories"
+   "key": "swim_named",
+   "label": "named beaches, bathing places and swim spots (unnamed stretches of shore not counted)",
+   "url": "#regions"
   },
   "rows": [
    {

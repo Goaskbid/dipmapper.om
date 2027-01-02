@@ -19,14 +19,14 @@ def meta(h, name, attr='name'):
     m = re.search(r'<meta[^>]+%s=["\']%s["\'][^>]*content=["\']([^"\']*)' % (attr, re.escape(name)), h, re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*%s=["\']%s["\']' % (attr, re.escape(name)), h, re.I)
     return html.unescape(m.group(1)) if m else None
 import functools
-@functools.lru_cache(maxsize=4096)   # 25.0.4: each page's text is worked out once, not once per check
+# 25.2.1: no cache on the page text itself (9,000 pages kept in memory crashed the sitemap job) – see VIS below
+#: each page's text is worked out once, not once per check
 def visible(h):
     b = re.search(r'<body[^>]*>(.*)</body>', h, re.S | re.I); h = b.group(1) if b else h
     h = re.sub(r'<(script|style|noscript|svg|template)\b.*?</\1>', ' ', h, flags=re.S | re.I)
     h = re.sub(r'</?(?:i|em|a|sup|sub|abbr|code|u|mark)\b[^>]*>', '', h, flags=re.I)   # inline tags: no extra space
     t = re.sub(r'<[^>]+>', ' ', h); t = html.unescape(t)
     return ' '.join(t.split())
-@functools.lru_cache(maxsize=4096)
 def main_text(h):
     m = re.search(r'<main\b[^>]*>(.*?)</main>', h, re.S | re.I)
     return visible('<body>' + (m.group(1) if m else '') + '</body>')
@@ -47,9 +47,14 @@ for f in pages:
     canon = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', h, re.I) or re.search(r'<link[^>]+href=["\']([^"\']+)["\'][^>]*rel=["\']canonical', h, re.I)
     redirect = bool(re.search(r'<meta[^>]+http-equiv=["\']refresh', h, re.I))
     system = f in ('404.html',) or re.fullmatch(r'google[0-9a-f]+\.html', f) is not None or f.startswith('embed-')
-    P[f] = dict(h=h, robots=robots, canon=canon.group(1).strip() if canon else None, redirect=redirect, system=system,
+    P[f] = dict(robots=robots, canon=canon.group(1).strip() if canon else None, redirect=redirect, system=system,
                 index=not ('noindex' in robots or redirect or system))
 indexable = [f for f in pages if P[f]['index']]
+def H(f): return rd(f)   # 25.2.1: pages are read from disk when needed instead of all being held in memory
+@functools.lru_cache(maxsize=3000)
+def VIS(f): return visible(rd(f))
+@functools.lru_cache(maxsize=3000)
+def MT(f): return main_text(rd(f))
 info['indexable'] = len(indexable)
 def own_urls(f):
     stem = f[:-5]
@@ -60,7 +65,7 @@ def own_urls(f):
 
 # 1/3 – every page parses and has a document language
 for f in pages:
-    h = P[f]['h']
+    h = H(f)
     if not re.search(r'<html[^>]*\blang=["\'][a-z]{2}', h, re.I): fail['lang attribute missing'].append(f)
     if P[f]['system']: continue
     t = re.search(r'<title>(.*?)</title>', h, re.S | re.I)
@@ -87,14 +92,14 @@ for key, lab in (('title', 'title'), ('desc', 'meta description')):
         if key == 'desc' and v and not (50 <= len(v) <= 170): warn['description outside 50–170 characters'].append('%s (%d)' % (f, len(v)))
 # 9/10 – one H1, server-rendered main content
 for f in indexable:
-    h = P[f]['h']
+    h = H(f)
     n = len(re.findall(r'<h1\b', h, re.I))
     if n != 1: fail['indexable page without exactly one H1'].append('%s (%d)' % (f, n))
     mt = main_text(h) if '<main' in h else visible(h)
     if len(mt) < 250: fail['indexable page with almost no server-rendered text'].append('%s (%d chars)' % (f, len(mt)))
 # 11 – structured data parses
 for f in pages:
-    for blk in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', P[f]['h'], re.S | re.I):
+    for blk in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', H(f), re.S | re.I):
         try:
             d = json.loads(blk)
             for x in (d if isinstance(d, list) else [d]):
@@ -108,7 +113,7 @@ if os.path.exists(os.path.join(ROOT, '404.html')):
     if m: moved = set(json.loads('[' + m.group(1) + ']'))
 linked = collections.Counter()
 for f in pages:
-    h = P[f]['h']
+    h = H(f)
     body = re.sub(r'<script\b.*?</script>', ' ', h, flags=re.S | re.I)
     for u in re.findall(r'\shref=["\'](/[^"\'#?]*)', body):
         if u.startswith('//'): continue
@@ -139,14 +144,14 @@ LEAK = [(r'(?<!\ban )(?<!\ba )\bundefined\b', 'undefined'), (r'\bNaN\b', 'NaN'),
         (r'localhost|127\.0\.0\.1|\bdebug panel\b|\btest lab\b|\brelay setup\b', 'developer text'), (r'internal:[a-z]', 'internal identifier')]
 for f in pages:
     if P[f]['system']: continue
-    t = visible(P[f]['h'])
+    t = VIS(f)
     tl = t.lower()
     for rx, lab in LEAK:
         need = PRE.get(lab)
         if need and not any(k in (t if lab == 'placeholder text' else tl) for k in need): continue   # 25.0.4: cheap prefilter, same result
         m = re.search(rx, t, re.I if lab not in ('NaN', 'null') else 0)
         if m: fail['visible ' + lab].append('%s: …%s…' % (f, t[max(0, m.start() - 40):m.end() + 20]))
-    for a in re.findall(r'<a\b[^>]*\shref=["\'](?:#|javascript:[^"\']*)?["\'][^>]*>', re.sub(r'<script\b.*?</script>', ' ', P[f]['h'], flags=re.S | re.I), re.I):
+    for a in re.findall(r'<a\b[^>]*\shref=["\'](?:#|javascript:[^"\']*)?["\'][^>]*>', re.sub(r'<script\b.*?</script>', ' ', H(f), flags=re.S | re.I), re.I):
         if not re.search(r'role=|data-|onclick|aria-controls|class="[^"]*(skip|dm)', a, re.I): fail['placeholder link (href="#" or empty)'].append('%s: %s' % (f, a[:80]))
 # 6/7 – robots.txt and sitemap
 rb = rd('robots.txt') if os.path.exists(os.path.join(ROOT, 'robots.txt')) else ''
@@ -185,7 +190,7 @@ for f, want in (('spots.html', BASE + '/spots'), ('index.html', BASE + '/'), ('e
 # 16 – duplicate content across indexable pages
 sigs = collections.defaultdict(list)
 for f in indexable:
-    mt = main_text(P[f]['h'])
+    mt = MT(f)
     if len(mt) > 400: sigs[hash(mt)].append(f)
 for k, fs in sigs.items():
     if len(fs) > 1: fail['identical main content on several indexable pages'].append(', '.join(fs[:5]))
@@ -195,7 +200,7 @@ if os.path.exists(reg_p):
     REG = json.load(open(reg_p, encoding='utf8'))
     for f in pages:
         if P[f]['system']: continue
-        t = visible(P[f]['h'])
+        t = VIS(f)
         for c in REG.get('claims', []):
             for m in re.finditer(c['rx'], t):
                 n = int(m.group(1).replace(',', ''))
@@ -230,7 +235,7 @@ if os.path.exists(os.path.join(ROOT, 'linkcheck.json')):
 GOV = re.compile(r'https?://([a-z0-9-]+\.)*(gov(\.[a-z]{2})?|gouv\.[a-z]{2}|gob\.[a-z]{2}|go\.[a-z]{2}|admin\.ch|gv\.at|bund\.de|europa\.eu|govt\.nz|gc\.ca|canada\.ca|gov\.uk|[a-z]{2,3}\.gov\.au|regione\.[a-z-]+\.it|[a-z]{2}\.ch|kws\.go\.ke|dnp\.go\.th|noaa\.gov|nps\.gov|fws\.gov|un\.org|unesco\.org|iucn\.org|parks\.[a-z.]+|parkscanada\.gc\.ca|doc\.govt\.nz)(/|$)')
 OWN = re.compile(r'(?i)official (site|website|page|visitor page|ticket|information from the operator|destination|market|tourism)')
 for f in pages:
-    body = P[f]['h']
+    body = H(f)
     if 'fficial' not in body: continue
     body = re.sub(r'<script\b.*?</script>', ' ', body, flags=re.S | re.I)
     for m in re.finditer(r'<a\b[^>]*href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', body, re.S):
@@ -248,11 +253,11 @@ for f_ in ('CHANGELOG.md', 'DEVELOPER_GUIDE.md', 'build.py', 'UPLOAD_GUIDE.md', 
 for f in pages:
     if re.match(r'(alternatives|compared?-|vs-|.*-vs-|.*-alternatives)', f):
         fail['comparison page (forbidden)'].append(f)
-    elif f != 'benchmark.html' and re.search(r'\b(Surfline|Fishbrain|Fishing Points|Swim Guide)\b', visible(P[f]['h'])):  # 24.9.53: the owner asked for one sourced benchmark page (23 Dec, 09:30); everywhere else the rule stands
+    elif f != 'benchmark.html' and re.search(r'\b(Surfline|Fishbrain|Fishing Points|Swim Guide)\b', VIS(f)):  # 24.9.53: the owner asked for one sourced benchmark page (23 Dec, 09:30); everywhere else the rule stands
         fail['other apps compared or named (forbidden)'].append(f)
 # 22 – every id attribute is unique on its page (anchors and map links jump to the right card)
 for f in pages:
-    ids = re.findall(r'\sid="([^"]+)"', re.sub(r'<script\b.*?</script>|<svg\b.*?</svg>', ' ', P[f]['h'], flags=re.S | re.I))
+    ids = re.findall(r'\sid="([^"]+)"', re.sub(r'<script\b.*?</script>|<svg\b.*?</svg>', ' ', H(f), flags=re.S | re.I))
     seen, dup = set(), set()
     for i_ in ids:
         (dup if i_ in seen else seen).add(i_)
@@ -262,10 +267,10 @@ _NOTE = re.compile(r"publisher page text|editorial candidate|destination-led|sho
 _LEGAL = ('about.html', 'press.html', 'terms.html', 'privacy.html', 'imprint.html', 'disclaimer.html', 'cite.html', 'sources.html', 'facts.html', 'advertising.html', 'cookies.html', 'capabilities.html', '404.html', 'offline.html')
 for f in pages:
     if f in _LEGAL or f.startswith('presskit/'): continue
-    v = visible(P[f]['h'])
+    v = VIS(f)
     m = _NOTE.search(v)
     if m: fail['internal audit wording in the content'].append('%s: "%s"' % (f, m.group(0)))
-    m2 = re.search(r'mailto:(name@email\.com|[^"@]+@example\.[a-z]+)', P[f]['h'])
+    m2 = re.search(r'mailto:(name@email\.com|[^"@]+@example\.[a-z]+)', H(f))
     if m2: fail['placeholder e-mail address'].append('%s: %s' % (f, m2.group(1)))
 # 24 – the owner's private e-mail address never appears anywhere in the published site; the public contact is info@dipmapper.com (owner rule, 24.2)
 _PRIV = re.compile(r'torsten[._%-]?(?:2e)?sauter\s*(?:@|%40|\[at\]|\(at\)|&#64;|&#x40;)|@icloud\.com|icloud%2ecom', re.I)
@@ -280,7 +285,7 @@ for _r, _ds, _fs in os.walk(ROOT):
         if _m: fail['private e-mail address published'].append('%s: %s' % (os.path.relpath(_p, ROOT), _m.group(0)))
 # 20 – page weight
 for f in indexable:
-    kb = len(P[f]['h'].encode('utf8')) // 1024
+    kb = len(H(f).encode('utf8')) // 1024
     if kb > 900: fail['HTML page heavier than 900 KB'].append('%s (%d KB)' % (f, kb))
     elif kb > 500: warn['HTML page heavier than 500 KB'].append('%s (%d KB)' % (f, kb))
 

@@ -28,7 +28,7 @@ window.dmTabData = window.dmTabData || function (box) {
     var sm = el.querySelector('small, .kind, .dmRpW');
     return {flag: fl ? fl.getAttribute('src') : '', txt: p ? p.textContent.trim().replace(/\s+/g, ' ') : '', sub: sm ? sm.textContent.trim().replace(/\s+/g, ' ').slice(0, 70) : ''};
   }
-  function first(t) { var m = String(t || '').match(/^(.{30,180}?[.!?])(\s|$)/); return m ? m[1] : String(t || '').slice(0, 160); }
+  function first(t) { t = String(t || ''); /* 25.2.1: a sentence does not end at an abbreviation ("in St. Pauli", "Mt. Cook", "Dr.") */ var re = /[.!?](?=\s|$)/g, m; while ((m = re.exec(t))) { var i = m.index + 1; if (i < 30) continue; if (i > 180) break; if (/(?:^|[\s(])(?:St|Ste|Mt|Dr|Mr|Mrs|Nr|No|Av|Ave|Rd|Jr|Sr|ca|approx|inc|Co|vs|[A-Z])\.$/.test(t.slice(Math.max(0, i - 8), i))) continue; return t.slice(0, i); } return t.length > 160 ? t.slice(0, 160).replace(/\s+\S*$/, '') + '…' : t; }
   function verdict(ms) { if (!ms || !ms.length) return ''; if (ms.length === 12) return '<i class="dxV on">All year</i>'; return ms.indexOf(NOW) >= 0 ? '<i class="dxV on">In season</i>' : '<i class="dxV">Best ' + range(ms) + '</i>'; }
   function range(ms) { var on = []; for (var i = 1; i <= 12; i++) on[i] = ms.indexOf(i) >= 0; var st = 1; while (on[st] && st < 12) st++; var out = [], k = 0; for (var c = 0; c < 12; c++) { var j = (st + c - 1) % 12 + 1, pj = (j + 10) % 12 + 1, nj = j % 12 + 1; if (on[j] && !on[pj]) k = j; if (on[j] && !on[nj]) out.push(k === j ? MN[k - 1] : MN[k - 1] + '–' + MN[j - 1]); } return out.slice(0, 2).join(', '); }
   /* 24.9.51: opening hours (OpenStreetMap syntax, the common subset) -> true open, false closed, null unknown */

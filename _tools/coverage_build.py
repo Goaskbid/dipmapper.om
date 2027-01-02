@@ -19,15 +19,17 @@ def measure():
             m['eu_bathing'] += 1
             try: cells['b'].add((int(p[0] // 2), int(p[1] // 2)) if isinstance(p, list) else (int(p['la'] // 2), int(p['lo'] // 2)))
             except Exception: pass
-    sw = dv = mr = th = tot = 0
+    sw = swn = dv = mr = th = tot = 0
     for f in glob.glob(os.path.join(R, 'water', 'pre', '*', '*.json')):
         for e in (J(os.path.relpath(f, R), {}) or {}).get('e', []):
             t = e[4]; tot += 1; cells['w'].add((int(e[2] // 2), int(e[3] // 2)))
-            if t.get('natural') == 'beach' or t.get('leisure') in ('bathing_place', 'swimming_area', 'beach_resort'): sw += 1
+            if t.get('natural') == 'beach' or t.get('leisure') in ('bathing_place', 'swimming_area', 'beach_resort'):
+                sw += 1
+                if t.get('name'): swn += 1
             if 'scuba_diving' in t.get('sport', '') or t.get('amenity') == 'dive_centre' or t.get('shop') == 'scuba_diving': dv += 1
             if t.get('leisure') == 'marina': mr += 1
             if t.get('natural') == 'hot_spring' or t.get('amenity') == 'public_bath': th += 1
-    m.update({'swim_places': sw, 'dive_places': dv, 'marinas': mr, 'thermal': th, 'water_places': tot})
+    m.update({'swim_named': swn, 'swim_places': sw, 'dive_places': dv, 'marinas': mr, 'thermal': th, 'water_places': tot})
     for k, f in (('surf', 'surf'), ('kite', 'kite'), ('windsurf', 'wind'), ('sail', 'sail')):
         d = J('water/xs/%s.json' % f, [])
         m[k] = len(d.get('p', d.get('pts', [])) if isinstance(d, dict) else d)
@@ -42,6 +44,8 @@ def measure():
     m['directory'] = len(cur.get('p', [])); m['directory_countries'] = len({p[5] for p in cur.get('p', []) if len(p) > 5 and p[5]})
     c = (J('counts.json', {}) or {}).get('counts', {})
     for k in ('experiences', 'experience_countries', 'towns', 'licence_countries', 'islands', 'sealife_seasons'): m[k] = (c.get(k) or {}).get('value', 0)
+    m['webcams'] = 0
+    for f in glob.glob(os.path.join(R, 'water', 'webcams', 't_*.json')): m['webcams'] += len((J(os.path.relpath(f, R), {}) or {}).get('c', []))
     m['on_map'] = m['eu_bathing'] + m['water_places'] + m['world']
     return m, cells
 

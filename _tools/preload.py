@@ -235,6 +235,10 @@ def main(minutes=30):
     for r, i, u in L: seen[r] = seen.get(r, 0) + 1; RL.append((seen[r], r, i, u))
     due = sorted((st['done'].get(i, 0) > 0, st['done'].get(i, 0), k, r, i, u) for k, r, i, u in RL if now - st['done'].get(i, 0) > REFRESH_DAYS * 86400 or not st.setdefault('world', {}).get(i))  # 24.9.53: every extract once more for the world layer
     due = [(d, r, i, u) for _, d, _k, r, i, u in due]
+    # 25.2.1: regions where a named peer covers more than we do are read first (benchmark, region by region: Swim Guide's
+    # six countries, Wild Swimming Britain) – the rest of the world keeps its turn right after them
+    PRIO = set('us-northeast us-pacific us-south us-west florida texas hawaii louisiana alabama mississippi north-carolina south-carolina virginia maryland delaware new-jersey new-york connecticut rhode-island massachusetts new-hampshire maine washington oregon alaska puerto-rico queensland victoria western-australia south-australia tasmania northern-territory australian-capital-territory'.split())
+    due = sorted(due, key=lambda x: 0 if (not st['done'].get(x[2]) and x[2].split('/')[-1] in PRIO) else 1)
     n = 0
     for _, _r, i, u in due:
         if time.time() > deadline - 240: break

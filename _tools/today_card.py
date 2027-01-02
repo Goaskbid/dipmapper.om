@@ -76,10 +76,11 @@ def tiles_for(la, lo, temp_key, month, town=None):
     if cams: T.append(('i-camera', str(cams), 'Live webcam%s within 30 km' % ('' if cams == 1 else 's'), 'OpenStreetMap, checked weekly', ''))
     if town and town.get('e'): T.append(('i-phone', E(town['e']), 'Emergency number', 'Save it before you swim', ''))
     return T
-def card(name, T, built):
+def card(name, T, built, la=None, lo=None):
     if len(T) < 2: return ''
+    wk = ('<div class="twWk" data-la="%.3f" data-lo="%.3f"><p class="twWkH">Next 7 days at the water</p><div class="twWkR" aria-live="polite"><span class="twWkL">Loading the forecast…</span></div></div>' % (la, lo)) if la is not None else ''
     li = ''.join('<li class="tw%s"><svg aria-hidden="true"><use href="/icons.svg#%s"/></svg><b>%s</b><span>%s</span><small>%s</small></li>' % ((' tw-' + tone) if tone else '', ic, v, lab, src) for ic, v, lab, src, tone in T)
-    return ('<!--dmHow--><section class="dmHow" id="today" data-dm-section="Overview" aria-label="Today at the water in %s"><div class="twHd"><h2>How\'s the water in %s?</h2><p>Official data and our guide, as of %s. Check on the spot before you go in – the decision is yours.</p></div><ul class="twG">%s</ul></section><!--/dmHow-->') % (E(name), E(name), E(built), li)
+    return ('<!--dmHow--><section class="dmHow" id="today" data-dm-section="Overview" aria-label="Today at the water in %s"><div class="twHd"><h2>How\'s the water in %s?</h2><p>Official data and our guide, as of %s. Check on the spot before you go in – the decision is yours.</p></div><ul class="twG">%s</ul>%s</section><!--/dmHow-->') % (E(name), E(name), E(built), li, wk)
 def put(f, blk, after):
     h = open(f, encoding='utf8').read(); o = h
     h = re.sub(r'<!--dmHow-->.*?<!--/dmHow-->', '', h, flags=re.S)
@@ -96,11 +97,11 @@ def run():
         if not os.path.exists(f): continue
         tk = min(SC, key=lambda k: km(t['la'], t['lo'], *SC[k])) if SC else None
         if tk and km(t['la'], t['lo'], *SC[tk]) > 25: tk = None
-        if put(f, card(t['n'], tiles_for(t['la'], t['lo'], tk, mo, t), built), r'<section class="dmMini".*?</section>'): n += 1
+        if put(f, card(t['n'], tiles_for(t['la'], t['lo'], tk, mo, t), built, t['la'], t['lo']), r'<section class="dmMini".*?</section>'): n += 1
     for k, (la, lo) in SC.items():
         f = os.path.join(R, k.strip('/') + '.html')
         if not os.path.exists(f): continue
         nm = TEMP[k].get('n') or k.split('/')[-1].replace('-', ' ').title()
-        if put(f, card(nm, tiles_for(la, lo, k, mo), built), r'<section class="dmTabMap".*?</section>'): n += 1
+        if put(f, card(nm, tiles_for(la, lo, k, mo), built, la, lo), r'<section class="dmTabMap".*?</section>'): n += 1
     print('today card: %d pages' % n); return n
 if __name__ == '__main__': run()

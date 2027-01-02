@@ -1,4 +1,4 @@
-/*! © 2026 DipMapper.com, Torsten Sauter. All rights reserved. Reuse only as allowed at https://dipmapper.com/terms#rights */
+/*! Third-party code: QR Code Generator © 2009 Kazuhiko Arase, MIT licence – see LICENSE.txt in this folder */
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript

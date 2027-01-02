@@ -128,7 +128,7 @@
         var an = String(x.p.a).toLowerCase(); an = /ing$/.test(an) ? an + ' spot' : an; var reason = cc === c ? 'Alternative – another ' + an : 'Pairs well – ' + ((PAIR[c] || {})[cc] || 'a different side of the same trip');
         if (both && both.length && both.length < 12) reason += '; in season together ' + mlist(both);
         // 24.9.78: every pairing gets a picture (satellite view first, a photo when one is found) and a number on the mini map
-        return '<li class="pvLi"><span class="pvLp" data-q="' + esc(x.p.n) + '" data-la="' + x.p.la + '" data-lo="' + x.p.lo + '" style="background-image:url(&quot;' + satT(x.p.la, x.p.lo) + '&quot;)"><b>' + (++RN) + '</b></span><span class="pvLt"><a href="' + esc(x.p.u || '/spots?lat=' + x.p.la + '&lon=' + x.p.lo) + '">' + esc(x.p.n) + '</a><small>' + esc(reason) + ' · ' + fk(x.d) + ' (straight line)</small></span></li>';
+        return '<li class="pvLi"><span class="pvLp dmSat" data-q="' + esc(x.p.n) + '" data-la="' + x.p.la + '" data-lo="' + x.p.lo + '" style="background-image:url(&quot;' + satT(x.p.la, x.p.lo) + '&quot;)"><b>' + (++RN) + '</b></span><span class="pvLt"><a href="' + esc(x.p.u || '/spots?lat=' + x.p.la + '&lon=' + x.p.lo) + '">' + esc(x.p.n) + '</a><small>' + esc(reason) + ' · ' + fk(x.d) + ' (straight line)</small></span></li>';
       }).join('');
       var mini = rel ? miniMap(la, lo, comp.concat(alt).slice(0, 3)) : '';
       var url = o.u && o.u.charAt(0) === '/' ? o.u : (o.u && o.u.charAt(0) === '#' ? location.pathname.replace(/\.html$/, '') + o.u : '/spots?lat=' + la + '&lon=' + lo + '&name=' + encodeURIComponent(o.n));
@@ -145,7 +145,8 @@
         rows +
         (rel ? '<h3 class="pvC">' + ic('pin') + ' Combine it with</h3>' + mini + '<ul class="pvL">' + rel + '</ul>' : '') +
 '';
-      [].forEach.call(b.querySelectorAll('.pvLp'), function (el) { if (!W.dmTourPhoto) return; W.dmTourPhoto(el.dataset.q, 200, (+el.dataset.la).toFixed(4) + '|' + (+el.dataset.lo).toFixed(4)).then(function (v) { if (v && v.src) el.style.backgroundImage = 'url("' + v.src.replace(/"/g, '') + '")'; }).catch(function () {}); });
+      [].forEach.call(b.querySelectorAll('.pvLp'), function (el) { if (!W.dmTourPhoto) return; W.dmTourPhoto(el.dataset.q, 200, (+el.dataset.la).toFixed(4) + '|' + (+el.dataset.lo).toFixed(4)).then(function (v) { if (v && v.src) { el.style.backgroundImage = 'url("' + v.src.replace(/"/g, '') + '")'; el.classList.remove('dmSat'); } }).catch(function () {}); });
+      try { var sl = b.querySelector('.pvLi'); if (sl && sl.parentNode && !b.querySelector('.dmSatC')) { var sc = document.createElement('p'); sc.className = 'dmSatC'; sc.innerHTML = 'Satellite thumbnails: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless 2016 by EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2016 &amp; 2017) · CC BY 4.0'; sl.parentNode.parentNode.insertBefore(sc, sl.parentNode.nextSibling); } } catch (e) {}
       var sv = b.querySelector('.pvSave');
       function inTrip() { try { var s = JSON.parse(localStorage.getItem('dm_trips') || 'null'); return !!(s && s.t && s.t.some(function (t) { return t.items.some(function (x) { return x.n === o.n; }); })); } catch (e) { return false; } }
       function paint() { var on = inTrip(); sv.setAttribute('aria-pressed', on ? 'true' : 'false'); sv.lastChild.textContent = on ? 'Saved' : 'Save'; }
