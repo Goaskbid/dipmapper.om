@@ -4720,7 +4720,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] r13719918 · Playa El Médano · swim · MX · /curated/swim/mexico#o-r13719918
 - [ ] w1433172328 · Restaurante comic · fish-food · MX · /curated/fish-food/mexico-2#o-w1433172328
 - [ ] n12399667377 · San Pedrito Ejido el Pescadero, B.C.S. Mx. · swim · MX · /curated/swim/mexico#o-n12399667377
-- [ ] n13207478999 · Toto Frito - Fish & Chips · fish-food · MX · /curated/fish-food/mexico-2#o-n13207478999
+- [x] n13207478999 · Toto Frito - Fish & Chips · fish-food · MX · /curated/fish-food/mexico-2#o-n13207478999
 - [ ] w1437006505 · Toto Frito La Paz · fish-food · MX · /curated/fish-food/mexico-2#o-w1437006505
 - [ ] n4784757521 · Escuela de Kiteboarding Caribbean Riders · kite-wind · CU · /curated/cuba#o-n4784757521
 - [ ] n12276875515 · Cayo Jutía · swim · CU · /curated/swim/cuba#o-n12276875515
@@ -4734,7 +4734,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9370322280 · Playa San Miguelito · swim · MX · /curated/swim/mexico#o-n9370322280
 - [ ] n10539947709 · El Fish Fritanga · fish-food · MX · /curated/fish-food/mexico#o-n10539947709
 - [ ] n10642013305 · Puerto Santo · fish-food · MX · /curated/fish-food/mexico-2#o-n10642013305
-- [ ] n13268578961 · Bahia Tolok · fish-food · MX · /curated/fish-food/mexico#o-n13268578961
+- [x] n13268578961 · Bahia Tolok · fish-food · MX · /curated/fish-food/mexico#o-n13268578961
 - [ ] n14160120398 · Arigato Sushi · fish-food · MX · /curated/fish-food/mexico#o-n14160120398
 - [ ] n14259544647 · Las Hijas de la Tostada · fish-food · MX · /curated/fish-food/mexico#o-n14259544647
 - [ ] n14262251316 · Ocean Grill · fish-food · MX · /curated/fish-food/mexico#o-n14262251316
@@ -4748,7 +4748,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4612692410 · Okuma Sushi · fish-food · MX · /curated/fish-food/mexico#o-n4612692410
 - [ ] n5799436854 · Taco del mar · fish-food · MX · /curated/fish-food/mexico-2#o-n5799436854
 - [ ] n5902984096 · Katamo Sushi · fish-food · MX · /curated/fish-food/mexico#o-n5902984096
-- [ ] n5902984101 · La Carreta del Tachi · fish-food · MX · /curated/fish-food/mexico#o-n5902984101
+- [~] n5902984101 · La Carreta del Tachi · fish-food · MX · /curated/fish-food/mexico#o-n5902984101
 - [ ] n7237883434 · Norigami · fish-food · MX · /curated/fish-food/mexico#o-n7237883434
 - [ ] n8350113784 · Mikono Sushi Bar · fish-food · MX · /curated/fish-food/mexico#o-n8350113784
 - [ ] n8750450939 · La Torre · fish-food · MX · /curated/fish-food/mexico#o-n8750450939
@@ -4762,7 +4762,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w790819925 · Mariscos Save · fish-food · MX · /curated/fish-food/mexico#o-w790819925
 - [ ] w1315459775 · Tacos Pampas · fish-food · MX · /curated/fish-food/mexico-2#o-w1315459775
 - [ ] n5856724985 · Strandbad Delecke · swim · DE · /curated/swim/germany#o-n5856724985
-- [ ] n6766662413 · Windsurfingclub Sirocco · kite-wind · BE · /curated/kite-wind/belgium#o-n6766662413
+- [x] n6766662413 · Windsurfingclub Sirocco · kite-wind · BE · /curated/kite-wind/belgium#o-n6766662413
 - [ ] n7276709196 · Roetgen Therme · thermal · DE · /curated/thermal/germany#o-n7276709196
 - [ ] w128989087 · Lippe Bad · thermal · DE · /curated/thermal/germany#o-w128989087
 - [ ] w133350772 · Stadthafen · swim · DE · /curated/swim/germany#o-w133350772
@@ -4776,7 +4776,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n10734775436 · Sushi Holl · fish-food · RU · /curated/fish-food/russia#o-n10734775436
 - [ ] n11696648707 · S-time · fish-food · RU · /curated/fish-food/russia#o-n11696648707
 - [ ] w1276217663 · Grand Beach · swim · CA · /curated/swim/canada#o-w1276217663
-- [ ] n9729280961 · Спа-цэнтр «NEBO Lounge» · waterpark · BY · /curated/waterpark/belarus#o-n9729280961
+- [x] n9729280961 · Спа-цэнтр «NEBO Lounge» · waterpark · BY · /curated/waterpark/belarus#o-n9729280961
 - [ ] n10722904124 · Gotiso · fish-food · RU · /curated/fish-food/russia#o-n10722904124
 - [ ] n11747632830 · Sushi&Rolls · fish-food · RU · /curated/fish-food/russia#o-n11747632830
 - [ ] n11747632906 · Fila · fish-food · RU · /curated/fish-food/russia#o-n11747632906
@@ -4790,7 +4790,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w24428117 · Werlsee Nordstrand · swim · DE · /curated/swim/germany#o-w24428117
 - [ ] w25823637 · Wellenwerk · surf · DE · /curated/surf/germany#o-w25823637
 - [ ] w31724065 · Waldbad Templin · swim · DE · /curated/swim/germany#o-w31724065
-- [ ] w38863016 · Olympia-Schwimmstadion · swim · DE · /curated/swim/germany#o-w38863016
+- [x] w38863016 · Olympia-Schwimmstadion · swim · DE · /curated/swim/germany#o-w38863016
 - [ ] w39521119 · Schwimmhalle Hüttenweg · swim · DE · /curated/swim/germany#o-w39521119
 - [ ] w57102042 · Beachzone Kiessee Schildow · swim · DE · /curated/swim/germany#o-w57102042
 - [ ] w184708867 · Badestelle Karwe · swim · DE · /curated/swim/germany#o-w184708867
@@ -4804,7 +4804,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9666926535 · Beluga Swimming Club · swim · BE · /curated/swim/belgium#o-n9666926535
 - [ ] w493097391 · Zwembad Strop · swim · BE · /curated/swim/belgium#o-w493097391
 - [ ] w1208130423 · Sheep's Green DBW · swim · GB · /curated/swim/united-kingdom#o-w1208130423
-- [ ] n2607430201 · Яхтклуб · marina · RU · /curated/marina/russia#o-n2607430201
+- [~] n2607430201 · Яхтклуб · marina · RU · /curated/marina/russia#o-n2607430201
 - [ ] n4096781071 · Orang pizza&rolls · fish-food · RU · /curated/fish-food/russia#o-n4096781071
 - [ ] n10697378441 · Boroda family · fish-food · RU · /curated/fish-food/russia#o-n10697378441
 - [ ] n14063520942 · Спортивная школа олимпийского резерва № 3 · ice · RU · /curated/ice/russia#o-n14063520942
@@ -4818,7 +4818,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1248930918 · O curuipe Restaurante e Pizzaria · fish-food · BR · /curated/fish-food/brazil#o-w1248930918
 - [ ] n876656100 · El Camaroncito · fish-food · PE · /curated/fish-food/peru#o-n876656100
 - [ ] n5648553621 · Espacio Lagom · fish-food · PE · /curated/fish-food/peru#o-n5648553621
-- [ ] n5706358812 · Cevichería Perla Negra · fish-food · PE · /curated/fish-food/peru#o-n5706358812
+- [~] n5706358812 · Cevichería Perla Negra · fish-food · PE · /curated/fish-food/peru#o-n5706358812
 - [ ] n6443217485 · EL CAMARON · fish-food · PE · /curated/fish-food/peru#o-n6443217485
 - [ ] r11492473 · Playa Las Machas · swim · CL · /curated/swim/chile#o-r11492473
 - [ ] n5664857125 · White Cliffs Byala · swim · BG · /curated/swim/bulgaria#o-n5664857125
@@ -4832,7 +4832,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n7157061117 · Thermes Bérot · thermal · FR · /curated/thermal/france#o-n7157061117
 - [ ] n7157061121 · Thermes Sarrailh · thermal · FR · /curated/thermal/france#o-n7157061121
 - [ ] n7158320182 · Thermes Les Écureuils · thermal · FR · /curated/thermal/france#o-n7158320182
-- [ ] n7164470844 · Thermes Daxadour · thermal · FR · /curated/thermal/france#o-n7164470844
+- [x] n7164470844 · Thermes Daxadour · thermal · FR · /curated/thermal/france#o-n7164470844
 - [ ] n7565461482 · Marty Surf Delivery · surf · FR · /curated/surf/france#o-n7565461482
 - [ ] n8100247971 · Alltroc · surf · FR · /curated/surf/france#o-n8100247971
 - [ ] n8100434088 · Not So Classic · surf · FR · /curated/surf/france#o-n8100434088
@@ -4846,7 +4846,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n9643185077 · Messanges Surf School · surf · FR · /curated/surf/france#o-n9643185077
 - [ ] n9643191857 · École de natation d'Albret · swim · FR · /curated/swim/france#o-n9643191857
 - [ ] n9643400011 · Naéco Ecole Multiglisse · surf · FR · /curated/surf/france#o-n9643400011
-- [ ] n9694518748 · Rip Curl Anglet · surf · FR · /curated/surf/france#o-n9694518748
+- [~] n9694518748 · Rip Curl Anglet · surf · FR · /curated/surf/france#o-n9694518748
 - [ ] n9694610960 · Natural Surf Lodge · surf · FR · /curated/surf/france#o-n9694610960
 - [ ] n10973923405 · La Vague Basque · surf · FR · /curated/surf/france#o-n10973923405
 - [ ] n12946667988 · Capbreton Surf School · surf · FR · /curated/surf/france#o-n12946667988
@@ -4860,7 +4860,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w126505726 · Esprit Océan Surf School · surf · FR · /curated/surf/france#o-w126505726
 - [ ] w129054468 · Ocean Garden Surf Lodge · surf · FR · /curated/surf/france#o-w129054468
 - [ ] w129107144 · Playa de Cuberris · swim · ES · /curated/swim/spain#o-w129107144
-- [ ] w130695682 · Board'n Breakfast Surf House Chambre d'hôtes · surf · FR · /curated/surf/france#o-w130695682
+- [x] w130695682 · Board'n Breakfast Surf House Chambre d'hôtes · surf · FR · /curated/surf/france#o-w130695682
 - [ ] w147723207 · Tao Magic Glisse · surf · FR · /curated/surf/france#o-w147723207
 - [ ] w147724985 · Jo & Joe · surf · FR · /curated/surf/france#o-w147724985
 - [ ] w148553303 · Atlantic Surf lodge / Ecole de surf · surf · FR · /curated/surf/france#o-w148553303
@@ -4874,7 +4874,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w372171701 · Lieu dit "Les Embruns" · swim · FR · /curated/swim/france#o-w372171701
 - [ ] w503746748 · Playa de Villaneuva · swim · ES · /curated/swim/spain#o-w503746748
 - [ ] w675631156 · Villa Tiki - Vieux Boucau Surflodge · surf · FR · /curated/surf/france#o-w675631156
-- [ ] w741058697 · Plages des Dunes · swim · FR · /curated/swim/france#o-w741058697
+- [x] w741058697 · Plages des Dunes · swim · FR · /curated/swim/france#o-w741058697
 - [ ] w741058698 · Plages de la Madrague · swim · FR · /curated/swim/france#o-w741058698
 - [ ] w741058699 · Plages des Cavaliers · swim · FR · /curated/swim/france#o-w741058699
 - [ ] w773801627 · Senix / Cenitz · swim · FR · /curated/swim/france#o-w773801627
@@ -4888,7 +4888,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w917824879 · Club des Pingouins · swim · FR · /curated/swim/france#o-w917824879
 - [ ] w917846139 · Darrigood Surf School · surf · FR · /curated/surf/france#o-w917846139
 - [ ] n5706381078 · Baignade biologique · swim · FR · /curated/swim/france#o-n5706381078
-- [ ] n7035902785 · Habibi · fish-food · RU · /curated/fish-food/russia#o-n7035902785
+- [~] n7035902785 · Habibi · fish-food · RU · /curated/fish-food/russia#o-n7035902785
 - [ ] n12183637646 · SushiFornia · fish-food · RU · /curated/fish-food/russia#o-n12183637646
 - [ ] w1038593863 · Obento · fish-food · RU · /curated/fish-food/russia#o-w1038593863
 - [ ] w504213728 · Sydney Street Pub and Cafe · fish-food · CA · /curated/fish-food/canada-2#o-w504213728
@@ -4902,7 +4902,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w409186954 · Trinidad Bay Eatery & Gallery · fish-food · US · /curated/fish-food/united-states-3#o-w409186954
 - [ ] w563030774 · Kahunas Mongolian BBQ · fish-food · US · /curated/fish-food/united-states-2#o-w563030774
 - [ ] w974697430 · Chart House · fish-food · US · /curated/fish-food/united-states#o-w974697430
-- [ ] n13086178485 · prognoza.shop · kite-wind · BG · /curated/bulgaria#o-n13086178485
+- [~] n13086178485 · prognoza.shop · kite-wind · BG · /curated/bulgaria#o-n13086178485
 - [ ] w117065714 · Зимна пързалка Славия · ice · BG · /curated/ice/bulgaria#o-w117065714
 - [ ] w737479025 · Аквапарк „Възраждане“ · waterpark · BG · /curated/waterpark/bulgaria#o-w737479025
 - [ ] w1423668132 · Аквапарк София · waterpark · BG · /curated/waterpark/bulgaria#o-w1423668132
@@ -4916,7 +4916,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w344307895 · Plazhi i Rragamit · swim · AL · /curated/swim/albania#o-w344307895
 - [ ] w416404389 · Plazhi Publik i Shirokës · swim · AL · /curated/swim/albania#o-w416404389
 - [ ] w427340829 · Plazh · swim · AL · /curated/swim/albania#o-w427340829
-- [ ] w1203479153 · Plaža Eko-centar Krajina · swim · BA · /curated/swim/bosnia-and-herzegovina#o-w1203479153
+- [~] w1203479153 · Plaža Eko-centar Krajina · swim · BA · /curated/swim/bosnia-and-herzegovina#o-w1203479153
 - [ ] n33117793 · Wasabi House · fish-food · CA · /curated/fish-food/canada-2#o-n33117793
 - [ ] n3802931964 · Hamachi Kita · fish-food · CA · /curated/fish-food/canada#o-n3802931964
 - [ ] n4550022070 · Genji Sushi · fish-food · CA · /curated/fish-food/canada#o-n4550022070
@@ -4930,7 +4930,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w508792649 · White Point Beach Resort · swim · CA · /curated/swim/canada#o-w508792649
 - [ ] w757457053 · Campbell Point Park Beach · swim · CA · /curated/swim/canada#o-w757457053
 - [ ] w967754525 · Oakfield Park Beach · swim · CA · /curated/swim/canada#o-w967754525
-- [ ] w1265127450 · Hogan's Rock · swim · CA · /curated/swim/canada#o-w1265127450
+- [~] w1265127450 · Hogan's Rock · swim · CA · /curated/swim/canada#o-w1265127450
 - [ ] w1265129533 · Zwicker's Lake Beach · swim · CA · /curated/swim/canada#o-w1265129533
 - [ ] w1265178386 · Card Lake Beach · swim · CA · /curated/swim/canada#o-w1265178386
 - [ ] w1265185369 · Sandy Cove / Bachman's Beach · swim · CA · /curated/swim/canada#o-w1265185369
@@ -4944,7 +4944,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n1178206332 · KAKA All You Can Eat · fish-food · CA · /curated/fish-food/canada#o-n1178206332
 - [ ] n1327027855 · Kibo Sushi House · fish-food · CA · /curated/fish-food/canada-2#o-n1327027855
 - [ ] n1969287959 · August 8 · fish-food · CA · /curated/fish-food/canada#o-n1969287959
-- [ ] n2140399724 · Hee Sushi · fish-food · CA · /curated/fish-food/canada#o-n2140399724
+- [x] n2140399724 · Hee Sushi · fish-food · CA · /curated/fish-food/canada#o-n2140399724
 - [ ] n2153230514 · Sushi4U · fish-food · CA · /curated/fish-food/canada-2#o-n2153230514
 - [ ] n2296069353 · Pinky Swear · fish-food · CA · /curated/fish-food/canada-2#o-n2296069353
 - [ ] n2440734675 · Nigiri-ya Gourmet Sushi · fish-food · CA · /curated/fish-food/canada-2#o-n2440734675
@@ -4958,7 +4958,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4707379189 · August 8 · fish-food · CA · /curated/fish-food/canada#o-n4707379189
 - [ ] n4745274323 · Kibo Sushi House · fish-food · CA · /curated/fish-food/canada-2#o-n4745274323
 - [ ] n4830853603 · Stanley's Fish And Chips · fish-food · CA · /curated/fish-food/canada-2#o-n4830853603
-- [ ] n4922951501 · Off the Hook · fish-food · CA · /curated/fish-food/canada-2#o-n4922951501
+- [x] n4922951501 · Off the Hook · fish-food · CA · /curated/fish-food/canada-2#o-n4922951501
 - [ ] n5120616222 · I Love Sushi · fish-food · CA · /curated/fish-food/canada#o-n5120616222
 - [ ] n5161264358 · John's Fish 'n' Chips · fish-food · CA · /curated/fish-food/canada#o-n5161264358
 - [ ] n5278839838 · Main Sushi · fish-food · CA · /curated/fish-food/canada-2#o-n5278839838
@@ -4972,7 +4972,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n6468793080 · Iruka Sushi · fish-food · CA · /curated/fish-food/canada#o-n6468793080
 - [ ] n6507576683 · Jmonks Fish and Chips · fish-food · CA · /curated/fish-food/canada#o-n6507576683
 - [ ] n6584640033 · High Street Fish & Chips · fish-food · CA · /curated/fish-food/canada#o-n6584640033
-- [ ] n7061184843 · Sakai Restaurant · fish-food · CA · /curated/fish-food/canada-2#o-n7061184843
+- [x] n7061184843 · Sakai Restaurant · fish-food · CA · /curated/fish-food/canada-2#o-n7061184843
 - [ ] n7196374593 · Diamond Sushi · fish-food · CA · /curated/fish-food/canada#o-n7196374593
 - [ ] n7817984971 · Fishers Pier 4 Pub · water-bar · CA · /curated/water-bar/canada#o-n7817984971
 - [ ] n8855361603 · Danny's Fish and Chips · fish-food · CA · /curated/fish-food/canada#o-n8855361603
@@ -4986,7 +4986,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n10300723279 · Conversate Steak & Seafood · fish-food · CA · /curated/fish-food/canada#o-n10300723279
 - [ ] n10780162890 · Heritage Fish & Chips · fish-food · CA · /curated/fish-food/canada#o-n10780162890
 - [ ] n10948786281 · Genki ya sushi · fish-food · CA · /curated/fish-food/canada#o-n10948786281
-- [ ] n11675128569 · Sakana · fish-food · CA · /curated/fish-food/canada-2#o-n11675128569
+- [x] n11675128569 · Sakana · fish-food · CA · /curated/fish-food/canada-2#o-n11675128569
 - [ ] n11781712669 · Lobster Burger Bar · fish-food · CA · /curated/fish-food/canada-2#o-n11781712669
 - [ ] n11805584266 · Prime Steak and Raw Bar · fish-food · CA · /curated/fish-food/canada-2#o-n11805584266
 - [ ] n11979893866 · South Coast Cookhouse · fish-food · CA · /curated/fish-food/canada-2#o-n11979893866
@@ -5000,7 +5000,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n14099388774 · Sushi Cafe · fish-food · CA · /curated/fish-food/canada-2#o-n14099388774
 - [ ] n14275566213 · Hammerhead's Seafood Kitchen & Market · fish-food · CA · /curated/fish-food/canada#o-n14275566213
 - [ ] n14370877047 · Koi Sushi Bar · fish-food · CA · /curated/fish-food/canada-2#o-n14370877047
-- [ ] n14396342801 · Pinbones Fish Market · fish-food · CA · /curated/fish-food/canada-2#o-n14396342801
+- [x] n14396342801 · Pinbones Fish Market · fish-food · CA · /curated/fish-food/canada-2#o-n14396342801
 - [ ] n14462101301 · Shiroshi · fish-food · CA · /curated/fish-food/canada-2#o-n14462101301
 - [ ] n14499879302 · The Captain's Boil · fish-food · CA · /curated/fish-food/canada-2#o-n14499879302
 - [ ] r1463389 · Wards Island Beach · swim · CA · /curated/swim/canada#o-r1463389
@@ -5014,7 +5014,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1562621091 · Vettä Nordic Spa · thermal · CA · /curated/thermal/canada#o-w1562621091
 - [ ] n1513663653 · Caz's Great Fish · fish-food · CA · /curated/fish-food/canada#o-n1513663653
 - [ ] n1529482065 · Sushi 99 · fish-food · CA · /curated/fish-food/canada-2#o-n1529482065
-- [ ] n2451245637 · Nara Sushi · fish-food · CA · /curated/fish-food/canada-2#o-n2451245637
+- [x] n2451245637 · Nara Sushi · fish-food · CA · /curated/fish-food/canada-2#o-n2451245637
 - [ ] n5351696286 · Ken Sushi · fish-food · CA · /curated/fish-food/canada-2#o-n5351696286
 - [ ] n6636568493 · Davids · fish-food · CA · /curated/fish-food/canada#o-n6636568493
 - [ ] n9163127881 · Riverside Fish Hut · fish-food · CA · /curated/fish-food/canada-2#o-n9163127881
@@ -5028,7 +5028,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12978363080 · Stoney Point Sportsmen's Club · fish-food · CA · /curated/fish-food/canada-2#o-n12978363080
 - [ ] n13159603966 · JK's Grill - Sushi - Vermicelli Bowls · fish-food · CA · /curated/fish-food/canada#o-n13159603966
 - [ ] w42279985 · Ye's Sushi · fish-food · CA · /curated/fish-food/canada-2#o-w42279985
-- [ ] w43352739 · Golf's · fish-food · CA · /curated/fish-food/canada#o-w43352739
+- [x] w43352739 · Golf's · fish-food · CA · /curated/fish-food/canada#o-w43352739
 - [ ] w497782762 · Golden Fish & Chips · fish-food · CA · /curated/fish-food/canada#o-w497782762
 - [ ] w750926596 · Big Fish · fish-food · CA · /curated/fish-food/canada#o-w750926596
 - [ ] w777852187 · Magic Sushi · fish-food · CA · /curated/fish-food/canada-2#o-w777852187
@@ -5042,7 +5042,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n11958163773 · Sushilka · fish-food · RU · /curated/fish-food/russia#o-n11958163773
 - [ ] w516496789 · Sochifornia · swim · RU · /curated/swim/russia#o-w516496789
 - [ ] n4390731420 · Teknikite · kite-wind · FR · /curated/kite-wind/france#o-n4390731420
-- [ ] n5282548071 · Quai 34 · surf · FR · /curated/surf/france#o-n5282548071
+- [x] n5282548071 · Quai 34 · surf · FR · /curated/surf/france#o-n5282548071
 - [ ] n7152790768 · Bagni Mirasole · swim · IT · /curated/swim/italy#o-n7152790768
 - [ ] n7204989845 · Spiaggia Il Faro · swim · IT · /curated/swim/italy#o-n7204989845
 - [ ] n7207039628 · Surf beach · swim · IT · /curated/swim/italy#o-n7207039628
@@ -5056,7 +5056,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w55218570 · Plage des Darboussières · swim · FR · /curated/swim/france#o-w55218570
 - [ ] w136794717 · Fréjus plage · swim · FR · /curated/swim/france#o-w136794717
 - [ ] w203204848 · Golden Beach · water-bar · IT · /curated/italy#o-w203204848
-- [ ] w231037756 · Plan d'eau de Valbonnais · swim · FR · /curated/swim/france#o-w231037756
+- [x] w231037756 · Plan d'eau de Valbonnais · swim · FR · /curated/swim/france#o-w231037756
 - [ ] w352308996 · Rintin beach · swim · IT · /curated/swim/italy#o-w352308996
 - [ ] w429041571 · La Brezza · swim · IT · /curated/swim/italy#o-w429041571
 - [ ] w432817853 · Plage des Anglais · swim · FR · /curated/swim/france#o-w432817853
@@ -5070,7 +5070,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13644931384 · Nordside Windsurfing · kite-wind · UA · /curated/ukraine#o-n13644931384
 - [ ] n1486513833 · Plato · fish-food · NZ · /curated/fish-food/new-zealand#o-n1486513833
 - [ ] n5254934842 · Magic Moments Restaurant · fish-food · NZ · /curated/fish-food/new-zealand#o-n5254934842
-- [ ] n5611077025 · Thai Opal · fish-food · NZ · /curated/fish-food/new-zealand#o-n5611077025
+- [x] n5611077025 · Thai Opal · fish-food · NZ · /curated/fish-food/new-zealand#o-n5611077025
 - [ ] n13959330518 · St Pierre's Sushi · fish-food · NZ · /curated/fish-food/new-zealand#o-n13959330518
 - [ ] n5573100522 · Erik's Fish and Chips · fish-food · NZ · /curated/fish-food/new-zealand#o-n5573100522
 - [ ] n5636531822 · Orepuki Beach Café · water-bar · NZ · /curated/water-bar/new-zealand#o-n5636531822
@@ -5084,7 +5084,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] r4819200 · Cubo Colsubsidio · swim · CO · /curated/swim/colombia#o-r4819200
 - [ ] n4210159693 · El Camarón Salsero, Quinindé · fish-food · EC · /curated/fish-food/ecuador#o-n4210159693
 - [ ] n4548671991 · Marisquería Bucanero · fish-food · EC · /curated/fish-food/ecuador#o-n4548671991
-- [ ] n4708759290 · Keizaki Sushi & Wok · fish-food · CO · /curated/fish-food/colombia#o-n4708759290
+- [~] n4708759290 · Keizaki Sushi & Wok · fish-food · CO · /curated/fish-food/colombia#o-n4708759290
 - [ ] n5202151923 · El Viejo Oeste · fish-food · EC · /curated/fish-food/ecuador#o-n5202151923
 - [ ] n5429425722 · El Muelle de la Calle Real · fish-food · EC · /curated/fish-food/ecuador#o-n5429425722
 - [ ] n5618968123 · La cava wine & food · fish-food · CO · /curated/fish-food/colombia#o-n5618968123
@@ -5098,7 +5098,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n13757771945 · Delicias de mi comunidad · fish-food · EC · /curated/fish-food/ecuador#o-n13757771945
 - [ ] n14305137992 · El Fogón de Chuchi · fish-food · CO · /curated/fish-food/colombia#o-n14305137992
 - [ ] w326955108 · Cibus · fish-food · CO · /curated/fish-food/colombia#o-w326955108
-- [ ] n10876644246 · Yoshida Sushi · fish-food · BR · /curated/fish-food/brazil-2#o-n10876644246
+- [~] n10876644246 · Yoshida Sushi · fish-food · BR · /curated/fish-food/brazil-2#o-n10876644246
 - [ ] n4810197925 · Las Velas Independencia · fish-food · MX · /curated/fish-food/mexico#o-n4810197925
 - [ ] n5333712965 · TRAS / HORIZONTE by kokopelli · fish-food · MX · /curated/fish-food/mexico-2#o-n5333712965
 - [ ] n10110395563 · BRETADOR / Ropa y Accesorios Deportivos · surf · MX · /curated/surf/mexico#o-n10110395563
@@ -5112,7 +5112,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n3969441406 · Slaymaker & Nichols · fish-food · CA · /curated/fish-food/canada-2#o-n3969441406
 - [ ] n4687609106 · Frank and Gino's · fish-food · CA · /curated/fish-food/canada#o-n4687609106
 - [ ] n4815336321 · Irving Big Stop Restaurant · fish-food · CA · /curated/fish-food/canada#o-n4815336321
-- [ ] n5701377069 · SPOON SUSHI Express · fish-food · CA · /curated/fish-food/canada-2#o-n5701377069
+- [x] n5701377069 · SPOON SUSHI Express · fish-food · CA · /curated/fish-food/canada-2#o-n5701377069
 - [ ] n6566802395 · Salt & Sol Restaurant · fish-food · CA · /curated/fish-food/canada-2#o-n6566802395
 - [ ] n6573258632 · Hojo's Japanese Cuisine · fish-food · CA · /curated/fish-food/canada#o-n6573258632
 - [ ] n11020835379 · Spoon Sushi 2 · fish-food · CA · /curated/fish-food/canada-2#o-n11020835379
@@ -5126,7 +5126,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1253495983 · Whitewater Lake Public Beach · swim · CA · /curated/swim/canada#o-w1253495983
 - [ ] n2149257005 · Supply and Demand · fish-food · CA · /curated/fish-food/canada-2#o-n2149257005
 - [ ] n2408276927 · The Chip Shop · fish-food · CA · /curated/fish-food/canada-2#o-n2408276927
-- [ ] n2460503003 · Kosy Korner · fish-food · CA · /curated/fish-food/canada-2#o-n2460503003
+- [x] n2460503003 · Kosy Korner · fish-food · CA · /curated/fish-food/canada-2#o-n2460503003
 - [ ] n2460503007 · Hook Line & Sinker · fish-food · CA · /curated/fish-food/canada#o-n2460503007
 - [ ] n4779809728 · Sushi Village · fish-food · CA · /curated/fish-food/canada-2#o-n4779809728
 - [ ] n4882123615 · Whitewater Lakeside Brewpub · water-bar · CA · /curated/water-bar/canada#o-n4882123615
@@ -5140,7 +5140,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w515121950 · Sumo Sushi · fish-food · CA · /curated/fish-food/canada-2#o-w515121950
 - [ ] w551780152 · 168 Sushi · fish-food · CA · /curated/fish-food/canada#o-w551780152
 - [ ] w573312286 · The Captain's Boil · fish-food · CA · /curated/fish-food/canada-2#o-w573312286
-- [ ] w594358743 · Doran Sushi Buffet · fish-food · CA · /curated/fish-food/canada#o-w594358743
+- [x] w594358743 · Doran Sushi Buffet · fish-food · CA · /curated/fish-food/canada#o-w594358743
 - [ ] w606521912 · Sushi 'n' Poke · fish-food · CA · /curated/fish-food/canada-2#o-w606521912
 - [ ] w631327662 · Khalil Seafood · fish-food · CA · /curated/fish-food/canada-2#o-w631327662
 - [ ] n11450646443 · Mikado Sushi · fish-food · CA · /curated/fish-food/canada-2#o-n11450646443
@@ -5154,7 +5154,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w191076796 · Ragged Point Beach · swim · CA · /curated/swim/canada#o-w191076796
 - [ ] w223183618 · Chitticks Beach · swim · CA · /curated/swim/canada#o-w223183618
 - [ ] n11932064569 · The Flint House · fish-food · CA · /curated/fish-food/canada-2#o-n11932064569
-- [ ] n281296611 · SurfSegnana · kite-wind · IT · /curated/kite-wind/italy#o-n281296611
+- [x] n281296611 · SurfSegnana · kite-wind · IT · /curated/kite-wind/italy#o-n281296611
 - [ ] n1783595018 · Bormio Terme · thermal · IT · /curated/thermal/italy#o-n1783595018
 - [ ] n3611496813 · New School Kitesurfing · surf · IT · /curated/italy#o-n3611496813
 - [ ] n4215186934 · SX scuola kite Lago di Santa Croce · kite-wind · IT · /curated/kite-wind/italy#o-n4215186934
@@ -5168,7 +5168,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w364867534 · Corte SPA · thermal · IT · /curated/thermal/italy#o-w364867534
 - [ ] w509004907 · Grajsko kopališče · swim · SI · /curated/swim/slovenia#o-w509004907
 - [ ] w575886021 · Alpentherme Gastein · thermal · AT · /curated/thermal/austria#o-w575886021
-- [ ] w700568916 · Lai da Padnal · swim · CH · /curated/swim/switzerland#o-w700568916
+- [x] w700568916 · Lai da Padnal · swim · CH · /curated/swim/switzerland#o-w700568916
 - [ ] w736654264 · QC Terme Dolomiti · thermal · IT · /curated/thermal/italy#o-w736654264
 - [ ] w826232747 · Siedlerbad · swim · AT · /curated/swim/austria#o-w826232747
 - [ ] w1497865458 · Öffentlicher Seezugang · swim · AT · /curated/swim/austria#o-w1497865458
@@ -5182,7 +5182,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w85273524 · Thermalbad Vöslau · swim · AT · /curated/swim/austria#o-w85273524
 - [ ] w161082390 · Schwimmbad LFV Steiermark · dive-site · AT · /curated/dive-site/austria#o-w161082390
 - [ ] w562250206 · Gasthof Brauner Bär · kite-wind · AT · /curated/kite-wind/austria#o-w562250206
-- [ ] w954394292 · Pirat Bucht · swim · AT · /curated/swim/austria#o-w954394292
+- [x] w954394292 · Pirat Bucht · swim · AT · /curated/swim/austria#o-w954394292
 - [ ] w1281413721 · Arena Beach · swim · AT · /curated/swim/austria#o-w1281413721
 - [ ] w1311256731 · Erika-Teich · swim · AT · /curated/swim/austria#o-w1311256731
 - [ ] w1390629686 · Badesee Forchtenstein · swim · AT · /curated/swim/austria#o-w1390629686
@@ -5196,7 +5196,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n4377800092 · Long Beach Surf Shop · surf · CA · /curated/surf/canada#o-n4377800092
 - [ ] n13782071504 · Tofino Surf School · surf · CA · /curated/surf/canada#o-n13782071504
 - [ ] r8371399 · Combers Beach · swim · CA · /curated/swim/canada#o-r8371399
-- [ ] w1502554329 · WILDPOD Glamping · swim · CA · /curated/swim/canada#o-w1502554329
+- [x] w1502554329 · WILDPOD Glamping · swim · CA · /curated/swim/canada#o-w1502554329
 - [ ] n1717412562 · Ocean Bites · fish-food · CA · /curated/fish-food/canada-2#o-n1717412562
 - [ ] n2177596422 · Blufish · fish-food · CA · /curated/fish-food/canada#o-n2177596422
 - [ ] n5813932524 · IGI BBQ Grill & Sushi Bistro · fish-food · CA · /curated/fish-food/canada#o-n5813932524
@@ -5210,7 +5210,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w799513384 · A+ Sushi · fish-food · CA · /curated/fish-food/canada#o-w799513384
 - [ ] w435809839 · Base de loisirs du Pays Mêlois · swim · FR · /curated/swim/france#o-w435809839
 - [ ] n7603589196 · Surfplaya · surf · FR · /curated/surf/france#o-n7603589196
-- [ ] n8832194326 · O Rider's · kite-wind · FR · /curated/kite-wind/france#o-n8832194326
+- [x] n8832194326 · O Rider's · kite-wind · FR · /curated/kite-wind/france#o-n8832194326
 - [ ] n14078262998 · Surfing des Abers · surf · FR · /curated/surf/france#o-n14078262998
 - [ ] w141752606 · Plage des Bas-Sablons · swim · FR · /curated/swim/france#o-w141752606
 - [ ] w358247966 · AquaBain · swim · FR · /curated/swim/france#o-w358247966
@@ -5224,7 +5224,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n12134699245 · Umi Sushi Express · fish-food · CA · /curated/fish-food/canada-2#o-n12134699245
 - [ ] n14487599101 · Ginza Sushi & Poke · fish-food · CA · /curated/fish-food/canada#o-n14487599101
 - [ ] n3057821396 · Ocean Sushi · fish-food · CA · /curated/fish-food/canada-2#o-n3057821396
-- [ ] n11282566171 · Noodle Nami · fish-food · CA · /curated/fish-food/canada-2#o-n11282566171
+- [x] n11282566171 · Noodle Nami · fish-food · CA · /curated/fish-food/canada-2#o-n11282566171
 - [ ] n12790895401 · Asian Cafe · fish-food · CA · /curated/fish-food/canada#o-n12790895401
 - [ ] n13056033635 · Sushi Island · fish-food · CA · /curated/fish-food/canada-2#o-n13056033635
 - [ ] r2244102 · Rotary Sunshine Park Beach · swim · CA · /curated/swim/canada#o-r2244102
@@ -5238,7 +5238,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] n10045745464 · Sport Line - Passione Nuoto · swim · IT · /curated/swim/italy#o-n10045745464
 - [ ] n10572799363 · Hammam Al Bab · thermal · IT · /curated/thermal/italy#o-n10572799363
 - [ ] n11428576435 · Les Thermes du Sultan · thermal · FR · /curated/thermal/france#o-n11428576435
-- [ ] w4933688 · Horgenbergweiher · swim · CH · /curated/swim/switzerland#o-w4933688
+- [x] w4933688 · Horgenbergweiher · swim · CH · /curated/swim/switzerland#o-w4933688
 - [ ] w25362535 · Thurbad Weinfelden · swim · CH · /curated/swim/switzerland#o-w25362535
 - [ ] w32284367 · Seebad Arth · thermal · CH · /curated/thermal/switzerland#o-w32284367
 - [ ] w155593148 · Stadtbad · swim · AT · /curated/swim/austria#o-w155593148
@@ -5252,7 +5252,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w1211537377 · Hallenbad Oberuzwil · swim · CH · /curated/swim/switzerland#o-w1211537377
 - [ ] w1264440469 · Plage de l'Impérial · swim · FR · /curated/swim/france#o-w1264440469
 - [ ] w1265635803 · Strandbad Kindli · swim · CH · /curated/swim/switzerland#o-w1265635803
-- [ ] w1418643339 · Plan d’eau de Praz sur Arly · swim · FR · /curated/swim/france#o-w1418643339
+- [x] w1418643339 · Plan d’eau de Praz sur Arly · swim · FR · /curated/swim/france#o-w1418643339
 - [ ] w1548297306 · Base nautique Colmar-Houssen · swim · FR · /curated/swim/france#o-w1548297306
 - [ ] w1561086831 · Les Bains du Jet d’eau · swim · CH · /curated/swim/switzerland#o-w1561086831
 - [ ] n11503045005 · Ronin · fish-food · RU · /curated/fish-food/russia#o-n11503045005
@@ -5266,7 +5266,7 @@ Each line is one card of the curated directory. Write `_tools/chapters/items/<id
 - [ ] w896309420 · Bento Sushi - Hot wings · fish-food · MX · /curated/fish-food/mexico#o-w896309420
 - [ ] w897367491 · QRS Que Rollo Sushi · fish-food · MX · /curated/fish-food/mexico-2#o-w897367491
 - [ ] n14200409594 · AL YAL CHALET · swim · SA · /curated/swim/saudi-arabia#o-n14200409594
-- [ ] n1862279252 · Sushiko Navojoa · fish-food · MX · /curated/fish-food/mexico-2#o-n1862279252
+- [~] n1862279252 · Sushiko Navojoa · fish-food · MX · /curated/fish-food/mexico-2#o-n1862279252
 - [ ] n7176073671 · Rosticceri · fish-food · MX · /curated/fish-food/mexico-2#o-n7176073671
 - [ ] n9138036813 · Mariscos Perla Negra · fish-food · MX · /curated/fish-food/mexico#o-n9138036813
 - [ ] n10095006354 · Playa el siaric etchojoa · swim · MX · /curated/swim/mexico#o-n10095006354
