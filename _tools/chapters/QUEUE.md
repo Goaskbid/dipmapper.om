@@ -93,8 +93,583 @@
 - [x] swim__sao-paulo  (verified, 25.0)
 - [x] swim__livorno-florence-pisa  (verified, 25.0)
 - [x] swim__bordeaux  (verified, 25.0)
-- [ ] swim__vina-del-mar
 - [x] swim__stockholm  (verified, 25.0)
+
+## Top 200 experiences (p/)
+- [x] pick-beach-whitehaven  (verified, 25.0)
+- [x] pick-cruise-naeroyfjord  (verified, 25.0)
+- [x] pick-dive-galapagos  (verified, 25.0)
+- [x] pick-dive-raja-ampat  (verified, 25.0)
+- [x] pick-dive-tubbataha  (verified, 25.0)
+- [x] pick-kayak-milford  (verified, 25.0)
+- [x] pick-snorkel-astrolabe  (verified, 25.0)
+- [x] pick-snorkel-hanifaru  (verified, 25.0)
+- [x] pick-snorkel-komodo  (verified, 25.0)
+- [x] pick-snorkel-silfra  (verified, 25.0)
+- [x] pick-snorkel-wakatobi  (verified, 25.0)
+- [x] pick-art-hayman  (verified, 25.0)
+- [x] pick-beach-matira  (verified, 25.0)
+- [x] pick-beach-sunset  (verified, 25.0)
+- [x] pick-beach-waimea  (verified, 25.0)
+- [x] pick-biobay-mosquito  (verified, 25.0)
+- [x] pick-boat-aitutaki-vaka  (verified, 25.0)
+- [x] pick-boat-ilulissat  (verified, 25.0)
+- [x] pick-boat-marble-caves  (verified, 25.0)
+- [x] pick-boat-palau-rockislands  (verified, 25.0)
+- [x] pick-kayak-marble-caves  (verified, 25.0)
+- [x] pick-kayak-southgreenland  (verified, 25.0)
+- [x] pick-snorkel-ile-cocos  (verified, 25.0)
+- [x] pick-snorkel-jellyfish-lake  (verified, 25.0)
+- [x] pick-snorkel-lady-elliot  (verified, 25.0)
+- [x] pick-snorkel-moorea  (verified, 25.0)
+- [x] pick-snorkel-ribbon-reefs  (verified, 25.0)
+- [x] pick-snorkel-sainte-anne  (verified, 25.0)
+- [x] pick-snorkel-taveuni  (verified, 25.0)
+- [x] pick-snorkel-vatui  (verified, 25.0)
+- [x] pick-whale-juneau  (verified, 25.0)
+- [x] pick-whale-maui  (verified, 25.0)
+- [x] pick-whale-puerto-piramides  (verified, 25.0)
+- [x] pick-whale-san-ignacio  (verified, 25.0)
+- [x] pick-dive-addu  (verified, 25.0)
+- [x] pick-dive-aliwal  (verified, 25.0)
+- [x] pick-dive-ishigaki  (verified, 25.0)
+- [x] pick-dive-north-male  (verified, 25.0)
+- [x] pick-dive-sharm  (verified, 25.0)
+- [x] pick-dive-sipadan  (verified, 25.0)
+- [x] pick-kayak-kadavu  (verified, 25.0)
+- [x] pick-kayak-yasawa  (verified, 25.0)
+- [x] pick-raft-futaleufu  (verified, 25.0)
+- [x] pick-safari-nosybe  (verified, 25.0)
+- [x] pick-snorkel-bunaken  (verified, 25.0)
+- [x] pick-snorkel-cano-island  (verified, 25.0)
+- [x] pick-snorkel-mafia  (verified, 25.0)
+- [x] pick-snorkel-moalboal  (verified, 25.0)
+- [x] pick-wildlife-sardine-run  (verified, 25.0)
+- [x] pick-beach-camps-bay  (verified, 25.0)
+- [x] pick-beach-clifton-fourth  (verified, 25.0)
+- [x] pick-beach-conchal  (verified, 25.0)
+- [x] pick-beach-temae  (verified, 25.0)
+- [x] pick-canoe-riri  (verified, 25.0)
+- [x] pick-cruise-brienz  (verified, 25.0)
+- [x] pick-cruise-leman-chillon  (verified, 25.0)
+- [x] pick-cruise-thun  (verified, 25.0)
+- [x] pick-dive-pescador  (verified, 25.0)
+- [x] pick-kayak-gothenburg  (verified, 25.0)
+- [x] pick-kayak-grebbestad  (verified, 25.0)
+- [x] pick-kayak-highcoast  (verified, 25.0)
+- [x] pick-kayak-ladigue  (verified, 25.0)
+- [x] pick-kayak-stockholm  (verified, 25.0)
+- [x] pick-snorkel-coindemire  (verified, 25.0)
+- [x] pick-snorkel-daymaniyat  (verified, 25.0)
+- [x] pick-snorkel-dry-tortugas  (verified, 25.0)
+- [x] pick-snorkel-fitzroy  (verified, 25.0)
+- [x] pick-snorkel-heron  (verified, 25.0)
+- [x] pick-snorkel-kisite  (verified)
+- [x] pick-snorkel-lady-musgrave  (verified, 25.0)
+- [x] pick-snorkel-perhentian  (verified)
+- [x] pick-snorkel-redang  (verified)
+- [x] pick-snorkel-tioman  (verified)
+- [x] pick-snorkel-watamu  (verified)
+- [x] pick-snorkel-wilson-island  (verified)
+- [x] pick-swim-santo-blueholes  (verified)
+- [x] pick-whale-greenland  (verified)
+- [x] pick-whale-niue-shore  (verified)
+- [x] pick-whale-tadoussac  (verified)
+- [x] pick-wildlife-tobermory  (verified)
+- [x] pick-biobay-parguera  (verified)
+- [x] pick-biobay-spacecoast  (verified)
+- [x] pick-glowworm-teanau  (verified)
+- [x] pick-kayak-karapiro  (verified)
+- [x] pick-kayak-mclaren  (verified)
+- [x] pick-shore-bluespring  (verified)
+- [x] pick-shore-manatee-park  (verified)
+- [x] pick-shore-teco  (verified)
+- [x] pick-turtle-dirkhartog  (verified)
+- [x] pick-dive-domwe  (verified)
+- [x] pick-dive-kadmat  (verified)
+- [x] pick-dive-manadotua  (verified)
+- [x] pick-dive-mumbo  (verified)
+- [x] pick-kayak-namha  (verified)
+- [x] pick-raft-mendoza  (verified)
+- [x] pick-raft-ngonye  (verified)
+- [x] pick-surf-kalbarri  (verified)
+- [x] pick-beach-anglesea  (verified)
+- [x] pick-beach-apollo-bay  (verified)
+- [x] pick-beach-lorne  (verified)
+- [x] pick-beach-point-roadknight  (verified)
+- [x] pick-beach-port-campbell  (verified)
+- [x] pick-beach-tamarindo  (verified)
+- [x] pick-boat-aitutaki-glass  (verified)
+- [x] pick-boat-fathom-five  (verified)
+- [x] pick-boat-tortuga  (verified)
+- [x] pick-reef-kavaratti  (verified)
+- [x] pick-sauna-arctic  (verified)
+- [x] pick-sauna-kaukajarvi  (verified)
+- [x] pick-sauna-kinn  (verified)
+- [x] pick-sauna-lidasanden  (verified)
+- [x] pick-sauna-ukonlinna  (verified)
+- [x] pick-snorkel-beqa  (verified)
+- [x] pick-snorkel-coralbay-mantas  (verified)
+- [x] pick-snorkel-holchan  (verified)
+- [x] pick-snorkel-mombasa  (verified)
+- [x] pick-snorkel-palolo  (verified)
+- [x] pick-snorkel-shaheed  (verified)
+- [x] pick-aquarium-shanghai  (verified)
+- [x] pick-aquarium-shedd  (verified)
+- [x] pick-aquarium-shinagawa  (verified)
+- [x] pick-aquarium-singapore  (verified)
+- [x] pick-aquarium-south-carolina  (verified)
+- [x] pick-aquarium-steinhart  (verified)
+- [x] pick-aquarium-sumida  (verified)
+- [x] pick-aquarium-sunshine  (verified)
+- [x] pick-aquarium-texas-state  (verified)
+- [x] pick-aquarium-toba  (verified)
+- [x] pick-aquarium-toronto-ripleys  (verified)
+- [x] pick-aquarium-two-oceans  (verified)
+- [x] pick-aquarium-ushaka  (verified)
+- [x] pick-aquarium-vancouver  (verified)
+- [x] pick-aquarium-waikiki  (verified)
+- [x] pick-canoe-lower-zambezi  (verified)
+- [x] pick-kayak-purple-island  (verified)
+- [x] pick-paddle-dugi-otok  (verified)
+- [x] pick-paddle-kolpa  (verified)
+- [x] pick-park-wildwildwet  (verified)
+- [x] pick-raft-alumine  (verified)
+- [x] pick-raft-boquete  (verified)
+- [x] pick-rental-matevulu  (verified)
+- [x] pick-rental-soomaa  (verified)
+- [x] pick-tube-vangvieng  (verified, 25.0)
+- [x] pick-wind-nin  (verified, 25.0)
+
+## Destinations
+- [x] town-palma  (Palma de Mallorca, ES)  (verified)
+- [x] town-can-pastilla  (Can Pastilla, ES)  (verified)
+- [x] town-arenal  (S Arenal / El Arenal, ES)  (verified)
+- [x] town-cala-major  (Cala Major, ES)  (verified)
+- [x] town-molinar  (Portixol and Es Molinar, ES)  (verified)
+- [x] town-westerland  (Westerland, Sylt, DE)  (verified)
+- [x] town-heiligendamm  (Heiligendamm, DE)  (verified)
+- [x] town-warnemuende  (Warnemuende, DE)  (verified)
+- [x] town-patong  (Patong, TH)  (verified)
+- [x] town-kata  (Kata, TH)  (verified)
+- [x] town-hua-hin  (Hua Hin, TH)  (verified)
+- [x] town-pattaya  (Pattaya, TH)  (verified)
+- [x] town-jomtien  (Jomtien, TH)  (verified)
+- [x] town-ao-nang  (Ao Nang, TH)  (verified)
+- [x] town-sanur  (Sanur, ID)  (verified)
+- [x] town-benoa  (Tanjung Benoa, ID)  (verified)
+- [x] town-da-nang  (Da Nang / My Khe, VN)
+- [x] town-nha-trang  (Nha Trang, VN)
+- [x] town-boracay  (Boracay / White Beach, PH)
+- [x] town-cascais  (Cascais, PT)  (verified)
+- [x] town-albufeira  (Albufeira, PT)  (verified)
+- [x] town-bondi  (Bondi, AU)  (verified)
+- [x] town-waikiki  (Waikiki, US)  (verified)
+- [x] town-perranporth  (Perranporth, GB)
+- [x] town-cairns  (Cairns Esplanade, AU)
+- [x] town-muizenberg  (Muizenberg, ZA)
+- [x] town-riva  (Riva del Garda, IT)
+- [x] town-barcelona  (Barcelona, ES)
+- [x] town-civitavecchia  (Civitavecchia (Rome), IT)
+- [x] town-naples  (Naples, IT)
+- [x] town-venice  (Venice, IT)
+- [x] town-genoa  (Genoa, IT)
+- [x] town-livorno  (Livorno (Florence & Pisa), IT)
+- [x] town-marseille  (Marseille, FR)
+- [x] town-villefranche  (Villefranche-sur-Mer (Nice & Monaco), FR)
+- [x] town-monaco  (Monaco, MC)
+- [x] town-piraeus  (Piraeus (Athens), GR)
+- [x] town-mykonos  (Mykonos, GR)
+- [x] town-santorini  (Santorini (Fira), GR)
+- [x] town-dubrovnik  (Dubrovnik, HR)
+- [x] town-split  (Split, HR)
+- [x] town-kotor  (Kotor, ME)
+- [x] town-valletta  (Valletta, MT)
+- [x] town-kusadasi  (Kuşadası (Ephesus), TR)
+- [x] town-istanbul  (Istanbul, TR)
+- [x] town-lisbon  (Lisbon, PT)
+- [x] town-funchal  (Funchal (Madeira), PT)
+- [x] town-tenerife  (Santa Cruz de Tenerife, ES)
+- [x] town-malaga  (Málaga, ES)
+- [x] town-southampton  (Southampton, GB)
+- [x] town-copenhagen  (Copenhagen, DK)
+- [x] town-stockholm  (Stockholm, SE)
+- [x] town-tallinn  (Tallinn, EE)
+- [x] town-helsinki  (Helsinki, FI)
+- [x] town-bergen  (Bergen, NO)
+- [x] town-geiranger  (Geiranger, NO)
+- [x] town-amsterdam  (Amsterdam, NL)
+- [x] town-reykjavik  (Reykjavík, IS)
+- [x] town-hamburg  (Hamburg, DE)
+- [x] town-kiel  (Kiel, DE)
+- [x] town-miami  (Miami, US)
+- [x] town-fort-lauderdale  (Fort Lauderdale, US)
+- [x] town-port-canaveral  (verified, 25.0)
+- [x] town-galveston  (verified, 25.0)
+- [x] town-key-west  (Key West, US)
+- [x] town-new-york  (New York, US)
+- [x] town-seattle  (Seattle, US)
+- [x] town-juneau  (Juneau, US)
+- [x] town-ketchikan  (Ketchikan, US)  (verified)
+- [x] town-skagway  (Skagway, US)  (verified)
+- [x] town-st-maarten  (verified, 25.0)
+- [x] town-ipanema  (verified)
+- [x] town-camps-bay  (verified)
+- [x] town-umhlanga  (verified)
+- [x] town-mount-maunganui  (verified)
+- [x] town-hoi-an  (verified)
+- [x] town-el-nido  (verified)
+- [x] town-bodrum  (verified)
+- [x] town-antalya  (verified)
+- [x] town-skagen  (verified)
+
+## Picks and highlights
+- [x] pick-aquarium-antalya  (verified)
+- [x] pick-aquarium-aquaria-phuket  (verified)
+- [x] pick-aquarium-aquatis  (verified)
+- [x] pick-aquarium-atlantis-lost-world  (verified)
+- [x] pick-aquarium-baltimore  (verified)
+- [x] pick-aquarium-bangkok  (verified)
+- [x] pick-aquarium-barcelona  (verified)
+- [x] pick-aquarium-berlin  (verified)
+- [x] pick-aquarium-birch-scripps  (verified)
+- [x] pick-aquarium-blue-planet  (verified)
+- [x] pick-aquarium-bristol  (verified)
+- [x] pick-aquarium-budapest-tropicarium  (verified)
+- [x] pick-aquarium-burgers-ocean  (verified)
+- [x] pick-aquarium-cairns  (verified)
+- [x] pick-aquarium-cebu-ocean  (verified)
+- [x] pick-aquarium-cretaquarium  (verified)
+- [x] pick-aquarium-dubai-mall  (verified)
+- [x] pick-aquarium-enoshima  (verified)
+- [x] pick-aquarium-florida-tampa  (verified)
+- [x] pick-aquarium-galway  (verified)
+- [x] pick-aquarium-gdynia  (verified)
+- [x] pick-aquarium-genoa  (verified)
+- [x] pick-aquarium-haus-des-meeres  (verified)
+- [x] pick-aquarium-hurghada-grand  (verified)
+- [x] pick-aquarium-kamo  (verified)
+- [x] pick-aquarium-kelly-tarltons  (verified)
+- [x] pick-aquarium-kelonia  (verified)
+- [x] pick-aquarium-klcc  (verified)
+- [x] pick-aquarium-la-rochelle  (verified)
+- [x] pick-aquarium-malta  (verified)
+- [x] pick-aquarium-manila-ocean  (verified)
+- [x] pick-aquarium-monaco  (verified)
+- [x] pick-aquarium-mote-sea  (verified)
+- [x] pick-aquarium-nausicaa  (verified)
+- [x] pick-aquarium-noumea  (verified)
+- [x] pick-aquarium-oceanopolis  (verified)
+- [x] pick-aquarium-okinawa  (verified)
+- [x] pick-aquarium-ozeaneum  (verified)
+- [x] pick-aquarium-pacific-long-beach  (verified)
+- [x] pick-aquarium-phu-quoc-sea-shell  (verified)
+- [x] pick-aquarium-poema-del-mar  (verified)
+- [x] pick-aquarium-rotterdam-oceanium  (verified)
+- [x] pick-aquarium-sea-life-konstanz  (verified)
+- [x] pick-aquarium-seattle  (verified)
+- [x] pick-aquarium-sharjah  (verified)
+- [x] pick-aquarium-sydney  (verified)
+- [x] pick-aquarium-taiwan-national  (verified)
+- [x] pick-aquarium-the-deep  (verified)
+- [x] pick-aquarium-valencia  (verified)
+- [x] pick-aquarium-wroclaw-afrykarium  (verified)
+- [x] pick-aquarium-xpark  (verified)
+- [x] pick-beach-anakena  (verified)
+- [x] pick-beach-anse-lazio  (verified)
+- [x] pick-beach-baia-dos-porcos  (verified)
+- [x] pick-beach-balos  (verified)
+- [x] pick-beach-bamburgh  (verified)
+- [x] pick-beach-benagil  (verified)
+- [x] pick-beach-biarritz  (verified)
+- [x] pick-beach-blue-lagoon-comino  (verified)
+- [x] pick-beach-bolonia  (verified)
+- [x] pick-beach-bondi  (verified)
+- [x] pick-beach-boracay-white  (verified)
+- [x] pick-beach-boulders  (verified)
+- [x] pick-beach-cable-broome  (verified)
+- [x] pick-beach-cala-comte  (verified)
+- [x] pick-beach-cala-mariolu  (verified)
+- [x] pick-beach-cala-saona  (verified)
+- [x] pick-beach-calo-moro  (verified)
+- [x] pick-beach-calo-mort  (verified)
+- [x] pick-beach-cannon-beach  (verified)
+- [x] pick-beach-catedrales  (verified)
+- [x] pick-beach-cathedral-cove  (verified)
+- [x] pick-beach-cavalleria  (verified)
+- [x] pick-beach-cavendish  (verified)
+- [x] pick-beach-cenang  (verified)
+- [x] pick-beach-clearwater  (verified)
+- [x] pick-beach-conigli  (verified)
+- [x] pick-beach-copacabana  (verified)
+- [x] pick-beach-corralejo  (verified)
+- [x] pick-beach-curonian-spit  (verified)
+- [x] pick-beach-dahab  (verified)
+- [x] pick-beach-diani  (verified)
+- [x] pick-beach-durdle-door  (verified)
+- [x] pick-beach-eagle-beach  (verified)
+- [x] pick-beach-ehukai  (verified)
+- [x] pick-beach-el-nido  (verified)
+- [x] pick-beach-elafonisi  (verified)
+- [x] pick-beach-es-trenc  (verified)
+- [x] pick-beach-espiguette  (verified)
+- [x] pick-beach-falesia  (verified)
+- [x] pick-beach-fig-tree-bay  (verified)
+- [x] pick-beach-fishermans-torquay  (verified)
+- [x] pick-beach-flamenco  (verified)
+- [x] pick-beach-garda-jamaica  (verified)
+- [x] pick-beach-golden-bay-malta  (verified)
+- [x] pick-beach-goloritze  (verified)
+- [x] pick-beach-grace-bay  (verified)
+- [x] pick-beach-hanauma  (verified)
+- [x] pick-beach-haukland  (verified)
+- [x] pick-beach-hel  (verified)
+- [x] pick-beach-horseshoe-bay  (verified)
+- [x] pick-beach-hossegor  (verified)
+- [x] pick-beach-hot-water-beach  (verified)
+- [x] pick-beach-hyams  (verified)
+- [x] pick-beach-ipanema  (verified)
+- [x] pick-beach-jericoacoara  (verified)
+- [x] pick-beach-kaanapali  (verified)
+- [x] pick-beach-kelingking  (verified)
+- [x] pick-beach-ksamil  (verified)
+- [x] pick-beach-kuta  (verified)
+- [x] pick-beach-kynance  (verified)
+- [x] pick-beach-magens-bay  (verified)
+- [x] pick-beach-mamaia  (verified)
+- [x] pick-beach-mancora  (verified)
+- [x] pick-beach-manuel-antonio  (verified)
+- [x] pick-beach-marinha  (verified)
+- [x] pick-beach-maya-bay  (verified)
+- [x] pick-beach-mirissa  (verified)
+- [x] pick-beach-my-khe  (verified)
+
+## Species, guides and hubs
+- [x] wildlife-species-steller-sea-lion  (verified, 25.0)
+- [x] wildlife-species-striped-dolphin  (verified, 25.0)
+- [x] wildlife-species-tufted-puffin  (verified)
+- [x] wildlife-species-whale-shark  (verified)
+- [x] wildlife-species-yellow-eyed-penguin  (verified)
+- [x] dark-sky-explorer  (verified)
+- [x] kitesurfing-explorer  (verified)
+- [x] nature-explorer  (verified)
+- [x] sailing-explorer  (verified)
+- [x] surfing-explorer  (verified)
+- [x] water-sports-explorer  (verified)
+- [x] wetlands-explorer  (verified)
+- [x] windsurfing-explorer  (verified)
+- [x] water-experiences-australia  (verified)
+- [x] water-experiences-austria  (verified)
+- [x] water-experiences-balearic-sea  (verified)
+- [x] water-experiences-brazil  (verified)
+- [x] water-experiences-cairns-port-douglas  (verified)
+- [x] water-experiences-canada  (verified)
+- [x] water-experiences-caribbean  (verified)
+- [x] water-experiences-chile  (verified)
+- [x] water-experiences-coral-sea  (verified)
+- [x] water-experiences-costa-rica  (verified)
+- [x] water-experiences-denmark  (verified)
+- [x] water-experiences-fiji  (verified)
+- [x] water-experiences-finland  (verified)
+- [x] water-experiences-france  (verified)
+- [x] water-experiences-french-polynesia  (verified)
+- [x] water-experiences-germany  (verified)
+- [x] water-experiences-great-ocean-road  (verified)
+- [x] water-experiences-greece  (verified)
+- [x] water-experiences-iceland  (verified)
+- [x] water-experiences-india  (verified)
+- [x] water-experiences-indian-ocean  (verified)
+- [x] water-experiences-indonesia  (verified)
+- [x] water-experiences-italy  (verified)
+- [x] water-experiences-japan  (verified)
+- [x] water-experiences-malaysia  (verified)
+- [x] water-experiences-mauritius  (verified)
+- [x] water-experiences-mexico  (verified)
+- [x] water-experiences-netherlands  (verified)
+- [x] water-experiences-new-zealand  (verified)
+- [x] water-experiences-north-atlantic  (verified)
+- [x] water-experiences-north-pacific  (verified)
+- [x] water-experiences-norway  (verified)
+- [x] water-experiences-phang-nga  (verified)
+- [x] water-experiences-philippines  (verified)
+- [x] water-experiences-portugal  (verified)
+- [x] water-experiences-seychelles  (verified)
+- [x] water-experiences-society-islands  (verified)
+- [x] water-experiences-south-africa  (verified)
+- [x] water-experiences-south-atlantic  (verified)
+- [x] water-experiences-south-korea  (verified)
+- [x] water-experiences-south-pacific  (verified)
+- [x] water-experiences-southern-ocean  (verified)
+- [x] water-experiences-spain  (verified)
+- [x] water-experiences-sunshine-coast  (verified)
+- [x] water-experiences-sweden  (verified)
+- [x] water-experiences-switzerland  (verified)
+- [x] water-experiences-taiwan  (verified)
+- [x] water-experiences-thailand  (verified)
+- [x] water-experiences-turkiye  (verified)
+- [x] water-experiences-united-arab-emirates  (verified)
+- [x] water-experiences-united-kingdom  (verified)
+- [x] water-experiences-united-states  (verified, 25.0)
+- [x] water-experiences-viet-nam  (verified, 25.0)
+
+- [ ] pick-beach-lopes-mendes
+- [ ] pick-beach-lord-howe
+- [ ] pick-beach-luskentyre
+- [ ] pick-beach-macarella
+- [ ] pick-beach-myrtle-beach
+- [ ] pick-beach-myrtos
+- [ ] pick-beach-nacpan
+- [ ] pick-beach-natadola
+- [ ] pick-beach-navagio
+- [ ] pick-beach-navarre
+- [ ] pick-beach-nungwi
+- [ ] pick-beach-oludeniz
+- [ ] pick-beach-palolem
+- [ ] pick-beach-palombaggia
+- [ ] pick-beach-pampelonne
+- [ ] pick-beach-patara
+- [ ] pick-beach-pfeiffer
+- [ ] pick-beach-phu-quoc
+- [ ] pick-beach-piha
+- [ ] pick-beach-pilat
+- [ ] pick-beach-pink-sands
+- [ ] pick-beach-playa-norte
+- [ ] pick-beach-playa-paraiso
+- [ ] pick-beach-porthcurno
+- [ ] pick-beach-porto-katsiki
+- [ ] pick-beach-punta-del-este
+- [ ] pick-beach-radhanagar
+- [ ] pick-beach-railay
+- [ ] pick-beach-reynisfjara
+- [ ] pick-beach-rhossili
+- [ ] pick-beach-ruby-beach
+- [ ] pick-beach-sancho
+- [ ] pick-beach-sandwood
+- [ ] pick-beach-santa-giulia
+- [ ] pick-beach-sarakiniko
+- [ ] pick-beach-scala-turchi
+- [ ] pick-beach-scheveningen
+- [ ] pick-beach-ses-illetes
+- [ ] pick-beach-seven-mile-cayman
+- [ ] pick-beach-shirahama
+- [ ] pick-beach-shoal-bay-east
+- [ ] pick-beach-siesta-key
+- [ ] pick-beach-source-argent
+- [ ] pick-beach-south-beach-miami
+- [ ] pick-beach-sveti-stefan
+- [ ] pick-beach-taghazout
+- [ ] pick-beach-tayrona
+- [ ] pick-beach-teresitas
+- [ ] pick-beach-tofo
+- [ ] pick-beach-tropea
+- [ ] pick-beach-trou-aux-biches
+- [ ] pick-beach-trunk-bay
+- [ ] pick-beach-tulum
+- [ ] pick-beach-tunnels-kauai
+- [ ] pick-beach-turquoise-bay
+- [ ] pick-beach-unawatuna
+- [ ] pick-beach-varkala
+- [ ] pick-beach-warnemuende
+- [ ] pick-beach-westerland
+- [ ] pick-beach-wharariki
+- [ ] pick-beach-wineglass
+- [ ] pick-beach-zandvoort
+- [ ] pick-beach-zlatni-rat
+- [ ] pick-beach-zurich-mythenquai
+- [ ] pick-birds-bass-rock
+- [ ] pick-birds-bempton
+- [ ] pick-birds-borgarfjordur-eystri
+- [ ] pick-birds-elliston
+- [ ] pick-birds-farne-islands
+- [ ] pick-birds-helgoland-lummenfelsen
+- [ ] pick-birds-hornoya
+- [ ] pick-birds-isle-of-may
+- [ ] pick-birds-latrabjarg
+- [ ] pick-birds-lunga
+- [ ] pick-birds-mykines
+- [ ] pick-birds-pont-de-gau
+- [ ] pick-birds-reykjavik
+- [ ] pick-birds-runde
+- [ ] pick-birds-sept-iles
+- [ ] pick-birds-skomer
+- [ ] pick-boat-curieuse
+- [ ] pick-boat-staffa
+- [ ] pick-canoe-soomaa-flood
+- [ ] pick-cave-ko-muk
+- [ ] pick-cruise-como-colico
+- [ ] pick-cruise-milford
+- [ ] pick-dive-gbr-spawning
+- [ ] pick-dive-gozo-bluehole
+- [ ] pick-dive-iriomote
+- [ ] pick-dive-koh-tao
+- [ ] pick-dive-nusa-penida
+- [ ] pick-dive-phuket-racha
+- [ ] pick-dive-phuket-sharkpoint
+- [ ] pick-dive-richelieu
+- [ ] pick-dive-similan
+- [ ] pick-dive-tenggol
+- [ ] pick-dolphin-carrigaholt
+- [ ] pick-dolphin-chanonry-point
+- [ ] pick-dolphin-monkey-mia
+- [ ] pick-ferry-como-centre
+- [ ] pick-kayak-fajardo-biobay
+- [ ] pick-kayak-halong
+- [ ] pick-kayak-phang-nga
+- [ ] pick-marine-mammal-center-sausalito
+- [ ] pick-park-alpamare
+- [ ] pick-park-andamanda
+- [ ] pick-park-erding
+- [ ] pick-penguin-phillip-island
+- [ ] pick-polar-bears-churchill
+- [ ] pick-raft-nakhon-nayok
+- [ ] pick-raft-simme-boltigen
+- [ ] pick-raft-soca
+- [ ] pick-raft-vorderrhein-ilanz
+- [ ] pick-reef-agincourt
+- [ ] pick-salmon-falls-of-shin
+- [ ] pick-salmon-rogie-falls
+- [ ] pick-sauna-dampen
+- [ ] pick-seal-baie-de-somme
+- [ ] pick-seal-bay-kangaroo-island
+- [ ] pick-seal-blakeney-point
+- [ ] pick-seal-cape-cross
+- [ ] pick-seal-donna-nook
+- [ ] pick-seal-friedrichskoog
+- [ ] pick-seal-hel-fokarium
+- [ ] pick-seal-helgoland-dune
+- [ ] pick-seal-hvammstangi
+- [ ] pick-seal-lauwersoog
+- [ ] pick-seal-norddeich
+- [ ] pick-seal-rescue-ireland-courtown
+- [ ] pick-seal-sanctuary-gweek
+- [ ] pick-seal-texel-ecomare
+- [ ] pick-semisub-seychelles
+- [ ] pick-snorkel-jabang
+- [ ] pick-snorkel-ningaloo
+- [ ] pick-snorkel-phi-phi
+- [ ] pick-snorkel-surin
+- [ ] pick-turtle-iztuzu
+- [ ] pick-turtle-zakynthos
+- [ ] pick-whale-andenes
+- [ ] pick-whale-churchill-beluga
+- [ ] pick-whale-hermanus
+- [ ] pick-whale-hervey-bay
+- [ ] pick-whale-husavik
+- [ ] pick-whale-kaikoura
+- [ ] pick-whale-lime-kiln
+- [ ] pick-whale-mirissa
+- [ ] pick-whale-monterey
+- [ ] pick-whale-pelagos-genoa
+- [ ] pick-whale-pico
+- [ ] pick-whale-ponta-delgada
+- [ ] pick-whale-reykjavik
+- [ ] pick-whale-tarifa
+- [ ] pick-whale-tenerife
+- [ ] pick-whale-tonga
+- [ ] pick-whale-uvita
+- [ ] pick-whale-victoria
+- [ ] pick-wildlife-crystal-river
+- [ ] swim__vina-del-mar
 - [ ] swim__bochum
 - [ ] swim__wollongong
 - [ ] swim__vila-velha
@@ -262,126 +837,6 @@
 - [ ] curated__chad
 - [ ] curated__burkina-faso
 - [ ] curated__vietnam
-
-## Top 200 experiences (p/)
-- [x] pick-beach-whitehaven  (verified, 25.0)
-- [x] pick-cruise-naeroyfjord  (verified, 25.0)
-- [x] pick-dive-galapagos  (verified, 25.0)
-- [x] pick-dive-raja-ampat  (verified, 25.0)
-- [x] pick-dive-tubbataha  (verified, 25.0)
-- [x] pick-kayak-milford  (verified, 25.0)
-- [x] pick-snorkel-astrolabe  (verified, 25.0)
-- [x] pick-snorkel-hanifaru  (verified, 25.0)
-- [x] pick-snorkel-komodo  (verified, 25.0)
-- [x] pick-snorkel-silfra  (verified, 25.0)
-- [x] pick-snorkel-wakatobi  (verified, 25.0)
-- [x] pick-art-hayman  (verified, 25.0)
-- [x] pick-beach-matira  (verified, 25.0)
-- [x] pick-beach-sunset  (verified, 25.0)
-- [x] pick-beach-waimea  (verified, 25.0)
-- [x] pick-biobay-mosquito  (verified, 25.0)
-- [x] pick-boat-aitutaki-vaka  (verified, 25.0)
-- [x] pick-boat-ilulissat  (verified, 25.0)
-- [x] pick-boat-marble-caves  (verified, 25.0)
-- [x] pick-boat-palau-rockislands  (verified, 25.0)
-- [x] pick-kayak-marble-caves  (verified, 25.0)
-- [x] pick-kayak-southgreenland  (verified, 25.0)
-- [x] pick-snorkel-ile-cocos  (verified, 25.0)
-- [x] pick-snorkel-jellyfish-lake  (verified, 25.0)
-- [x] pick-snorkel-lady-elliot  (verified, 25.0)
-- [x] pick-snorkel-moorea  (verified, 25.0)
-- [x] pick-snorkel-ribbon-reefs  (verified, 25.0)
-- [x] pick-snorkel-sainte-anne  (verified, 25.0)
-- [x] pick-snorkel-taveuni  (verified, 25.0)
-- [x] pick-snorkel-vatui  (verified, 25.0)
-- [x] pick-whale-juneau  (verified, 25.0)
-- [x] pick-whale-maui  (verified, 25.0)
-- [x] pick-whale-puerto-piramides  (verified, 25.0)
-- [x] pick-whale-san-ignacio  (verified, 25.0)
-- [x] pick-dive-addu  (verified, 25.0)
-- [x] pick-dive-aliwal  (verified, 25.0)
-- [x] pick-dive-ishigaki  (verified, 25.0)
-- [x] pick-dive-north-male  (verified, 25.0)
-- [x] pick-dive-sharm  (verified, 25.0)
-- [x] pick-dive-sipadan  (verified, 25.0)
-- [x] pick-kayak-kadavu  (verified, 25.0)
-- [x] pick-kayak-yasawa  (verified, 25.0)
-- [x] pick-raft-futaleufu  (verified, 25.0)
-- [x] pick-safari-nosybe  (verified, 25.0)
-- [x] pick-snorkel-bunaken  (verified, 25.0)
-- [x] pick-snorkel-cano-island  (verified, 25.0)
-- [x] pick-snorkel-mafia  (verified, 25.0)
-- [x] pick-snorkel-moalboal  (verified, 25.0)
-- [x] pick-wildlife-sardine-run  (verified, 25.0)
-- [x] pick-beach-camps-bay  (verified, 25.0)
-- [x] pick-beach-clifton-fourth  (verified, 25.0)
-- [x] pick-beach-conchal  (verified, 25.0)
-- [x] pick-beach-temae  (verified, 25.0)
-- [x] pick-canoe-riri  (verified, 25.0)
-- [x] pick-cruise-brienz  (verified, 25.0)
-- [x] pick-cruise-leman-chillon  (verified, 25.0)
-- [x] pick-cruise-thun  (verified, 25.0)
-- [x] pick-dive-pescador  (verified, 25.0)
-- [x] pick-kayak-gothenburg  (verified, 25.0)
-- [x] pick-kayak-grebbestad  (verified, 25.0)
-- [x] pick-kayak-highcoast  (verified, 25.0)
-- [x] pick-kayak-ladigue  (verified, 25.0)
-- [x] pick-kayak-stockholm  (verified, 25.0)
-- [x] pick-snorkel-coindemire  (verified, 25.0)
-- [x] pick-snorkel-daymaniyat  (verified, 25.0)
-- [x] pick-snorkel-dry-tortugas  (verified, 25.0)
-- [x] pick-snorkel-fitzroy  (verified, 25.0)
-- [x] pick-snorkel-heron  (verified, 25.0)
-- [x] pick-snorkel-kisite  (verified)
-- [x] pick-snorkel-lady-musgrave  (verified, 25.0)
-- [x] pick-snorkel-perhentian  (verified)
-- [x] pick-snorkel-redang  (verified)
-- [x] pick-snorkel-tioman  (verified)
-- [x] pick-snorkel-watamu  (verified)
-- [x] pick-snorkel-wilson-island  (verified)
-- [x] pick-swim-santo-blueholes  (verified)
-- [x] pick-whale-greenland  (verified)
-- [x] pick-whale-niue-shore  (verified)
-- [x] pick-whale-tadoussac  (verified)
-- [x] pick-wildlife-tobermory  (verified)
-- [x] pick-biobay-parguera  (verified)
-- [x] pick-biobay-spacecoast  (verified)
-- [x] pick-glowworm-teanau  (verified)
-- [x] pick-kayak-karapiro  (verified)
-- [x] pick-kayak-mclaren  (verified)
-- [x] pick-shore-bluespring  (verified)
-- [x] pick-shore-manatee-park  (verified)
-- [x] pick-shore-teco  (verified)
-- [x] pick-turtle-dirkhartog  (verified)
-- [x] pick-dive-domwe  (verified)
-- [x] pick-dive-kadmat  (verified)
-- [x] pick-dive-manadotua  (verified)
-- [x] pick-dive-mumbo  (verified)
-- [x] pick-kayak-namha  (verified)
-- [x] pick-raft-mendoza  (verified)
-- [x] pick-raft-ngonye  (verified)
-- [x] pick-surf-kalbarri  (verified)
-- [x] pick-beach-anglesea  (verified)
-- [x] pick-beach-apollo-bay  (verified)
-- [x] pick-beach-lorne  (verified)
-- [x] pick-beach-point-roadknight  (verified)
-- [x] pick-beach-port-campbell  (verified)
-- [x] pick-beach-tamarindo  (verified)
-- [x] pick-boat-aitutaki-glass  (verified)
-- [x] pick-boat-fathom-five  (verified)
-- [x] pick-boat-tortuga  (verified)
-- [x] pick-reef-kavaratti  (verified)
-- [x] pick-sauna-arctic  (verified)
-- [x] pick-sauna-kaukajarvi  (verified)
-- [x] pick-sauna-kinn  (verified)
-- [x] pick-sauna-lidasanden  (verified)
-- [x] pick-sauna-ukonlinna  (verified)
-- [x] pick-snorkel-beqa  (verified)
-- [x] pick-snorkel-coralbay-mantas  (verified)
-- [x] pick-snorkel-holchan  (verified)
-- [x] pick-snorkel-mombasa  (verified)
-- [x] pick-snorkel-palolo  (verified)
-- [x] pick-snorkel-shaheed  (verified)
 - [ ] pick-snorkel-sharm-boat
 - [ ] pick-thermal-aquadome
 - [ ] pick-thermal-forest-lagoon
@@ -436,116 +891,17 @@
 - [ ] pick-aquarium-reunion-aquarium
 - [ ] pick-aquarium-sao-paulo
 - [ ] pick-aquarium-sealife-minnesota
-- [x] pick-aquarium-shanghai  (verified)
-- [x] pick-aquarium-shedd  (verified)
-- [x] pick-aquarium-shinagawa  (verified)
-- [x] pick-aquarium-singapore  (verified)
-- [x] pick-aquarium-south-carolina  (verified)
-- [x] pick-aquarium-steinhart  (verified)
-- [x] pick-aquarium-sumida  (verified)
-- [x] pick-aquarium-sunshine  (verified)
 - [ ] pick-aquarium-tennessee
-- [x] pick-aquarium-texas-state  (verified)
-- [x] pick-aquarium-toba  (verified)
-- [x] pick-aquarium-toronto-ripleys  (verified)
-- [x] pick-aquarium-two-oceans  (verified)
-- [x] pick-aquarium-ushaka  (verified)
-- [x] pick-aquarium-vancouver  (verified)
-- [x] pick-aquarium-waikiki  (verified)
-- [x] pick-canoe-lower-zambezi  (verified)
 - [ ] pick-canoe-upper-zambezi
 - [ ] pick-dive-malpelo
 - [ ] pick-dive-yanbu
 - [ ] pick-kayak-huaypo
-- [x] pick-kayak-purple-island  (verified)
-- [x] pick-paddle-dugi-otok  (verified)
-- [x] pick-paddle-kolpa  (verified)
-- [x] pick-park-wildwildwet  (verified)
-- [x] pick-raft-alumine  (verified)
-- [x] pick-raft-boquete  (verified)
-- [x] pick-rental-matevulu  (verified)
-- [x] pick-rental-soomaa  (verified)
-- [x] pick-tube-vangvieng  (verified, 25.0)
-- [x] pick-wind-nin  (verified, 25.0)
-
-## Destinations
-- [x] town-palma  (Palma de Mallorca, ES)  (verified)
-- [x] town-can-pastilla  (Can Pastilla, ES)  (verified)
-- [x] town-arenal  (S Arenal / El Arenal, ES)  (verified)
-- [x] town-cala-major  (Cala Major, ES)  (verified)
-- [x] town-molinar  (Portixol and Es Molinar, ES)  (verified)
-- [x] town-westerland  (Westerland, Sylt, DE)  (verified)
-- [x] town-heiligendamm  (Heiligendamm, DE)  (verified)
-- [x] town-warnemuende  (Warnemuende, DE)  (verified)
-- [x] town-patong  (Patong, TH)  (verified)
-- [x] town-kata  (Kata, TH)  (verified)
-- [x] town-hua-hin  (Hua Hin, TH)  (verified)
-- [x] town-pattaya  (Pattaya, TH)  (verified)
-- [x] town-jomtien  (Jomtien, TH)  (verified)
-- [x] town-ao-nang  (Ao Nang, TH)  (verified)
-- [x] town-sanur  (Sanur, ID)  (verified)
-- [x] town-benoa  (Tanjung Benoa, ID)  (verified)
-- [x] town-da-nang  (Da Nang / My Khe, VN)
-- [x] town-nha-trang  (Nha Trang, VN)
-- [x] town-boracay  (Boracay / White Beach, PH)
-- [x] town-cascais  (Cascais, PT)  (verified)
-- [x] town-albufeira  (Albufeira, PT)  (verified)
-- [x] town-bondi  (Bondi, AU)  (verified)
-- [x] town-waikiki  (Waikiki, US)  (verified)
-- [x] town-perranporth  (Perranporth, GB)
-- [x] town-cairns  (Cairns Esplanade, AU)
-- [x] town-muizenberg  (Muizenberg, ZA)
-- [x] town-riva  (Riva del Garda, IT)
-- [x] town-barcelona  (Barcelona, ES)
-- [x] town-civitavecchia  (Civitavecchia (Rome), IT)
-- [x] town-naples  (Naples, IT)
-- [x] town-venice  (Venice, IT)
-- [x] town-genoa  (Genoa, IT)
-- [x] town-livorno  (Livorno (Florence & Pisa), IT)
-- [x] town-marseille  (Marseille, FR)
-- [x] town-villefranche  (Villefranche-sur-Mer (Nice & Monaco), FR)
-- [x] town-monaco  (Monaco, MC)
-- [x] town-piraeus  (Piraeus (Athens), GR)
-- [x] town-mykonos  (Mykonos, GR)
-- [x] town-santorini  (Santorini (Fira), GR)
-- [x] town-dubrovnik  (Dubrovnik, HR)
-- [x] town-split  (Split, HR)
-- [x] town-kotor  (Kotor, ME)
-- [x] town-valletta  (Valletta, MT)
-- [x] town-kusadasi  (Kuşadası (Ephesus), TR)
-- [x] town-istanbul  (Istanbul, TR)
-- [x] town-lisbon  (Lisbon, PT)
-- [x] town-funchal  (Funchal (Madeira), PT)
-- [x] town-tenerife  (Santa Cruz de Tenerife, ES)
-- [x] town-malaga  (Málaga, ES)
-- [x] town-southampton  (Southampton, GB)
-- [x] town-copenhagen  (Copenhagen, DK)
-- [x] town-stockholm  (Stockholm, SE)
-- [x] town-tallinn  (Tallinn, EE)
-- [x] town-helsinki  (Helsinki, FI)
-- [x] town-bergen  (Bergen, NO)
-- [x] town-geiranger  (Geiranger, NO)
-- [x] town-amsterdam  (Amsterdam, NL)
-- [x] town-reykjavik  (Reykjavík, IS)
-- [x] town-hamburg  (Hamburg, DE)
-- [x] town-kiel  (Kiel, DE)
-- [x] town-miami  (Miami, US)
-- [x] town-fort-lauderdale  (Fort Lauderdale, US)
-- [x] town-port-canaveral  (verified, 25.0)
-- [x] town-galveston  (verified, 25.0)
-- [x] town-key-west  (Key West, US)
-- [x] town-new-york  (New York, US)
-- [x] town-seattle  (Seattle, US)
-- [x] town-juneau  (Juneau, US)
-- [x] town-ketchikan  (Ketchikan, US)  (verified)
-- [x] town-skagway  (Skagway, US)  (verified)
 - [ ] town-vancouver  (Vancouver, CA)
 - [ ] town-cozumel  (Cozumel, MX)
 - [ ] town-cabo-san-lucas  (Cabo San Lucas, MX)
 - [ ] town-puerto-vallarta  (Puerto Vallarta, MX)
 - [ ] town-nassau  (Nassau, BS)
 - [ ] town-st-thomas  (Charlotte Amalie (St Thomas), VI)
-- [x] town-st-maarten  (verified, 25.0)
 - [ ] town-bridgetown  (Bridgetown, BB)
 - [ ] town-castries  (Castries (Saint Lucia), LC)
 - [ ] town-oranjestad  (Oranjestad (Aruba), AW)
@@ -642,302 +998,13 @@
 - [ ] town-koh-lanta  (Koh Lanta, TH)
 - [ ] town-uluwatu  (Uluwatu, ID)
 - [ ] town-gili-trawangan  (Gili Trawangan, ID)
-- [x] town-ipanema  (verified)
-- [x] town-camps-bay  (verified)
-- [x] town-umhlanga  (verified)
-- [x] town-mount-maunganui  (verified)
-- [x] town-hoi-an  (verified)
-- [x] town-el-nido  (verified)
-- [x] town-bodrum  (verified)
-- [x] town-antalya  (verified)
 - [ ] town-unawatuna  (Unawatuna, LK)
-- [x] town-skagen  (verified)
-
-## Picks and highlights
-- [x] pick-aquarium-antalya  (verified)
-- [x] pick-aquarium-aquaria-phuket  (verified)
-- [x] pick-aquarium-aquatis  (verified)
-- [x] pick-aquarium-atlantis-lost-world  (verified)
-- [x] pick-aquarium-baltimore  (verified)
-- [x] pick-aquarium-bangkok  (verified)
-- [x] pick-aquarium-barcelona  (verified)
-- [x] pick-aquarium-berlin  (verified)
-- [x] pick-aquarium-birch-scripps  (verified)
-- [x] pick-aquarium-blue-planet  (verified)
-- [x] pick-aquarium-bristol  (verified)
-- [x] pick-aquarium-budapest-tropicarium  (verified)
-- [x] pick-aquarium-burgers-ocean  (verified)
-- [x] pick-aquarium-cairns  (verified)
-- [x] pick-aquarium-cebu-ocean  (verified)
-- [x] pick-aquarium-cretaquarium  (verified)
-- [x] pick-aquarium-dubai-mall  (verified)
-- [x] pick-aquarium-enoshima  (verified)
-- [x] pick-aquarium-florida-tampa  (verified)
-- [x] pick-aquarium-galway  (verified)
-- [x] pick-aquarium-gdynia  (verified)
-- [x] pick-aquarium-genoa  (verified)
-- [x] pick-aquarium-haus-des-meeres  (verified)
-- [x] pick-aquarium-hurghada-grand  (verified)
-- [x] pick-aquarium-kamo  (verified)
-- [x] pick-aquarium-kelly-tarltons  (verified)
-- [x] pick-aquarium-kelonia  (verified)
-- [x] pick-aquarium-klcc  (verified)
-- [x] pick-aquarium-la-rochelle  (verified)
-- [x] pick-aquarium-malta  (verified)
-- [x] pick-aquarium-manila-ocean  (verified)
-- [x] pick-aquarium-monaco  (verified)
-- [x] pick-aquarium-mote-sea  (verified)
-- [x] pick-aquarium-nausicaa  (verified)
-- [x] pick-aquarium-noumea  (verified)
-- [x] pick-aquarium-oceanopolis  (verified)
-- [x] pick-aquarium-okinawa  (verified)
-- [x] pick-aquarium-ozeaneum  (verified)
-- [x] pick-aquarium-pacific-long-beach  (verified)
-- [x] pick-aquarium-phu-quoc-sea-shell  (verified)
-- [x] pick-aquarium-poema-del-mar  (verified)
-- [x] pick-aquarium-rotterdam-oceanium  (verified)
-- [x] pick-aquarium-sea-life-konstanz  (verified)
-- [x] pick-aquarium-seattle  (verified)
-- [x] pick-aquarium-sharjah  (verified)
-- [x] pick-aquarium-sydney  (verified)
-- [x] pick-aquarium-taiwan-national  (verified)
-- [x] pick-aquarium-the-deep  (verified)
-- [x] pick-aquarium-valencia  (verified)
-- [x] pick-aquarium-wroclaw-afrykarium  (verified)
-- [x] pick-aquarium-xpark  (verified)
-- [x] pick-beach-anakena  (verified)
-- [x] pick-beach-anse-lazio  (verified)
-- [x] pick-beach-baia-dos-porcos  (verified)
-- [x] pick-beach-balos  (verified)
-- [x] pick-beach-bamburgh  (verified)
-- [x] pick-beach-benagil  (verified)
-- [x] pick-beach-biarritz  (verified)
-- [x] pick-beach-blue-lagoon-comino  (verified)
-- [x] pick-beach-bolonia  (verified)
-- [x] pick-beach-bondi  (verified)
-- [x] pick-beach-boracay-white  (verified)
-- [x] pick-beach-boulders  (verified)
-- [x] pick-beach-cable-broome  (verified)
-- [x] pick-beach-cala-comte  (verified)
-- [x] pick-beach-cala-mariolu  (verified)
-- [x] pick-beach-cala-saona  (verified)
-- [x] pick-beach-calo-moro  (verified)
-- [x] pick-beach-calo-mort  (verified)
-- [x] pick-beach-cannon-beach  (verified)
-- [x] pick-beach-catedrales  (verified)
-- [x] pick-beach-cathedral-cove  (verified)
-- [x] pick-beach-cavalleria  (verified)
-- [x] pick-beach-cavendish  (verified)
-- [x] pick-beach-cenang  (verified)
-- [x] pick-beach-clearwater  (verified)
-- [x] pick-beach-conigli  (verified)
-- [x] pick-beach-copacabana  (verified)
-- [x] pick-beach-corralejo  (verified)
-- [x] pick-beach-curonian-spit  (verified)
-- [x] pick-beach-dahab  (verified)
-- [x] pick-beach-diani  (verified)
-- [x] pick-beach-durdle-door  (verified)
-- [x] pick-beach-eagle-beach  (verified)
-- [x] pick-beach-ehukai  (verified)
-- [x] pick-beach-el-nido  (verified)
-- [x] pick-beach-elafonisi  (verified)
-- [x] pick-beach-es-trenc  (verified)
-- [x] pick-beach-espiguette  (verified)
-- [x] pick-beach-falesia  (verified)
-- [x] pick-beach-fig-tree-bay  (verified)
-- [x] pick-beach-fishermans-torquay  (verified)
-- [x] pick-beach-flamenco  (verified)
-- [x] pick-beach-garda-jamaica  (verified)
-- [x] pick-beach-golden-bay-malta  (verified)
-- [x] pick-beach-goloritze  (verified)
-- [x] pick-beach-grace-bay  (verified)
-- [x] pick-beach-hanauma  (verified)
-- [x] pick-beach-haukland  (verified)
-- [x] pick-beach-hel  (verified)
-- [x] pick-beach-horseshoe-bay  (verified)
-- [x] pick-beach-hossegor  (verified)
-- [x] pick-beach-hot-water-beach  (verified)
-- [x] pick-beach-hyams  (verified)
-- [x] pick-beach-ipanema  (verified)
-- [x] pick-beach-jericoacoara  (verified)
-- [x] pick-beach-kaanapali  (verified)
-- [x] pick-beach-kelingking  (verified)
-- [x] pick-beach-ksamil  (verified)
-- [x] pick-beach-kuta  (verified)
-- [x] pick-beach-kynance  (verified)
 - [ ] pick-beach-la-concha
 - [ ] pick-beach-la-jolla-cove
 - [ ] pick-beach-la-pelosa
 - [ ] pick-beach-lanikai
 - [ ] pick-beach-le-morne
 - [ ] pick-beach-long-beach-tofino
-- [ ] pick-beach-lopes-mendes
-- [ ] pick-beach-lord-howe
-- [ ] pick-beach-luskentyre
-- [ ] pick-beach-macarella
-- [x] pick-beach-magens-bay  (verified)
-- [x] pick-beach-mamaia  (verified)
-- [x] pick-beach-mancora  (verified)
-- [x] pick-beach-manuel-antonio  (verified)
-- [x] pick-beach-marinha  (verified)
-- [x] pick-beach-maya-bay  (verified)
-- [x] pick-beach-mirissa  (verified)
-- [x] pick-beach-my-khe  (verified)
-- [ ] pick-beach-myrtle-beach
-- [ ] pick-beach-myrtos
-- [ ] pick-beach-nacpan
-- [ ] pick-beach-natadola
-- [ ] pick-beach-navagio
-- [ ] pick-beach-navarre
-- [ ] pick-beach-nungwi
-- [ ] pick-beach-oludeniz
-- [ ] pick-beach-palolem
-- [ ] pick-beach-palombaggia
-- [ ] pick-beach-pampelonne
-- [ ] pick-beach-patara
-- [ ] pick-beach-pfeiffer
-- [ ] pick-beach-phu-quoc
-- [ ] pick-beach-piha
-- [ ] pick-beach-pilat
-- [ ] pick-beach-pink-sands
-- [ ] pick-beach-playa-norte
-- [ ] pick-beach-playa-paraiso
-- [ ] pick-beach-porthcurno
-- [ ] pick-beach-porto-katsiki
-- [ ] pick-beach-punta-del-este
-- [ ] pick-beach-radhanagar
-- [ ] pick-beach-railay
-- [ ] pick-beach-reynisfjara
-- [ ] pick-beach-rhossili
-- [ ] pick-beach-ruby-beach
-- [ ] pick-beach-sancho
-- [ ] pick-beach-sandwood
-- [ ] pick-beach-santa-giulia
-- [ ] pick-beach-sarakiniko
-- [ ] pick-beach-scala-turchi
-- [ ] pick-beach-scheveningen
-- [ ] pick-beach-ses-illetes
-- [ ] pick-beach-seven-mile-cayman
-- [ ] pick-beach-shirahama
-- [ ] pick-beach-shoal-bay-east
-- [ ] pick-beach-siesta-key
-- [ ] pick-beach-source-argent
-- [ ] pick-beach-south-beach-miami
-- [ ] pick-beach-sveti-stefan
-- [ ] pick-beach-taghazout
-- [ ] pick-beach-tayrona
-- [ ] pick-beach-teresitas
-- [ ] pick-beach-tofo
-- [ ] pick-beach-tropea
-- [ ] pick-beach-trou-aux-biches
-- [ ] pick-beach-trunk-bay
-- [ ] pick-beach-tulum
-- [ ] pick-beach-tunnels-kauai
-- [ ] pick-beach-turquoise-bay
-- [ ] pick-beach-unawatuna
-- [ ] pick-beach-varkala
-- [ ] pick-beach-warnemuende
-- [ ] pick-beach-westerland
-- [ ] pick-beach-wharariki
-- [ ] pick-beach-wineglass
-- [ ] pick-beach-zandvoort
-- [ ] pick-beach-zlatni-rat
-- [ ] pick-beach-zurich-mythenquai
-- [ ] pick-birds-bass-rock
-- [ ] pick-birds-bempton
-- [ ] pick-birds-borgarfjordur-eystri
-- [ ] pick-birds-elliston
-- [ ] pick-birds-farne-islands
-- [ ] pick-birds-helgoland-lummenfelsen
-- [ ] pick-birds-hornoya
-- [ ] pick-birds-isle-of-may
-- [ ] pick-birds-latrabjarg
-- [ ] pick-birds-lunga
-- [ ] pick-birds-mykines
-- [ ] pick-birds-pont-de-gau
-- [ ] pick-birds-reykjavik
-- [ ] pick-birds-runde
-- [ ] pick-birds-sept-iles
-- [ ] pick-birds-skomer
-- [ ] pick-boat-curieuse
-- [ ] pick-boat-staffa
-- [ ] pick-canoe-soomaa-flood
-- [ ] pick-cave-ko-muk
-- [ ] pick-cruise-como-colico
-- [ ] pick-cruise-milford
-- [ ] pick-dive-gbr-spawning
-- [ ] pick-dive-gozo-bluehole
-- [ ] pick-dive-iriomote
-- [ ] pick-dive-koh-tao
-- [ ] pick-dive-nusa-penida
-- [ ] pick-dive-phuket-racha
-- [ ] pick-dive-phuket-sharkpoint
-- [ ] pick-dive-richelieu
-- [ ] pick-dive-similan
-- [ ] pick-dive-tenggol
-- [ ] pick-dolphin-carrigaholt
-- [ ] pick-dolphin-chanonry-point
-- [ ] pick-dolphin-monkey-mia
-- [ ] pick-ferry-como-centre
-- [ ] pick-kayak-fajardo-biobay
-- [ ] pick-kayak-halong
-- [ ] pick-kayak-phang-nga
-- [ ] pick-marine-mammal-center-sausalito
-- [ ] pick-park-alpamare
-- [ ] pick-park-andamanda
-- [ ] pick-park-erding
-- [ ] pick-penguin-phillip-island
-- [ ] pick-polar-bears-churchill
-- [ ] pick-raft-nakhon-nayok
-- [ ] pick-raft-simme-boltigen
-- [ ] pick-raft-soca
-- [ ] pick-raft-vorderrhein-ilanz
-- [ ] pick-reef-agincourt
-- [ ] pick-salmon-falls-of-shin
-- [ ] pick-salmon-rogie-falls
-- [ ] pick-sauna-dampen
-- [ ] pick-seal-baie-de-somme
-- [ ] pick-seal-bay-kangaroo-island
-- [ ] pick-seal-blakeney-point
-- [ ] pick-seal-cape-cross
-- [ ] pick-seal-donna-nook
-- [ ] pick-seal-friedrichskoog
-- [ ] pick-seal-hel-fokarium
-- [ ] pick-seal-helgoland-dune
-- [ ] pick-seal-hvammstangi
-- [ ] pick-seal-lauwersoog
-- [ ] pick-seal-norddeich
-- [ ] pick-seal-rescue-ireland-courtown
-- [ ] pick-seal-sanctuary-gweek
-- [ ] pick-seal-texel-ecomare
-- [ ] pick-semisub-seychelles
-- [ ] pick-snorkel-jabang
-- [ ] pick-snorkel-ningaloo
-- [ ] pick-snorkel-phi-phi
-- [ ] pick-snorkel-surin
-- [ ] pick-turtle-iztuzu
-- [ ] pick-turtle-zakynthos
-- [ ] pick-whale-andenes
-- [ ] pick-whale-churchill-beluga
-- [ ] pick-whale-hermanus
-- [ ] pick-whale-hervey-bay
-- [ ] pick-whale-husavik
-- [ ] pick-whale-kaikoura
-- [ ] pick-whale-lime-kiln
-- [ ] pick-whale-mirissa
-- [ ] pick-whale-monterey
-- [ ] pick-whale-pelagos-genoa
-- [ ] pick-whale-pico
-- [ ] pick-whale-ponta-delgada
-- [ ] pick-whale-reykjavik
-- [ ] pick-whale-tarifa
-- [ ] pick-whale-tenerife
-- [ ] pick-whale-tonga
-- [ ] pick-whale-uvita
-- [ ] pick-whale-victoria
-- [ ] pick-wildlife-crystal-river
-
-## Species, guides and hubs
 - [ ] wildlife-species-african-penguin
 - [ ] wildlife-species-amazon-river-dolphin
 - [ ] wildlife-species-atlantic-puffin
@@ -997,69 +1064,3 @@
 - [ ] wildlife-species-southern-right-whale
 - [ ] wildlife-species-sperm-whale
 - [ ] wildlife-species-spinner-dolphin
-- [x] wildlife-species-steller-sea-lion  (verified, 25.0)
-- [x] wildlife-species-striped-dolphin  (verified, 25.0)
-- [x] wildlife-species-tufted-puffin  (verified)
-- [x] wildlife-species-whale-shark  (verified)
-- [x] wildlife-species-yellow-eyed-penguin  (verified)
-- [x] dark-sky-explorer  (verified)
-- [x] kitesurfing-explorer  (verified)
-- [x] nature-explorer  (verified)
-- [x] sailing-explorer  (verified)
-- [x] surfing-explorer  (verified)
-- [x] water-sports-explorer  (verified)
-- [x] wetlands-explorer  (verified)
-- [x] windsurfing-explorer  (verified)
-- [x] water-experiences-australia  (verified)
-- [x] water-experiences-austria  (verified)
-- [x] water-experiences-balearic-sea  (verified)
-- [x] water-experiences-brazil  (verified)
-- [x] water-experiences-cairns-port-douglas  (verified)
-- [x] water-experiences-canada  (verified)
-- [x] water-experiences-caribbean  (verified)
-- [x] water-experiences-chile  (verified)
-- [x] water-experiences-coral-sea  (verified)
-- [x] water-experiences-costa-rica  (verified)
-- [x] water-experiences-denmark  (verified)
-- [x] water-experiences-fiji  (verified)
-- [x] water-experiences-finland  (verified)
-- [x] water-experiences-france  (verified)
-- [x] water-experiences-french-polynesia  (verified)
-- [x] water-experiences-germany  (verified)
-- [x] water-experiences-great-ocean-road  (verified)
-- [x] water-experiences-greece  (verified)
-- [x] water-experiences-iceland  (verified)
-- [x] water-experiences-india  (verified)
-- [x] water-experiences-indian-ocean  (verified)
-- [x] water-experiences-indonesia  (verified)
-- [x] water-experiences-italy  (verified)
-- [x] water-experiences-japan  (verified)
-- [x] water-experiences-malaysia  (verified)
-- [x] water-experiences-mauritius  (verified)
-- [x] water-experiences-mexico  (verified)
-- [x] water-experiences-netherlands  (verified)
-- [x] water-experiences-new-zealand  (verified)
-- [x] water-experiences-north-atlantic  (verified)
-- [x] water-experiences-north-pacific  (verified)
-- [x] water-experiences-norway  (verified)
-- [x] water-experiences-phang-nga  (verified)
-- [x] water-experiences-philippines  (verified)
-- [x] water-experiences-portugal  (verified)
-- [x] water-experiences-seychelles  (verified)
-- [x] water-experiences-society-islands  (verified)
-- [x] water-experiences-south-africa  (verified)
-- [x] water-experiences-south-atlantic  (verified)
-- [x] water-experiences-south-korea  (verified)
-- [x] water-experiences-south-pacific  (verified)
-- [x] water-experiences-southern-ocean  (verified)
-- [x] water-experiences-spain  (verified)
-- [x] water-experiences-sunshine-coast  (verified)
-- [x] water-experiences-sweden  (verified)
-- [x] water-experiences-switzerland  (verified)
-- [x] water-experiences-taiwan  (verified)
-- [x] water-experiences-thailand  (verified)
-- [x] water-experiences-turkiye  (verified)
-- [x] water-experiences-united-arab-emirates  (verified)
-- [x] water-experiences-united-kingdom  (verified)
-- [x] water-experiences-united-states  (verified, 25.0)
-- [x] water-experiences-viet-nam  (verified, 25.0)

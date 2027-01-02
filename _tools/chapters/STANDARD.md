@@ -5,6 +5,18 @@ Too many runs were scheduled at once and blocked Anton's account. Until this sec
 - Chapter runs: ONLY "slice 0" and "slice 1" work. Every other chapter slice stops at once: no edits, no commit, no message.
   Slice 0 takes the open lines with an even index, slice 1 those with an odd index (instead of modulo 8).
 - Quality before speed: the goal is an excellent water Baedeker. Write fewer texts rather than weaker ones.
+- 25.2.1 (Anton, 2 Jan 2027: "we need many more ranked experiences – and all need Baedeker and ontology"): every chapter run
+  (slice 0 and slice 1) ALSO adds 2 new ranked water experiences, after its chapters. Rules:
+  · one file per experience: `_tools/chapters/experiences/<id>.json` (id: lower-case words joined by "-", starting with the activity,
+    e.g. `dive-tulamben-liberty`); the nightly refresh merges it into picks.json (Things to do, rankings, the map) – never edit picks.json.
+  · fields: {"id","n" (name),"a" (activity, one of the activities already used in picks.json),"c" (country in English),"cc" (ISO code),
+    "la","lo" (checked coordinates, 4 decimals),"ar" (area or town),"w" (120–220 words, Baedeker voice: what it is, why it is special,
+    what you see, when and how),"se" (season in words, e.g. "May to October" or "All year"),"m" (list of month numbers in season),
+    "u" (the operator's or authority's own https page, checked),"s" (score 40–95: how notable worldwide),"src" (list of the https sources used)}
+  · only real, verifiable places and operators, each fact checked with a web search; no prices, no opening hours, no quotes, no reviews.
+  · not already in picks.json (search it for the name and for places within 2 km first); spread over the world – no country twice in one run,
+    and prefer regions with few experiences so far.
+  · the Baedeker chapter for the new experience goes into QUEUE.md as an open line `- [ ] pick-<id>` for a later run.
 
 # DipMapper chapter standard (the "Baedeker of water")
 
