@@ -1,0 +1,44 @@
+# IndexNow (2 Jan 2027): once a day, tell Bing, Yandex, Seznam and Naver which pages are new or changed since yesterday.
+# Google does not use IndexNow (it reads the sitemap). Reads the live sitemap only; commits nothing.
+name: Search engine notices
+on:
+  schedule:
+    - cron: '37 9 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency: { group: dm-indexnow, cancel-in-progress: false }
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Tell search engines about new pages
+        env:
+          KEY: 6f2908c3556afe2b88ebb53b1f267e00
+        run: |
+          python3 - <<'PY'
+          import os, re, json, time, datetime as dt, urllib.request
+          now = dt.datetime.now(dt.timezone.utc); key = os.environ['KEY']; base = 'https://dipmapper.com'
+          def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'DipMapper-IndexNow/1.0 (+https://dipmapper.com)'}), timeout=60).read().decode('utf-8', 'replace')
+          for i in range(6):
+              try:
+                  if get(f'{base}/{key}.txt').strip() == key: break
+              except Exception as e: print('waiting for the key file:', e)
+              time.sleep(20)
+          else: print('IndexNow: key file not live, nothing sent'); raise SystemExit
+          days = {now.date().isoformat(), (now.date() - dt.timedelta(days=1)).isoformat()}
+          urls, todo, seen = [], [base + '/sitemap.xml'], set()
+          while todo and len(seen) < 60:
+              m = todo.pop(0)
+              if m in seen: continue
+              seen.add(m); x = get(m)
+              if '<sitemapindex' in x: todo += [u for u in re.findall(r'<loc>\s*([^<\s]+)', x) if u.startswith(base + '/')]; continue
+              for e in re.findall(r'<url>(.*?)</url>', x, re.S):
+                  l = re.search(r'<loc>\s*([^<\s]+)', e); d = re.search(r'<lastmod>\s*(\d{4}-\d\d-\d\d)', e)
+                  if l and d and d.group(1) in days and l.group(1).startswith(base + '/'): urls.append(l.group(1))
+          urls = list(dict.fromkeys(urls))[:10000]; print('sitemaps read:', len(seen), '| new or changed pages:', len(urls))
+          if urls:
+              b = json.dumps({'host': 'dipmapper.com', 'key': key, 'keyLocation': f'{base}/{key}.txt', 'urlList': urls}).encode()
+              try: r = urllib.request.urlopen(urllib.request.Request('https://api.indexnow.org/indexnow', data=b, headers={'Content-Type': 'application/json; charset=utf-8'}), timeout=60); print('IndexNow accepted:', r.status)
+              except urllib.error.HTTPError as e: print('IndexNow refused:', e.code, e.read()[:200])
+          PY
